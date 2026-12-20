@@ -31,3 +31,15 @@ Vsak dogodek bo imel obliko:
 - Retrogradni prehodi se shranijo kot ločeni dogodki, z ustrezno smerjo.
 
 Vir položajev bo JPL Horizons. Pred objavo morajo biti dogodki preverjeni in časi pretvorjeni v Belize lokalni čas.
+
+## Ustvarjanje dogodkov
+
+Ko je mogoče izvesti poizvedbe na JPL Horizons, iz korenske mape repozitorija zaženi:
+
+```bash
+python tools/generate_planetary_events.py
+```
+
+Skripta uporablja 1-urne vzorce za Sonce in planete, 15-minutne vzorce za Luno ter 1-minutno preverjanje vsake zaznane meje. Za vsak prehod shrani Belize lokalni čas, smer prehoda (iz/v), ter RA/Dec, da lahko koledar položaj ponovno preveri po poligonih IAU. Skripta uporablja samo standardno knjižnico Pythona; potrebna je internetna povezava do JPL Horizons.
+
+Datoteka dogodkov v repozitoriju ostane prazna, dokler generator dejansko ne pridobi in obdela podatkov. To je namerno: v koledar ne vnašamo približnih ali izmišljenih časov.
