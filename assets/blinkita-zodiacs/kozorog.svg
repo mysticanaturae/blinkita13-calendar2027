@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+<title id="title">KOZOROG · CAPRICORNUS | BLINKITA</title>
+<desc id="desc">Original BLINKITA celestial zodiac emblem for KOZOROG, with a gold line-art glyph, ornamental star field and deep teal medallion.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#164f52"/><stop offset=".62" stop-color="#082b35"/><stop offset="1" stop-color="#03131f"/></radialGradient>
+ <radialGradient id="disc"><stop stop-color="#17646a"/><stop offset="1" stop-color="#041b28"/></radialGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#d8a947"/><stop offset="1" stop-color="#8c5b20"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="stars" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="12" cy="20" r="2" fill="#f6d98b"/><circle cx="70" cy="62" r="1.5" fill="#fff1c5"/><path d="M42 8v8m-4-4h8" stroke="#d8b35d" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<rect width="800" height="1000" fill="url(#stars)" opacity=".55"/>
+<path d="M34 34H766V966H34Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+<path d="M50 50H750V950H50Z" fill="none" stroke="#c79a49" stroke-opacity=".55"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2">
+ <circle cx="400" cy="430" r="280"/><circle cx="400" cy="430" r="258" stroke-dasharray="2 12"/>
+ <circle cx="400" cy="430" r="220" stroke-opacity=".6"/>
+ <path d="M400 110V170M400 690V750M80 430H140M660 430H720"/>
+ <path d="M400 85l18 25h-36zM400 775l18-25h-36zM55 430l25-18v36zM745 430l-25-18v36z"/>
+</g>
+<g transform="translate(400 420)">
+ <circle r="174" fill="url(#disc)" stroke="url(#gold)" stroke-width="5"/>
+ <circle r="158" fill="none" stroke="#e0b85f" stroke-width="1.5" stroke-dasharray="3 9"/>
+ <g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"><path d="M-48 -50 L-48 40 C-48 62 -15 62 -15 34 L-15 -50 M-15 -5 C10 -28 28 -10 18 10 C8 30 25 48 48 28 C65 10 51 -8 37 1" /></g>
+ <path d="M0-205V-185M0 185V205M-205 0H-185M185 0H205" stroke="#f5d98b" stroke-width="3"/>
+</g>
+<g fill="#f5d98b"><circle cx="130" cy="170" r="4"/><circle cx="670" cy="170" r="4"/><circle cx="130" cy="690" r="4"/><circle cx="670" cy="690" r="4"/></g>
+<g text-anchor="middle" fill="url(#gold)">
+ <text x="400" y="105" font-family="Georgia,serif" font-size="25" letter-spacing="9">BLINKITA · CELESTIAL ATLAS</text>
+ <text x="400" y="820" font-family="Georgia,serif" font-size="56" letter-spacing="5">KOZOROG</text>
+ <text x="400" y="865" font-family="Georgia,serif" font-size="24" letter-spacing="8">CAPRICORNUS</text>
+ <text x="400" y="925" font-family="Georgia,serif" font-size="18" letter-spacing="6">13 CONSTELLATIONS · ONE SKY</text>
+</g>
+<g transform="translate(400 720)" fill="none" stroke="url(#gold)" stroke-width="2"><path d="M-110 0H-28M28 0H110M-18 0L0 -16L18 0L0 16Z"/></g>
+</svg>
