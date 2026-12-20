@@ -60,7 +60,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
  @page{size:A4 portrait;margin:12mm}
  body{background:white}.no-print,header .toolbar,.grid,.toolbar,footer{display:none!important}
  main{max-width:none;margin:0;padding:0}.hero{display:none}.sheet{border:0;box-shadow:none;border-radius:0;margin:0;padding:0;break-after:page;page-break-after:always}
- .sheet:last-child{break-after:auto}.day{min-height:22mm}.day.empty{visibility:hidden}
+ .sheet:last-child{break-after:auto}.day{min-height:22mm}.day.empty{visibility:hidden}.legend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.legend-item{break-inside:avoid}.legend-item img,.day img,.sky-composite img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
 </head>
@@ -195,12 +195,12 @@ function printAll(){
  all.append(moonPage);
 
  let back=document.createElement('section');back.className='sheet';
- back.innerHTML=`<div style="text-align:center;padding:28mm 8mm"><div class="brand">BLINKITA 13</div><h2 style="font-size:34px;margin:16mm 0">TVOJE NEBO. TVOJA ZGODBA.</h2><p style="font-size:17px;line-height:1.7">13 ozvezdij · 13 mesecev · 260-dnevni Tzolk'in</p><p style="margin-top:22mm;color:#64788b">PREOBRAZBA JE UMETNOST ŽIVLJENJA.</p><div class="note" style="margin-top:24mm;text-align:left">Delovna izdaja. Dnevne Tzolk'in energije so izračunane od uporabničine potrjene začetne točke 5 Pes · Oc. Astronomske meje, izvorni glifi in planetarni položaji bodo dokončno preverjeni pred objavo končnega koledarja.</div></div>`;
+ back.innerHTML=`<div style="text-align:center;padding:28mm 8mm"><div class="brand">BLINKITA 13</div><h2 style="font-size:34px;margin:16mm 0">TVOJE NEBO. TVOJA ZGODBA.</h2><p style="font-size:17px;line-height:1.7">13 ozvezdij · 13 mesecev · 260-dnevni Tzolk'in</p><p style="margin-top:22mm;color:#64788b">PREOBRAZBA JE UMETNOST ŽIVLJENJA.</p></div>`;
  all.append(back);
  document.getElementById('calendarSheet').classList.add('hidden');all.classList.remove('hidden');
- window.print();setTimeout(()=>{all.classList.add('hidden');document.getElementById('calendarSheet').classList.remove('hidden');renderMonth(old)},500);
+ const images=[...all.querySelectorAll("img")];Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(()=>{window.print();setTimeout(()=>{all.classList.add("hidden");document.getElementById("calendarSheet").classList.remove("hidden");renderMonth(old)},700)},250));
 }
-function printMonth(){window.print()}
+function printMonth(){const images=[...document.getElementById("calendarSheet").querySelectorAll("img")];Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(()=>window.print(),200))}
 months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
 renderMonth(0);
 </script>
