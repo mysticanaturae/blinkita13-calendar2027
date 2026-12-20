@@ -52,12 +52,30 @@ def wrap_ra(value: float) -> float:
     return ((value + 180.0) % 360.0) - 180.0
 
 
+def unwrap_ring(ring: list[list[float]], reference_lon: float) -> list[list[float]]:
+    if not ring:
+        return ring
+    points = [[ring[0][0], ring[0][1]]]
+    for x, y in ring[1:]:
+        previous = points[-1][0]
+        while x - previous > 180:
+            x -= 360
+        while x - previous < -180:
+            x += 360
+        points.append([x, y])
+    longitudes = [point[0] for point in points]
+    center = (min(longitudes) + max(longitudes)) / 2
+    shift = 360 * math.floor((reference_lon - center) / 360 + 0.5)
+    return [[point[0] + shift, point[1]] for point in points]
+
+
 def point_in_ring(x: float, y: float, ring: list[list[float]]) -> bool:
+    points = unwrap_ring(ring, x)
     inside = False
-    j = len(ring) - 1
-    for i in range(len(ring)):
-        xi, yi = ring[i]
-        xj, yj = ring[j]
+    j = len(points) - 1
+    for i in range(len(points)):
+        xi, yi = points[i]
+        xj, yj = points[j]
         if (yi > y) != (yj > y):
             cross_x = (xj - xi) * (y - yi) / (yj - yi) + xi
             if x < cross_x:
