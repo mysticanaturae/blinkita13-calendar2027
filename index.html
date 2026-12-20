@@ -25,7 +25,7 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .month .num{font:700 11px Arial,sans-serif;color:var(--gold);letter-spacing:.16em}
 .month h3{margin:7px 0;font-size:22px;font-weight:400;color:var(--navy)}
 .month p{margin:0;font:12px Arial,sans-serif;color:var(--muted)}
-.month .count{display:inline-block;margin-top:10px;background:#e8f2f7;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}
+.month .count{display:inline-block;margin-top:10px;background:#e8f2f7;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}.month.locked{opacity:.62}.month.locked:after{content:"🔒 ZAKLENJENO";display:block;margin-top:8px;font:700 10px Arial,sans-serif;color:#9a742b}.month.current{border-color:#c49a43}
 .sheet{background:#fffdf7;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}.sheet-top{background:linear-gradient(180deg,#fffdf7,#fffaf0);border-radius:12px;padding:12px 10px 16px}.calendar{background:#fffdf7;border-radius:10px;padding:8px}.day{background:#fff}.day.empty{background:#f6f8fa}.month-insight{margin-top:22px;padding:16px 18px;border-left:3px solid var(--gold);background:linear-gradient(135deg,#f7f0df,#f4f8f8);border-radius:0 10px 10px 0;color:#365268;font:13px/1.6 Arial,sans-serif}.month-insight b{display:block;margin-bottom:5px;color:#9a742b;font:700 10px Arial,sans-serif;letter-spacing:.16em}.hero img{border-radius:0}
 .sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}
 .sky-composite{position:relative;width:min(100%,900px);margin:14px auto 16px;border:1px solid #c7d9e5;border-radius:16px;overflow:hidden;background:#061a34;box-shadow:0 8px 24px #0b29452b}
@@ -53,7 +53,7 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .day .date{font:700 14px Arial,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:3px}.date-right{font:10px Arial,sans-serif;color:#8a6725}.moon-mark{font-size:15px}.planet-entry{font:9px/1.2 Arial,sans-serif;color:#17658d;text-align:right;margin-top:3px}
 .day .glyph{color:var(--blue)}
 .note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}.legend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}.legend-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #e1e8ed;border-radius:8px;min-height:58px;font:11px/1.35 Arial,sans-serif}.legend-item img{width:34px;height:34px;object-fit:contain;flex:0 0 auto}.legend-item b{display:block;color:var(--navy);font-size:12px}.legend-intro{font:13px/1.6 Arial,sans-serif;color:var(--muted);max-width:780px;margin:12px auto}.reference-table{width:100%;border-collapse:collapse;margin-top:16px;font:12px/1.5 Arial,sans-serif}.reference-table td,.reference-table th{padding:8px;border-bottom:1px solid #e1e8ed;text-align:left;vertical-align:top}.reference-table th{color:var(--navy)}
-footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
+footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.access-panel{max-width:850px;margin:16px auto;padding:16px 20px;text-align:center;background:#fffaf0;border:1px solid #ddc68f;border-radius:12px;color:#405a70;font:13px/1.6 Arial,sans-serif}.access-panel p{margin:6px}.lock-overlay,.info-overlay{display:none;position:fixed;inset:0;background:#061a34c9;z-index:1000;align-items:center;justify-content:center;padding:18px}.lock-overlay.open,.info-overlay.open{display:flex}.lock-dialog,.info-dialog{width:min(100%,440px);background:#fffdf7;border:1px solid #c49a43;border-radius:15px;padding:24px;text-align:center}.lock-dialog p,.info-dialog p{font:13px/1.6 Arial,sans-serif;color:#405a70;white-space:pre-line}.lock-dialog input{width:100%;padding:12px;border:1px solid #c8d4dd;border-radius:8px;margin:8px 0}.error{color:#a33}
 .hidden{display:none}
 @media(max-width:520px){.day{min-height:66px;padding:4px}.day .date{font-size:12px}.day .tz{font-size:9px}.calendar{gap:3px}}
 @media print{
@@ -116,8 +116,9 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
    </div>
   </div>
  </section>
+ <div class="access-panel no-print"><b>BLINKITA 13 · Celoten koledar 44 €</b><p>Trenutni mesec je odprt. Po plačilu preko PayPala ali bančnega nakazila ti osebno pošljem kodo, ki odklene vse mesece in tiskanje.</p><button class="secondary" onclick="openUnlock()">Vnesi kodo za odklep</button></div>
  <div class="toolbar no-print">
-  <button onclick="printAll()">Natisni / shrani celoten PDF</button>
+  <button id="printAllButton" onclick="printAll()">Natisni / shrani celoten PDF · 44 €</button>
   <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
  </div>
  <div class="grid no-print" id="months"></div>
@@ -132,6 +133,8 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
   <div class="month-insight" id="monthInsight"><b>NEBESNA ZANIMIVOST</b></div>
  </section>
  <div class="hidden" id="allSheets"></div>
+ <div class="lock-overlay" id="unlockOverlay"><div class="lock-dialog"><h2>Odkleni BLINKITA 13</h2><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu.</p><input id="unlockCode" type="password" placeholder="Koda za odklep"><p id="unlockError" class="error"></p><button onclick="submitUnlock()">Odkleni</button><button class="secondary" onclick="closeUnlock()">Zapri</button></div></div>
+ <div class="info-overlay" id="infoOverlay" onclick="if(event.target===this)closeInfo()"><div class="info-dialog"><h3 id="infoTitle"></h3><p id="infoBody"></p><button onclick="closeInfo()">Zapri</button></div></div>
 </main>
 <footer>BLINKITA® · Tvoje nebo. Tvoja zgodba. · Delovna različica koledarja 2027</footer>
 <script>
@@ -206,10 +209,22 @@ function tzolkinMarkup(date){
  return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.signFile}.png" alt="${z.name}"></div>`;
 }
 let selected=0;
+const currentIndex=(()=>{const t=new Date(),k=dateKey(t);return months.findIndex(m=>k>=m[1]&&k<=m[2]);})();
+let unlocked=localStorage.getItem("blinkita13_unlocked")==="yes";
+const UNLOCK_CODE="BLINKITA-44-2027";
+function openUnlock(){document.getElementById("unlockOverlay").classList.add("open");}
+function closeUnlock(){document.getElementById("unlockOverlay").classList.remove("open");}
+function submitUnlock(){if(document.getElementById("unlockCode").value.trim()===UNLOCK_CODE){unlocked=true;localStorage.setItem("blinkita13_unlocked","yes");closeUnlock();updateAccessUI();renderMonth(selected);alert("Koledar je odklenjen.");}else document.getElementById("unlockError").textContent="Koda ni pravilna. Poskusi znova."}
+function updateAccessUI(){document.querySelectorAll(".month").forEach((e,i)=>{e.classList.toggle("locked",!unlocked&&i!==currentIndex);e.classList.toggle("current",i===currentIndex)});const b=document.getElementById("printAllButton");if(b){b.disabled=!unlocked;b.style.opacity=unlocked?"1":".55"}}
+function openInfo(title,body){document.getElementById("infoTitle").textContent=title;document.getElementById("infoBody").textContent=body;document.getElementById("infoOverlay").classList.add("open")}
+function closeInfo(){document.getElementById("infoOverlay").classList.remove("open")}
+function showMoonInfo(key){const e=moonEvents[key];if(e)openInfo(e[0]==="new"?"Nova luna":"Polna luna",key.split("-").reverse().join(". ")+" · Belize "+e[1])}
+
 const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
 function dateObj(s){let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 function days(a,b){return Math.round((dateObj(b)-dateObj(a))/86400000)+1}
 function renderMonth(i){
+ if(!unlocked&&i!==currentIndex){openUnlock();return;}
  selected=i; const [name,start,end]=months[i], a=dateObj(start), b=dateObj(end);
  document.getElementById('monthTitle').textContent=name;
  const slug=months[i][3]; const art=document.getElementById('monthArt'); setZodiacImage(art,`assets/zodiacs/${zodiacImages[slug]}`); art.alt=`BLINKITA simbol znamenja ${name}`; document.getElementById("calendarSheet").style.setProperty("--page-art",`url("${pageArt(i+1)}")`);
@@ -226,6 +241,7 @@ function renderMonth(i){
  document.querySelectorAll('.month').forEach((x,j)=>x.classList.toggle('active',j===i));
 }
 function printAll(){
+ if(!unlocked){openUnlock();return;}
  const old=selected;let all=document.getElementById('allSheets');all.innerHTML='';
  let cover=document.createElement("section");cover.className="sheet cover-page";cover.innerHTML=`<img src="assets/width_550 (1).png" alt="Karibsko nebo BLINKITA 13"><div class="cover-copy"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:10mm 0 4mm">BLINKITA 13</h2><div style="font-size:22px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:16px;margin-top:8mm">KOZMIČNI KOLEDAR 2027</p><p style="color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:10mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;all.append(cover);
  const introPage=document.createElement("section");introPage.className="sheet intro-page";introPage.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · UVOD V ŽIVO NEBO</div><h2>Koledar, ki sledi nebu</h2><div class="period">13 ozvezdij · 13 neenako dolgih odsekov · 260-dnevni Tzolk’in</div></div>
@@ -278,6 +294,6 @@ function printAll(){
 }
 function printMonth(){const images=[...document.getElementById("calendarSheet").querySelectorAll("img")];Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(()=>window.print(),200))}
 months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
-renderMonth(0);
+renderMonth(currentIndex>=0?currentIndex:0);updateAccessUI();
 </script>
 </body></html>
