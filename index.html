@@ -219,6 +219,7 @@ function printAll(){
 }
 function printMonth(){window.print()}
 months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
-renderMonth(0);\niauBoundaryPromise.then(()=>renderMonth(selected));
+renderMonth(0);
+iauBoundaryPromise.then(()=>renderMonth(selected));
 </script>
 </body></html>
