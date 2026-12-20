@@ -27,7 +27,11 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .month p{margin:0;font:12px Arial,sans-serif;color:var(--muted)}
 .month .count{display:inline-block;margin-top:10px;background:#e8f2f7;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}
 .sheet{background:white;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}
-.sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}\n.zodiac-art{display:block;width:min(100%,300px);height:170px;object-fit:contain;margin:12px auto 8px;border-radius:12px;background:linear-gradient(135deg,#e8f7ff,#fff9e9)}
+.sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}
+.sky-composite{position:relative;width:min(100%,900px);margin:14px auto 16px;border:1px solid #c7d9e5;border-radius:16px;overflow:hidden;background:#061a34;box-shadow:0 8px 24px #0b29452b}
+.constellation-map{display:block;width:100%;height:clamp(230px,36vw,390px);object-fit:cover}
+.zodiac-art{position:absolute;right:16px;bottom:14px;width:min(31%,230px);height:auto;max-height:190px;object-fit:contain;margin:0;padding:5px;border:1px solid #d8bd7d;border-radius:13px;background:rgba(255,250,240,.9);box-shadow:0 5px 20px #00152a88}
+@media(max-width:520px){.constellation-map{height:240px}.zodiac-art{width:38%;right:9px;bottom:9px;max-height:125px;padding:3px}}
 .sheet-top .brand{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
 .sheet h2{font-size:36px;font-weight:400;color:var(--navy);margin:7px 0}
 .sheet .period{font:13px Arial,sans-serif;color:var(--muted)}
@@ -74,7 +78,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
  <section class="sheet" id="calendarSheet">
   <div class="sheet-top">
    <div class="brand">BLINKITA 13 · ŽIVO NEBO</div>
-   <img class="zodiac-art" id="monthArt" src="assets/zodiacs/strelec.webp" alt="Ilustracija ozvezdja Strelec">
+   <div class="sky-composite"><img class="constellation-map" id="constellationMap" src="assets/constellations/strelec.svg" alt="Zvezdni zemljevid ozvezdja Strelec"><img class="zodiac-art" id="monthArt" src="assets/zodiacs/strelec.webp" alt="BLINKITA podoba Strelca"></div>
    <h2 id="monthTitle">Strelec</h2>
    <div class="period" id="monthPeriod"></div>
   </div>
@@ -206,7 +210,8 @@ function days(a,b){return Math.round((dateObj(b)-dateObj(a))/86400000)+1}
 function renderMonth(i){
  selected=i; const [name,start,end]=months[i], a=dateObj(start), b=dateObj(end);
  document.getElementById('monthTitle').textContent=name;
- const art=document.getElementById('monthArt'); art.src=`assets/zodiacs/${months[i][3]}.webp`; art.alt=`Ilustracija ozvezdja ${name}`;
+ const art=document.getElementById('monthArt'); art.src=`assets/zodiacs/${months[i][3]}.webp`; art.alt=`BLINKITA podoba znamenja ${name}`;
+ const sky=document.getElementById('constellationMap'); sky.src=`assets/constellations/${months[i][3]}.svg`; sky.alt=`Zvezdni zemljevid ozvezdja ${name}`;
  document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni";
  const cal=document.getElementById('calendar');cal.innerHTML='';
  weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;cal.append(x)});
@@ -224,7 +229,7 @@ function printAll(){
  cover.innerHTML=`<div style="text-align:center;padding:24mm 5mm 10mm"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:18mm 0 4mm">BLINKITA 13</h2><div style="font-size:25px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:18px;margin-top:12mm">KOZMIČNI KOLEDAR 2027</p><p style="margin-top:8mm;color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:25mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;
  all.append(cover);
  months.forEach((m,i)=>{let section=document.createElement('section');section.className='sheet';
- section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><img class="zodiac-art" src="assets/zodiacs/${m[3]}.webp" alt="Ilustracija ${m[0]}"><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div><div class="note"><b>TZOLK'IN:</b> Dnevne energije so izračunane od potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Koledar prikazuje priložene grafike 13 tonov in 20 znakov Tzolk'in.</div>`;
+ section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><div class="sky-composite"><img class="constellation-map" src="assets/constellations/${m[3]}.svg" alt="Zvezdni zemljevid ozvezdja ${m[0]}"><img class="zodiac-art" src="assets/zodiacs/${m[3]}.webp" alt="BLINKITA podoba znamenja ${m[0]}"></div><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div><div class="note"><b>TZOLK'IN:</b> Dnevne energije so izračunane od potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Koledar prikazuje priložene grafike 13 tonov in 20 znakov Tzolk'in.</div>`;
  let c=section.querySelector('.calendar');weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;c.append(x)});
  let a=dateObj(m[1]),b=dateObj(m[2]),off=(a.getDay()+6)%7;for(let j=0;j<off;j++){let x=document.createElement('div');x.className='day empty';c.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){let x=document.createElement('div');x.className='day';x.innerHTML=`<div class="date">${d.getDate()}.${d.getMonth()+1}.</div>${tzolkinMarkup(d)}`;c.append(x)}
