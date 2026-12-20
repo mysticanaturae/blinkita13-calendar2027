@@ -176,8 +176,8 @@ function printAll(){
  });
 
  const tonePage=document.createElement("section");tonePage.className="sheet";
- const toneNames=["Začetek · enota","Dih · življenje","Gibanje · aktivacija","Oblika · stabilnost","Središče · moč","Ravnotežje · povezava","Uglaševanje · tok","Celovitost · harmonija","Uresničitev · namen","Manifestacija · izpolnitev","Razrešitev · prehod","Razumevanje · jasnost","Zaključek · vzpon"];
- tonePage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Legenda Tzolk’ina</h2><div class="period">13 tonov in 20 znamenj · tradicionalni 260-dnevni cikel</div></div><p class="legend-intro">Tzolk’in povezuje zaporedje 13 številskih tonov z 20 dnevnimi znamenji. Vsak dan nastane enkratna kombinacija. Opisi so orientacijski ključi za branje koledarja.</p><h3>13 tonov</h3><div class="legend-grid" id="toneLegend"></div><h3 style="margin-top:22px">20 znamenj</h3><div class="legend-grid" id="signLegend"></div>';
+ const toneNames=Array.from({length:13},(_,i)=>"Številski ton "+(i+1));
+ tonePage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Legenda Tzolk’ina</h2><div class="period">13 tonov in 20 znamenj · tradicionalni 260-dnevni cikel · brez Dreamspell</div></div><p class="legend-intro">Tzolk’in je tradicionalno štetje 260 dni, ki povezuje 13 številskih tonov z 20 dnevnimi znamenji. Vsak dan nastane enkratna kombinacija. Legenda prikazuje zaporedje in izvirne glife, ne dodaja tujih interpretacij tonov.</p><h3>13 tonov</h3><div class="legend-grid" id="toneLegend"></div><h3 style="margin-top:22px">20 znamenj</h3><div class="legend-grid" id="signLegend"></div>';
  const toneLegend=tonePage.querySelector("#toneLegend");
  toneNames.forEach((name,i)=>{const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/tone-'+(i+1)+'.png"><div><b>'+(i+1)+'. ton</b>'+name+'</div>';toneLegend.append(item)});
  const signLegend=tonePage.querySelector("#signLegend");
