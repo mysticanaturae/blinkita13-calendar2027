@@ -101,17 +101,18 @@ const signs=[
  ["Trs","Ben"],["Jaguar","Ix"],["Orel","Men"],["Sova","Cib"],
  ["Zemlja","Caban"],["Kremen","Etznab"],["Nevihta","Cauac"],["Sonce","Ahau"]
 ];
+const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","muluc","oc","chuen","eb","ben","ix","men","cib","caban","etznab","cauac","ahau"];
 const anchorDate=new Date(2026,11,18);
 function tzolkinFor(date){
  const n=Math.round((date-anchorDate)/86400000);
  const tone=((5-1+n)%13)+1;
  const signIndex=(9+n)%20;
  const [sl,name]=signs[signIndex];
- return {tone,sl,name};
+ return {tone,sl,name,signFile:signFiles[signIndex]};
 }
 function tzolkinMarkup(date){
  const z=tzolkinFor(date);
- return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.name.toLowerCase()}.png" alt="${z.name}"></div>`;
+ return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.signFile}.png" alt="${z.name}"></div>`;
 }
 let selected=0;
 const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
