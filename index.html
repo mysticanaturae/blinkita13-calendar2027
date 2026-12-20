@@ -29,13 +29,20 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .sheet{background:white;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}
 .sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}
 .sky-composite{position:relative;width:min(100%,900px);margin:14px auto 16px;border:1px solid #c7d9e5;border-radius:16px;overflow:hidden;background:#061a34;box-shadow:0 8px 24px #0b29452b}
-.constellation-map{display:block;width:100%;height:clamp(230px,36vw,390px);object-fit:cover}
-.zodiac-art{position:absolute;right:16px;bottom:14px;width:min(31%,230px);height:auto;max-height:190px;object-fit:contain;margin:0;padding:5px;border:1px solid #d8bd7d;border-radius:13px;background:rgba(255,250,240,.9);box-shadow:0 5px 20px #00152a88}
-.day .tz{margin-top:5px;font:10px/1.3 Arial,sans-serif;color:#9a742b}
-.day .glyph{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;min-height:25px}
-.day .glyph img{width:25px;height:25px;object-fit:contain}
-.day .glyph img.tone-glyph{width:20px;height:20px;opacity:.82}
-@media(max-width:520px){.constellation-map{height:240px}.zodiac-art{width:38%;right:9px;bottom:9px;max-height:125px;padding:3px}}
+.constellation-map{display:block;width:100%;height:clamp(230px,36vw,390px);object-fit:contain;background:#061a34}
+.zodiac-art{position:absolute;right:16px;bottom:14px;width:min(29%,220px);height:auto;max-height:180px;object-fit:contain;margin:0;padding:5px;border:1px solid #d8bd7d;border-radius:13px;background:rgba(255,250,240,.94);box-shadow:0 5px 20px #00152a88}
+.day .tz{margin-top:5px;font:10px/1.25 Arial,sans-serif;color:#9a742b;text-align:center}
+.day .glyph{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;min-height:23px}
+.day .glyph img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+.day .glyph img.tone-glyph{width:17px;height:17px;opacity:.84}
+@media(max-width:520px){
+ .constellation-map{height:240px}
+ .zodiac-art{width:36%;right:9px;bottom:9px;max-height:118px;padding:3px}
+ .day .tz{font-size:8px;line-height:1.15;letter-spacing:-.2px;overflow-wrap:anywhere}
+ .day .glyph{gap:2px;min-height:19px;margin-top:3px}
+ .day .glyph img{width:19px;height:19px}
+ .day .glyph img.tone-glyph{width:14px;height:14px}
+}
 .sheet-top .brand{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
 .sheet h2{font-size:36px;font-weight:400;color:var(--navy);margin:7px 0}
 .sheet .period{font:13px Arial,sans-serif;color:var(--muted)}
@@ -44,8 +51,7 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .day{min-height:78px;border:1px solid #e1e8ed;border-radius:7px;padding:6px;background:#fff}
 .day.empty{background:#f6f8fa;border-style:dashed}
 .day .date{font:700 14px Arial,sans-serif;color:var(--navy)}
-.day .tz{margin-top:7px;font:11px/1.35 Arial,sans-serif;color:#9a742b}
-.day .glyph{font-size:18px;color:var(--blue)}
+.day .glyph{color:var(--blue)}
 .note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}
 footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 .hidden{display:none}
