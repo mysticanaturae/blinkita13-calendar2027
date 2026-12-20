@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLINKITA 13 · Kozmični koledar 2027</title>
+<style>
+:root{--navy:#082b50;--blue:#126a9a;--gold:#c49a43;--cream:#fffaf0;--ink:#17324b;--muted:#64788b}
+*{box-sizing:border-box}body{margin:0;background:#eaf1f5;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:radial-gradient(circle at 50% 0,#2c9acb,#092b55 72%);color:white;padding:30px 18px 24px;text-align:center;border-bottom:5px solid var(--gold)}
+header .eyebrow{letter-spacing:.22em;font:600 11px Arial,sans-serif;color:#f4d991}
+h1{font-size:clamp(34px,6vw,62px);font-weight:400;margin:8px 0 2px;letter-spacing:.04em}
+header p{margin:8px 0 0;letter-spacing:.12em;font:600 12px Arial,sans-serif}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+button{border:1px solid var(--gold);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightness(1.12)}
+.hero{background:white;border:1px solid #d8e1e8;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #163a5518}
+.hero img{width:100%;display:block;max-height:460px;object-fit:cover;object-position:center}
+.intro{padding:20px;text-align:center}.intro h2{margin:0 0 8px;color:var(--navy);font-size:25px;font-weight:400}
+.intro p{margin:0;color:var(--muted);font:14px/1.6 Arial,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.month{background:var(--cream);border:1px solid #ddc68f;border-radius:12px;padding:16px;text-align:left;cursor:pointer;color:var(--ink);box-shadow:0 3px 10px #193b5310}
+.month:hover,.month.active{outline:2px solid var(--gold);background:#fff}
+.month .num{font:700 11px Arial,sans-serif;color:var(--gold);letter-spacing:.16em}
+.month h3{margin:7px 0;font-size:22px;font-weight:400;color:var(--navy)}
+.month p{margin:0;font:12px Arial,sans-serif;color:var(--muted)}
+.month .count{display:inline-block;margin-top:10px;background:#e8f2f7;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}
+.sheet{background:white;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}
+.sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}\n.zodiac-art{display:block;width:min(100%,300px);height:170px;object-fit:contain;margin:12px auto 8px;border-radius:12px;background:linear-gradient(135deg,#e8f7ff,#fff9e9)}
+.sheet-top .brand{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
+.sheet h2{font-size:36px;font-weight:400;color:var(--navy);margin:7px 0}
+.sheet .period{font:13px Arial,sans-serif;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:18px}
+.weekday{text-align:center;font:700 10px Arial,sans-serif;color:var(--blue);padding:8px 0}
+.day{min-height:78px;border:1px solid #e1e8ed;border-radius:7px;padding:6px;background:#fff}
+.day.empty{background:#f6f8fa;border-style:dashed}
+.day .date{font:700 14px Arial,sans-serif;color:var(--navy)}
+.day .tz{margin-top:7px;font:11px/1.35 Arial,sans-serif;color:#9a742b}
+.day .glyph{font-size:18px;color:var(--blue)}
+.note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}
+footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
+.hidden{display:none}
+@media(max-width:520px){.day{min-height:66px;padding:4px}.day .date{font-size:12px}.day .tz{font-size:9px}.calendar{gap:3px}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{background:white}.no-print,header .toolbar,.grid,.toolbar,footer{display:none!important}
+ main{max-width:none;margin:0;padding:0}.hero{display:none}.sheet{border:0;box-shadow:none;border-radius:0;margin:0;padding:0;break-after:page;page-break-after:always}
+ .sheet:last-child{break-after:auto}.day{min-height:22mm}.day.empty{visibility:hidden}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div>
+ <h1>BLINKITA 13</h1>
+ <p>13 OZVEZDIJ · 13 MESECEV · EN KOZMIČNI KROG</p>
+</header>
+<main>
+ <section class="hero">
+  <img src="assets/zodiac-reference.webp" alt="Referenčna ilustracija 13 ozvezdij BLINKITA 13" onerror="this.style.display='none'">
+  <div class="intro">
+   <h2>Tvoje nebo. Tvoja zgodba.</h2>
+   <p>Kozmični koledar od 18. decembra 2026 do 17. decembra 2027.</p>
+  </div>
+ </section>
+ <div class="toolbar no-print">
+  <button onclick="printAll()">Natisni / shrani celoten PDF</button>
+  <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
+ </div>
+ <div class="grid no-print" id="months"></div>
+ <section class="sheet" id="calendarSheet">
+  <div class="sheet-top">
+   <div class="brand">BLINKITA 13 · ŽIVO NEBO</div>
+   <img class="zodiac-art" id="monthArt" src="assets/zodiacs/strelec.webp" alt="Ilustracija ozvezdja Strelec">
+   <h2 id="monthTitle">Strelec</h2>
+   <div class="period" id="monthPeriod"></div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div class="note" id="tzNote"><b>TZOLK'IN:</b> Dnevne energije so izračunane od tvoje potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Znak ✧ je začasna oznaka, ne avtentični majevski glif; originalne grafike bomo povezali po preverjanju tvojih virov.</div>
+ </section>
+ <section class="sheet hidden" id="allSheets"></section>
+</main>
+<footer>BLINKITA® · Tvoje nebo. Tvoja zgodba. · Delovna različica koledarja 2027</footer>
+<script>
+const months=[
+["Strelec","2026-12-18","2027-01-19","strelec"],["Kozorog","2027-01-20","2027-02-15","kozorog"],
+["Vodnar","2027-02-16","2027-03-11","vodnar"],["Ribi","2027-03-12","2027-04-18","ribi"],
+["Oven","2027-04-19","2027-05-13","oven"],["Bik","2027-05-14","2027-06-20","bik"],
+["Dvojčka","2027-06-21","2027-07-20","dvojcka"],["Rak","2027-07-21","2027-08-10","rak"],
+["Lev","2027-08-11","2027-09-16","lev"],["Devica","2027-09-17","2027-10-30","devica"],
+["Tehtnica","2027-10-31","2027-11-22","tehtnica"],["Škorpijon","2027-11-23","2027-11-29","skorpijon"],
+["Ophiuchus","2027-11-30","2027-12-17","ophiuchus"]
+];
+const weekdays=["PON","TOR","SRE","ČET","PET","SOB","NED"];
+// Traditional 20-sign sequence. User-confirmed anchor: 18.12.2026 = 5 Pes · Oc.
+const signs=[
+ ["Krokodil","Imix"],["Veter","Ik"],["Noč","Akbal"],["Kuščar","Kan / K'at"],
+ ["Kača","Chicchan"],["Smrt","Cimi"],["Jelen","Manik"],["Zajec","Lamat"],
+ ["Voda","Muluc"],["Pes","Oc"],["Opica","Chuen"],["Človek","Eb"],
+ ["Trs","Ben"],["Jaguar","Ix"],["Orel","Men"],["Sova","Cib"],
+ ["Zemlja","Caban"],["Kremen","Etznab"],["Nevihta","Cauac"],["Sonce","Ahau"]
+];
+const anchorDate=new Date(2026,11,18);
+function tzolkinFor(date){
+ const n=Math.round((date-anchorDate)/86400000);
+ const tone=((5-1+n)%13)+1;
+ const signIndex=(9+n)%20;
+ const [sl,name]=signs[signIndex];
+ return {tone,sl,name};
+}
+function tzolkinMarkup(date){
+ const z=tzolkinFor(date);
+ return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}">✧</div>`;
+}
+let selected=0;
+const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
+function dateObj(s){let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function days(a,b){return Math.round((dateObj(b)-dateObj(a))/86400000)+1}
+function renderMonth(i){
+ selected=i; const [name,start,end]=months[i], a=dateObj(start), b=dateObj(end);
+ document.getElementById('monthTitle').textContent=name;
+ const art=document.getElementById('monthArt'); art.src=`assets/zodiacs/${months[i][3]}.webp`; art.alt=`Ilustracija ozvezdja ${name}`;
+ document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni";
+ const cal=document.getElementById('calendar');cal.innerHTML='';
+ weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;cal.append(x)});
+ let offset=(a.getDay()+6)%7;for(let j=0;j<offset;j++){let x=document.createElement('div');x.className='day empty';cal.append(x)}
+ for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
+  let x=document.createElement('div');x.className='day';
+  x.innerHTML=`<div class="date">${d.getDate()}.${d.getMonth()+1}.</div>${tzolkinMarkup(d)}`;
+  cal.append(x);
+ }
+ document.querySelectorAll('.month').forEach((x,j)=>x.classList.toggle('active',j===i));
+}
+function printAll(){
+ const old=selected;let all=document.getElementById('allSheets');all.innerHTML='';
+ let cover=document.createElement('section');cover.className='sheet';
+ cover.innerHTML=`<div style="text-align:center;padding:24mm 5mm 10mm"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:18mm 0 4mm">BLINKITA 13</h2><div style="font-size:25px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:18px;margin-top:12mm">KOZMIČNI KOLEDAR 2027</p><p style="margin-top:8mm;color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:25mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;
+ all.append(cover);
+ months.forEach((m,i)=>{let section=document.createElement('section');section.className='sheet';
+ section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><img class="zodiac-art" src="assets/zodiacs/${m[3]}.webp" alt="Ilustracija ${m[0]}"><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div><div class="note"><b>TZOLK'IN:</b> Dnevne energije so izračunane od potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Znak ✧ je začasna oznaka, ne avtentični majevski glif. Originalne grafike bomo povezali po preverjanju virov.</div>`;
+ let c=section.querySelector('.calendar');weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;c.append(x)});
+ let a=dateObj(m[1]),b=dateObj(m[2]),off=(a.getDay()+6)%7;for(let j=0;j<off;j++){let x=document.createElement('div');x.className='day empty';c.append(x)}
+ for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){let x=document.createElement('div');x.className='day';x.innerHTML=`<div class="date">${d.getDate()}.${d.getMonth()+1}.</div>${tzolkinMarkup(d)}`;c.append(x)}
+ all.append(section);
+ });
+ let back=document.createElement('section');back.className='sheet';
+ back.innerHTML=`<div style="text-align:center;padding:28mm 8mm"><div class="brand">BLINKITA 13</div><h2 style="font-size:34px;margin:16mm 0">TVOJE NEBO. TVOJA ZGODBA.</h2><p style="font-size:17px;line-height:1.7">13 ozvezdij · 13 mesecev · 260-dnevni Tzolk'in</p><p style="margin-top:22mm;color:#64788b">PREOBRAZBA JE UMETNOST ŽIVLJENJA.</p><div class="note" style="margin-top:24mm;text-align:left">Delovna izdaja. Dnevne Tzolk'in energije so izračunane od uporabničine potrjene začetne točke 5 Pes · Oc. Astronomske meje, izvorni glifi in planetarni položaji bodo dokončno preverjeni pred objavo končnega koledarja.</div></div>`;
+ all.append(back);
+ document.getElementById('calendarSheet').classList.add('hidden');all.classList.remove('hidden');
+ window.print();setTimeout(()=>{all.classList.add('hidden');document.getElementById('calendarSheet').classList.remove('hidden');renderMonth(old)},500);
+}
+function printMonth(){window.print()}
+months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
+renderMonth(0);
+</script>
+</body></html>
