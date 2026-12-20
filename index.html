@@ -16,7 +16,7 @@ main{max-width:1100px;margin:24px auto;padding:0 16px}
 button{border:1px solid var(--gold);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer}
 button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightness(1.12)}
 .hero{background:white;border:1px solid #d8e1e8;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #163a5518}
-.hero img{width:100%;display:block;max-height:460px;object-fit:cover;object-position:center}
+.hero{position:relative}.hero img{width:100%;height:clamp(220px,42vw,420px);display:block;object-fit:cover;object-position:center}.hero .intro{background:linear-gradient(180deg,#fffdf4,#fffaf0)}
 .intro{padding:20px;text-align:center}.intro h2{margin:0 0 8px;color:var(--navy);font-size:25px;font-weight:400}
 .intro p{margin:0;color:var(--muted);font:14px/1.6 Arial,sans-serif}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
@@ -26,7 +26,7 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .month h3{margin:7px 0;font-size:22px;font-weight:400;color:var(--navy)}
 .month p{margin:0;font:12px Arial,sans-serif;color:var(--muted)}
 .month .count{display:inline-block;margin-top:10px;background:#e8f2f7;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}
-.sheet{position:relative;isolation:isolate;overflow:hidden;background:#fffdf7;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}.sheet::before,.sheet::after{content:"";position:absolute;z-index:-1;left:0;right:0;background-image:linear-gradient(180deg,rgba(4,24,43,.12),rgba(4,24,43,.04)),var(--page-art);background-repeat:no-repeat;background-size:100% auto;pointer-events:none}.sheet::before{top:0;height:230px;background-position:center top}.sheet::after{bottom:0;height:170px;background-position:center bottom}.sheet>*{position:relative;z-index:1}.sheet-top{background:linear-gradient(180deg,rgba(255,253,247,.76),rgba(255,253,247,.9));border-radius:12px;padding:12px 10px 16px}.calendar{background:rgba(255,253,247,.9);border-radius:10px;padding:8px}.day{background:rgba(255,255,255,.93)}.day.empty{background:rgba(246,248,250,.78)}
+.sheet{background:#fffdf7;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}.sheet-top{background:linear-gradient(180deg,#fffdf7,#fffaf0);border-radius:12px;padding:12px 10px 16px}.calendar{background:#fffdf7;border-radius:10px;padding:8px}.day{background:#fff}.day.empty{background:#f6f8fa}.month-insight{margin-top:22px;padding:16px 18px;border-left:3px solid var(--gold);background:linear-gradient(135deg,#f7f0df,#f4f8f8);border-radius:0 10px 10px 0;color:#365268;font:13px/1.6 Arial,sans-serif}.month-insight b{display:block;margin-bottom:5px;color:#9a742b;font:700 10px Arial,sans-serif;letter-spacing:.16em}.hero img{border-radius:0}
 .sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}
 .sky-composite{position:relative;width:min(100%,900px);margin:14px auto 16px;border:1px solid #c7d9e5;border-radius:16px;overflow:hidden;background:#061a34;box-shadow:0 8px 24px #0b29452b}
 .constellation-map{display:block;width:100%;height:clamp(230px,36vw,390px);object-fit:contain;background:#061a34}
@@ -57,10 +57,10 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 .hidden{display:none}
 @media(max-width:520px){.day{min-height:66px;padding:4px}.day .date{font-size:12px}.day .tz{font-size:9px}.calendar{gap:3px}}
 @media print{
- @page{size:A4 portrait;margin:12mm}
+ @page{size:A4 portrait;margin:10mm}
  body{background:white}.no-print,header .toolbar,.grid,.toolbar,footer{display:none!important}
- main{max-width:none;margin:0;padding:0}.hero{display:none}.sheet{border:0;box-shadow:none;border-radius:0;margin:0;padding:0;break-after:page;page-break-after:always}
- .sheet:last-child{break-after:auto}.day{min-height:22mm}.day.empty{visibility:hidden}.legend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.legend-item{break-inside:avoid}.legend-item img,.day img,.sky-composite img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{max-width:none;margin:0;padding:0}.hero{display:none}.sheet{border:0;box-shadow:none;border-radius:0;margin:0;padding:0;break-after:page;page-break-after:always;height:277mm;max-height:277mm;overflow:hidden}
+ .sheet:last-child{break-after:auto}.sheet.month-page{display:flex;flex-direction:column;gap:3mm}.month-page .sheet-top{padding:0 0 2mm;background:transparent}.month-page .sky-composite{margin:0 auto 2mm;width:100%;height:26mm;border-radius:7px}.month-page .constellation-map{height:26mm;object-fit:contain}.month-page .zodiac-art{max-height:22mm;width:20%;right:8px;bottom:3px}.month-page h2{font-size:25px;margin:1mm 0}.month-page .period{font-size:10px}.month-page .calendar{padding:0;margin-top:2mm;gap:2px;grid-auto-rows:16mm;flex:0 0 auto}.month-page .weekday{padding:3px 0;font-size:8px}.month-page .day{height:16mm;min-height:0;padding:2px;border-radius:3px}.month-page .day .date{font-size:10px}.month-page .day .tz{font-size:7px;margin-top:2px}.month-page .day .glyph{min-height:12px;margin-top:1px;gap:2px}.month-page .day .glyph img{width:13px;height:13px}.month-page .day .glyph img.tone-glyph{width:10px;height:10px}.month-page .date-right img{width:10px;height:10px}.month-page .planet-entry{font-size:7px}.month-page .day.empty{visibility:hidden}.month-insight{margin-top:auto;min-height:42mm;padding:5mm 6mm;font-size:10px;line-height:1.55;break-inside:avoid}.cover-page{padding:0!important}.cover-page img{width:100%;height:125mm;object-fit:cover;display:block;border-radius:0}.cover-copy{padding:12mm 8mm;text-align:center}.intro-page{padding:8mm 7mm!important}.intro-page h2{font-size:29px}.intro-page p{font:11px/1.65 Arial,sans-serif;color:#405a70}.legend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.legend-item{break-inside:avoid}.legend-item img,.day img,.sky-composite img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
 </head>
@@ -72,7 +72,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 </header>
 <main>
  <section class="hero">
-  <div style="height:190px;background:radial-gradient(ellipse at 50% 45%,#174e78,#061a34 72%);display:grid;place-items:center;color:#f4d991;font:12px Arial,sans-serif;letter-spacing:.24em">BLINKITA · ŽIVO NEBO</div>
+  <img src="assets/width_550 (1).png" alt="Karibsko nebo BLINKITA 13">
   <div class="intro">
    <h2>Tvoje nebo. Tvoja zgodba.</h2>
    <p>Kozmični koledar od 18. decembra 2026 do 17. decembra 2027.</p>
@@ -83,7 +83,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
   <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
  </div>
  <div class="grid no-print" id="months"></div>
- <section class="sheet" id="calendarSheet">
+ <section class="sheet month-page" id="calendarSheet">
   <div class="sheet-top">
    <div class="brand">BLINKITA 13 · ŽIVO NEBO</div>
    <div class="sky-composite"><img class="constellation-map" id="constellationMap" src="assets/constellations/strelec.svg" alt="Zvezdni zemljevid ozvezdja Strelec"><img class="zodiac-art" id="monthArt" src="assets/zodiacs/10.png" alt="BLINKITA simbol Strelca"></div>
@@ -118,6 +118,21 @@ const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","mu
 const zodiacImages={strelec:"10.png",kozorog:"9.png",vodnar:"8.png",ribi:"7.png",oven:"6.png",bik:"5.png",dvojcka:"4.png",rak:"3.png",lev:"2.png",devica:"1.png",tehtnica:"12.png",skorpijon:"11.png",ophiuchus:"ophiuchus%20znamenje.png"};
 const anchorDate=new Date(2026,11,18);
 const pageArt=i=>`assets/${i===0?"width_550.png":`width_550 (${i}).png`}`;
+const monthInsights=[
+"Strelec odpira ta cikel na decembrskem nebu. Njegova podoba spominja na smer, raziskovanje in pogled čez znano obzorje. Koledar začne tam, kjer se Sonce v tem letnem času nahaja na svoji poti skozi ekliptiko.",
+"Kozorog je morsko-kozel, starodavna podoba, ki združuje zemeljsko vztrajnost in globino vode. V astronomskem zaporedju sledi Strelcu in nas vodi proti severnemu delu letnega cikla.",
+"Vodnar je eno od ozvezdij, skozi katera potuje navidezna letna pot Sonca. Njegova tradicionalna podoba vodonosca je postala simbol pretoka, skupnosti in izmenjave.",
+"Ribi sta na nebu povezani z mitološko zgodbo o dveh ribah. V koledarju predstavljata prehod proti pomladnemu delu ekliptike, kjer se cikel nadaljuje v Ovna.",
+"Oven je eno od znamenj pomladnega neba. V astronomskem zaporedju označuje nadaljevanje poti Sonca po ekliptiki, v kulturni simboliki pa ga pogosto povezujejo z začetkom in pobudo.",
+"Bik je prepoznavno ozvezdje zvezdnega neba, v katerem izstopa zvezdna kopica Plejade. Njegova zgodba povezuje opazovanje neba z eno najbolj znanih zvezdnih skupin.",
+"Dvojčka nosita imeni Kastor in Poluks, dve svetli zvezdi, ki sta dali ozvezdju njegovo značilno podobo. Na nebu nas spominjata, kako so ljudje v zvezdah prepoznavali zgodbe in odnose.",
+"Rak je po površini eno manjših zodiakalnih ozvezdij. V njem leži Jasli, odprta zvezdna kopica, ki jo lahko v temnih razmerah opazujemo tudi s prostim očesom.",
+"Lev je eno najlažje prepoznavnih ozvezdij, saj njegov vzorec spominja na ležečega leva. Med njegovimi zvezdami izstopa Regulus, ena svetlejših zvezd na tem delu neba.",
+"Devica je največje ozvezdje zodiakalnega pasu in drugo največje ozvezdje na celotnem nebu. Zato njen koledarski odsek traja dlje. V njej sveti Spika, svetla modrobela zvezda.",
+"Tehtnica je edino zodiakalno ozvezdje, ki ga tradicionalno predstavlja neživ predmet. Njeno ime ohranja staro podobo ravnovesja in merjenja na nebu.",
+"Škorpijon je kratek, a izrazit odsek poti Sonca. Ozvezdje prepoznamo po ukrivljenem vzorcu zvezd in rdečkasti Antares, katere ime pomeni tekmec Marsa.",
+"Ophiuchus, Kačenosec, leži med Škorpijonom in Strelcem. Sonce prečka tudi to ozvezdje, zato ga vključuje astronomski prikaz 13 ozvezdij ekliptike. V tradicionalnih dvanajstdelnih astroloških sistemih ga običajno ne najdemo."
+];
 function removeWhiteBackground(img){
  if(!img||img.dataset.whiteRemoved==="1"||!img.naturalWidth)return;
  try{const c=document.createElement("canvas"),ctx=c.getContext("2d",{willReadFrequently:true});c.width=img.naturalWidth;c.height=img.naturalHeight;ctx.drawImage(img,0,0);const frame=ctx.getImageData(0,0,c.width,c.height),p=frame.data;
@@ -173,19 +188,23 @@ function renderMonth(i){
 }
 function printAll(){
  const old=selected;let all=document.getElementById('allSheets');all.innerHTML='';
- let cover=document.createElement('section');cover.className='sheet';cover.style.setProperty("--page-art",`url("${pageArt(0)}")`);
- cover.innerHTML=`<div style="text-align:center;padding:24mm 5mm 10mm"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:18mm 0 4mm">BLINKITA 13</h2><div style="font-size:25px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:18px;margin-top:12mm">KOZMIČNI KOLEDAR 2027</p><p style="margin-top:8mm;color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:25mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;
- all.append(cover);
- months.forEach((m,i)=>{let section=document.createElement('section');section.className='sheet';section.style.setProperty("--page-art",`url("${pageArt(i+1)}")`);
+ let cover=document.createElement("section");cover.className="sheet cover-page";cover.innerHTML=`<img src="assets/width_550 (1).png" alt="Karibsko nebo BLINKITA 13"><div class="cover-copy"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:10mm 0 4mm">BLINKITA 13</h2><div style="font-size:22px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:16px;margin-top:8mm">KOZMIČNI KOLEDAR 2027</p><p style="color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:10mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;all.append(cover);
+ const introPage=document.createElement("section");introPage.className="sheet intro-page";introPage.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · UVOD V ŽIVO NEBO</div><h2>Koledar, ki sledi nebu</h2><div class="period">13 ozvezdij · 13 neenako dolgih odsekov · 260-dnevni Tzolk’in</div></div>
+ <p><b>Zakaj se koledar začne s Strelcem?</b><br>Ta izdaja se začne 18. decembra 2026, ko je Sonce na svoji navidezni letni poti pred ozvezdjem Strelca. Začetek je izbran kot izhodišče tega enoletnega kroga, ki se zaključi 17. decembra 2027. Zato zaporedje sledi dejanskemu vrstnemu redu ozvezdij vzdolž ekliptike, kakor jih Sonce prehaja skozi leto.</p>
+ <p><b>Zakaj trinajst ozvezdij in ne dvanajst enakih znamenj?</b><br>Na nebu ozvezdja niso razdeljena na dvanajst enakih kosov. Njihove meje in velikosti so različne. Sončeva pot poteka skozi trinajst ozvezdij ekliptike, vključno z Ophiuchusom oziroma Kačenoscem. Zato so tudi odseki v tem koledarju različno dolgi. Devica traja dlje, Škorpijon precej krajše. Koledar ne izenačuje neba v priročne koščke, ampak ohranja njegove dejanske razlike.</p>
+ <p><b>Zakaj je ob njem Tzolk’in?</b><br>Tzolk’in je tradicionalni majevski cikel 260 dni, ki povezuje 13 številskih tonov z 20 dnevnimi znamenji. Vsak dan ima svojo kombinacijo tona in znamenja. V tej izdaji teče vzporedno z letnim astronomskim krogom: eno štetje sledi Sončevi poti skozi ozvezdja, drugo ohranja ritem 260-dnevnega cikla. Gre za dve različni koledarski logiki, ki ju lahko opazujemo skupaj, ne da bi ju zamenjali ali zlili v eno.</p>
+ <p><b>Kako uporabljati koledar?</b><br>Vsak mesečni list prikazuje datumski razpon ozvezdja, zvezdni zemljevid, simbol BLINKITA, lunine faze in dnevno kombinacijo Tzolk’ina. Datumi označujejo prehode v tem koledarskem modelu; astronomske meje ozvezdij niso enako dolge. Referenčni listi na koncu pojasnijo glife, planete in lunine faze.</p>
+ <p style="margin-top:12mm;font-style:italic;color:#9a742b">BLINKITA 13 · Opazuj nebo. Preberi ritem. Ostani radovedna.</p>`;all.append(introPage);
+ months.forEach((m,i)=>{let section=document.createElement("section");section.className="sheet month-page";
  section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><div class="sky-composite"><img class="constellation-map" src="assets/constellations/${m[3]}.svg" alt="Zvezdni zemljevid ozvezdja ${m[0]}"><img class="zodiac-art" alt="BLINKITA simbol znamenja ${m[0]}"></div><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div>`;
  setZodiacImage(section.querySelector(".zodiac-art"),`assets/zodiacs/${zodiacImages[m[3]]}`);
- let c=section.querySelector('.calendar');weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;c.append(x)});
+ let c=section.querySelector(".calendar");weekdays.forEach(w=>{let x=document.createElement("div");x.className="weekday";x.textContent=w;c.append(x)});
  let a=dateObj(m[1]),b=dateObj(m[2]),off=(a.getDay()+6)%7;for(let j=0;j<off;j++){let x=document.createElement('div');x.className='day empty';c.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){let x=document.createElement('div');x.className='day';x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;c.append(x)}
- all.append(section);
+ const insight=document.createElement("div");insight.className="month-insight";insight.innerHTML="<b>NEBESNA ZANIMIVOST</b>"+monthInsights[i];section.append(insight);all.append(section);
  });
 
- const tonePage=document.createElement("section");tonePage.className="sheet";tonePage.style.setProperty("--page-art",`url("${pageArt(14)}")`);
+ const tonePage=document.createElement("section");tonePage.className="sheet";
  const toneNames=Array.from({length:13},(_,i)=>"Številski ton "+(i+1));
  tonePage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Legenda Tzolk’ina</h2><div class="period">13 tonov in 20 znamenj · tradicionalni 260-dnevni cikel · brez Dreamspell</div></div><p class="legend-intro">Tzolk’in je tradicionalno štetje 260 dni, ki povezuje 13 številskih tonov z 20 dnevnimi znamenji. Vsak dan nastane enkratna kombinacija. Legenda prikazuje zaporedje in izvirne glife, ne dodaja tujih interpretacij tonov.</p><h3>13 tonov</h3><div class="legend-grid" id="toneLegend"></div><h3 style="margin-top:22px">20 znamenj</h3><div class="legend-grid" id="signLegend"></div>';
  const toneLegend=tonePage.querySelector("#toneLegend");
@@ -193,18 +212,18 @@ function printAll(){
  const signLegend=tonePage.querySelector("#signLegend");
  signs.forEach((z,i)=>{const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/'+signFiles[i]+'.png"><div><b>'+z[0]+'</b>'+z[1]+'</div>';signLegend.append(item)});
  all.append(tonePage);
- const skyPage=document.createElement("section");skyPage.className="sheet";skyPage.style.setProperty("--page-art",`url("${pageArt(15)}")`);
+ const skyPage=document.createElement("section");skyPage.className="sheet";
  skyPage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Planeti in 13 ozvezdij</h2><div class="period">Kako brati astronomsko karto neba</div></div><p class="legend-intro">Planet pove, katero nebesno telo opazujemo; ozvezdje pove, v katerem uradno določenem območju neba se nahaja. Koledar uporablja 13 ozvezdij vzdolž ekliptike, vključno z Ophiuchusom. Njihove meje niso enakomerni 30-stopinjski odseki.</p><h3>Planeti in simbolni ključi</h3><table class="reference-table"><tbody><tr><th>Sonce</th><td>življenjska os, svetloba in letni cikel</td></tr><tr><th>Luna</th><td>faze, ritem in spreminjanje</td></tr><tr><th>Merkur</th><td>misel, govor in izmenjava</td></tr><tr><th>Venera</th><td>vrednote, privlačnost in odnosi</td></tr><tr><th>Mars</th><td>pogon, pogum in delovanje</td></tr><tr><th>Jupiter</th><td>rast, širina in raziskovanje</td></tr><tr><th>Saturn</th><td>meje, čas in odgovornost</td></tr><tr><th>Uran</th><td>sprememba, svoboda in preobrat</td></tr><tr><th>Neptun</th><td>domišljija, občutljivost in raztapljanje</td></tr><tr><th>Pluton</th><td>globoka preobrazba in regeneracija</td></tr></tbody></table><h3 style="margin-top:20px">13 ozvezdij ekliptike</h3><div class="legend-grid" id="constellationLegend"></div><p class="legend-intro">Astrološke hiše niso vključene: pripadajo posameznikovi rojstni karti in zahtevajo rojstni čas ter kraj. Za dnevni pregled planetov in ozvezdij niso potrebne.</p>';
  const constellationLegend=skyPage.querySelector("#constellationLegend");
  months.forEach(m=>{const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="assets/constellations/'+m[3]+'.svg"><div><b>'+m[0]+'</b>Ozvezdje ob poti Sonca</div>';constellationLegend.append(item)});
  all.append(skyPage);
- const moonPage=document.createElement("section");moonPage.className="sheet";moonPage.style.setProperty("--page-art",`url("${pageArt(14)}")`);
+ const moonPage=document.createElement("section");moonPage.className="sheet";
  moonPage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Lunin koledar</h2><div class="period">Polne in prazne lune · lokalni čas Belize (UTC−6)</div></div><p class="legend-intro">Astronomski trenutki polne in prazne lune so preračunani iz univerzalnega časa v lokalni čas Belizeja. Simbola sta označena tudi ob datumu na mesečnih straneh.</p><table class="reference-table"><thead><tr><th>Datum</th><th>Faza</th><th>Čas</th></tr></thead><tbody id="moonTable"></tbody></table><p class="legend-intro">Vir: U.S. Naval Observatory, Dates of Primary Phases of the Moon.</p>';
  const moonTable=moonPage.querySelector("#moonTable");
  Object.entries(moonEvents).forEach(([date,e])=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+date.split("-").reverse().join(". ")+"</td><td>"+(e[0]==="new"?"Prazna luna":"Polna luna")+"</td><td>"+e[1]+"</td>";moonTable.append(tr)});
  all.append(moonPage);
 
- let back=document.createElement('section');back.className='sheet';back.style.setProperty("--page-art",`url("${pageArt(15)}")`);
+ let back=document.createElement("section");back.className="sheet";
  back.innerHTML=`<div style="text-align:center;padding:28mm 8mm"><div class="brand">BLINKITA 13</div><h2 style="font-size:34px;margin:16mm 0">TVOJE NEBO. TVOJA ZGODBA.</h2><p style="font-size:17px;line-height:1.7">13 ozvezdij · 13 mesecev · 260-dnevni Tzolk'in</p><p style="margin-top:22mm;color:#64788b">PREOBRAZBA JE UMETNOST ŽIVLJENJA.</p></div>`;
  all.append(back);
  document.getElementById('calendarSheet').classList.add('hidden');all.classList.remove('hidden');
