@@ -38,6 +38,8 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .day .date{font:700 14px Arial,sans-serif;color:var(--navy)}
 .day .tz{margin-top:7px;font:11px/1.35 Arial,sans-serif;color:#9a742b}
 .day .glyph{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px}.day .glyph img{width:25px;height:25px;object-fit:contain}.day .glyph img.tone-glyph{width:20px;height:20px;opacity:.82}
+.day .ingresses{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:5px}.day .ingress{font:16px/1 Arial,sans-serif;color:var(--blue);cursor:help}
+.ingress-key{margin-top:14px;padding:12px;border:1px solid #d9e5ec;border-radius:9px;font:12px/1.6 Arial,sans-serif;color:#50687c}.ingress-key b{color:var(--navy)}
 .note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}
 footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 .hidden{display:none}
@@ -77,6 +79,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
    <div class="period" id="monthPeriod"></div>
   </div>
   <div class="calendar" id="calendar"></div>
+  <div class="ingress-key" id="ingressKey"><b>PREHODI NEBESNIH TELES</b><br>Simbol posameznega telesa se bo prikazal samo na dan, ko navidezno preide v novo ozvezdje. Natančni časi bodo prikazani po preverjanju astronomskih podatkov.</div>
   <div class="note" id="tzNote"><b>TZOLK'IN:</b> Dnevne energije so izračunane od tvoje potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Koledar prikazuje priložene grafike 13 tonov in 20 znakov Tzolk'in.</div>
  </section>
  <section class="sheet hidden" id="allSheets"></section>
@@ -103,6 +106,16 @@ const signs=[
 ];
 const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","muluc","oc","chuen","eb","ben","ix","men","cib","caban","etznab","cauac","ahau"];
 const anchorDate=new Date(2026,11,18);
+// Verified geocentric ingress events will be added after ephemeris and IAU boundary calculation.
+// Event dates and times use Belize local time (UTC-6).
+const planetaryEvents=[];
+const bodySymbols={sun:'☉',moon:'☾',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄',uranus:'♅',neptune:'♆',pluto:'♇'};
+function localDateKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
+function planetaryMarkup(date){
+ const events=planetaryEvents.filter(function(e){return e.date===localDateKey(date);});
+ if(!events.length)return '';
+ return '<div class="ingresses">'+events.map(function(e){const symbol=bodySymbols[e.body]||'✦';return '<span class="ingress" title="'+symbol+' '+e.bodyName+': vstop v '+e.to+' ob '+e.time+' (Belize)" aria-label="'+e.bodyName+' vstopi v '+e.to+' ob '+e.time+'">'+symbol+'</span>';}).join('')+'</div>';
+}
 function tzolkinFor(date){
  const n=Math.round((date-anchorDate)/86400000);
  const tone=((5-1+n)%13)+1;
@@ -112,7 +125,7 @@ function tzolkinFor(date){
 }
 function tzolkinMarkup(date){
  const z=tzolkinFor(date);
- return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.signFile}.png" alt="${z.name}"></div>`;
+ return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.signFile}.png" alt="${z.name}"></div>${planetaryMarkup(date)}`;
 }
 let selected=0;
 const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
