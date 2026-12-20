@@ -137,6 +137,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
    <article class="offer-card featured"><h3>PDF + APLIKACIJA</h3><div class="offer-price">55 €</div><ul><li>Celoten PDF koledar.</li><li>Celoletni dostop do aplikacije BLINKITA 2027.</li><li>Redna cena aplikacije je 77 €.</li></ul><p><b>Praznični paket do 31. 12. 2026.</b></p></article>
   </div>
   <div class="offer-deadline">PRAZNIČNA PONUDBA VELJA DO 31. DECEMBRA 2026 DO POLNOČI</div>
+  <p class="offer-sub"><b>Osebna licenca za PDF:</b> datoteke ni dovoljeno pošiljati, deliti ali javno objavljati v digitalni obliki. Kupec jo lahko natisne v poljubnem številu izvodov za osebno uporabo in obdarovanje. Oseba, ki želi svojo digitalno različico, jo lahko naroči neposredno na tej strani.</p>
   <div class="order-form">
    <h3>Pošlji naročilo</h3>
    <form id="orderForm" onsubmit="sendOrder(event)">
@@ -258,9 +259,8 @@ function sendOrder(event){
  const email=document.getElementById("buyerEmail").value.trim();
  const pack=document.getElementById("buyerPackage").value;
  if(!name||!email||!document.getElementById("licenseConsent").checked)return;
- const price=pack.includes("55")?"55 €":"33 €";
  const subject=encodeURIComponent("Naročilo BLINKITA 2027 · "+pack);
- const body=encodeURIComponent("Pozdravljeni,\\n\\nželim naročiti: "+pack+"\\nIme in priimek: "+name+"\\nE-pošta: "+email+"\\n\\nPotrjujem, da sem se seznanil/-a s pogoji osebne licence za PDF.\\nProsim, pošljite mi navodila za plačilo.\\n\\nHvala!");
+ const body=encodeURIComponent("Pozdravljeni,\n\nželim naročiti: "+pack+"\nIme in priimek: "+name+"\nE-pošta: "+email+"\n\nPotrjujem, da sem se seznanil/-a s pogoji osebne licence za PDF.\nProsim, pošljite mi navodila za plačilo.\n\nHvala!");
  window.location.href="mailto:info@blinkita.si?subject="+subject+"&body="+body;
 }
 function openUnlock(){document.getElementById("unlockOverlay").classList.add("open");}
