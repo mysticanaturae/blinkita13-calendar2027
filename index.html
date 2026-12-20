@@ -108,7 +108,8 @@ const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","mu
 const anchorDate=new Date(2026,11,18);
 // IAU constellation boundaries are supplied in J2000 coordinates.
 // Planetary event times are Belize local time (UTC-6); event records are added only after ephemeris verification.
-const planetaryEvents=[];
+let planetaryEvents=[];
+const planetaryEventsPromise=fetch('data/planetary-events-2027.json').then(r=>{if(!r.ok)throw new Error('Planetary event data unavailable');return r.json();}).then(data=>{planetaryEvents=data.events||[];return true;}).catch(err=>{console.warn('Planetary event data could not be loaded:',err);return false;});
 const bodySymbols={sun:'☉',moon:'☾',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄',uranus:'♅',neptune:'♆',pluto:'♇'};
 const constellationLabels={
  And:'Andromeda',Ant:'Zračna črpalka',Aps:'Rajska ptica',Aqr:'Vodnar',Aql:'Orel',Ara:'Oltar',Ari:'Oven',Aur:'Kočijaž',Boo:'Pastir',Cae:'Dleto',Cam:'Žirafa',Cnc:'Rak',CVn:'Lovska psa',CMa:'Veliki pes',CMi:'Mali pes',Cap:'Kozorog',Car:'Gredelj',Cas:'Kasiopeja',Cen:'Kentaver',Cep:'Kefej',Cet:'Kit',Cha:'Kameleon',Cir:'Šestilo',Col:'Golob',Com:'Berenikini kodri',CrA:'Južna krona',CrB:'Severna krona',Crv:'Krokar',Crt:'Kelih',Cru:'Južni križ',Cyg:'Labod',Del:'Delfin',Dor:'Zlata riba',Dra:'Zmaj',Equ:'Žrebiček',Eri:'Eridan',For:'Peč',Gem:'Dvojčka',Gru:'Žerjav',Her:'Herkul',Hor:'Ura',Hya:'Vodna kača',Hyi:'Južna vodna kača',Ind:'Indijanec',Lac:'Kuščar',Leo:'Lev',LMi:'Mali lev',Lep:'Zajec',Lib:'Tehtnica',Lup:'Volk',Lyn:'Ris',Lyr:'Lira',Men:'Namizna gora',Mic:'Mikroskop',Mon:'Samorog',Mus:'Muha',Nor:'Kotnik',Oct:'Oktant',Oph:'Kačenosec',Ori:'Orion',Pav:'Pav',Peg:'Pegaz',Per:'Perzej',Phe:'Feniks',Pic:'Slikar',Psc:'Ribi',PsA:'Južna riba',Pup:'Krma',Pyx:'Kompas',Ret:'Mrežica',Sge:'Puščica',Sgr:'Strelec',Sco:'Škorpijon',Scl:'Kipar',Sct:'Ščit',Ser:'Kača',Sex:'Sextant',Tau:'Bik',Tel:'Teleskop',Tri:'Trikotnik',TrA:'Južni trikotnik',Tuc:'Tukan',UMa:'Veliki medved',UMi:'Mali medved',Vel:'Jadra',Vir:'Devica',Vol:'Leteča riba',Vul:'Lisička'
@@ -162,10 +163,11 @@ function planetaryMarkup(date){
  return '<div class="ingresses">'+events.map(e=>{
   const symbol=bodySymbols[e.body]||'✦';
   const position=(e.raDeg!==undefined&&e.decDeg!==undefined)?constellationAt(Number(e.raDeg),Number(e.decDeg)):null;
-  const primary=e.to||position?.name||'ozvezdje ni določeno';
+  const primary=position?.name||e.to||'ozvezdje ni določeno';
   const nearby=e.near||(position?nearestConstellation(Number(e.raDeg),Number(e.decDeg),position.id)?.name:null);
-  const detail=symbol+' '+(e.bodyName||e.body)+': '+primary+(nearby?' · blizu '+nearby:'')+' ob '+e.time+' (Belize)';
-  const aria=(e.bodyName||e.body)+' v ozvezdju '+primary+(nearby?', blizu '+nearby:'')+' ob '+e.time+' po belizejskem času';
+  const crossing=e.from?'prehod iz '+e.from+' v '+primary:'v '+primary;
+  const detail=symbol+' '+(e.bodyName||e.body)+': '+crossing+(nearby?' · blizu '+nearby:'')+' ob '+e.time+' (Belize)';
+  const aria=(e.bodyName||e.body)+' '+crossing+(nearby?', blizu '+nearby:'')+' ob '+e.time+' po belizejskem času';
   return '<span class="ingress" title="'+detail+'" aria-label="'+aria+'">'+symbol+'</span>';
  }).join('')+'</div>';
 }
@@ -220,6 +222,6 @@ function printAll(){
 function printMonth(){window.print()}
 months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
 renderMonth(0);
-iauBoundaryPromise.then(()=>renderMonth(selected));
+Promise.all([iauBoundaryPromise,planetaryEventsPromise]).then(()=>renderMonth(selected));
 </script>
 </body></html>
