@@ -106,15 +106,68 @@ const signs=[
 ];
 const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","muluc","oc","chuen","eb","ben","ix","men","cib","caban","etznab","cauac","ahau"];
 const anchorDate=new Date(2026,11,18);
-// Verified geocentric ingress events will be added after ephemeris and IAU boundary calculation.
-// Event dates and times use Belize local time (UTC-6).
+// IAU constellation boundaries are supplied in J2000 coordinates.
+// Planetary event times are Belize local time (UTC-6); event records are added only after ephemeris verification.
 const planetaryEvents=[];
 const bodySymbols={sun:'☉',moon:'☾',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄',uranus:'♅',neptune:'♆',pluto:'♇'};
+const constellationLabels={
+ And:'Andromeda',Ant:'Zračna črpalka',Aps:'Rajska ptica',Aqr:'Vodnar',Aql:'Orel',Ara:'Oltar',Ari:'Oven',Aur:'Kočijaž',Boo:'Pastir',Cae:'Dleto',Cam:'Žirafa',Cnc:'Rak',CVn:'Lovska psa',CMa:'Veliki pes',CMi:'Mali pes',Cap:'Kozorog',Car:'Gredelj',Cas:'Kasiopeja',Cen:'Kentaver',Cep:'Kefej',Cet:'Kit',Cha:'Kameleon',Cir:'Šestilo',Col:'Golob',Com:'Berenikini kodri',CrA:'Južna krona',CrB:'Severna krona',Crv:'Krokar',Crt:'Kelih',Cru:'Južni križ',Cyg:'Labod',Del:'Delfin',Dor:'Zlata riba',Dra:'Zmaj',Equ:'Žrebiček',Eri:'Eridan',For:'Peč',Gem:'Dvojčka',Gru:'Žerjav',Her:'Herkul',Hor:'Ura',Hya:'Vodna kača',Hyi:'Južna vodna kača',Ind:'Indijanec',Lac:'Kuščar',Leo:'Lev',LMi:'Mali lev',Lep:'Zajec',Lib:'Tehtnica',Lup:'Volk',Lyn:'Ris',Lyr:'Lira',Men:'Namizna gora',Mic:'Mikroskop',Mon:'Samorog',Mus:'Muha',Nor:'Kotnik',Oct:'Oktant',Oph:'Kačenosec',Ori:'Orion',Pav:'Pav',Peg:'Pegaz',Per:'Perzej',Phe:'Feniks',Pic:'Slikar',Psc:'Ribi',PsA:'Južna riba',Pup:'Krma',Pyx:'Kompas',Ret:'Mrežica',Sge:'Puščica',Sgr:'Strelec',Sco:'Škorpijon',Scl:'Kipar',Sct:'Ščit',Ser:'Kača',Sex:'Sextant',Tau:'Bik',Tel:'Teleskop',Tri:'Trikotnik',TrA:'Južni trikotnik',Tuc:'Tukan',UMa:'Veliki medved',UMi:'Mali medved',Vel:'Jadra',Vir:'Devica',Vol:'Leteča riba',Vul:'Lisička'
+};
+let iauFeatures=[];
+const iauBoundaryPromise=fetch('data/iau-constellation-bounds.json').then(r=>{if(!r.ok)throw new Error('IAU boundaries unavailable');return r.json();}).then(data=>{iauFeatures=data.features||[];return true;}).catch(err=>{console.warn('IAU boundary data could not be loaded:',err);return false;});
+function wrapRa(ra){return ((ra+180)%360+360)%360-180;}
+function pointInRing(x,y,ring){
+ let inside=false;
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+  const cross=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);
+  if(cross)inside=!inside;
+ }
+ return inside;
+}
+function featureContains(feature,lon,lat){
+ const geom=feature.geometry;if(!geom)return false;
+ const polygons=geom.type==='Polygon'?[geom.coordinates]:geom.coordinates;
+ return polygons.some(poly=>pointInRing(lon,lat,poly[0])&&!poly.slice(1).some(r=>pointInRing(lon,lat,r)));
+}
+function constellationAt(raDeg,decDeg){
+ if(!Number.isFinite(raDeg)||!Number.isFinite(decDeg)||!iauFeatures.length)return null;
+ const lon=wrapRa(raDeg);
+ const feature=iauFeatures.find(f=>featureContains(f,lon,decDeg));
+ return feature?{id:feature.id,name:constellationLabels[feature.id]||feature.id}:null;
+}
+function nearestConstellation(raDeg,decDeg,primaryId){
+ if(!iauFeatures.length)return null;
+ const lon=wrapRa(raDeg),cosDec=Math.max(.01,Math.cos(decDeg*Math.PI/180));
+ let best=null,bestDistance=Infinity;
+ iauFeatures.forEach(feature=>{
+  if(feature.id===primaryId||!feature.geometry)return;
+  const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+  polygons.forEach(poly=>poly[0].forEach((p,i)=>{
+   const q=poly[0][(i+1)%poly[0].length];
+   let ax=wrapRa(p[0]-lon)*cosDec,ay=p[1]-decDeg;
+   let bx=wrapRa(q[0]-lon)*cosDec,by=q[1]-decDeg;
+   const dx=bx-ax,dy=by-ay,len=dx*dx+dy*dy;
+   const t=len?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/len)):0;
+   const dist=Math.hypot(ax+t*dx,ay+t*dy);
+   if(dist<bestDistance){bestDistance=dist;best=feature;}
+  }));
+ });
+ return best&&bestDistance<=2.5?{id:best.id,name:constellationLabels[best.id]||best.id,distance:bestDistance}:null;
+}
 function localDateKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
 function planetaryMarkup(date){
- const events=planetaryEvents.filter(function(e){return e.date===localDateKey(date);});
+ const events=planetaryEvents.filter(e=>e.date===localDateKey(date));
  if(!events.length)return '';
- return '<div class="ingresses">'+events.map(function(e){const symbol=bodySymbols[e.body]||'✦';return '<span class="ingress" title="'+symbol+' '+e.bodyName+': vstop v '+e.to+' ob '+e.time+' (Belize)" aria-label="'+e.bodyName+' vstopi v '+e.to+' ob '+e.time+'">'+symbol+'</span>';}).join('')+'</div>';
+ return '<div class="ingresses">'+events.map(e=>{
+  const symbol=bodySymbols[e.body]||'✦';
+  const position=(e.raDeg!==undefined&&e.decDeg!==undefined)?constellationAt(Number(e.raDeg),Number(e.decDeg)):null;
+  const primary=e.to||position?.name||'ozvezdje ni določeno';
+  const nearby=e.near||(position?nearestConstellation(Number(e.raDeg),Number(e.decDeg),position.id)?.name:null);
+  const detail=symbol+' '+(e.bodyName||e.body)+': '+primary+(nearby?' · blizu '+nearby:'')+' ob '+e.time+' (Belize)';
+  const aria=(e.bodyName||e.body)+' v ozvezdju '+primary+(nearby?', blizu '+nearby:'')+' ob '+e.time+' po belizejskem času';
+  return '<span class="ingress" title="'+detail+'" aria-label="'+aria+'">'+symbol+'</span>';
+ }).join('')+'</div>';
 }
 function tzolkinFor(date){
  const n=Math.round((date-anchorDate)/86400000);
@@ -166,6 +219,6 @@ function printAll(){
 }
 function printMonth(){window.print()}
 months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
-renderMonth(0);
+renderMonth(0);\niauBoundaryPromise.then(()=>renderMonth(selected));
 </script>
 </body></html>
