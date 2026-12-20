@@ -91,6 +91,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
    <div class="period" id="monthPeriod"></div>
   </div>
   <div class="calendar" id="calendar"></div>
+  <div class="month-insight" id="monthInsight"><b>NEBESNA ZANIMIVOST</b></div>
  </section>
  <section class="sheet hidden" id="allSheets"></section>
 </main>
@@ -175,7 +176,7 @@ function renderMonth(i){
  document.getElementById('monthTitle').textContent=name;
  const slug=months[i][3]; const art=document.getElementById('monthArt'); setZodiacImage(art,`assets/zodiacs/${zodiacImages[slug]}`); art.alt=`BLINKITA simbol znamenja ${name}`; document.getElementById("calendarSheet").style.setProperty("--page-art",`url("${pageArt(i+1)}")`);
  const sky=document.getElementById('constellationMap'); sky.src=`assets/constellations/${slug}.svg`; sky.alt=`Zvezdni zemljevid ozvezdja ${name}`;
- document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni";
+ document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni"; document.getElementById("monthInsight").innerHTML="<b>NEBESNA ZANIMIVOST</b>"+monthInsights[i];
  const cal=document.getElementById('calendar');cal.innerHTML='';
  weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;cal.append(x)});
  let offset=(a.getDay()+6)%7;for(let j=0;j<offset;j++){let x=document.createElement('div');x.className='day empty';cal.append(x)}
