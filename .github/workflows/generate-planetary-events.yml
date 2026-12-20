@@ -1,0 +1,45 @@
+name: Generate planetary constellation ingresses
+
+on:
+  push:
+    branches:
+      - blinkita13-development
+    paths:
+      - "tools/generate_planetary_events.py"
+      - "data/iau-constellation-bounds.json"
+      - ".github/workflows/generate-planetary-events.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: blinkita13-development
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate JPL Horizons events
+        run: python tools/generate_planetary_events.py
+
+      - name: Commit verified event data
+        run: |
+          if git diff --quiet -- data/planetary-events-2027.json; then
+            echo "No planetary event data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/planetary-events-2027.json
+          git commit -m "Generate verified planetary constellation ingresses"
+          git push origin HEAD:blinkita13-development
