@@ -274,7 +274,7 @@ function printAll(){
  const images=[...all.querySelectorAll("img")];
  Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()))
   .then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
-  .then(()=>setTimeout(()=>{window.print();setTimeout(restore,2500)},300));
+  .then(()=>setTimeout(()=>{window.print()},300));
 }
 function printMonth(){const images=[...document.getElementById("calendarSheet").querySelectorAll("img")];Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(()=>window.print(),200))}
 months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>renderMonth(i);document.getElementById('months').append(b)});
