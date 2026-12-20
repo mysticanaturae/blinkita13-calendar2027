@@ -117,6 +117,20 @@ const signs=[
 const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","muluc","oc","chuen","eb","ben","ix","men","cib","caban","etznab","cauac","ahau"];
 const zodiacImages={strelec:"10.png",kozorog:"9.png",vodnar:"8.png",ribi:"7.png",oven:"6.png",bik:"5.png",dvojcka:"4.png",rak:"3.png",lev:"2.png",devica:"1.png",tehtnica:"12.png",skorpijon:"11.png",ophiuchus:"ophiuchus%20znamenje.png"};
 const anchorDate=new Date(2026,11,18);
+const moonEvents={
+"2026-12-23":["full","19:28"],"2027-01-07":["new","14:24"],"2027-01-22":["full","06:17"],
+"2027-02-06":["new","09:56"],"2027-02-20":["full","17:23"],"2027-03-08":["new","03:29"],
+"2027-03-22":["full","04:44"],"2027-04-06":["new","17:51"],"2027-04-20":["full","16:27"],
+"2027-05-06":["new","04:58"],"2027-05-20":["full","04:59"],"2027-06-04":["new","13:40"],
+"2027-06-18":["full","18:44"],"2027-07-03":["new","21:02"],"2027-07-18":["full","09:45"],
+"2027-08-02":["new","04:05"],"2027-08-17":["full","01:29"],"2027-08-31":["new","11:41"],
+"2027-09-15":["full","17:03"],"2027-09-29":["new","20:36"],"2027-10-15":["full","07:47"],
+"2027-10-29":["new","07:36"],"2027-11-13":["full","21:26"],"2027-11-27":["new","21:24"],
+"2027-12-13":["full","10:09"],"2027-12-27":["new","14:12"]};
+const planetEvents={};
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function moonMarkup(d){const e=moonEvents[dateKey(d)];if(!e)return "";return '<span class="date-right" title="'+(e[0]==="new"?"Prazna luna":"Polna luna")+", Belize "+e[1]+'"><span class="moon-mark">'+(e[0]==="new"?"●":"○")+"</span></span>"}
+function planetMarkup(d){const e=planetEvents[dateKey(d)];return e?'<div class="planet-entry">'+e.join("<br>")+"</div>":""}
 function tzolkinFor(date){
  const n=Math.round((date-anchorDate)/86400000);
  const tone=((5-1+n)%13)+1;
@@ -143,7 +157,7 @@ function renderMonth(i){
  let offset=(a.getDay()+6)%7;for(let j=0;j<offset;j++){let x=document.createElement('div');x.className='day empty';cal.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
   let x=document.createElement('div');x.className='day';
-  x.innerHTML=`<div class="date">${d.getDate()}.${d.getMonth()+1}.</div>${tzolkinMarkup(d)}`;
+  x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;
   cal.append(x);
  }
  document.querySelectorAll('.month').forEach((x,j)=>x.classList.toggle('active',j===i));
