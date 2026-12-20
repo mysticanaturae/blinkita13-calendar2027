@@ -158,7 +158,8 @@ def event_record(body: tuple[str, str, str], stamp: datetime, ra: float, dec: fl
 
 def crossings_for_body(features: list[dict], body: tuple[str, str, str]) -> list[dict]:
     body_id = body[2]
-    samples = query_horizons(body_id, START_UTC, STOP_UTC, SAMPLE_STEP)
+    sample_step = "15 min" if body[0] == "moon" else SAMPLE_STEP
+    samples = query_horizons(body_id, START_UTC, STOP_UTC, sample_step)
     if len(samples) < 2:
         raise RuntimeError(f"No usable Horizons samples returned for {body[1]}.")
 
@@ -217,7 +218,7 @@ def main() -> int:
         "timeZone": "America/Belize",
         "source": "JPL Horizons geocentric apparent ephemerides + IAU Delporte constellation boundaries",
         "coordinateFrame": "ICRF/J2000-compatible",
-        "sampling": {"standard": SAMPLE_STEP, "crossingRefinement": REFINE_STEP},
+        "sampling": {"standard": SAMPLE_STEP, "moon": "15 min", "crossingRefinement": REFINE_STEP},
         "status": "generated_from_jpl_horizons",
         "events": all_events,
     }
