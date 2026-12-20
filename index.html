@@ -34,14 +34,14 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .day .tz{margin-top:5px;font:10px/1.25 Arial,sans-serif;color:#9a742b;text-align:center}
 .day .glyph{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;min-height:23px}
 .day .glyph img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
-.day .glyph img.tone-glyph{width:17px;height:17px;opacity:.84}
+.day .glyph img.tone-glyph{width:17px;height:17px;opacity:.84}.date-right img{width:15px;height:15px;object-fit:contain}
 @media(max-width:520px){
  .constellation-map{height:240px}
  .zodiac-art{width:36%;right:9px;bottom:9px;max-height:118px;padding:0}
  .day .tz{font-size:8px;line-height:1.15;letter-spacing:-.2px;overflow-wrap:anywhere}
  .day .glyph{gap:2px;min-height:19px;margin-top:3px}
  .day .glyph img{width:19px;height:19px}
- .day .glyph img.tone-glyph{width:14px;height:14px}
+ .day .glyph img.tone-glyph{width:14px;height:14px}.legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legend-item{padding:5px;gap:5px}.legend-item img{width:28px;height:28px}
 }
 .sheet-top .brand{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
 .sheet h2{font-size:36px;font-weight:400;color:var(--navy);margin:7px 0}
@@ -50,9 +50,9 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .weekday{text-align:center;font:700 10px Arial,sans-serif;color:var(--blue);padding:8px 0}
 .day{min-height:78px;border:1px solid #e1e8ed;border-radius:7px;padding:6px;background:#fff}
 .day.empty{background:#f6f8fa;border-style:dashed}
-.day .date{font:700 14px Arial,sans-serif;color:var(--navy)}
+.day .date{font:700 14px Arial,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:3px}.date-right{font:10px Arial,sans-serif;color:#8a6725}.moon-mark{font-size:15px}.planet-entry{font:9px/1.2 Arial,sans-serif;color:#17658d;text-align:right;margin-top:3px}
 .day .glyph{color:var(--blue)}
-.note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}
+.note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}.legend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}.legend-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #e1e8ed;border-radius:8px;min-height:58px;font:11px/1.35 Arial,sans-serif}.legend-item img{width:34px;height:34px;object-fit:contain;flex:0 0 auto}.legend-item b{display:block;color:var(--navy);font-size:12px}.legend-intro{font:13px/1.6 Arial,sans-serif;color:var(--muted);max-width:780px;margin:12px auto}.reference-table{width:100%;border-collapse:collapse;margin-top:16px;font:12px/1.5 Arial,sans-serif}.reference-table td,.reference-table th{padding:8px;border-bottom:1px solid #e1e8ed;text-align:left;vertical-align:top}.reference-table th{color:var(--navy)}
 footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 .hidden{display:none}
 @media(max-width:520px){.day{min-height:66px;padding:4px}.day .date{font-size:12px}.day .tz{font-size:9px}.calendar{gap:3px}}
@@ -72,7 +72,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 </header>
 <main>
  <section class="hero">
-  <img src="assets/zodiac-reference.webp" alt="Referenčna ilustracija 13 ozvezdij BLINKITA 13" onerror="this.style.display='none'">
+  <div style="height:190px;background:radial-gradient(ellipse at 50% 45%,#174e78,#061a34 72%);display:grid;place-items:center;color:#f4d991;font:12px Arial,sans-serif;letter-spacing:.24em">BLINKITA · ŽIVO NEBO</div>
   <div class="intro">
    <h2>Tvoje nebo. Tvoja zgodba.</h2>
    <p>Kozmični koledar od 18. decembra 2026 do 17. decembra 2027.</p>
@@ -91,7 +91,6 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
    <div class="period" id="monthPeriod"></div>
   </div>
   <div class="calendar" id="calendar"></div>
-  <div class="note" id="tzNote"><b>TZOLK'IN:</b> Dnevne energije so izračunane od tvoje potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Dnevni prikaz vključuje grafiko tona in izvorni glif enega od 20 znakov Tzolk'in.</div>
  </section>
  <section class="sheet hidden" id="allSheets"></section>
 </main>
@@ -155,7 +154,7 @@ function printAll(){
  cover.innerHTML=`<div style="text-align:center;padding:24mm 5mm 10mm"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:18mm 0 4mm">BLINKITA 13</h2><div style="font-size:25px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:18px;margin-top:12mm">KOZMIČNI KOLEDAR 2027</p><p style="margin-top:8mm;color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:25mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;
  all.append(cover);
  months.forEach((m,i)=>{let section=document.createElement('section');section.className='sheet';
- section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><div class="sky-composite"><img class="constellation-map" src="assets/constellations/${m[3]}.svg" alt="Zvezdni zemljevid ozvezdja ${m[0]}"><img class="zodiac-art" src="assets/zodiacs/${zodiacImages[m[3]]}" alt="BLINKITA simbol znamenja ${m[0]}"></div><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div><div class="note"><b>TZOLK'IN:</b> Dnevne energije so izračunane od potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Vsak dan prikazuje grafiko tona in izvorni glif pripadajočega znaka Tzolk'in.</div>`;
+ section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><div class="sky-composite"><img class="constellation-map" src="assets/constellations/${m[3]}.svg" alt="Zvezdni zemljevid ozvezdja ${m[0]}"><img class="zodiac-art" src="assets/zodiacs/${zodiacImages[m[3]]}" alt="BLINKITA simbol znamenja ${m[0]}"></div><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div>`;
  let c=section.querySelector('.calendar');weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;c.append(x)});
  let a=dateObj(m[1]),b=dateObj(m[2]),off=(a.getDay()+6)%7;for(let j=0;j<off;j++){let x=document.createElement('div');x.className='day empty';c.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){let x=document.createElement('div');x.className='day';x.innerHTML=`<div class="date">${d.getDate()}.${d.getMonth()+1}.</div>${tzolkinMarkup(d)}`;c.append(x)}
