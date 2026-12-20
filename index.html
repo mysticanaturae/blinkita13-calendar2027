@@ -182,8 +182,9 @@ function planetaryMarkup(date){
   const nearby=e.near||(position?nearestConstellation(Number(e.raDeg),Number(e.decDeg),position.id)?.name:null);
   const fromLabel=e.from?(constellationLabels[e.from]||e.from):'';
   const crossing=fromLabel?'prehod iz '+fromLabel+' v '+primary:'v '+primary;
-  const detail=symbol+' '+(e.bodyName||e.body)+': '+crossing+(nearby?' · blizu '+nearby:'')+' ob '+e.time+' (Belize)';
-  const aria=(e.bodyName||e.body)+' '+crossing+(nearby?', blizu '+nearby:'')+' ob '+e.time+' po belizejskem času';
+  const motion=e.direction==='retrograde'?' · retrogradno':e.direction==='direct'?' · direktno':'';
+  const detail=symbol+' '+(e.bodyName||e.body)+': '+crossing+(nearby?' · blizu '+nearby:'')+motion+' ob '+e.time+' (Belize)';
+  const aria=(e.bodyName||e.body)+' '+crossing+(nearby?', blizu '+nearby:'')+motion+' ob '+e.time+' po belizejskem času';
   return '<span class="ingress" title="'+detail+'" aria-label="'+aria+'">'+symbol+'</span>';
  }).join('')+'</div>';
 }
