@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Generate verified geocentric constellation ingresses for BLINKITA 13.
+
+Requirements: Python 3.10+ (standard library only).
+Run from the repository root:
+    python tools/generate_planetary_events.py
+
+The script queries JPL Horizons for geocentric apparent RA/Dec, classifies each
+position against the bundled J2000 IAU/Delporte constellation polygons, then
+refines every detected boundary crossing to the nearest minute.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+BOUNDARIES_FILE = ROOT / "data" / "iau-constellation-bounds.json"
+OUTPUT_FILE = ROOT / "data" / "planetary-events-2027.json"
+API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
+BELIZE = ZoneInfo("America/Belize")
+UTC = timezone.utc
+
+START_UTC = datetime(2026, 12, 18, 6, 0, tzinfo=UTC)
+STOP_UTC = datetime(2027, 12, 18, 6, 0, tzinfo=UTC)
+SAMPLE_STEP = "1 h"
+REFINE_STEP = "1 m"
+
+BODIES = [
+    ("sun", "Sonce", "10"),
+    ("moon", "Luna", "301"),
+    ("mercury", "Merkur", "199"),
+    ("venus", "Venera", "299"),
+    ("mars", "Mars", "499"),
+    ("jupiter", "Jupiter", "599"),
+    ("saturn", "Saturn", "699"),
+    ("uranus", "Uran", "799"),
+    ("neptune", "Neptun", "899"),
+    ("pluto", "Pluton (pritlikavi planet)", "999"),
+]
+
+
+def wrap_ra(value: float) -> float:
+    return ((value + 180.0) % 360.0) - 180.0
+
+
+def point_in_ring(x: float, y: float, ring: list[list[float]]) -> bool:
+    inside = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if (yi > y) != (yj > y):
+            cross_x = (xj - xi) * (y - yi) / (yj - yi) + xi
+            if x < cross_x:
+                inside = not inside
+        j = i
+    return inside
+
+
+def contains(feature: dict, lon: float, lat: float) -> bool:
+    geometry = feature.get("geometry") or {}
+    if geometry.get("type") == "Polygon":
+        polygons = [geometry.get("coordinates", [])]
+    elif geometry.get("type") == "MultiPolygon":
+        polygons = geometry.get("coordinates", [])
+    else:
+        return False
+
+    for polygon in polygons:
+        if not polygon or not point_in_ring(lon, lat, polygon[0]):
+            continue
+        if not any(point_in_ring(lon, lat, hole) for hole in polygon[1:]):
+            return True
+    return False
+
+
+def constellation_at(features: list[dict], ra_deg: float, dec_deg: float) -> str | None:
+    lon = wrap_ra(ra_deg)
+    for feature in features:
+        if contains(feature, lon, dec_deg):
+            return feature["id"]
+    return None
+
+
+def parse_horizons_response(payload: dict) -> list[tuple[datetime, float, float]]:
+    if payload.get("error"):
+        raise RuntimeError(str(payload["error"]))
+    result = payload.get("result", "")
+    if "$$SOE" not in result or "$$EOE" not in result:
+        raise RuntimeError("Horizons response did not contain an ephemeris table.")
+
+    table = result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
+    rows: list[tuple[datetime, float, float]] = []
+    for row in csv.reader(table.splitlines()):
+        if len(row) < 3:
+            continue
+        date_text = row[0].strip().replace("A.D. ", "")
+        try:
+            stamp = datetime.strptime(date_text, "%Y-%b-%d %H:%M").replace(tzinfo=UTC)
+            ra_deg = float(row[1].strip())
+            dec_deg = float(row[2].strip())
+        except (ValueError, IndexError):
+            continue
+        rows.append((stamp, ra_deg, dec_deg))
+    return rows
+
+
+def query_horizons(body_id: str, start: datetime, stop: datetime, step: str) -> list[tuple[datetime, float, float]]:
+    params = {
+        "format": "json",
+        "COMMAND": f"'{body_id}'",
+        "OBJ_DATA": "'NO'",
+        "MAKE_EPHEM": "'YES'",
+        "EPHEM_TYPE": "'OBSERVER'",
+        "CENTER": "'500@399'",
+        "START_TIME": f"'{start.strftime('%Y-%m-%d %H:%M')}'",
+        "STOP_TIME": f"'{stop.strftime('%Y-%m-%d %H:%M')}'",
+        "STEP_SIZE": f"'{step}'",
+        "QUANTITIES": "'2'",
+        "ANG_FORMAT": "'DEG'",
+        "CSV_FORMAT": "'YES'",
+        "APPARENT": "'AIRLESS'",
+        "TIME_DIGITS": "'MINUTES'",
+        "EXTRA_PREC": "'YES'",
+        "CAL_FORMAT": "'CAL'",
+    }
+    url = API_URL + "?" + urlencode(params)
+    request = Request(url, headers={"User-Agent": "BLINKITA13-ephemeris-generator/1.0"})
+    with urlopen(request, timeout=180) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    return parse_horizons_response(payload)
+
+
+def event_record(body: tuple[str, str, str], stamp: datetime, ra: float, dec: float,
+                 from_constellation: str, to_constellation: str) -> dict:
+    local = stamp.astimezone(BELIZE)
+    return {
+        "body": body[0],
+        "bodyName": body[1],
+        "date": local.strftime("%Y-%m-%d"),
+        "time": local.strftime("%H:%M"),
+        "utc": stamp.strftime("%Y-%m-%dT%H:%MZ"),
+        "from": from_constellation,
+        "to": to_constellation,
+        "raDeg": round(ra, 7),
+        "decDeg": round(dec, 7),
+    }
+
+
+def crossings_for_body(features: list[dict], body: tuple[str, str, str]) -> list[dict]:
+    body_id = body[2]
+    samples = query_horizons(body_id, START_UTC, STOP_UTC, SAMPLE_STEP)
+    if len(samples) < 2:
+        raise RuntimeError(f"No usable Horizons samples returned for {body[1]}.")
+
+    classified = [
+        (stamp, ra, dec, constellation_at(features, ra, dec))
+        for stamp, ra, dec in samples
+    ]
+    events: list[dict] = []
+
+    for left, right in zip(classified, classified[1:]):
+        t0, _, _, old_name = left
+        t1, _, _, new_name = right
+        if not old_name or not new_name or old_name == new_name:
+            continue
+
+        # Re-query only the short crossing interval at one-minute resolution.
+        fine = query_horizons(body_id, t0, t1, REFINE_STEP)
+        crossing = None
+        for stamp, ra, dec in fine:
+            current = constellation_at(features, ra, dec)
+            if current and current != old_name:
+                crossing = (stamp, ra, dec, current)
+                break
+
+        if crossing is None:
+            # Keep the bracketed transition visible, but do not invent a minute.
+            stamp, ra, dec, current = right
+        else:
+            stamp, ra, dec, current = crossing
+
+        events.append(event_record(body, stamp, ra, dec, old_name, current))
+
+    return events
+
+
+def main() -> int:
+    if not BOUNDARIES_FILE.exists():
+        print(f"Missing boundary dataset: {BOUNDARIES_FILE}", file=sys.stderr)
+        return 2
+
+    boundary_data = json.loads(BOUNDARIES_FILE.read_text(encoding="utf-8"))
+    features = boundary_data.get("features", [])
+    if len({feature.get("id") for feature in features}) != 88:
+        raise RuntimeError("Expected exactly 88 distinct IAU constellation polygons.")
+
+    all_events: list[dict] = []
+    for index, body in enumerate(BODIES, start=1):
+        print(f"[{index}/{len(BODIES)}] Querying {body[1]} ...", flush=True)
+        all_events.extend(crossings_for_body(features, body))
+        time.sleep(0.5)
+
+    all_events.sort(key=lambda event: (event["date"], event["time"], event["body"]))
+    output = {
+        "schemaVersion": 1,
+        "period": {"start": "2026-12-18", "end": "2027-12-17"},
+        "timeZone": "America/Belize",
+        "source": "JPL Horizons geocentric apparent ephemerides + IAU Delporte constellation boundaries",
+        "coordinateFrame": "ICRF/J2000-compatible",
+        "sampling": {"standard": SAMPLE_STEP, "crossingRefinement": REFINE_STEP},
+        "status": "generated_from_jpl_horizons",
+        "events": all_events,
+    }
+    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(all_events)} crossings to {OUTPUT_FILE}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
