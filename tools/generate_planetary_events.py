@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -116,17 +117,26 @@ def parse_horizons_response(payload: dict) -> list[tuple[datetime, float, float]
     if "$$SOE" not in result or "$$EOE" not in result:
         raise RuntimeError("Horizons response did not contain an ephemeris table.")
 
-    table = result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
+    table = result.split("$SOE", 1)[1].split("$EOE", 1)[0]
     rows: list[tuple[datetime, float, float]] = []
-    for row in csv.reader(table.splitlines()):
-        if len(row) < 3:
+    date_pattern = re.compile(r"(\\d{4}-[A-Za-z]{3}-\\d{2}\\s+\\d{2}:\\d{2})")
+    number_pattern = re.compile(r"[-+]?(?:\\d+\\.\\d*|\\.\\d+|\\d+)(?:[Ee][-+]?\\d+)?")
+    for line in table.splitlines():
+        match = date_pattern.search(line)
+        if not match:
             continue
-        date_text = row[0].strip().replace("A.D. ", "")
         try:
-            stamp = datetime.strptime(date_text, "%Y-%b-%d %H:%M").replace(tzinfo=UTC)
-            ra_deg = float(row[1].strip())
-            dec_deg = float(row[2].strip())
-        except (ValueError, IndexError):
+            stamp = datetime.strptime(match.group(1), "%Y-%b-%d %H:%M").replace(tzinfo=UTC)
+        except ValueError:
+            continue
+        tail = line[match.end():]
+        values = [float(value) for value in number_pattern.findall(tail)]
+        if len(values) < 2:
+            continue
+        # Horizons may include a Julian date before the coordinates. The final
+        # two numeric fields for QUANTITIES=45 are inertial apparent RA and DEC.
+        ra_deg, dec_deg = values[-2], values[-1]
+        if not (0.0 <= ra_deg < 360.0 and -90.0 <= dec_deg <= 90.0):
             continue
         rows.append((stamp, ra_deg, dec_deg))
     return rows
@@ -143,7 +153,8 @@ def query_horizons(body_id: str, start: datetime, stop: datetime, step: str) -> 
         "START_TIME": f"'{start.strftime('%Y-%m-%d %H:%M')}'",
         "STOP_TIME": f"'{stop.strftime('%Y-%m-%d %H:%M')}'",
         "STEP_SIZE": f"'{step}'",
-        "QUANTITIES": "'2'",
+        "QUANTITIES": "'45'",
+        "REF_SYSTEM": "'ICRF'",
         "ANG_FORMAT": "'DEG'",
         "CSV_FORMAT": "'YES'",
         "APPARENT": "'AIRLESS'",
@@ -249,7 +260,7 @@ def main() -> int:
         "period": {"start": "2026-12-18", "end": "2027-12-17"},
         "timeZone": "America/Belize",
         "source": "JPL Horizons geocentric apparent ephemerides + IAU Delporte constellation boundaries",
-        "coordinateFrame": "ICRF/J2000-compatible",
+        "coordinateFrame": "ICRF inertial apparent RA/Dec (J2000 boundary frame)",
         "sampling": {"standard": SAMPLE_STEP, "moon": "15 min", "crossingRefinement": REFINE_STEP},
         "status": "generated_from_jpl_horizons",
         "events": all_events,
