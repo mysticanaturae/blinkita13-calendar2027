@@ -131,7 +131,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
    <div class="period" id="monthPeriod"></div>
   </div>
   <div class="calendar" id="calendar"></div>
-  <div class="month-insight" id="monthInsight"><b>NEBESNA ZANIMIVOST</b></div>
+  <div class="month-insight" id="monthInsight"><b>NEBESNA ZANIMIVOST</b></div><img id="digitalArtStrip" class="month-art-strip" src="assets/width_550 (1).png" alt="Karibski umetniški pas">
  </section>
  <div class="hidden" id="allSheets"></div>
  <div class="lock-overlay" id="unlockOverlay"><div class="lock-dialog"><h2>Odkleni BLINKITA 13</h2><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu.</p><input id="unlockCode" type="password" placeholder="Koda za odklep"><p id="unlockError" class="error"></p><button onclick="submitUnlock()">Odkleni</button><button class="secondary" onclick="closeUnlock()">Zapri</button></div></div>
@@ -222,6 +222,7 @@ function submitUnlock(){if(document.getElementById("unlockCode").value.trim()===
 function updateAccessUI(){document.querySelectorAll(".month").forEach((e,i)=>{e.classList.toggle("locked",!unlocked&&i!==currentIndex);e.classList.toggle("current",i===currentIndex)});const b=document.getElementById("printAllButton");if(b){b.disabled=!unlocked;b.style.opacity=unlocked?"1":".55"}}
 function openInfo(title,body){document.getElementById("infoTitle").textContent=title;document.getElementById("infoBody").textContent=body;document.getElementById("infoOverlay").classList.add("open")}
 function closeInfo(){document.getElementById("infoOverlay").classList.remove("open")}
+function showDayInfo(d){const z=tzolkinFor(d),e=moonEvents[dateKey(d)];let t="Tzolk’in: "+z.tone+". ton · "+z.sl+" ("+z.name+").\\n";t+="Številski ton: "+toneKeywords[z.tone-1]+".\\n";t+="Znamenje: "+signKeywords[signFiles.indexOf(z.signFile)]+".\\n";t+=e?"\\n"+(e[0]==="new"?"Nova luna":"Polna luna")+" · "+e[1]+" (lokalni čas Belize).":"\\nNa ta datum ni označenega trenutka mlaja ali ščipa.";openInfo(fmt(d)+" · hitra legenda",t)}
 function showMoonInfo(key){const e=moonEvents[key];if(e)openInfo(e[0]==="new"?"Nova luna":"Polna luna",key.split("-").reverse().join(". ")+" · Belize "+e[1])}
 
 const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
@@ -233,13 +234,13 @@ function renderMonth(i){
  document.getElementById('monthTitle').textContent=name;
  const slug=months[i][3]; const art=document.getElementById('monthArt'); setZodiacImage(art,`assets/zodiacs/${zodiacImages[slug]}`); art.alt=`BLINKITA simbol znamenja ${name}`; document.getElementById("calendarSheet").style.setProperty("--page-art",`url("${pageArt(i+1)}")`);
  const sky=document.getElementById('constellationMap'); sky.src=`assets/constellations/${slug}.svg`; sky.alt=`Zvezdni zemljevid ozvezdja ${name}`;
- document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni"; document.getElementById("monthInsight").innerHTML="<b>NEBESNA ZANIMIVOST</b>"+monthInsights[i];
+ document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni"; document.getElementById("monthInsight").innerHTML="<b>NEBESNA ZANIMIVOST</b>"+monthInsights[i];document.getElementById("digitalArtStrip").src=pageArt(i+1);
  const cal=document.getElementById('calendar');cal.innerHTML='';
  weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;cal.append(x)});
  let offset=(a.getDay()+6)%7;for(let j=0;j<offset;j++){let x=document.createElement('div');x.className='day empty';cal.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
   let x=document.createElement('div');x.className='day';
-  x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;
+  x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;x.style.cursor="pointer";x.title="Klikni za hitro legendo dneva";x.addEventListener("click",()=>showDayInfo(new Date(d)));
   cal.append(x);
  }
  document.querySelectorAll('.month').forEach((x,j)=>x.classList.toggle('active',j===i));
