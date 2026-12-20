@@ -158,8 +158,19 @@ def query_horizons(body_id: str, start: datetime, stop: datetime, step: str) -> 
     return parse_horizons_response(payload)
 
 
+def ecliptic_longitude(ra_deg: float, dec_deg: float) -> float:
+    ra = math.radians(ra_deg)
+    dec = math.radians(dec_deg)
+    obliquity = math.radians(23.4392911)
+    longitude = math.degrees(math.atan2(
+        math.sin(ra) * math.cos(obliquity) + math.tan(dec) * math.sin(obliquity),
+        math.cos(ra),
+    ))
+    return longitude % 360.0
+
+
 def event_record(body: tuple[str, str, str], stamp: datetime, ra: float, dec: float,
-                 from_constellation: str, to_constellation: str) -> dict:
+                 from_constellation: str, to_constellation: str, direction: str) -> dict:
     local = stamp.astimezone(BELIZE)
     return {
         "body": body[0],
@@ -169,6 +180,7 @@ def event_record(body: tuple[str, str, str], stamp: datetime, ra: float, dec: fl
         "utc": stamp.strftime("%Y-%m-%dT%H:%MZ"),
         "from": from_constellation,
         "to": to_constellation,
+        "direction": direction,
         "raDeg": round(ra, 7),
         "decDeg": round(dec, 7),
     }
@@ -208,7 +220,9 @@ def crossings_for_body(features: list[dict], body: tuple[str, str, str]) -> list
         else:
             stamp, ra, dec, current = crossing
 
-        events.append(event_record(body, stamp, ra, dec, old_name, current))
+        delta_lon = (ecliptic_longitude(right[1], right[2]) - ecliptic_longitude(left[1], left[2]) + 180) % 360 - 180
+        direction = "retrograde" if delta_lon < 0 else "direct"
+        events.append(event_record(body, stamp, ra, dec, old_name, current, direction))
 
     return events
 
