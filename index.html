@@ -157,6 +157,9 @@ const signs=[
  ["Zemlja","Caban"],["Kremen","Etznab"],["Nevihta","Cauac"],["Sonce","Ahau"]
 ];
 const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","muluc","oc","chuen","eb","ben","ix","men","cib","caban","etznab","cauac","ahau"];
+const signKeywords=["začetek · izvor · hranjenje","veter · dih · gibanje","tema · sanje · notranji svet","seme · rast · kalitev","življenjska sila · instinkt · preobrazba","predniki · prehod · osvoboditev","ravnovesje · narava · zdravljenje","ritem · lepota · harmonija","voda · čustva · očiščenje","zvestoba · srce · pot","igra · ustvarjalnost · radost","človek · pot · raziskovanje","rast · pokončnost · povezava","intuicija · skrivnost · zaščita","vizija · širina · svoboda","modrost · spomin · uvid","zemlja · gibanje · sinhronost","jasnost · rez · resnica","nevihta · čiščenje · obnova","svetloba · celovitost · izpolnitev"];
+const toneKeywords=["enota · začetek · namen","dvojnost · odnos · izbira","gibanje · aktivacija · povezava","oblika · red · opora","središče · moč · odločitev","ravnovesje · prilagoditev · organizacija","uglaševanje · navdih · usmeritev","celovitost · harmonija · zrelost","potrpežljivost · vztrajnost · izpopolnitev","manifestacija · uresničitev · odgovornost","osvoboditev · razrešitev · sprememba","sodelovanje · stabilnost · povezovanje","zaključek · prisotnost · izpolnitev"];
+
 const zodiacImages={strelec:"10.png",kozorog:"9.png",vodnar:"8.png",ribi:"7.png",oven:"6.png",bik:"5.png",dvojcka:"4.png",rak:"3.png",lev:"2.png",devica:"1.png",tehtnica:"12.png",skorpijon:"11.png",ophiuchus:"ophiuchus%20znamenje.png"};
 const anchorDate=new Date(2026,11,18);
 const pageArt=i=>`assets/${i===0?"width_550.png":`width_550 (${i}).png`}`;
@@ -195,7 +198,7 @@ const moonEvents={
 "2027-12-13":["full","10:09"],"2027-12-27":["new","14:12"]};
 const planetEvents={};
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function moonMarkup(d){const e=moonEvents[dateKey(d)];if(!e)return "";return '<span class="date-right" title="'+(e[0]==="new"?"Prazna luna":"Polna luna")+", Belize "+e[1]+'"><span class="moon-mark">'+(e[0]==="new"?"●":"○")+"</span></span>"}
+function moonMarkup(d){const e=moonEvents[dateKey(d)];if(!e)return "";return '<span class="date-right" title="'+(e[0]==="new"?"Nova luna":"Polna luna")+", Belize "+e[1]+'"><span class="moon-mark">'+(e[0]==="new"?"●":"○")+"</span></span>"}
 function planetMarkup(d){const e=planetEvents[dateKey(d)];return e?'<div class="planet-entry">'+e.join("<br>")+"</div>":""}
 function tzolkinFor(date){
  const n=Math.round((date-anchorDate)/86400000);
@@ -275,7 +278,7 @@ function printAll(){
  const moonPage=document.createElement("section");moonPage.className="sheet";
  moonPage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Lunin koledar</h2><div class="period">Polne in prazne lune · lokalni čas Belize (UTC−6)</div></div><p class="legend-intro">Astronomski trenutki polne in prazne lune so preračunani iz univerzalnega časa v lokalni čas Belizeja. Simbola sta označena tudi ob datumu na mesečnih straneh.</p><table class="reference-table"><thead><tr><th>Datum</th><th>Faza</th><th>Čas</th></tr></thead><tbody id="moonTable"></tbody></table><p class="legend-intro">Vir: U.S. Naval Observatory, Dates of Primary Phases of the Moon.</p>';
  const moonTable=moonPage.querySelector("#moonTable");
- Object.entries(moonEvents).forEach(([date,e])=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+date.split("-").reverse().join(". ")+"</td><td>"+(e[0]==="new"?"Prazna luna":"Polna luna")+"</td><td>"+e[1]+"</td>";moonTable.append(tr)});
+ Object.entries(moonEvents).forEach(([date,e])=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+date.split("-").reverse().join(". ")+"</td><td>"+(e[0]==="new"?"Nova luna":"Polna luna")+"</td><td>"+e[1]+"</td>";moonTable.append(tr)});
  all.append(moonPage);
 
  let back=document.createElement("section");back.className="sheet";
