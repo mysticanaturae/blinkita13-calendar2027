@@ -253,7 +253,7 @@ function renderMonth(i){
  let offset=(a.getDay()+6)%7;for(let j=0;j<offset;j++){let x=document.createElement('div');x.className='day empty';cal.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
   let x=document.createElement('div');x.className='day';
-  x.dataset.date=dateKey(d);const noteExists=!!localStorage.getItem("blinkita13_note_"+dateKey(d));if(noteExists)x.classList.add("has-note");x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;if(noteExists){const dot=document.createElement("i");dot.className="day-note-dot";dot.title="Shranjena osebna opomba";x.querySelector(".date span").append(dot)}x.style.cursor="pointer";x.title="Klikni za hitro legendo dneva";x.addEventListener("click",()=>showDayInfo(new Date(d)));
+  x.dataset.date=dateKey(d);const noteExists=!!localStorage.getItem("blinkita13_note_"+dateKey(d));if(noteExists)x.classList.add("has-note");x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;if(noteExists){const dot=document.createElement("i");dot.className="day-note-dot";dot.title="Shranjena osebna opomba";x.querySelector(".date span").append(dot)}x.style.cursor="pointer";x.title="Klikni za hitro legendo dneva";const clickedDate=dateKey(d);x.addEventListener("click",()=>showDayInfo(dateObj(clickedDate)));
   cal.append(x);
  }
  document.querySelectorAll('.month').forEach((x,j)=>{x.classList.toggle('active',j===i);x.classList.toggle('locked',!unlocked&&j!==currentIndex);x.classList.toggle('current',j===currentIndex)});
@@ -312,7 +312,7 @@ months.forEach((m,i)=>{const item=document.createElement("div");item.className="
   .then(()=>setTimeout(()=>{window.print()},300));
 }
 function printMonth(){const images=[...document.getElementById("calendarSheet").querySelectorAll("img")];Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(()=>window.print(),200))}
-months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.onclick=()=>{if(!unlocked&&i!==currentIndex){openUnlock();return;}renderMonth(i);document.getElementById("calendarSheet").scrollIntoView({behavior:"smooth",block:"start"});};document.getElementById('months').append(b)});
+months.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.addEventListener('click',event=>{event.preventDefault();if(!unlocked&&i!==currentIndex){openUnlock();return;}renderMonth(i);requestAnimationFrame(()=>document.getElementById("calendarSheet").scrollIntoView({behavior:"smooth",block:"start"}));});document.getElementById('months').append(b)});
 renderMonth(currentIndex>=0?currentIndex:0);updateAccessUI();
 </script>
 </body></html>
