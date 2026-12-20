@@ -37,7 +37,7 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .day.empty{background:#f6f8fa;border-style:dashed}
 .day .date{font:700 14px Arial,sans-serif;color:var(--navy)}
 .day .tz{margin-top:7px;font:11px/1.35 Arial,sans-serif;color:#9a742b}
-.day .glyph{font-size:18px;color:var(--blue)}
+.day .glyph{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px}.day .glyph img{width:25px;height:25px;object-fit:contain}.day .glyph img.tone-glyph{width:20px;height:20px;opacity:.82}
 .note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}
 footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
 .hidden{display:none}
@@ -77,7 +77,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}
    <div class="period" id="monthPeriod"></div>
   </div>
   <div class="calendar" id="calendar"></div>
-  <div class="note" id="tzNote"><b>TZOLK'IN:</b> Dnevne energije so izračunane od tvoje potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Znak ✧ je začasna oznaka, ne avtentični majevski glif; originalne grafike bomo povezali po preverjanju tvojih virov.</div>
+  <div class="note" id="tzNote"><b>TZOLK'IN:</b> Dnevne energije so izračunane od tvoje potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Koledar prikazuje priložene grafike 13 tonov in 20 znakov Tzolk'in.</div>
  </section>
  <section class="sheet hidden" id="allSheets"></section>
 </main>
@@ -111,7 +111,7 @@ function tzolkinFor(date){
 }
 function tzolkinMarkup(date){
  const z=tzolkinFor(date);
- return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}">✧</div>`;
+ return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.name.toLowerCase()}.png" alt="${z.name}"></div>`;
 }
 let selected=0;
 const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
@@ -138,7 +138,7 @@ function printAll(){
  cover.innerHTML=`<div style="text-align:center;padding:24mm 5mm 10mm"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:18mm 0 4mm">BLINKITA 13</h2><div style="font-size:25px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:18px;margin-top:12mm">KOZMIČNI KOLEDAR 2027</p><p style="margin-top:8mm;color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:25mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;
  all.append(cover);
  months.forEach((m,i)=>{let section=document.createElement('section');section.className='sheet';
- section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><img class="zodiac-art" src="assets/zodiacs/${m[3]}.webp" alt="Ilustracija ${m[0]}"><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div><div class="note"><b>TZOLK'IN:</b> Dnevne energije so izračunane od potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Znak ✧ je začasna oznaka, ne avtentični majevski glif. Originalne grafike bomo povezali po preverjanju virov.</div>`;
+ section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><img class="zodiac-art" src="assets/zodiacs/${m[3]}.webp" alt="Ilustracija ${m[0]}"><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div><div class="note"><b>TZOLK'IN:</b> Dnevne energije so izračunane od potrjene začetne točke 18. 12. 2026 = 5 Pes · Oc. Koledar prikazuje priložene grafike 13 tonov in 20 znakov Tzolk'in.</div>`;
  let c=section.querySelector('.calendar');weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;c.append(x)});
  let a=dateObj(m[1]),b=dateObj(m[2]),off=(a.getDay()+6)%7;for(let j=0;j<off;j++){let x=document.createElement('div');x.className='day empty';c.append(x)}
  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){let x=document.createElement('div');x.className='day';x.innerHTML=`<div class="date">${d.getDate()}.${d.getMonth()+1}.</div>${tzolkinMarkup(d)}`;c.append(x)}
