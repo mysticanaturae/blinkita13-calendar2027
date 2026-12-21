@@ -433,7 +433,7 @@ const planetDataReady=fetch("data/planetary-events-2027.json",{cache:"no-store"}
   const symbol=planetSymbols[e.body]||"✦";
   planetEvents[e.date].push({text:symbol+" "+e.from+" → "+e.to,title:e.bodyName+": "+e.from+" → "+e.to+" · "+e.time+" · Belize · "+(e.direction==="retrograde"?"retrogradno":"direktno")});
  });
- if(typeof renderMonth==="function")renderMonth(selected);
+ if(typeof renderMonth==="function")renderMonth(unlocked?selected:(currentIndex>=0?currentIndex:selected));
  }).catch(()=>{});
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function moonMarkup(d){const e=moonEvents[dateKey(d)];if(!e)return "";const key=dateKey(d),label=e[0]==="new"?"Nova luna":"Polna luna";return '<span class="date-right" title="'+label+", Belize "+e[1]+'"><span class="moon-mark" role="button" tabindex="0" aria-label="Odpri razlago: '+label+'" data-moon-date="'+key+'">'+(e[0]==="new"?"●":"○")+"</span></span>"}
