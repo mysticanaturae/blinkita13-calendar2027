@@ -120,6 +120,8 @@ button:hover{filter:brightness(1.12)}
 .planet-result .planet-symbol{font-size:19px;color:#80c9d1;margin-right:8px}
 @media(max-width:520px){.planet-search{grid-template-columns:1fr}.planet-search button{width:100%}}
 .artwork-note{color:#9fc6d0;font:10px/1.5 Arial,sans-serif;letter-spacing:.06em;margin:9px 2px 0}
+#constellation-descriptions{position:relative;z-index:20;isolation:isolate;clear:both;pointer-events:auto}
+#constellation-descriptions *{pointer-events:auto}
 .zodiac-description{display:block;min-height:0;height:auto;white-space:normal;cursor:default;overflow:visible;padding:16px}
 .zodiac-description h3{font:400 20px/1.25 Georgia,serif;color:#ead5a7;margin:7px 0 10px}
 .zodiac-description h3 small{display:block;font:11px/1.5 Arial,sans-serif;color:#9fb3c7;margin-top:4px}
@@ -171,7 +173,7 @@ button:hover{filter:brightness(1.12)}
   <div class="sky-caption"><span><strong>BLINKITA SKY</strong> · zvezdno nebo in ozvezdja · pogled glede na izbrani čas in lokacijo</span><span>Premik: povleci · Povečava: kolešček ali dotik</span></div>
   <div class="status" id="status"><strong>Pripravljam nebo …</strong> Nalagam katalog zvezd, ozvezdne črte in astronomske podatke.</div>
  </section>
- <section class="panel">
+ <section class="panel" id="constellation-descriptions">
   <div class="zodiac-heading"><div><h2>13 ozvezdij ekliptike</h2><p>Samostojni astronomski opisi trinajstih ozvezdij ekliptike. Razlage so ločene od zgornjega zemljevida neba.</p></div><span class="eyebrow">BLINKITA 13</span></div>
   <div class="zodiac-grid" id="zodiacGrid"></div>
  </section>
@@ -341,6 +343,8 @@ function selectPlanet(id,openModal=true){if(!planetById[id])return;selectedPlane
 function bindArtworkInteraction(){const map=document.getElementById("celestial-map");let pointerActive=false;const begin=()=>{artworkMoving=true;map.classList.add("artwork-moving");if(artworkSettleTimer)clearTimeout(artworkSettleTimer)};const settle=()=>{if(artworkSettleTimer)clearTimeout(artworkSettleTimer);artworkSettleTimer=setTimeout(()=>{artworkMoving=false;map.classList.remove("artwork-moving");refreshHitTargets()},420)};map.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("canvas")){pointerActive=true;begin()}},{passive:true});map.addEventListener("pointermove",()=>{if(pointerActive)begin()},{passive:true});const endPointer=()=>{if(pointerActive){pointerActive=false;settle()}};map.addEventListener("pointerup",endPointer,{passive:true});map.addEventListener("pointercancel",endPointer,{passive:true});map.addEventListener("wheel",()=>{begin();settle()},{passive:true});}
 function bindStarClicks(){}
 function init(){
+ const descriptions=document.getElementById("constellation-descriptions");
+ ["click","pointerdown","pointerup","pointermove","wheel","touchstart","touchend"].forEach(type=>descriptions.addEventListener(type,e=>e.stopPropagation(),{passive:true}));
  renderZodiacGrid();
  document.getElementById("place").addEventListener("change",e=>{const key=e.target.value;document.getElementById("customCoords").hidden=key!=="custom";if(places[key]){activePlace=places[key];document.getElementById("placeSearch").value=activePlace.label;showSky()}});
  document.getElementById("showSky").addEventListener("click",()=>{showSky();renderPlanetMarkers()});document.getElementById("searchPlace").addEventListener("click",searchPlaces);document.getElementById("placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchPlaces()}});
