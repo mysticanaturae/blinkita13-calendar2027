@@ -203,8 +203,9 @@ const zodiac=[
 ];
 const infoById=Object.fromEntries(zodiac.map(z=>[z.id,z]));
 let constellationCatalog={};
-function constellationShortName(id){const z=infoById[id];if(z)return z.name;const c=constellationCatalog[id];return c?.name||c?.latin||id||"neznano"}
-function constellationFullName(id){const z=infoById[id];if(z)return z.name+" · "+z.latin;const c=constellationCatalog[id];return c?[c.name,c.latin].filter(Boolean).join(" · "):id||"neznano"}
+const sloveneConstellationNames={Sgr:"Strelec",Cap:"Kozorog",Aqr:"Vodnar",Psc:"Ribi",Ari:"Oven",Tau:"Bik",Gem:"Dvojčka",Cnc:"Rak",Leo:"Lev",Vir:"Devica",Lib:"Tehtnica",Sco:"Škorpijon",Oph:"Kačenosec"};
+function constellationShortName(id){const z=infoById[id];if(z)return z.name;if(sloveneConstellationNames[id])return sloveneConstellationNames[id];const c=constellationCatalog[id];return c?.name||c?.latin||id||"neznano"}
+function constellationFullName(id){const z=infoById[id];if(z)return z.name+" · "+z.latin;if(sloveneConstellationNames[id])return sloveneConstellationNames[id];const c=constellationCatalog[id];return c?[c.name,c.latin].filter(Boolean).join(" · "):id||"neznano"}
 const grid=document.getElementById("zodiacGrid");
 const detail=document.getElementById("constellationInfo");
 const status=document.getElementById("status");
@@ -377,7 +378,7 @@ function init(){
  };
  Celestial.display(config);setSkyMode("horizon");
  fetch(DATA+"constellations.borders.json").then(r=>{if(!r.ok)throw Error("Mej ozvezdij ni mogoče naložiti.");return r.json()}).then(data=>{constellationBounds=data.features||[];renderPlanetMarkers();status.innerHTML="<strong>Meje ozvezdij so pripravljene.</strong> Naloženih je "+constellationBounds.length+" uradnih območij."}).catch(err=>{status.innerHTML="<strong>Napaka pri nalaganju mej ozvezdij:</strong> "+escapeHTML(err.message)}); 
- fetch(DATA+"stars.6.json").then(r=>{if(!r.ok)throw Error("Kataloga zvezd ni mogoče naložiti.");return r.json()}).then(async data=>{starFeatures=data.features||[];const names=await fetch(DATA+"starnames.json");if(!names.ok)throw Error("Imenskega kataloga ni mogoče naložiti.");starNames=await names.json();try{const cr=await fetch(DATA+"constellations.json");if(cr.ok){const cd=await cr.json();constellationCatalog=Object.fromEntries((cd.features||[]).map(f=>[f.id,{name:f.properties?.name||f.id,latin:f.properties?.la||""}]))}}catch(e){}Celestial.addCallback(refreshHitTargets);showSky();setTimeout(()=>{refreshHitTargets();renderPlanetMarkers()},350);status.innerHTML="<strong>Planetarij je pripravljen.</strong> Naloženih je "+starFeatures.length.toLocaleString("sl-SI")+" zvezd do 6. magnitude. Klikni posamezno zvezdo za kartoteko."}).catch(err=>{status.innerHTML="<strong>Napaka pri nalaganju:</strong> "+escapeHTML(err.message)+" Preveri, ali so lokalne datoteke kataloga objavljene."});
+ fetch(DATA+"stars.6.json").then(r=>{if(!r.ok)throw Error("Kataloga zvezd ni mogoče naložiti.");return r.json()}).then(async data=>{starFeatures=data.features||[];const names=await fetch(DATA+"starnames.json");if(!names.ok)throw Error("Imenskega kataloga ni mogoče naložiti.");starNames=await names.json();try{const cr=await fetch(DATA+"constellations.json");if(cr.ok){const cd=await cr.json();constellationCatalog=Object.fromEntries((cd.features||[]).map(f=>[f.id,{name:sloveneConstellationNames[f.id]||f.properties?.name||f.id,latin:f.properties?.la||""}]))}}catch(e){}Celestial.addCallback(refreshHitTargets);showSky();setTimeout(()=>{refreshHitTargets();renderPlanetMarkers()},350);status.innerHTML="<strong>Planetarij je pripravljen.</strong> Naloženih je "+starFeatures.length.toLocaleString("sl-SI")+" zvezd do 6. magnitude. Klikni posamezno zvezdo za kartoteko."}).catch(err=>{status.innerHTML="<strong>Napaka pri nalaganju:</strong> "+escapeHTML(err.message)+" Preveri, ali so lokalne datoteke kataloga objavljene."});
  const localNow=new Date();document.getElementById("date").value=[localNow.getFullYear(),String(localNow.getMonth()+1).padStart(2,"0"),String(localNow.getDate()).padStart(2,"0")].join("-");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
