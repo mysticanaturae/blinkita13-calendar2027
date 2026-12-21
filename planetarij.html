@@ -3,62 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a35">
-<title>BLINKITA · Mini planetarij</title>
+<meta name="theme-color" content="#06152b">
+<title>BLINKITA · Živo nebo</title>
+<link rel="stylesheet" href="assets/planetarium/vendor/celestial.css">
 <style>
-:root{--night:#06152d;--deep:#0b2850;--gold:#d8b66b;--cream:#fff8e9;--muted:#b8c8d9;--line:#29466b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1c4b72 0,#0b2444 42%,#050e20 100%);color:#f8f1e4;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
-header{text-align:center;padding:28px 18px 20px;border-bottom:1px solid #b58d4a66}
-.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.25em;color:var(--gold)}h1{font-weight:400;font-size:clamp(32px,6vw,54px);margin:10px 0 5px;letter-spacing:.05em}header p{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
-main{max-width:1180px;margin:22px auto;padding:0 16px 40px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline a{color:var(--gold);font:12px Arial,sans-serif;text-decoration:none}
-.panel{border:1px solid var(--line);background:#071a32d9;border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 12px 40px #0005}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.field label{display:block;color:var(--gold);font:700 10px Arial,sans-serif;letter-spacing:.12em;margin-bottom:7px}.field input,.field select{width:100%;background:#102c4b;border:1px solid #426080;border-radius:8px;padding:11px;color:white;font:14px Arial,sans-serif}
-button{background:#b58d4a;color:#101c2c;border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer}button.secondary{background:transparent;border:1px solid var(--gold);color:var(--cream)}
-.sky-wrap{position:relative;border:1px solid #45617e;border-radius:14px;overflow:hidden;background:#020a18;margin-top:14px;min-height:390px}
-canvas{display:block;width:100%;height:clamp(390px,58vw,650px);touch-action:pan-y}
-.sky-label{position:absolute;left:16px;top:14px;color:#e7d6b1;font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
-.notice{padding:12px 14px;border-left:3px solid var(--gold);background:#d5b46b12;color:#d8e3ee;font:12px/1.6 Arial,sans-serif;margin-top:14px}
-.notice strong{color:#f0d69c}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bottom h2{font-size:20px;font-weight:400;color:#e9d2a2;margin:0 0 8px}.bottom p{font:13px/1.65 Arial,sans-serif;color:var(--muted);margin:0}
-.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.pill{font:11px Arial,sans-serif;color:#e9d2a2;border:1px solid #705d3c;border-radius:30px;padding:7px 10px;background:#b58d4a12}
-footer{text-align:center;color:#91a7bf;font:10px Arial,sans-serif;padding:25px 10px}
-@media(max-width:650px){.bottom{grid-template-columns:1fr}.sky-wrap{min-height:330px}canvas{height:420px}}
+:root{--night:#06152b;--deep:#0b2441;--gold:#d8b66b;--cream:#fff7e8;--muted:#aebed0;--line:#34516e;--aqua:#80c9d1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f8f1e4;background:radial-gradient(ellipse at 50% -10%,#1a4668 0,#0b2441 40%,#030b18 100%);font-family:Georgia,'Times New Roman',serif}
+header{text-align:center;padding:28px 18px 22px;border-bottom:1px solid #b58d4a66}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.24em;color:var(--gold)}
+h1{font-size:clamp(32px,6vw,56px);font-weight:400;letter-spacing:.04em;margin:10px 0 5px}
+header p{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+main{max-width:1320px;margin:22px auto;padding:0 16px 44px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.topline a{color:var(--gold);font:12px Arial,sans-serif;text-decoration:none}
+.panel{border:1px solid var(--line);background:#071a32e8;border-radius:17px;padding:16px;margin-top:16px;box-shadow:0 12px 40px #0005}
+.intro{color:#d7e3ee;font:13px/1.7 Arial,sans-serif;max-width:900px;margin:12px auto 0;text-align:center}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.field label{display:block;color:var(--gold);font:700 10px Arial,sans-serif;letter-spacing:.12em;margin-bottom:7px}
+.field input,.field select{width:100%;background:#102c4b;border:1px solid #426080;border-radius:8px;padding:11px;color:white;font:14px Arial,sans-serif}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{background:var(--gold);color:#101c2c;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--cream)}
+button:hover{filter:brightness(1.12)}
+#celestial-map{position:relative;min-height:490px;margin-top:15px;border:1px solid #45617e;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#112e4b,#020a18 72%)}
+#celestial-map canvas{display:block;max-width:100%;touch-action:pan-y}
+#celestial-map .ctrl{z-index:5}
+.sky-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:#9eb3c9;font:10px/1.5 Arial,sans-serif;letter-spacing:.08em}
+.sky-caption strong{color:#e6d2a5}
+.status{padding:11px 13px;border-left:3px solid var(--gold);background:#d5b46b12;color:#c8d7e6;font:12px/1.6 Arial,sans-serif;margin-top:13px}
+.status strong{color:#f0d69c}
+.zodiac-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.zodiac-heading h2,.info-panel h2{font-size:22px;font-weight:400;color:#ead5a7;margin:0}
+.zodiac-heading p{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:5px 0 0}
+.zodiac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.zodiac-chip{background:#0c2845;border:1px solid #365473;border-radius:10px;color:#f3e8d2;text-align:left;padding:10px;display:flex;align-items:center;gap:9px;min-height:54px}
+.zodiac-chip .glyph{font-size:23px;color:var(--gold);width:28px;text-align:center}
+.zodiac-chip small{display:block;color:#9fb3c7;font:10px Arial,sans-serif;margin-top:3px}
+.zodiac-chip.active{border-color:var(--gold);background:#b58d4a20;box-shadow:inset 0 0 0 1px #d8b66b55}
+.info-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px}
+.info-panel{padding:16px;border:1px solid #34516e;border-radius:13px;background:#0a2039}
+.info-panel p{font:13px/1.7 Arial,sans-serif;color:#c5d4e2}
+.info-panel .fact{border-left:2px solid var(--gold);padding:9px 12px;background:#b58d4a12;margin-top:12px}
+.info-panel .fact strong{display:block;color:#e7d2a3;font:700 9px Arial,sans-serif;letter-spacing:.15em;margin-bottom:5px}
+.info-panel .meta{font:11px/1.6 Arial,sans-serif;color:#91a9c1}
+.star-modal{position:fixed;inset:0;z-index:9999;background:#020917cc;display:none;align-items:center;justify-content:center;padding:18px}
+.star-modal.open{display:flex}
+.star-card{position:relative;width:min(100%,480px);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#fff8e9,#f2ecde);border:1px solid #c6a35d;border-radius:18px;padding:25px;color:#19354e;box-shadow:0 25px 80px #0009}
+.star-card .eyebrow{color:#9b783d}
+.star-card h2{font-size:29px;font-weight:400;margin:8px 0 5px;color:#112e4a}
+.star-card p{font:13px/1.65 Arial,sans-serif;color:#496176}
+.star-data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.star-data div{padding:10px;background:#fff;border:1px solid #e4d8c1;border-radius:9px}
+.star-data span{display:block;font:9px Arial,sans-serif;color:#9b783d;letter-spacing:.12em;text-transform:uppercase}
+.star-data strong{display:block;font:14px Georgia,serif;color:#19354e;margin-top:4px;overflow-wrap:anywhere}
+.close-modal{position:absolute;right:12px;top:12px;background:transparent;color:#19354e;border:1px solid #cbb98f;padding:6px 10px}
+.footer-note{text-align:center;color:#8199b2;font:10px/1.7 Arial,sans-serif;padding:20px 10px}
+#celestial-map .celestial-form{display:none!important}
+@media(max-width:760px){.info-layout{grid-template-columns:1fr}#celestial-map{min-height:360px}.zodiac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.zodiac-chip{padding:8px;gap:6px}.zodiac-chip .glyph{font-size:20px;width:22px}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">BLINKITA · LIVING SKY</div><h1>Mini planetarij</h1><p>Raziskovanje neba skozi 13 ozvezdij · Kozmični koledar 2027</p></header>
+<header>
+ <div class="eyebrow">BLINKITA · LIVING SKY</div>
+ <h1>Živo nebo</h1>
+ <p>13 ozvezdij · zvezde · planeti · tvoja točka opazovanja</p>
+ <div class="intro">Nebo ni okrasna tapeta. Je prostor, v katerem se zvezde premikajo po svojem ritmu, mi pa jih lahko opazujemo z izbranega kraja in časa.</div>
+</header>
 <main>
- <div class="topline"><a href="index.html">← Nazaj na BLINKITA 13 koledar</a><span class="eyebrow">ASTRONOMSKI RAZISKOVALNIK</span></div>
+ <div class="topline"><a href="index.html">← Nazaj na BLINKITA 13 koledar</a><span class="eyebrow">INTERAKTIVNI ASTRONOMSKI RAZISKOVALNIK</span></div>
  <section class="panel">
   <div class="controls">
-   <div class="field"><label for="place">LOKACIJA</label><select id="place"><option value="hopkins">Hopkins, Belize</option><option value="ljubljana">Ljubljana, Slovenija</option><option value="custom">Lastne koordinate</option></select></div>
+   <div class="field"><label for="place">LOKACIJA OPAZOVANJA</label><select id="place"><option value="hopkins">Hopkins · Belize</option><option value="belmopan">Belmopan · Belize</option><option value="ljubljana">Ljubljana · Slovenija</option><option value="custom">Lastne koordinate</option></select></div>
    <div class="field"><label for="date">DATUM</label><input id="date" type="date" value="2026-12-20"></div>
    <div class="field"><label for="time">LOKALNI ČAS</label><input id="time" type="time" value="21:00"></div>
-   <div class="field"><label for="constellation">OZVEZDJE BLINKITA</label><select id="constellation"><option>Strelec</option><option>Kozorog</option><option>Vodnar</option><option>Ribi</option><option>Oven</option><option>Bik</option><option>Dvojčka</option><option>Rak</option><option>Lev</option><option>Devica</option><option>Tehtnica</option><option>Škorpijon</option><option>Ophiuchus</option></select></div>
+   <div class="field"><label for="starLimit">VIDNOST ZVEZD</label><select id="starLimit"><option value="4">Najsvetlejše zvezde</option><option value="5" selected>Podrobnejši prikaz</option><option value="6">Več zvezd · do 6. magnitude</option></select></div>
   </div>
   <div class="controls" id="customCoords" hidden style="margin-top:12px">
    <div class="field"><label for="latitude">ZEMLJEPISNA ŠIRINA</label><input id="latitude" type="number" step="0.0001" value="16.8661"></div>
    <div class="field"><label for="longitude">ZEMLJEPISNA DOLŽINA</label><input id="longitude" type="number" step="0.0001" value="-88.2833"></div>
+   <div class="field"><label for="utcOffset">UTC ODMIK V MINUTAH</label><input id="utcOffset" type="number" step="15" value="-360"></div>
   </div>
-  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button id="showSky">Prikaži izbrano nebo</button><button class="secondary" id="resetView">Ponastavi pogled</button></div>
-  <div class="sky-wrap"><div class="sky-label">BLINKITA SKY · INTERAKTIVNI PROTOTIP</div><canvas id="sky" aria-label="Predstavitveni prikaz zvezdnega neba"></canvas></div>
-  <div class="notice"><strong>Razvojna različica:</strong> ta prikaz je trenutno vizualni prototip, ne astronomsko natančna karta neba. Položaji zvezd, ozvezdij in planetov še niso povezani s preverjenim astronomskim katalogom. To bomo dodali šele po preverjanju vira podatkov in njegovih komercialnih pogojev uporabe.</div>
+  <div class="actions"><button id="showSky">Prikaži nebo</button><button class="secondary" id="fullSky">Celotno nebo</button><button class="secondary" id="toggleBounds">Meje ozvezdij: vklopljene</button></div>
+  <div id="celestial-map" aria-label="Astronomsko natančen prikaz zvezdnega neba"></div>
+  <div class="sky-caption"><span><strong>BLINKITA SKY</strong> · J2000 katalog zvezd · lokalni pogled glede na izbrani čas in lokacijo</span><span>Premik: povleci · Povečava: kolešček ali dotik · Klik: podrobnosti</span></div>
+  <div class="status" id="status"><strong>Pripravljam nebo …</strong> Nalagam katalog zvezd, ozvezdne črte in astronomske podatke.</div>
  </section>
- <section class="panel bottom">
-  <div><h2>Kako bo deloval planetarij?</h2><p>Končna različica bo izračunala dejanski pogled na nebo glede na datum, uro in geografsko lokacijo. Uporabnik bo lahko raziskoval zvezde, planete, ozvezdja in izbrane objekte globokega vesolja.</p><div class="pills"><span class="pill">13 ozvezdij</span><span class="pill">Datum in ura</span><span class="pill">Hopkins · Belize</span><span class="pill">Ljubljana</span></div></div>
-  <div><h2>Lastna identiteta BLINKITA</h2><p>Vmesnik, ilustracije, besedila in programska logika bodo razviti za BLINKITA. Za vsako zunanjo knjižnico ali katalog bomo pred vključitvijo preverili licenco, pogoje uporabe, obvezne navedbe in morebitne omejitve redistribucije.</p></div>
+ <section class="panel">
+  <div class="zodiac-heading"><div><h2>13 ozvezdij ekliptike</h2><p>Izberi ozvezdje za približanje in njegovo astronomsko razlago. Na zemljevidu so vidna tudi druga ozvezdja celotnega neba.</p></div><span class="eyebrow">BLINKITA 13</span></div>
+  <div class="zodiac-grid" id="zodiacGrid"></div>
+ </section>
+ <section class="panel info-layout">
+  <div class="info-panel" id="constellationInfo">
+   <div class="eyebrow">ASTRONOMSKI VODNIK</div><h2>Izberi ozvezdje</h2><p>Izberi eno od trinajstih ozvezdij zgoraj ali klikni zvezdo na zemljevidu. Odprla se bo njena kartografska identiteta in razlaga.</p>
+  </div>
+  <div class="info-panel">
+   <div class="eyebrow">KAKO BRATI NEBO</div><h2>Dejanski položaji, lastna razlaga</h2>
+   <p>Zvezde so prikazane po katalogu nebesnih koordinat. Njihov navidezni položaj na nebu se obrača glede na izbrani datum, uro in lokacijo. Imena ozvezdij, njihove povezovalne črte in uradne meje so ločeni prikazi, ki jih lahko raziskuješ.</p>
+   <p>BLINKITA 13 uporablja trinajst ozvezdij, ki jih prečka ekliptika. To je astronomska razdelitev ozvezdij, ne dvanajst enakih astroloških sektorjev. Simbolni pomen BLINKITA je v naših avtorskih razlagah, ločen od astronomskih meritev.</p>
+   <div class="fact"><strong>OPOMBA O NATANČNOSTI</strong><span class="meta">Zvezdni katalog temelji na koordinatah epohe J2000. Prikaz je primeren za raziskovanje neba; za astrometrično ali navigacijsko rabo bi potrebovali dodatne popravke lastnega gibanja zvezd, nutacije, aberacije in atmosferske refrakcije.</span></div>
+  </div>
  </section>
 </main>
-<footer>BLINKITA · LIVING SKY · Razvojni prototip</footer>
+<div class="star-modal" id="starModal" role="dialog" aria-modal="true" aria-labelledby="starTitle">
+ <article class="star-card"><button class="close-modal" id="closeStar" aria-label="Zapri">✕</button><div class="eyebrow">BLINKITA · ZVEZDNA KARTOTEKA</div><h2 id="starTitle">Zvezda</h2><p id="starSubtitle"></p><div class="star-data" id="starData"></div><p id="starNote"></p></article>
+</div>
+<footer class="footer-note">BLINKITA · LIVING SKY · Astronomski podatki in odprtokodne komponente so navedeni v <a href="assets/planetarium/THIRD-PARTY-NOTICES.md" style="color:#d8b66b">evidenci virov in licenc</a>.</footer>
+<script src="assets/planetarium/vendor/d3.min.js"></script>
+<script src="assets/planetarium/vendor/d3.geo.projection.min.js"></script>
+<script src="assets/planetarium/vendor/celestial.min.js"></script>
 <script>
-const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let seed=13,stars=[],zoom=1,offsetX=0,offsetY=0;
-function random(){seed=(seed*9301+49297)%233280;return seed/233280}
-function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
-function makeStars(){seed=13;stars=Array.from({length:330},()=>({x:random(),y:random(),r:.35+random()*1.35,a:.25+random()*.7,phase:random()*6.28}))}
-function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const g=ctx.createRadialGradient(w*.52,h*.46,10,w*.52,h*.46,Math.max(w,h)*.75);g.addColorStop(0,'#102d50');g.addColorStop(.58,'#06172e');g.addColorStop(1,'#010713');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- stars.forEach((s,i)=>{let x=((s.x-.5)*zoom+.5+offsetX)*w,y=((s.y-.5)*zoom+.5+offsetY)*h;ctx.beginPath();ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(235,225,203,'+s.a+')';ctx.fill();if(i%47===0){ctx.strokeStyle='rgba(216,182,107,.3)';ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke()}});ctx.fillStyle='#d8b66b';ctx.font='11px Georgia';ctx.fillText(document.getElementById('constellation').value.toUpperCase(),18,h-20)}
-let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;offsetX=drag.ox+(e.clientX-drag.x)/canvas.clientWidth;offsetY=drag.oy+(e.clientY-drag.y)/canvas.clientHeight;draw()});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.7,Math.min(3,zoom*(e.deltaY<0?1.12:.89)));draw()},{passive:false});
-document.getElementById('place').addEventListener('change',e=>document.getElementById('customCoords').hidden=e.target.value!=='custom');
-document.getElementById('constellation').addEventListener('change',draw);document.getElementById('showSky').addEventListener('click',()=>{draw();document.querySelector('.sky-label').textContent='IZBRANI PRIKAZ · '+document.getElementById('date').value+' · '+document.getElementById('time').value});
-document.getElementById('resetView').addEventListener('click',()=>{zoom=1;offsetX=0;offsetY=0;draw()});makeStars();new ResizeObserver(resize).observe(canvas);resize();
+(function(){
+"use strict";
+const DATA="assets/planetarium/data/";
+const places={
+ hopkins:{label:"Hopkins, Belize",lat:16.8661,lon:-88.2833,zone:"America/Belize"},
+ belmopan:{label:"Belmopan, Belize",lat:17.2510,lon:-88.7590,zone:"America/Belize"},
+ ljubljana:{label:"Ljubljana, Slovenija",lat:46.0569,lon:14.5058,zone:"Europe/Ljubljana"}
+};
+const zodiac=[
+ {id:"Sgr",name:"Strelec",latin:"Sagittarius",glyph:"♐",description:"Strelec leži v smeri gostega osrednjega območja Rimske ceste. V tem delu neba se nahaja galaktično središče, oddaljeno približno 26.000 svetlobnih let. V njem je radijski vir Sagittarius A*, povezan s supermasivno črno luknjo.",stars:"Kaus Australis (ε Sagittarii), Nunki (σ Sagittarii)",object:"Sagittarius A* · M8 Lagunska meglica · M22",fact:"Ko je Sonce v smeri ozvezdja Strelca, se z našega zornega kota približa smeri galaktičnega središča. To ne pomeni, da je Sonce znotraj Strelca A* ali da je tam fizično bližje."},
+ {id:"Cap",name:"Kozorog",latin:"Capricornus",glyph:"♑",description:"Kozorog je razmeroma šibko ozvezdje južnega neba. Njegova zvezdna figura je široka in plitva, zato je v svetlobno onesnaženem okolju težje razločljiva. Leži ob ekliptiki in je eno od trinajstih ozvezdij, skozi katera potuje Sonce.",stars:"Deneb Algedi (δ Capricorni), Dabih (β Capricorni)",object:"M30 · kroglasta kopica",fact:"M30 je kroglasta kopica, oddaljena približno 27.000 svetlobnih let. Vsebuje zelo stare zvezde in je eden od zanimivih globularnih objektov v tem delu neba."},
+ {id:"Aqr",name:"Vodnar",latin:"Aquarius",glyph:"♒",description:"Vodnar je veliko, a večinoma šibko ozvezdje. Na njegovem območju najdemo več zanimivih meglic in zvezdnih kopic. Njegovo ime je povezano s podobo vodonosca, ki se pojavlja v številnih zgodovinskih nebesnih tradicijah.",stars:"Sadalsuud (β Aquarii), Sadalmelik (α Aquarii)",object:"Helix Nebula (NGC 7293) · Saturnova meglica (NGC 7009)",fact:"Helix je planetarna meglica, ostanek zunanjih plasti zvezde, podobne našemu Soncu. Njena navidezna velikost je velika, zato je priljubljen cilj opazovalcev."},
+ {id:"Psc",name:"Ribi",latin:"Pisces",glyph:"♓",description:"Ribi sta veliko ozvezdje ob ekliptiki, sestavljeno iz dveh zvezdnih lokov, ki se povezujeta v značilno figuro. Večina njegovih zvezd je šibkih, zato za opazovanje pomaga temno nebo in potrpežljivost.",stars:"Alrescha (α Piscium), Fum al Samakah (β Piscium)",object:"M74 · spiralna galaksija",fact:"M74 je spiralna galaksija, obrnjena skoraj neposredno proti nam. Zaradi nizke površinske svetlosti je zahtevnejša za opazovanje, čeprav je njena struktura na fotografijah čudovita."},
+ {id:"Ari",name:"Oven",latin:"Aries",glyph:"♈",description:"Oven je manjše zodiakalno ozvezdje med Ribami in Bikom. Njegova najsvetlejša zvezda Hamal je oranžna orjakinja. Ozvezdje je pomembno tudi v zgodovini astronomije zaradi pretekle lege pomladnega enakonočja.",stars:"Hamal (α Arietis), Sheratan (β Arietis)",object:"NGC 772 · spiralna galaksija",fact:"Zaradi precesije Zemljine osi se točka pomladnega enakonočja skozi stoletja pomika glede na ozvezdja. V antiki je bila v smeri Ovna, danes pa je v smeri Rib."},
+ {id:"Tau",name:"Bik",latin:"Taurus",glyph:"♉",description:"Bik je izrazito ozvezdje zimskega neba severne poloble. V njem najdemo svetlo oranžno zvezdo Aldebaran in odprto kopico Hijade. Znamenita Plejada je v istem ozvezdju, vendar je od Aldebarana precej bolj oddaljena.",stars:"Aldebaran (α Tauri), Elnath (β Tauri)",object:"Plejade (M45) · Hijade · Rakova meglica (M1)",fact:"Plejade so mlada odprta zvezdna kopica, oddaljena približno 440 svetlobnih let. S prostim očesom je običajno vidnih šest ali sedem zvezd, odvisno od razmer in vida opazovalca."},
+ {id:"Gem",name:"Dvojčka",latin:"Gemini",glyph:"♊",description:"Dvojčka zaznamujeta dve svetli zvezdi, Kastor in Poluks. Čeprav sta na nebu videti kot par, sta fizično zelo različna sistema. Poluks je oranžna orjakinja, Kastor pa večkratni zvezdni sistem.",stars:"Pollux (β Geminorum), Castor (α Geminorum)",object:"M35 · odprta zvezdna kopica",fact:"Kastor ni ena sama zvezda, temveč sistem šestih zvezd, razporejenih v tri gravitacijsko povezane pare."},
+ {id:"Cnc",name:"Rak",latin:"Cancer",glyph:"♋",description:"Rak je šibko ozvezdje med Dvojčkoma in Levom. Njegov najbolj znan objekt je Praesepe, imenovan tudi Jaslice ali Čebelji panj. V tem delu neba je lep primer odprte zvezdne kopice.",stars:"Acubens (α Cancri), Tarf (β Cancri)",object:"M44 · Jaslice oziroma Čebelji panj",fact:"M44 je odprta kopica, ki jo lahko v temnem nebu opazimo tudi s prostim očesom kot nežno megličasto liso. Z daljnogledom se razkrijejo številne posamezne zvezde."},
+ {id:"Leo",name:"Lev",latin:"Leo",glyph:"♌",description:"Lev je prepoznavno ozvezdje severnega neba. Njegova svetla zvezda Regulus leži blizu ekliptike. V ozvezdju in njegovi okolici je več galaksij, ki so zanimive za opazovanje s teleskopom.",stars:"Regulus (α Leonis), Denebola (β Leonis)",object:"Leo Triplet · M65 · M66 · NGC 3628",fact:"Leo Triplet je skupina treh spiralnih galaksij, ki jih na fotografijah povezuje bližina na nebu. Njihove medsebojne gravitacijske interakcije vplivajo na oblike in strukture."},
+ {id:"Vir",name:"Devica",latin:"Virgo",glyph:"♍",description:"Devica je največje ozvezdje zodiaka in drugo največje ozvezdje na nebu. Vsebuje zvezdo Spiko ter velik del kopice galaksij v Devici, enega najbližjih velikih skupkov galaksij naši Lokalni skupini.",stars:"Spica (α Virginis), Porrima (γ Virginis)",object:"Kopica galaksij v Devici · M87",fact:"Kopica v Devici vsebuje več kot tisoč galaksij. V njenem središču leži M87, velikanska eliptična galaksija s supermasivno črno luknjo, katere senco je leta 2019 prvič posnel Event Horizon Telescope."},
+ {id:"Lib",name:"Tehtnica",latin:"Libra",glyph:"♎",description:"Tehtnica je razmeroma šibko zodiakalno ozvezdje med Devico in Škorpijonom. Njeni dve najsvetlejši zvezdi nosita arabski imeni, ki ohranjata spomin na starejšo podobo neba, ko sta bili povezani s kleščami Škorpijona.",stars:"Zubenelgenubi (α Librae), Zubeneschamali (β Librae)",object:"NGC 5792 · spiralna galaksija",fact:"Imeni Zubenelgenubi in Zubeneschamali pomenita južno in severno klešče. To je sled zgodovinskega obdobja, ko je bila Tehtnica v nekaterih tradicijah del Škorpijonovih klešč."},
+ {id:"Sco",name:"Škorpijon",latin:"Scorpius",glyph:"♏",description:"Škorpijon je eno najbolj prepoznavnih ozvezdij južnega neba. Njegova ukrivljena zvezdna figura se konča z značilnim repom. Rdeča orjakinja Antares je ena najsvetlejših zvezd v tem delu neba.",stars:"Antares (α Scorpii), Shaula (λ Scorpii)",object:"M4 · kroglasta kopica · NGC 6231",fact:"Antares je rdeča superorjakinja. Njeno ime izhaja iz grščine in pomeni približno »tekmec Aresa«, ker je njena rdeča barva spominjala na planet Mars."},
+ {id:"Oph",name:"Kačenosec",latin:"Ophiuchus",glyph:"⛎",description:"Kačenosec leži nad Škorpijonom in ob Strelcu. Skozi njegove meje potuje tudi Sonce, zato je eno od trinajstih ozvezdij ekliptike. Na nebu je upodobljen kot človek, ki drži kačo, katere telo je razdeljeno na dve uradni ozvezdji: Serpens Caput in Serpens Cauda.",stars:"Rasalhague (α Ophiuchi), Cebalrai (β Ophiuchi)",object:"M9 · kroglasta kopica · Barnardova zvezda",fact:"Barnardova zvezda v Kačenoscu ima eno največjih znanih lastnih gibanj med zvezdami na nebu. Njena lega se glede na oddaljene zvezde opazno spreminja v človeškem časovnem merilu."}
+];
+const infoById=Object.fromEntries(zodiac.map(z=>[z.id,z]));
+const grid=document.getElementById("zodiacGrid");
+const detail=document.getElementById("constellationInfo");
+const status=document.getElementById("status");
+let selectedId=null,showBounds=true,starFeatures=[],starNames={},hitTargets=[];
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderZodiacGrid(){grid.innerHTML=zodiac.map(z=>'<button class="zodiac-chip" data-id="'+z.id+'"><span class="glyph">'+z.glyph+'</span><span>'+z.name+'<small>'+z.latin+'</small></span></button>').join("");grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>selectConstellation(b.dataset.id)))}
+function selectConstellation(id){const z=infoById[id];if(!z)return;selectedId=id;grid.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.id===id));if(window.Celestial){Celestial.showConstellation(id)}detail.innerHTML='<div class="eyebrow">OZVEZDJE '+String(zodiac.findIndex(x=>x.id===id)+1).padStart(2,"0")+' · ASTRONOMSKI VODNIK</div><h2>'+escapeHTML(z.name)+' · '+escapeHTML(z.latin)+' '+z.glyph+'</h2><p>'+escapeHTML(z.description)+'</p><p><strong>Glavne zvezde:</strong> '+escapeHTML(z.stars)+'</p><p><strong>Zanimivi objekti:</strong> '+escapeHTML(z.object)+'</p><div class="fact"><strong>NEBESNA ZANIMIVOST</strong>'+escapeHTML(z.fact)+'</div><p class="meta">Uradna oznaka ozvezdja IAU: '+id+'. Ozvezdje je del 13 ozvezdij, ki jih prečka ekliptika.</p>'}
+function offsetForZone(date,zone){const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,timeZoneName:"shortOffset"}).formatToParts(date),label=parts.find(p=>p.type==="timeZoneName")?.value||"GMT";const m=label.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);if(!m)return -date.getTimezoneOffset();const mins=(+m[2])*60+(+(m[3]||0));return (m[1]==="-"?-1:1)*mins}
+function selectedPlace(){const key=document.getElementById("place").value;if(key==="custom")return{label:"Lastne koordinate",lat:+document.getElementById("latitude").value,lon:+document.getElementById("longitude").value,offset:+document.getElementById("utcOffset").value};return places[key]}
+function makeDate(){const [y,m,d]=document.getElementById("date").value.split("-").map(Number),[h,min]=document.getElementById("time").value.split(":").map(Number);return new Date(y,m-1,d,h,min,0,0)}
+function showSky(){const p=selectedPlace(),dt=makeDate();if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||Math.abs(p.lat)>90||Math.abs(p.lon)>180){status.innerHTML="<strong>Preveri lokacijo.</strong> Vnesi veljavne geografske koordinate.";return}let tz=p.offset;if(tz===undefined)tz=offsetForZone(dt,p.zone);Celestial.skyview({date:dt,location:[p.lat,p.lon],timezone:tz});status.innerHTML="<strong>Nebo posodobljeno.</strong> "+escapeHTML(p.label)+" · "+escapeHTML(document.getElementById("date").value)+" · "+escapeHTML(document.getElementById("time").value)+" · UTC"+(tz>=0?"+":"")+(tz/60);document.getElementById("celestial-map").setAttribute("aria-label","Zvezdno nebo za "+p.label+" ob "+document.getElementById("time").value)}
+function showStar(star){const id=String(star.id),meta=starNames[id]||{},coords=star.geometry.coordinates,ra=coords[0],dec=coords[1],raHours=((ra/15)%24+24)%24,hh=Math.floor(raHours),mm=Math.floor((raHours-hh)*60),ss=Math.round((((raHours-hh)*60)-mm)*60),decAbs=Math.abs(dec),dd=Math.floor(decAbs),dm=Math.floor((decAbs-dd)*60),ds=Math.round((((decAbs-dd)*60)-dm)*60),raText=String(hh).padStart(2,"0")+"h "+String(mm).padStart(2,"0")+"m "+String(ss).padStart(2,"0")+"s",decText=(dec>=0?"+":"−")+dd+"° "+String(dm).padStart(2,"0")+"' "+String(ds).padStart(2,"0")+'"',name=meta.name||((meta.desig||meta.bayer)?(meta.desig||meta.bayer)+" · "+(meta.c||""):"HIP "+id),con=meta.c||"—",mag=Number(star.properties.mag),bv=star.properties.bv;document.getElementById("starTitle").textContent=meta.name||"Zvezda HIP "+id;document.getElementById("starSubtitle").textContent=(meta.name?name+" · ":"")+("HIP "+id)+(con!=="—"?" · "+con:"");document.getElementById("starData").innerHTML='<div><span>Navidezna magnituda</span><strong>'+mag.toFixed(2)+'</strong></div><div><span>Barvni indeks B−V</span><strong>'+escapeHTML(bv??"Ni podatka")+'</strong></div><div><span>Rektascenzija J2000</span><strong>'+raText+'</strong></div><div><span>Deklinacija J2000</span><strong>'+decText+'</strong></div><div><span>Hipparcos katalog</span><strong>HIP '+id+'</strong></div><div><span>Oznaka zvezde</span><strong>'+escapeHTML(meta.desig||meta.bayer||meta.flam||"—")+'</strong></div>';document.getElementById("starNote").textContent="Koordinate so podane za epoho J2000. Navidezna svetlost je izražena z magnitudo; manjša številka pomeni svetlejšo zvezdo.";document.getElementById("starModal").classList.add("open")}
+function refreshHitTargets(){if(!starFeatures.length||!Celestial.mapProjection||!Celestial.getPoint)return;const next=[];for(const f of starFeatures){const coord=Celestial.getPoint(f.geometry.coordinates,"equatorial");if(Celestial.clip(coord)===1){const pt=Celestial.mapProjection(coord);if(pt&&Number.isFinite(pt[0])&&Number.isFinite(pt[1]))next.push({x:pt[0],y:pt[1],star:f})}}hitTargets=next}
+function bindStarClicks(){const map=document.getElementById("celestial-map");map.addEventListener("click",e=>{const canvas=map.querySelector("canvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let best=null,bestD=14;for(const t of hitTargets){const d=Math.hypot(t.x-x,t.y-y);if(d<bestD){best=t;bestD=d}}if(best)showStar(best.star)})}
+function init(){
+ renderZodiacGrid();
+ document.getElementById("place").addEventListener("change",e=>document.getElementById("customCoords").hidden=e.target.value!=="custom");
+ document.getElementById("showSky").addEventListener("click",showSky);
+ document.getElementById("fullSky").addEventListener("click",()=>{Celestial.showConstellation("---");selectedId=null;grid.querySelectorAll("button").forEach(b=>b.classList.remove("active"))});
+ document.getElementById("toggleBounds").addEventListener("click",()=>{showBounds=!showBounds;Celestial.apply({constellations:{bounds:showBounds}});document.getElementById("toggleBounds").textContent="Meje ozvezdij: "+(showBounds?"vklopljene":"izklopljene")});
+ document.getElementById("starLimit").addEventListener("change",e=>Celestial.apply({stars:{limit:+e.target.value}}));
+ document.getElementById("closeStar").addEventListener("click",()=>document.getElementById("starModal").classList.remove("open"));
+ document.getElementById("starModal").addEventListener("click",e=>{if(e.target.id==="starModal")e.currentTarget.classList.remove("open")});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("starModal").classList.remove("open")});
+ bindStarClicks();
+ const config={
+  width:0,projection:"airy",transform:"equatorial",center:null,geopos:[16.8661,-88.2833],follow:"zenith",zoomlevel:1,zoomextend:18,adaptable:true,interactive:true,form:false,controls:true,lang:"en",culture:"iau",container:"celestial-map",datapath:DATA,
+  stars:{show:true,limit:5,colors:true,designation:true,designationType:"desig",designationLimit:2.6,designationStyle:{fill:"#e9d9b6",font:"10px Georgia,serif",align:"left",baseline:"top"},propername:true,propernameType:"name",propernameLimit:2.0,propernameStyle:{fill:"#f1d99f",font:"12px Georgia,serif",align:"right",baseline:"bottom"},size:7,exponent:-.28,data:"stars.6.json"},
+  dsos:{show:false,data:"dsos.6.json"},
+  planets:{show:true,which:["sol","mer","ven","lun","mar","jup","sat","ura","nep","plu"],names:true,namesType:"en",symbolType:"symbol"},
+  constellations:{names:true,namesType:"iau",nameStyle:{fill:"#e7d4a9",align:"center",baseline:"middle",font:["13px Georgia,serif","11px Georgia,serif","10px Georgia,serif"]},lines:true,lineStyle:{stroke:"#8bb9d0",width:1.1,opacity:.72},bounds:true,boundStyle:{stroke:"#d9b66c",width:.65,opacity:.62,dash:[3,3]}},
+  mw:{show:false},lines:{graticule:{show:false},equatorial:{show:false},ecliptic:{show:true,stroke:"#d8b66b",width:1.1,opacity:.85},galactic:{show:false},supergalactic:{show:false}},
+  background:{fill:"#020a18",opacity:1,stroke:"#020a18",width:1},horizon:{show:true,stroke:"#80c9d1",width:1,fill:"#020a18",opacity:.22},daylight:{show:false}
+ };
+ Celestial.display(config);
+ fetch(DATA+"stars.6.json").then(r=>{if(!r.ok)throw Error("Kataloga zvezd ni mogoče naložiti.");return r.json()}).then(async data=>{starFeatures=data.features||[];const names=await fetch(DATA+"starnames.json");if(!names.ok)throw Error("Imenskega kataloga ni mogoče naložiti.");starNames=await names.json();Celestial.addCallback(refreshHitTargets);Celestial.redraw();showSky();status.innerHTML="<strong>Planetarij je pripravljen.</strong> Naloženih je "+starFeatures.length.toLocaleString("sl-SI")+" zvezd do 6. magnitude. Klikni posamezno zvezdo za kartoteko."}).catch(err=>{status.innerHTML="<strong>Napaka pri nalaganju:</strong> "+escapeHTML(err.message)+" Preveri, ali so lokalne datoteke kataloga objavljene."});
+ document.getElementById("date").value=new Date().toISOString().slice(0,10);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
 </script>
-</body></html>
+</body>
+</html>
