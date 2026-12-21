@@ -53,7 +53,7 @@ button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightnes
 .weekday{text-align:center;font:700 10px Arial,sans-serif;color:var(--blue);padding:8px 0}
 .day{min-height:78px;border:1px solid #e1e8ed;border-radius:7px;padding:6px;background:#fff}
 .day.empty{background:#f6f8fa;border-style:dashed}
-.day .date{font:700 14px Arial,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:3px}.date-right{font:10px Arial,sans-serif;color:#8a6725}.moon-mark{font-size:15px}.planet-entry{font:9px/1.2 Arial,sans-serif;color:#17658d;text-align:right;margin-top:3px}
+.day .date{font:700 14px Arial,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:3px}.date-right{font:10px Arial,sans-serif;color:#8a6725}.moon-mark{font-size:15px}.planet-entry{font:8px/1.15 Arial,sans-serif;color:#17658d;text-align:right;margin-top:3px}.planet-entry span{display:block;white-space:nowrap}
 .day .glyph{color:var(--blue)}
 .note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}.legend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}.legend-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #e1e8ed;border-radius:8px;min-height:58px;font:11px/1.35 Arial,sans-serif}.legend-item img{width:34px;height:34px;object-fit:contain;flex:0 0 auto}.legend-item b{display:block;color:var(--navy);font-size:12px}.legend-intro{font:13px/1.6 Arial,sans-serif;color:var(--muted);max-width:780px;margin:12px auto}.reference-table{width:100%;border-collapse:collapse;margin-top:12px;font:11px/1.35 Arial,sans-serif}.reference-table td,.reference-table th{padding:5px;border-bottom:1px solid #e1e8ed;text-align:left;vertical-align:top}.reference-table th{color:var(--navy)}
 @media print{.reference-table{font-size:9px;line-height:1.2;margin-top:7px}.reference-table td,.reference-table th{padding:3px 5px}}
@@ -341,6 +341,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
  <div class="access-panel no-print"><b>Že imaš kodo za aplikacijo?</b><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu, in odpri vse mesece ter celoten koledar.</p><button class="secondary" onclick="openUnlock()">Vnesi kodo za odklep</button></div>
  <div class="toolbar no-print">
   <a href="#calendarSheet" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">Koledar in Tzolk’in</a>
+  <a href="planetarni-premiki.html" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">✦ Planetarni premiki 2027</a>
   <button id="printAllButton" onclick="printAll()">Natisni / shrani celoten PDF</button>
   <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
  </div>
@@ -423,9 +424,20 @@ const moonEvents={
 "2027-10-29":["new","07:36"],"2027-11-13":["full","21:26"],"2027-11-27":["new","21:24"],
 "2027-12-13":["full","10:09"],"2027-12-27":["new","14:12"]};
 const planetEvents={};
+const planetSymbols={sun:"☉",moon:"☽",mercury:"☿",venus:"♀",mars:"♂",jupiter:"♃",saturn:"♄",uranus:"♅",neptune:"♆",pluto:"♇"};
+const planetDataReady=fetch("data/planetary-events-2027.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
+ if(!data||data.status!=="generated_from_jpl_horizons")return;
+ window.blinkitaPlanetaryData=data;
+ (data.events||[]).forEach(e=>{
+  if(!planetEvents[e.date])planetEvents[e.date]=[];
+  const symbol=planetSymbols[e.body]||"✦";
+  planetEvents[e.date].push({text:symbol+" "+e.from+" → "+e.to,title:e.bodyName+": "+e.from+" → "+e.to+" · "+e.time+" · Belize · "+(e.direction==="retrograde"?"retrogradno":"direktno")});
+ });
+ if(typeof renderMonth==="function")renderMonth(selected);
+ }).catch(()=>{});
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function moonMarkup(d){const e=moonEvents[dateKey(d)];if(!e)return "";const key=dateKey(d),label=e[0]==="new"?"Nova luna":"Polna luna";return '<span class="date-right" title="'+label+", Belize "+e[1]+'"><span class="moon-mark" role="button" tabindex="0" aria-label="Odpri razlago: '+label+'" data-moon-date="'+key+'">'+(e[0]==="new"?"●":"○")+"</span></span>"}
-function planetMarkup(d){const e=planetEvents[dateKey(d)];return e?'<div class="planet-entry">'+e.join("<br>")+"</div>":""}
+function planetMarkup(d){const e=planetEvents[dateKey(d)];return e?'<div class="planet-entry">'+e.map(x=>'<span title="'+x.title.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'">'+x.text+'</span>').join("")+"</div>":""}
 function tzolkinFor(date){
  const n=Math.round((date-anchorDate)/86400000);
  const tone=((5-1+n)%13)+1;
