@@ -1,6 +1,6 @@
 # BLINKITA 2027 · Personalizirani koledar in tranziti
 
-Status: načrtovana funkcionalnost; izračun tranzitov še ni implementiran.
+Status: prva delujoča razvojna različica osebnega koledarja je dodana v `belize-blinkita/osebni-koledar-2027.html`. Obstoječi natalni izračun je ponovno uporabljen brez poseganja v njegovo računsko logiko. Povezava iz natalne strani shrani rojstne podatke samo v lokalni brskalnik. Tranzitni pregled je dnevni prototip; pred prodajno izdajo potrebuje preverjanje natančnih datumov in ur z neodvisno efemerido.
 
 ## Namen
 Uporabnik najprej izdela svojo natalno analizo po obstoječem modelu BLINKITA 13 Zodiakov na `belize.blinkita.com/13-zodiac.html`. Iz preverjene natalne karte nato nastane njegov osebni koledar za leto 2027, razdeljen na 13 koledarskih/ozvezdnih mesecev.
@@ -38,7 +38,7 @@ Ne ustvarjati generičnih mesečnih napovedi. Razlaga mora biti izpeljana iz izr
 
 ## Tehnična načela
 - Ponovno uporabiti uporabniško izkušnjo in razlagalno strukturo natalne strani 13 Zodiakov, vendar izračun prenesti v ločeno, testljivo skupno astronomsko jedro.
-- Pred produkcijo preveriti natančnost trenutnega izračuna na 13-zodiac strani; trenutna implementacija vsebuje lastne približne astronomske formule. Ne predpostaviti, da je dovolj natančna za vse tranzitne dogodke.
+- Natalni izračun je obstoječa, uporabničino preverjena osnova. Ne prepisuj ali spreminjaj ga brez konkretnega razloga; tranzitni modul naj uporablja isto funkcijo `calc()` in iste meje 13 ozvezdij.
 - Izbrati efemeride/astronomsko knjižnico in podatkovne vire z licenco, ki dovoljuje komercialno uporabo in distribucijo v zaprti aplikaciji. Dokumentirati različico, vir, licenco in atribucijo.
 - Preveriti izračune s priznanimi referenčnimi efemeridami za testne rojstne karte in več datumov v letu 2027.
 - Uporabljati zgodovinski časovni pas za kraj in datum rojstva, vključno s poletnim časom; ne uporabljati zgolj trenutnega UTC odmika.
@@ -70,11 +70,20 @@ Ne ustvarjati generičnih mesečnih napovedi. Razlaga mora biti izpeljana iz izr
 - PDF vsebuje ime kupca kot vodni žig in pravilne osebne mesečne vsebine.
 
 ## Razvojni vrstni red
-1. Revidirati natalni izračun na strani 13 Zodiakov in zapisati natančna pravila modela.
-2. Izbrati in preveriti efemeride ter časovne podatke.
-3. Zgraditi skupno astronomsko jedro z avtomatskimi testi.
-4. Izračunati natalne položaje in 2027 tranzite.
-5. Povezati tranzite z 13 natalnimi hišami in pripraviti dinamične interpretacije.
-6. Dodati osebni pogled v digitalni koledar.
-7. Dodati personalizacijo PDF-ja in preveriti tisk.
-8. Šele nato povezati plačilo, dostop in avtomatsko dostavo.
+1. Ohraniti obstoječi natalni izračun in njegovo uporabniško pot.
+2. Povezati natalno stran z osebnim koledarjem prek lokalnega, izrecnega shranjevanja rojstnih podatkov.
+3. Nadaljevati tranzitni modul: preveriti izračune, orbise, retrogradne prehode in natančne datume z neodvisno efemerido.
+4. Razširiti mesečne razlage, da vključujejo konkretne tranzitne planete, aspekte, ozvezdja in aktivirane natalne hiše.
+5. Dodati osebne zapiske, shranjevanje in dnevni prikaz v digitalni koledar.
+6. Dodati personalizacijo PDF-ja z imenom kupca in preveriti tisk.
+7. Šele nato povezati plačilo, dostop in avtomatsko dostavo.
+
+
+## Trenutna izvedba · 20. 12. 2026
+- Natalna stran `https://belize.blinkita.com/13-zodiac.html` ima dodan gumb za izrecno shranjevanje rojstnih podatkov v `localStorage` pod ključem `blinkita.personalNatal.v1` in prehod na osebni koledar.
+- Osebni koledar: `https://belize.blinkita.com/osebni-koledar-2027.html`.
+- Osebni koledar ponovno izračuna natalno karto z isto funkcijo `calc()`, nato dnevno skenira tranzite od 18. 12. 2026 do 17. 12. 2027, išče aspekte do natalnih točk in obdobja prehodov počasnejših planetov skozi 13 natalnih hiš.
+- Rojstni podatki ostanejo v lokalnem brskalniku; brisanje je na voljo z gumbom v osebnem koledarju. Trenutna različica še ne uporablja uporabniškega računa ali strežniške sinhronizacije.
+- Planetarij: `planetarij.html` je nadgrajen z zvezdnim katalogom, ozvezdnimi črtami in mejami, imeni, prikazom planetov, izborom lokacije/datuma/ure, približevanjem, 13 bližnjicami do ekliptičnih ozvezdij in klikljivimi zvezdnimi kartotekami.
+- Planetarij uporablja d3-celestial (BSD-3-Clause) in lokalne podatkovne datoteke. Evidenca virov je v `assets/planetarium/THIRD-PARTY-NOTICES.md`. Pred komercialno izdajo je treba potrditi licenčne pogoje vsakega izvornega kataloga; BSD licenca programske knjižnice sama po sebi ne potrjuje pravic do vseh podatkovnih zbirk.
+- Zvezdni katalog je J2000; trenutni prikaz ni namenjen astrometriji ali navigaciji. DSO katalog še ni vključen, ker je treba pred vključitvijo posebej potrditi pogoje njegove uporabe.
