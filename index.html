@@ -292,6 +292,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
  #allSheets>.sheet.month-page{display:flex!important;flex-direction:column!important;gap:2mm!important}
  #allSheets>.sheet.month-page .month-notes{flex:1 1 auto!important;min-height:24mm!important;margin:1mm 0 2mm!important}
  #allSheets>.sheet.month-page .month-feature{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;margin:0 0 7mm!important;align-self:stretch!important}
+ #allSheets>.sheet.month-page.single-month-print .month-feature{margin-top:auto!important;margin-bottom:7mm!important}
  #allSheets>.sheet.month-page .month-feature .month-insight{flex:0 0 auto!important;margin:0!important}
  #allSheets>.sheet.month-page .month-feature .month-art-strip{position:static!important;flex:0 0 7mm!important;height:7mm!important;width:100%!important;margin:0!important}
 }
@@ -591,7 +592,26 @@ months.forEach((m,i)=>{const item=document.createElement("div");item.className="
   .then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
   .then(()=>setTimeout(()=>{window.print()},300));
 }
-function printMonth(){const images=[...document.getElementById("calendarSheet").querySelectorAll("img")];Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(()=>window.print(),200))}
+function printMonth(){
+ const all=document.getElementById("allSheets"),calendarSheet=document.getElementById("calendarSheet");
+ all.innerHTML="";
+ const page=calendarSheet.cloneNode(true);
+ page.removeAttribute("id");
+ page.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+ page.classList.add("single-month-print");
+ all.append(page);
+ calendarSheet.classList.add("hidden");
+ calendarSheet.style.setProperty("display","none","important");
+ all.classList.remove("hidden");
+ all.style.display="block";
+ let restored=false;
+ const restore=()=>{if(restored)return;restored=true;all.innerHTML="";all.classList.add("hidden");all.style.display="";calendarSheet.classList.remove("hidden");calendarSheet.style.removeProperty("display");window.removeEventListener("afterprint",restore)};
+ window.addEventListener("afterprint",restore,{once:true});
+ const images=[...page.querySelectorAll("img")];
+ Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()))
+  .then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+  .then(()=>setTimeout(()=>window.print(),250));
+}
 months.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.addEventListener('click',event=>{event.preventDefault();if(!unlocked&&i!==currentIndex){openUnlock();return;}renderMonth(i);requestAnimationFrame(()=>document.getElementById("calendarSheet").scrollIntoView({behavior:"smooth",block:"start"}));});document.getElementById('months').append(b)});
 renderMonth(currentIndex>=0?currentIndex:0);updateAccessUI();
 </script>
