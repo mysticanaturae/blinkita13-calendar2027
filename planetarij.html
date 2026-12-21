@@ -37,7 +37,7 @@ button:hover{filter:brightness(1.12)}
 .zodiac-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .zodiac-heading h2,.info-panel h2{font-size:22px;font-weight:400;color:#ead5a7;margin:0}
 .zodiac-heading p{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:5px 0 0}
-.zodiac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.zodiac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;min-width:0}
  .location-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:8px}
 .location-search input{min-width:0;width:100%}
 .place-results{display:grid;gap:5px;margin-top:7px}
@@ -47,9 +47,11 @@ button:hover{filter:brightness(1.12)}
 .field-hint{display:block;color:#9eb1c2;font-size:10px;line-height:1.5;margin-top:5px}
 .zodiac-chip img.zodiac-art{background:#e8ddc8;border-radius:50%;padding:4px;mix-blend-mode:multiply;object-fit:contain;width:54px;height:54px;flex:none}
 #constellation-artwork{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:hidden}
-.zodiac-chip{background:#0c2845;border:1px solid #365473;border-radius:10px;color:#f3e8d2;text-align:left;padding:10px;display:flex;align-items:center;gap:9px;min-height:54px}
-.zodiac-chip .glyph{font-size:18px;color:var(--gold);width:22px;text-align:center}.zodiac-chip img{width:42px;height:42px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 5px #0006)}
-.zodiac-chip small{display:block;color:#9fb3c7;font:10px Arial,sans-serif;margin-top:3px}
+.zodiac-chip{background:#0c2845;border:1px solid #365473;border-radius:10px;color:#f3e8d2;text-align:left;padding:10px;display:flex;align-items:center;gap:9px;min-height:62px;min-width:0;width:100%;box-sizing:border-box;overflow:hidden}
+.zodiac-chip .glyph{font-size:18px;color:var(--gold);width:22px;min-width:22px;flex:0 0 22px;text-align:center}
+.zodiac-chip img{width:42px;height:42px;object-fit:contain;flex:0 0 42px;filter:drop-shadow(0 2px 5px #0006)}
+.zodiac-chip>span:last-child{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+.zodiac-chip small{display:block;color:#9fb3c7;font:10px/1.35 Arial,sans-serif;margin-top:4px;overflow-wrap:anywhere;word-break:break-word}
 .zodiac-chip.active{border-color:var(--gold);background:#b58d4a20;box-shadow:inset 0 0 0 1px #d8b66b55}
 .info-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px}
 .info-panel{padding:16px;border:1px solid #34516e;border-radius:13px;background:#0a2039}
@@ -119,6 +121,7 @@ button:hover{filter:brightness(1.12)}
 @media(max-width:520px){.planet-search{grid-template-columns:1fr}.planet-search button{width:100%}}
 .artwork-note{color:#9fc6d0;font:10px/1.5 Arial,sans-serif;letter-spacing:.06em;margin:9px 2px 0}
 @media(prefers-reduced-motion:no-preference){#constellation-artwork image{transition:opacity .25s ease}}
+@media(min-width:761px) and (max-width:1100px){.zodiac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zodiac-chip{gap:7px;padding:9px}.zodiac-chip img{width:38px;height:38px;flex-basis:38px}.zodiac-chip .glyph{width:20px;min-width:20px;flex-basis:20px}}
 @media(max-width:760px){.info-layout{grid-template-columns:1fr}#celestial-map{min-height:360px}.zodiac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.zodiac-chip{padding:8px;gap:6px}.zodiac-chip .glyph{font-size:20px;width:22px}}
 </style>
