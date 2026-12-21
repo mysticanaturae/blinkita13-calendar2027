@@ -61,6 +61,10 @@ button:hover{filter:brightness(1.12)}
 .close-modal{position:absolute;right:12px;top:12px;background:transparent;color:#19354e;border:1px solid #cbb98f;padding:6px 10px}
 .footer-note{text-align:center;color:#8199b2;font:10px/1.7 Arial,sans-serif;padding:20px 10px}
 #celestial-map .celestial-form{display:none!important}
+#constellation-artwork{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:hidden}
+#constellation-artwork image{opacity:.38;filter:sepia(.7) saturate(.85) brightness(1.18);mix-blend-mode:screen}
+.artwork-note{color:#9fc6d0;font:10px/1.5 Arial,sans-serif;letter-spacing:.06em;margin:9px 2px 0}
+@media(prefers-reduced-motion:no-preference){#constellation-artwork image{transition:opacity .25s ease}}
 @media(max-width:760px){.info-layout{grid-template-columns:1fr}#celestial-map{min-height:360px}.zodiac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.zodiac-chip{padding:8px;gap:6px}.zodiac-chip .glyph{font-size:20px;width:22px}}
 </style>
@@ -86,8 +90,9 @@ button:hover{filter:brightness(1.12)}
    <div class="field"><label for="longitude">ZEMLJEPISNA DOLŽINA</label><input id="longitude" type="number" step="0.0001" value="-88.2833"></div>
    <div class="field"><label for="utcOffset">UTC ODMIK V MINUTAH</label><input id="utcOffset" type="number" step="15" value="-360"></div>
   </div>
-  <div class="actions"><button id="showSky">Prikaži nebo</button><button class="secondary" id="fullSky">Celotno nebo</button><button class="secondary" id="toggleBounds">Meje ozvezdij: vklopljene</button></div>
+  <div class="actions"><button id="showSky">Prikaži nebo</button><button class="secondary" id="fullSky">Celotno nebo</button><button class="secondary" id="toggleBounds">Meje ozvezdij: vklopljene</button><button class="secondary" id="toggleArtwork" aria-pressed="true">Podobe ozvezdij: vklopljene</button></div>
   <div id="celestial-map" aria-label="Astronomsko natančen prikaz zvezdnega neba"></div>
+  <div class="artwork-note" id="artworkNote">Izberi eno od 13 ozvezdij, da se njegova ilustracija zasidra na dejanske zvezde.</div>
   <div class="sky-caption"><span><strong>BLINKITA SKY</strong> · J2000 katalog zvezd · lokalni pogled glede na izbrani čas in lokacijo</span><span>Premik: povleci · Povečava: kolešček ali dotik · Klik: podrobnosti</span></div>
   <div class="status" id="status"><strong>Pripravljam nebo …</strong> Nalagam katalog zvezd, ozvezdne črte in astronomske podatke.</div>
  </section>
@@ -142,23 +147,72 @@ const infoById=Object.fromEntries(zodiac.map(z=>[z.id,z]));
 const grid=document.getElementById("zodiacGrid");
 const detail=document.getElementById("constellationInfo");
 const status=document.getElementById("status");
-let selectedId=null,showBounds=true,starFeatures=[],starNames={},hitTargets=[];
+let selectedId=null,showBounds=true,showArtwork=true,starFeatures=[],starNames={},hitTargets=[];
+const artworkById={
+ Sgr:{file:"sagittarius.webp",size:512,anchors:[[96,82,95168],[307,492,95294],[506,100,87072]]},
+ Cap:{file:"capricornus.webp",size:512,anchors:[[15,436,107556],[403,7,100064],[460,438,102978]]},
+ Aqr:{file:"aquarius.webp",size:512,anchors:[[144,464,115438],[179,98,109074],[465,49,102618]]},
+ Psc:{file:"pisces.webp",size:512,anchors:[[24,104,4889],[111,489,9487],[481,155,114971]]},
+ Ari:{file:"aries.webp",size:256,anchors:[[12,130,13209],[58,206,13914],[210,47,8832]]},
+ Tau:{file:"taurus.webp",size:512,anchors:[[13,92,26451],[399,438,15900],[382,192,17847]]},
+ Gem:{file:"gemini.webp",size:256,anchors:[[14,81,37740],[117,252,32362],[249,165,28734]]},
+ Cnc:{file:"cancer.webp",size:256,anchors:[[29,166,44066],[101,255,40526],[206,91,40843]]},
+ Leo:{file:"leo.webp",size:512,anchors:[[69,411,57632],[383,186,49669],[321,32,47908]]},
+ Vir:{file:"virgo.webp",size:512,anchors:[[65,389,72220],[454,57,57380],[338,382,65474]]},
+ Lib:{file:"libra.webp",size:256,anchors:[[41,27,74785],[58,170,77853],[224,107,73714]]},
+ Sco:{file:"scorpius.webp",size:512,anchors:[[447,29,78820],[62,365,85927],[217,462,82729]]},
+ Oph:{file:"ophiuchus.webp",size:512,anchors:[[5,183,92946],[452,47,77233],[238,453,85755]]}
+};
+let artworkSvg=null,artworkImage=null;
 function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const zodiacArt={Sgr:"assets/zodiacs/10.png",Cap:"assets/zodiacs/9.png",Aqr:"assets/zodiacs/8.png",Psc:"assets/zodiacs/7.png",Ari:"assets/zodiacs/6.png",Tau:"assets/zodiacs/5.png",Gem:"assets/zodiacs/4.png",Cnc:"assets/zodiacs/3.png",Leo:"assets/zodiacs/2.png",Vir:"assets/zodiacs/1.png",Lib:"assets/zodiacs/12.png",Sco:"assets/zodiacs/11.png",Oph:"assets/zodiacs/ophiuchus%20znamenje.png"};
 function renderZodiacGrid(){grid.innerHTML=zodiac.map(z=>'<button class="zodiac-chip" data-id="'+z.id+'"><img src="'+zodiacArt[z.id]+'" alt="BLINKITA simbol '+z.name+'" loading="lazy"><span class="glyph">'+z.glyph+'</span><span>'+z.name+'<small>'+z.latin+'</small></span></button>').join("");grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>selectConstellation(b.dataset.id)))}
-function selectConstellation(id){const z=infoById[id];if(!z)return;selectedId=id;grid.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.id===id));if(window.Celestial){Celestial.showConstellation(id)}detail.innerHTML='<div class="eyebrow">OZVEZDJE '+String(zodiac.findIndex(x=>x.id===id)+1).padStart(2,"0")+' · ASTRONOMSKI VODNIK</div><h2>'+escapeHTML(z.name)+' · '+escapeHTML(z.latin)+' '+z.glyph+'</h2><p>'+escapeHTML(z.description)+'</p><p><strong>Glavne zvezde:</strong> '+escapeHTML(z.stars)+'</p><p><strong>Zanimivi objekti:</strong> '+escapeHTML(z.object)+'</p><div class="fact"><strong>NEBESNA ZANIMIVOST</strong>'+escapeHTML(z.fact)+'</div><p class="meta">Uradna oznaka ozvezdja IAU: '+id+'. Ozvezdje je del 13 ozvezdij, ki jih prečka ekliptika.</p>'}
+function selectConstellation(id){const z=infoById[id];if(!z)return;selectedId=id;grid.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.id===id));if(window.Celestial){Celestial.showConstellation(id)}renderConstellationArtwork();detail.innerHTML='<div class="eyebrow">OZVEZDJE '+String(zodiac.findIndex(x=>x.id===id)+1).padStart(2,"0")+' · ASTRONOMSKI VODNIK</div><h2>'+escapeHTML(z.name)+' · '+escapeHTML(z.latin)+' '+z.glyph+'</h2><p>'+escapeHTML(z.description)+'</p><p><strong>Glavne zvezde:</strong> '+escapeHTML(z.stars)+'</p><p><strong>Zanimivi objekti:</strong> '+escapeHTML(z.object)+'</p><div class="fact"><strong>NEBESNA ZANIMIVOST</strong>'+escapeHTML(z.fact)+'</div><p class="meta">Uradna oznaka ozvezdja IAU: '+id+'. Ozvezdje je del 13 ozvezdij, ki jih prečka ekliptika.</p>'}
 function offsetForZone(date,zone){const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,timeZoneName:"shortOffset"}).formatToParts(date),label=parts.find(p=>p.type==="timeZoneName")?.value||"GMT";const m=label.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);if(!m)return -date.getTimezoneOffset();const mins=(+m[2])*60+(+(m[3]||0));return (m[1]==="-"?-1:1)*mins}
 function selectedPlace(){const key=document.getElementById("place").value;if(key==="custom")return{label:"Lastne koordinate",lat:+document.getElementById("latitude").value,lon:+document.getElementById("longitude").value,offset:+document.getElementById("utcOffset").value};return places[key]}
 function makeDate(){const [y,m,d]=document.getElementById("date").value.split("-").map(Number),[h,min]=document.getElementById("time").value.split(":").map(Number);return new Date(y,m-1,d,h,min,0,0)}
 function showSky(){const p=selectedPlace(),dt=makeDate();if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||Math.abs(p.lat)>90||Math.abs(p.lon)>180){status.innerHTML="<strong>Preveri lokacijo.</strong> Vnesi veljavne geografske koordinate.";return}let tz=p.offset;if(tz===undefined)tz=offsetForZone(dt,p.zone);Celestial.skyview({date:dt,location:[p.lat,p.lon],timezone:tz});status.innerHTML="<strong>Nebo posodobljeno.</strong> "+escapeHTML(p.label)+" · "+escapeHTML(document.getElementById("date").value)+" · "+escapeHTML(document.getElementById("time").value)+" · UTC"+(tz>=0?"+":"")+(tz/60);document.getElementById("celestial-map").setAttribute("aria-label","Zvezdno nebo za "+p.label+" ob "+document.getElementById("time").value)}
 function showStar(star){const id=String(star.id),meta=starNames[id]||{},coords=star.geometry.coordinates,ra=coords[0],dec=coords[1],raHours=((ra/15)%24+24)%24,hh=Math.floor(raHours),mm=Math.floor((raHours-hh)*60),ss=Math.round((((raHours-hh)*60)-mm)*60),decAbs=Math.abs(dec),dd=Math.floor(decAbs),dm=Math.floor((decAbs-dd)*60),ds=Math.round((((decAbs-dd)*60)-dm)*60),raText=String(hh).padStart(2,"0")+"h "+String(mm).padStart(2,"0")+"m "+String(ss).padStart(2,"0")+"s",decText=(dec>=0?"+":"−")+dd+"° "+String(dm).padStart(2,"0")+"' "+String(ds).padStart(2,"0")+'"',name=meta.name||((meta.desig||meta.bayer)?(meta.desig||meta.bayer)+" · "+(meta.c||""):"HIP "+id),con=meta.c||"—",conName=infoById[con]?.name||con,mag=Number(star.properties.mag),bv=star.properties.bv;document.getElementById("starTitle").textContent=meta.name||"Zvezda HIP "+id;document.getElementById("starSubtitle").textContent=(meta.name?name+" · ":"")+("HIP "+id)+(con!=="—"?" · "+conName+(conName!==con?" ("+con+")":""):"");document.getElementById("starData").innerHTML='<div><span>Navidezna magnituda</span><strong>'+mag.toFixed(2)+'</strong></div><div><span>Barvni indeks B−V</span><strong>'+escapeHTML(bv??"Ni podatka")+'</strong></div><div><span>Rektascenzija J2000</span><strong>'+raText+'</strong></div><div><span>Deklinacija J2000</span><strong>'+decText+'</strong></div><div><span>Hipparcos katalog</span><strong>HIP '+id+'</strong></div><div><span>Oznaka zvezde</span><strong>'+escapeHTML(meta.desig||meta.bayer||meta.flam||"—")+'</strong></div>';document.getElementById("starNote").textContent="Koordinate so podane za epoho J2000. Navidezna svetlost je izražena z magnitudo; manjša številka pomeni svetlejšo zvezdo.";document.getElementById("starModal").classList.add("open")}
-function refreshHitTargets(){if(!starFeatures.length||!Celestial.mapProjection||!Celestial.getPoint)return;const next=[];for(const f of starFeatures){const coord=Celestial.getPoint(f.geometry.coordinates,"equatorial");if(Celestial.clip(coord)===1){const pt=Celestial.mapProjection(coord);if(pt&&Number.isFinite(pt[0])&&Number.isFinite(pt[1]))next.push({x:pt[0],y:pt[1],star:f})}}hitTargets=next}
+function affineFromAnchors(src,dst){
+ const [p0,p1,p2]=src,[q0,q1,q2]=dst,sx1=p1[0]-p0[0],sy1=p1[1]-p0[1],sx2=p2[0]-p0[0],sy2=p2[1]-p0[1],det=sx1*sy2-sx2*sy1;
+ if(Math.abs(det)<1e-8)return null;
+ const X1=q1[0]-q0[0],X2=q2[0]-q0[0],Y1=q1[1]-q0[1],Y2=q2[1]-q0[1];
+ const a=(X1*sy2-X2*sy1)/det,c=(-X1*sx2+X2*sx1)/det,b=(Y1*sy2-Y2*sy1)/det,d=(-Y1*sx2+Y2*sx1)/det,e=q0[0]-a*p0[0]-c*p0[1],f=q0[1]-b*p0[0]-d*p0[1];
+ return [a,b,c,d,e,f];
+}
+function renderConstellationArtwork(){
+ const map=document.getElementById("celestial-map"),canvas=map.querySelector("canvas"),note=document.getElementById("artworkNote");
+ if(!canvas||!showArtwork||!selectedId||!artworkById[selectedId]){if(artworkSvg)artworkSvg.remove();artworkSvg=null;artworkImage=null;if(note)note.textContent=showArtwork?"Izberi ozvezdje za prikaz njegove zvezdne ilustracije.":"Podobe ozvezdij so izklopljene.";return}
+ const spec=artworkById[selectedId],byHip=new Map(starFeatures.map(s=>[String(s.id),s])),src=[],dst=[];
+ for(const anchor of spec.anchors){
+  const star=byHip.get(String(anchor[2]));if(!star)return;
+  const projected=Celestial.getPoint(star.geometry.coordinates,"equatorial");
+  if(!projected||Celestial.clip(projected)!==1)return;
+  const point=Celestial.mapProjection(projected);if(!point||!Number.isFinite(point[0])||!Number.isFinite(point[1]))return;
+  src.push([anchor[0],anchor[1]]);dst.push(point);
+ }
+ const matrix=affineFromAnchors(src,dst);if(!matrix)return;
+ if(!artworkSvg){
+  artworkSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  artworkSvg.setAttribute("id","constellation-artwork");artworkSvg.setAttribute("preserveAspectRatio","none");
+  artworkImage=document.createElementNS("http://www.w3.org/2000/svg","image");
+  artworkImage.setAttribute("x","0");artworkImage.setAttribute("y","0");
+  artworkImage.setAttribute("pointer-events","none");artworkSvg.appendChild(artworkImage);map.appendChild(artworkSvg);
+ }
+ artworkSvg.setAttribute("viewBox","0 0 "+canvas.width+" "+canvas.height);
+ artworkImage.setAttribute("width",String(spec.size));artworkImage.setAttribute("height",String(spec.size));
+ artworkImage.setAttribute("href","https://raw.githubusercontent.com/Stellarium/stellarium-skycultures/master/western/illustrations/"+spec.file);
+ artworkImage.setAttribute("transform","matrix("+matrix.map(v=>Number(v.toFixed(5))).join(" ")+")");
+ if(note)note.textContent="Prikazana je ilustracija "+(infoById[selectedId]?.latin||selectedId)+", geometrijsko zasidrana na tri zvezde kataloga HIP.";
+}
+function refreshHitTargets(){if(!starFeatures.length||!Celestial.mapProjection||!Celestial.getPoint)return;const next=[];for(const f of starFeatures){const coord=Celestial.getPoint(f.geometry.coordinates,"equatorial");if(Celestial.clip(coord)===1){const pt=Celestial.mapProjection(coord);if(pt&&Number.isFinite(pt[0])&&Number.isFinite(pt[1]))next.push({x:pt[0],y:pt[1],star:f})}}hitTargets=next;renderConstellationArtwork()}
 function bindStarClicks(){const map=document.getElementById("celestial-map");map.addEventListener("click",e=>{const canvas=map.querySelector("canvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*(canvas.width/rect.width),y=(e.clientY-rect.top)*(canvas.height/rect.height);let best=null,bestD=14;for(const t of hitTargets){const d=Math.hypot(t.x-x,t.y-y);if(d<bestD){best=t;bestD=d}}if(best)showStar(best.star)})}
 function init(){
  renderZodiacGrid();
  document.getElementById("place").addEventListener("change",e=>document.getElementById("customCoords").hidden=e.target.value!=="custom");
  document.getElementById("showSky").addEventListener("click",showSky);
- document.getElementById("fullSky").addEventListener("click",()=>{Celestial.showConstellation("---");selectedId=null;grid.querySelectorAll("button").forEach(b=>b.classList.remove("active"))});
+ document.getElementById("fullSky").addEventListener("click",()=>{Celestial.showConstellation("---");selectedId=null;grid.querySelectorAll("button").forEach(b=>b.classList.remove("active"));renderConstellationArtwork()});
+ document.getElementById("toggleArtwork").addEventListener("click",e=>{showArtwork=!showArtwork;e.currentTarget.textContent="Podobe ozvezdij: "+(showArtwork?"vklopljene":"izklopljene");e.currentTarget.setAttribute("aria-pressed",String(showArtwork));renderConstellationArtwork()});
  document.getElementById("toggleBounds").addEventListener("click",()=>{showBounds=!showBounds;Celestial.apply({constellations:{bounds:showBounds}});document.getElementById("toggleBounds").textContent="Meje ozvezdij: "+(showBounds?"vklopljene":"izklopljene")});
  document.getElementById("starLimit").addEventListener("change",e=>Celestial.apply({stars:{limit:+e.target.value}}));
  document.getElementById("closeStar").addEventListener("click",()=>document.getElementById("starModal").classList.remove("open"));
