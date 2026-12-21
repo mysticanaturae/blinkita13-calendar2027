@@ -119,8 +119,8 @@ def parse_horizons_response(payload: dict) -> list[tuple[datetime, float, float]
 
     table = result.split("$SOE", 1)[1].split("$EOE", 1)[0]
     rows: list[tuple[datetime, float, float]] = []
-    date_pattern = re.compile(r"(\\d{4}-[A-Za-z]{3}-\\d{2}\\s+\\d{2}:\\d{2})")
-    number_pattern = re.compile(r"[-+]?(?:\\d+\\.\\d*|\\.\\d+|\\d+)(?:[Ee][-+]?\\d+)?")
+    date_pattern = re.compile(r"(\d{4}-[A-Za-z]{3}-\d{2}\s+\d{2}:\d{2})")
+    number_pattern = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[Ee][-+]?\d+)?")
     for line in table.splitlines():
         match = date_pattern.search(line)
         if not match:
@@ -219,19 +219,25 @@ def crossings_for_body(features: list[dict], body: tuple[str, str, str]) -> list
         # Re-query only the short crossing interval at one-minute resolution.
         fine = query_horizons(body_id, t0, t1, REFINE_STEP)
         crossing = None
+        previous_position = (t0, left[1], left[2], old_name)
         for stamp, ra, dec in fine:
             current = constellation_at(features, ra, dec)
             if current and current != old_name:
-                crossing = (stamp, ra, dec, current)
+                crossing = (stamp, ra, dec, current, previous_position)
                 break
+            if current:
+                previous_position = (stamp, ra, dec, current)
 
         if crossing is None:
             # Keep the bracketed transition visible, but do not invent a minute.
             stamp, ra, dec, current = right
+            direction_left, direction_right = left, right
         else:
-            stamp, ra, dec, current = crossing
+            stamp, ra, dec, current, previous_position = crossing
+            direction_left = (previous_position[0], previous_position[1], previous_position[2])
+            direction_right = (stamp, ra, dec)
 
-        delta_lon = (ecliptic_longitude(right[1], right[2]) - ecliptic_longitude(left[1], left[2]) + 180) % 360 - 180
+        delta_lon = (ecliptic_longitude(direction_right[1], direction_right[2]) - ecliptic_longitude(direction_left[1], direction_left[2]) + 180) % 360 - 180
         direction = "retrograde" if delta_lon < 0 else "direct"
         events.append(event_record(body, stamp, ra, dec, old_name, current, direction))
 
