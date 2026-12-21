@@ -11,6 +11,9 @@ header{background:radial-gradient(circle at 50% 0,#2c9acb,#092b55 72%);color:whi
 header .eyebrow{letter-spacing:.22em;font:600 11px Arial,sans-serif;color:#f4d991}
 h1{font-size:clamp(34px,6vw,62px);font-weight:400;margin:8px 0 2px;letter-spacing:.04em}
 header p{margin:8px 0 0;letter-spacing:.12em;font:600 12px Arial,sans-serif}
+.sky-cta{display:inline-block;margin:20px auto 0;padding:13px 24px;border:1px solid #f3d68c;border-radius:999px;background:linear-gradient(135deg,#fff1c4,#d7ad55);color:#092b55;text-decoration:none;font:700 13px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 5px 18px #031b3670;transition:transform .2s,box-shadow .2s}
+.sky-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px #031b3690}
+@media(max-width:600px){.sky-cta{margin-top:16px;padding:12px 18px;font-size:12px}}
 main{max-width:1100px;margin:24px auto;padding:0 16px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
 button{border:1px solid var(--gold);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer}
@@ -118,6 +121,7 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
  <div class="eyebrow">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div>
  <h1>BLINKITA 13</h1>
  <p>13 OZVEZDIJ · 13 MESECEV · EN KOZMIČNI KROG</p>
+ <a class="sky-cta" href="planetarij.html">✦ RAZIŠČI ŽIVO NEBO</a>
 </header>
 <main>
  <section class="hero">
@@ -160,7 +164,6 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
  <div class="access-panel no-print"><b>Že imaš kodo za aplikacijo?</b><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu, in odpri vse mesece ter celoten koledar.</p><button class="secondary" onclick="openUnlock()">Vnesi kodo za odklep</button></div>
  <div class="toolbar no-print">
   <a href="#calendarSheet" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">Koledar in Tzolk’in</a>
-  <a href="planetarij.html" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">Razišči živo nebo</a>
   <button id="printAllButton" onclick="printAll()">Natisni / shrani celoten PDF</button>
   <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
  </div>
