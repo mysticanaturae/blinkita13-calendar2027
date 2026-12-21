@@ -444,13 +444,15 @@ const moonEvents={
 "2027-12-13":["full","10:09"],"2027-12-27":["new","14:12"]};
 const planetEvents={};
 const planetSymbols={sun:"☉",moon:"☽",mercury:"☿",venus:"♀",mars:"♂",jupiter:"♃",saturn:"♄",uranus:"♅",neptune:"♆",pluto:"♇"};
+const constellationLabels={Aqr:"Vodnar (Aquarius)",Ari:"Oven (Aries)",Cap:"Kozorog (Capricornus)",Cet:"Kit (Cetus)",Cnc:"Rak (Cancer)",Gem:"Dvojčka (Gemini)",Leo:"Lev (Leo)",Lib:"Tehtnica (Libra)",Oph:"Kačenosec (Ophiuchus)",Ori:"Orion (Orion)",Psc:"Ribe (Pisces)",Sco:"Škorpijon (Scorpius)",Sex:"Sekstant (Sextans)",Sgr:"Strelec (Sagittarius)",Tau:"Bik (Taurus)",Vir:"Devica (Virgo)"};
 const planetDataReady=fetch("data/planetary-events-2027.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
  if(!data||data.status!=="generated_from_jpl_horizons")return;
  window.blinkitaPlanetaryData=data;
  (data.events||[]).forEach(e=>{
   if(!planetEvents[e.date])planetEvents[e.date]=[];
   const symbol=planetSymbols[e.body]||"✦";
-  planetEvents[e.date].push({body:e.body,bodyName:e.bodyName,date:e.date,time:e.time,utc:e.utc,from:e.from,to:e.to,direction:e.direction,raDeg:e.raDeg,decDeg:e.decDeg,text:symbol+" "+e.from+" → "+e.to,title:e.bodyName+": "+e.from+" → "+e.to+" · "+e.time+" · Belize · "+(e.direction==="retrograde"?"retrogradno":"direktno")});
+  const fromName=constellationLabels[e.from]||e.from,toName=constellationLabels[e.to]||e.to;
+  planetEvents[e.date].push({body:e.body,bodyName:e.bodyName,date:e.date,time:e.time,utc:e.utc,from:e.from,to:e.to,direction:e.direction,raDeg:e.raDeg,decDeg:e.decDeg,text:symbol,title:e.bodyName+": "+fromName+" → "+toName+" · "+e.time+" · Belize · "+(e.direction==="retrograde"?"retrogradno":"direktno")});
  });
  if(typeof renderMonth==="function")renderMonth(appUnlocked?selected:(currentIndex>=0?currentIndex:selected));
  }).catch(()=>{});
@@ -521,8 +523,7 @@ function showDayInfo(d){const key=dateKey(d),z=tzolkinFor(d),e=moonEvents[key],s
 function showPlanetInfo(key,index){
  const event=(planetEvents[key]||[])[index];if(!event)return;
  const glyph=planetSymbols[event.body]||"✦";
- const names={And:"Andromeda",Ant:"Antlia",Aps:"Apus",Aql:"Aquila",Aqr:"Aquarius",Ari:"Aries",Aur:"Auriga",Boo:"Boötes",Cae:"Caelum",Cam:"Camelopardalis",Cap:"Capricornus",Car:"Carina",Cas:"Cassiopeia",Cen:"Centaurus",Cep:"Cepheus",Cet:"Cetus",Cha:"Chamaeleon",Cir:"Circinus",Cnc:"Cancer",Col:"Columba",Com:"Coma Berenices",CrA:"Corona Australis",CrB:"Corona Borealis",Crv:"Corvus",Crt:"Crater",Cru:"Crux",Cyg:"Cygnus",Del:"Delphinus",Dor:"Dorado",Dra:"Draco",Equ:"Equuleus",Eri:"Eridanus",For:"Fornax",Gem:"Gemini",Gru:"Grus",Her:"Hercules",Hor:"Horologium",Hya:"Hydra",Hyi:"Hydrus",Ind:"Indus",Lac:"Lacerta",Leo:"Leo",LMi:"Leo Minor",Lep:"Lepus",Lib:"Libra",Lup:"Lupus",Lyn:"Lynx",Lyr:"Lyra",Men:"Mensa",Mic:"Microscopium",Mon:"Monoceros",Mus:"Musca",Nor:"Norma",Oct:"Octans",Oph:"Ophiuchus",Ori:"Orion",Pav:"Pavo",Peg:"Pegasus",Per:"Perseus",Phe:"Phoenix",Pic:"Pictor",PsA:"Piscis Austrinus",Psc:"Pisces",Pup:"Puppis",Pyx:"Pyxis",Ret:"Reticulum",Scl:"Sculptor",Sco:"Scorpius",Sct:"Scutum",Ser:"Serpens",Sex:"Sextans",Sge:"Sagitta",Sgr:"Sagittarius",Tau:"Taurus",Tel:"Telescopium",Tri:"Triangulum",TrA:"Triangulum Australe",Tuc:"Tucana",UMa:"Ursa Major",UMi:"Ursa Minor",Vel:"Vela",Vir:"Virgo",Vol:"Volans",Vul:"Vulpecula",CVn:"Canes Venatici",CMa:"Canis Major",CMi:"Canis Minor"};
- const from=names[event.from]||event.from,to=names[event.to]||event.to;
+ const from=constellationLabels[event.from]||event.from,to=constellationLabels[event.to]||event.to;
  const direction=event.direction==="retrograde"?"RETROGRADNI PREHOD":"DIREKTNI PREHOD";
  const date=dateObj(key);
  document.getElementById("infoTitle").textContent=event.bodyName+" · prehod ozvezdja";
