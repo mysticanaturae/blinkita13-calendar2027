@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLINKITA 13 · Planetarni premiki 2027</title>
+<style>
+:root{--navy:#082b50;--blue:#17658d;--gold:#c49a43;--cream:#fffaf0;--ink:#17324b;--muted:#64788b}
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{padding:34px 18px 28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#277e9c,#082b50 72%);border-bottom:4px solid var(--gold)}
+.brand{font:700 10px Arial,sans-serif;letter-spacing:.23em;color:#f2d89b}
+h1{font:400 clamp(34px,6vw,58px) Georgia,serif;letter-spacing:.04em;margin:12px 0 6px}
+header p{max-width:760px;margin:0 auto;color:#e0ebf0;font:14px/1.65 Arial,sans-serif}
+main{max-width:1080px;margin:24px auto;padding:0 16px 50px}
+.toolbar,.planet-nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+button,.back-link{border:1px solid var(--gold);border-radius:999px;padding:11px 17px;background:var(--navy);color:white;font:700 12px Arial,sans-serif;cursor:pointer;text-decoration:none}
+button.secondary,.back-link{background:#fff;color:var(--navy)}
+button.active{background:linear-gradient(120deg,#fff0bf,#d5ad5d);color:var(--navy)}
+.intro,.overview,.planet-report,.status{background:#fffdf7;border:1px solid #dfd2b6;border-radius:15px;padding:clamp(18px,3vw,30px);margin:18px 0;box-shadow:0 6px 22px #163a5510}
+.intro h2,.overview h2,.planet-report h2{font:400 28px Georgia,serif;color:var(--navy);margin:0 0 8px}
+.intro p,.method{font:13px/1.65 Arial,sans-serif;color:#526a7e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{padding:14px;border:1px solid #e4d6b5;border-radius:10px;background:linear-gradient(135deg,#fffaf0,#f1f7f7);text-align:center}
+.stat b{display:block;color:#9a742b;font:26px Georgia,serif}.stat span{font:10px Arial,sans-serif;color:#617789;letter-spacing:.08em}
+.planet-nav button{min-width:95px}
+.planet-report{scroll-margin-top:14px}
+.report-head{display:flex;align-items:center;gap:15px;border-bottom:1px solid #e4d6b5;padding-bottom:14px;margin-bottom:14px}
+.glyph{width:52px;height:52px;display:grid;place-items:center;border:1px solid #d7bd83;border-radius:50%;background:#fff8e8;color:#98712f;font-size:29px;flex:0 0 auto}
+.report-head h2{margin:0}.report-head p{margin:5px 0 0;color:#687e8e;font:12px/1.5 Arial,sans-serif}
+.report-intro{font:13px/1.65 Georgia,serif;color:#405a70;margin:12px 0 18px}
+.report-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.summary-cell{padding:10px 12px;background:#f7f5ed;border-radius:8px;font:12px/1.5 Arial,sans-serif;color:#526a7e}
+.summary-cell b{color:var(--navy)}
+table{width:100%;border-collapse:collapse;font:12px/1.45 Arial,sans-serif}
+th,td{padding:9px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #e7e9e8}
+th{color:#98712f;font-size:10px;letter-spacing:.08em}
+.constellation{font-weight:700;color:var(--navy)}
+.duration{white-space:nowrap;color:#557184}
+.event-list{display:grid;gap:8px;margin-top:12px}
+.event{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #e4e9eb;border-radius:9px;background:#fff}
+.event time{font:700 12px Arial,sans-serif;color:var(--navy)}
+.event .route{font:13px/1.45 Arial,sans-serif;color:#405a70}
+.direction{font:700 9px Arial,sans-serif;letter-spacing:.1em;color:#98712f;white-space:nowrap}
+.note{margin-top:16px;padding:12px 14px;border-left:3px solid var(--gold);background:#f7f5ed;color:#5a7081;font:11px/1.6 Arial,sans-serif}
+.status{text-align:center;font:13px/1.6 Arial,sans-serif;color:#526a7e}
+footer{text-align:center;color:#708393;font:11px Arial,sans-serif;padding:20px}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.event{grid-template-columns:1fr;gap:4px}.direction{white-space:normal}.report-summary{grid-template-columns:1fr}table{font-size:10px}th,td{padding:7px 4px}}
+@page{size:A4 portrait;margin:15mm}
+@media print{
+ body{background:#fff}header{padding:8mm 0;background:#fff!important;color:var(--navy);border-bottom:1px solid var(--gold);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header p{color:#526a7e}.brand{color:#98712f}h1{font-size:26pt;margin:4mm 0}
+ main{max-width:none;margin:0;padding:0}.toolbar,.planet-nav,.back-link,footer{display:none!important}
+ .intro,.overview,.planet-report,.status{box-shadow:none;border:0;border-radius:0;margin:0;padding:4mm 0;break-inside:auto}
+ .planet-report{break-before:page;page-break-before:always}
+ .report-head{break-after:avoid}.event,.summary-cell{break-inside:avoid}
+ .planet-report h2,.overview h2{font-size:20pt}
+ table{font-size:9pt}th,td{padding:5px 4px}
+ .event{padding:6px 8px}.method{font-size:8pt}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><h1>Planetarni premiki 2027</h1><p>Eno leto neba, deset nebesnih teles in dejanski prehodi skozi uradno določena ozvezdja. Obdobje spremljanja: 18. december 2026 – 17. december 2027 · lokalni čas Belize.</p></header>
+<main>
+<div class="toolbar"><a class="back-link" href="index.html">← Nazaj na koledar</a><button class="secondary" onclick="window.print()">Natisni celotno poročilo</button></div>
+<section class="intro"><h2>Kako brati planetarne premike</h2><p>Vsako nebesno telo se premika po svoji poti in s svojo hitrostjo. Zato Merkur skozi ozvezdja potuje precej hitreje kot Saturn, medtem ko se počasnejši planeti lahko v istem ozvezdju zadržujejo več mesecev ali let. Spodaj so prikazani dejanski prehodi med mejami ozvezdij, trajanje posameznega odseka ter smer gibanja ob prehodu. Retrogradni lok lahko pomeni, da planet isto mejo prečka večkrat.</p><div class="stats"><div class="stat"><b id="statEvents">—</b><span>ZAZNANI PREHODI</span></div><div class="stat"><b id="statBodies">10</b><span>NEBESNIH TELES</span></div><div class="stat"><b>88</b><span>URADNIH OZVEZDIJ V OZADJU IZRAČUNA</span></div></div></section>
+<div class="planet-nav" id="planetNav" aria-label="Izberi nebesno telo"></div>
+<div id="status" class="status">Nalagam preverjene astronomske podatke iz JPL Horizons …</div>
+<section class="overview" id="overview" hidden><h2>Letni pregled vseh prehodov</h2><p class="method">Vsaka vrstica označuje trenutek, ko telo prestopi uradno mejo ozvezdja. Datumi in ure so prikazani v lokalnem času Belize.</p><div id="overviewTable"></div></section>
+<div id="reports"></div>
+</main>
+<footer>BLINKITA® · Tvoje nebo. Tvoja zgodba. · Astronomski izračuni: JPL Horizons · Meje: IAU</footer>
+<script>
+const bodies=[
+ {key:"sun",name:"Sonce",glyph:"☉",intro:"Navidezna letna pot Sonca določa, skozi katera ozvezdja ekliptike se Zemlja v svojem gibanju postavlja glede na oddaljeno zvezdno ozadje."},
+ {key:"moon",name:"Luna",glyph:"☽",intro:"Luna se po nebu premika najhitreje med prikazanimi telesi. Njeni prehodi so zato pogosti, včasih pa zaradi hitrega gibanja prestopi mejo ozvezdja v istem dnevu."},
+ {key:"mercury",name:"Merkur",glyph:"☿",intro:"Merkur je najbližji planet Soncu. Njegova hitra navidezna pot in retrogradne zanke lahko povzročijo več prehodov čez isto mejo."},
+ {key:"venus",name:"Venera",glyph:"♀",intro:"Venera je najsvetlejši planet na našem nebu. Njeno gibanje je počasnejše od Merkurjevega, vendar se ob retrogradnih obdobjih smer prehoda lahko ponovi."},
+ {key:"mars",name:"Mars",glyph:"♂",intro:"Marsova pot po ozvezdjih se spreminja počasneje. Ob navidezni retrogradnosti se lahko za nekaj časa obrne nazaj glede na zvezdno ozadje."},
+ {key:"jupiter",name:"Jupiter",glyph:"♃",intro:"Jupiter potrebuje približno dvanajst let za obhod okoli Sonca, zato se v enem letu premakne le skozi manjši del neba."},
+ {key:"saturn",name:"Saturn",glyph:"♄",intro:"Saturn se premika počasi in se lahko v istem ozvezdju zadržuje dolgo. Njegovi prehodi so dober prikaz razlik med hitrostmi planetov."},
+ {key:"uranus",name:"Uran",glyph:"♅",intro:"Uran potrebuje približno 84 let za obhod okoli Sonca. Njegov letni premik glede na zvezdno ozadje je zato majhen."},
+ {key:"neptune",name:"Neptun",glyph:"♆",intro:"Neptun za en obhod okoli Sonca potrebuje približno 165 let. V posameznem letu prepotuje le kratek odsek med zvezdami."},
+ {key:"pluto",name:"Pluton",glyph:"♇",intro:"Pluton je pritlikavi planet z dolgo in nagnjeno orbito. Njegovo navidezno gibanje po ozvezdjih je počasno in ga je treba spremljati skozi večletna obdobja."}
+];
+const constellationNames={
+And:"Andromeda",Ant:"Antlia",Aps:"Apus",Aql:"Aquila",Aqr:"Aquarius",Ara:"Ara",Ari:"Aries",Aur:"Auriga",Boo:"Boötes",Cae:"Caelum",Cam:"Camelopardalis",Cap:"Capricornus",Car:"Carina",Cas:"Cassiopeia",Cen:"Centaurus",Cep:"Cepheus",Cet:"Cetus",Cha:"Chamaeleon",Cir:"Circinus",Cnc:"Cancer",Col:"Columba",Com:"Coma Berenices",CrA:"Corona Australis",CrB:"Corona Borealis",Crv:"Corvus",Crt:"Crater",Cru:"Crux",Cyg:"Cygnus",Del:"Delphinus",Dor:"Dorado",Dra:"Draco",Equ:"Equuleus",Eri:"Eridanus",For:"Fornax",Gem:"Gemini",Gru:"Grus",Her:"Hercules",Hor:"Horologium",Hya:"Hydra",Hyi:"Hydrus",Ind:"Indus",Lac:"Lacerta",Leo:"Leo",LMi:"Leo Minor",Lep:"Lepus",Lib:"Libra",Lup:"Lupus",Lyn:"Lynx",Lyr:"Lyra",Men:"Mensa",Mic:"Microscopium",Mon:"Monoceros",Mus:"Musca",Nor:"Norma",Oct:"Octans",Oph:"Ophiuchus",Ori:"Orion",Pav:"Pavo",Peg:"Pegasus",Per:"Perseus",Phe:"Phoenix",Pic:"Pictor",PsA:"Piscis Austrinus",Psc:"Pisces",Pup:"Puppis",Pyx:"Pyxis",Ret:"Reticulum",Scl:"Sculptor",Sco:"Scorpius",Sct:"Scutum",Ser:"Serpens",Sex:"Sextans",Sge:"Sagitta",Sgr:"Sagittarius",Tau:"Taurus",Tel:"Telescopium",Tri:"Triangulum",TrA:"Triangulum Australe",Tuc:"Tucana",UMa:"Ursa Major",UMi:"Ursa Minor",Vel:"Vela",Vir:"Virgo",Vol:"Volans",Vul:"Vulpecula",CVn:"Canes Venatici",CMa:"Canis Major",CMi:"Canis Minor"
+};
+const $=s=>document.querySelector(s);
+const localFmt=iso=>new Intl.DateTimeFormat("sl-SI",{timeZone:"America/Belize",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(iso));
+const shortDate=iso=>new Intl.DateTimeFormat("sl-SI",{timeZone:"America/Belize",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(iso));
+function constellation(id){return constellationNames[id]||id||"—"}
+function durationLabel(ms){let mins=Math.max(0,Math.round(ms/60000)),days=Math.floor(mins/1440),hours=Math.floor((mins%1440)/60),rest=mins%60;return [days?days+" d":null,hours?hours+" h":null,(!days&&!hours||rest)?rest+" min":null].filter(Boolean).join(" ")}
+function buildSegments(data,body){
+ const events=(data.events||[]).filter(e=>e.body===body.key).sort((a,b)=>a.utc.localeCompare(b.utc));
+ const start=new Date("2026-12-18T06:00:00Z"),end=new Date("2027-12-18T06:00:00Z");
+ let current=data.initialPositions?.[body.key]?.constellation||events[0]?.from||null,cursor=start;
+ const segments=[];
+ for(const e of events){
+  const at=new Date(e.utc);
+  if(current&&at>cursor)segments.push({constellation:current,start:cursor.toISOString(),end:at.toISOString(),duration:at-cursor});
+  current=e.to;cursor=at;
+ }
+ if(current&&end>cursor)segments.push({constellation:current,start:cursor.toISOString(),end:end.toISOString(),duration:end-cursor});
+ return {events,segments,initial:current};
+}
+function renderReport(data,body){
+ const {events,segments}=buildSegments(data,body);
+ const section=document.createElement("section");section.className="planet-report";section.id="report-"+body.key;
+ const crossings=events.length;
+ const first=events[0]?shortDate(events[0].utc):"brez prehoda";
+ section.innerHTML='<div class="report-head"><div class="glyph">'+body.glyph+'</div><div><h2>'+body.name+'</h2><p>'+body.intro+'</p></div></div><div class="report-summary"><div class="summary-cell"><b>'+crossings+'</b> prehodov med ozvezdji</div><div class="summary-cell"><b>'+(segments.length)+'</b> odsekov poti v obdobju</div></div><h3>Čas v posameznem ozvezdju</h3>';
+ if(segments.length){
+  const table=document.createElement("table");table.innerHTML="<thead><tr><th>OZVEZDJE</th><th>OBDOBJE · LOKALNI ČAS BELIZE</th><th>TRAJANJE</th></tr></thead>";
+  const tbody=document.createElement("tbody");
+  segments.forEach(s=>{const tr=document.createElement("tr");tr.innerHTML='<td class="constellation">'+constellation(s.constellation)+'</td><td>'+localFmt(s.start)+' – '+localFmt(s.end)+'</td><td class="duration">'+durationLabel(s.duration)+'</td>';tbody.append(tr)});
+  table.append(tbody);section.append(table);
+ }else{
+  const p=document.createElement("p");p.className="method";p.textContent="Za to telo ni bilo mogoče sestaviti odsekov poti. Preveri začetni položaj v podatkovni datoteki.";section.append(p);
+ }
+ const h=document.createElement("h3");h.textContent="Prehodi med ozvezdji";h.style.marginTop="22px";section.append(h);
+ if(events.length){
+  const list=document.createElement("div");list.className="event-list";
+  events.forEach(e=>{const row=document.createElement("div");row.className="event";row.innerHTML='<time>'+localFmt(e.utc)+'</time><div class="route">'+constellation(e.from)+' <b>→</b> '+constellation(e.to)+'</div><span class="direction">'+(e.direction==="retrograde"?"RETROGRADNO":"DIREKTNO")+'</span>';list.append(row)});
+  section.append(list);
+ }else{const p=document.createElement("p");p.className="method";p.textContent="V opazovanem obdobju ni prečkal meje ozvezdja. V tem času ostaja v istem območju neba.";section.append(p)}
+ const note=document.createElement("div");note.className="note";note.textContent="Prehod pomeni prestop uradne meje ozvezdja. Retrogradno oziroma direktno opisuje smer navideznega gibanja glede na zvezdno ozadje ob samem prehodu; ne pomeni spremembe dejanske orbite planeta.";section.append(note);
+ return section;
+}
+function render(data){
+ $("#status").hidden=true;$("#overview").hidden=false;
+ const events=[...(data.events||[])].sort((a,b)=>a.utc.localeCompare(b.utc));
+ $("#statEvents").textContent=events.length;
+ const nav=$("#planetNav"),reports=$("#reports");nav.innerHTML="";reports.innerHTML="";
+ bodies.forEach((body,i)=>{
+  const button=document.createElement("button");button.className=i===0?"active":"";button.textContent=body.glyph+" "+body.name;button.onclick=()=>{document.querySelectorAll("#planetNav button").forEach(b=>b.classList.remove("active"));button.classList.add("active");document.getElementById("report-"+body.key).scrollIntoView({behavior:"smooth",block:"start"})};nav.append(button);
+  reports.append(renderReport(data,body));
+ });
+ const overview=$("#overviewTable");
+ if(events.length){
+  const table=document.createElement("table");table.innerHTML="<thead><tr><th>DATUM IN ČAS</th><th>TELO</th><th>PREHOD</th><th>SMER</th></tr></thead>";
+  const tbody=document.createElement("tbody");
+  events.forEach(e=>{const body=bodies.find(b=>b.key===e.body);const tr=document.createElement("tr");tr.innerHTML='<td>'+localFmt(e.utc)+'</td><td>'+(body?.glyph||"")+' '+(body?.name||e.bodyName)+'</td><td>'+constellation(e.from)+' → '+constellation(e.to)+'</td><td>'+(e.direction==="retrograde"?"Retrogradno":"Direktno")+'</td>';tbody.append(tr)});
+  table.append(tbody);overview.append(table);
+ }else overview.innerHTML='<p class="method">Podatkovna datoteka še ne vsebuje izračunanih prehodov.</p>';
+}
+fetch("data/planetary-events-2027.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Podatkovne datoteke ni mogoče prebrati.");return r.json()}).then(data=>{
+ if(data.status!=="generated_from_jpl_horizons"){$("#status").textContent="Astronomski podatki se še pripravljajo. Ko bo izračun preverjen, se bodo tukaj prikazali vsi prehodi in trajanja.";return}
+ render(data);
+}).catch(err=>{$("#status").textContent="Podatkov trenutno ni mogoče naložiti. "+err.message});
+</script>
+</body></html>
