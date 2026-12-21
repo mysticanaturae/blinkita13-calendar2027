@@ -8,8 +8,9 @@
 - Local files: `vendor/celestial.min.js`, `vendor/celestial.css`.
 
 ## D3.js and d3-geo-projection
-- D3.js v3 distribution and d3-geo-projection are bundled from the d3-celestial upstream repository under their respective upstream license notices.
-- Before production release, preserve each dependency's full license notice and verify the pinned source versions.
+- D3.js v3 distribution: bundled from the d3-celestial upstream repository; license notice in `vendor/LICENSE.d3.txt`.
+- d3-geo-projection: bundled from the d3-celestial upstream repository; MIT license notice in `vendor/LICENSE.d3-geo-projection.txt`.
+- The exact bundled dependency versions/commits should be pinned in the release manifest before production.
 
 ## Astronomy catalogue data
 The initial sky catalogue is derived from the datasets distributed by d3-celestial. Its upstream documentation identifies:
