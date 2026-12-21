@@ -325,8 +325,8 @@ function renderConstellationArtwork(){
  artworkSvg.setAttribute("viewBox","0 0 "+w+" "+h);const byHip=new Map(starFeatures.map(s=>[String(s.id),s]));
  for(const [id,spec] of Object.entries(artworkById)){
   const src=[],dst=[];let usable=true;
-  for(const anchor of spec.anchors){const star=byHip.get(String(anchor[2]));if(!star){usable=false;break}const projected=Celestial.getPoint(star.geometry.coordinates,"equatorial");if(!projected||Celestial.clip(projected)!==1){usable=false;break}const point=Celestial.mapProjection(projected);if(!point||!Number.isFinite(point[0])||!Number.isFinite(point[1])){usable=false;break}src.push([anchor[0],anchor[1]]);dst.push(point)}
-  if(!usable){if(artworkLayers[id])artworkLayers[id].setAttribute("visibility","hidden");continue}
+  for(const anchor of spec.anchors){const star=byHip.get(String(anchor[2]));if(!star){usable=false;break}const projected=Celestial.getPoint(star.geometry.coordinates,"equatorial");if(!projected){usable=false;break}if(Celestial.clip(projected)!==1)continue;const point=Celestial.mapProjection(projected);if(!point||!Number.isFinite(point[0])||!Number.isFinite(point[1]))continue;src.push([anchor[0],anchor[1]]);dst.push(point)}
+  if(!usable||src.length<2){if(artworkLayers[id])artworkLayers[id].setAttribute("visibility","hidden");continue}
   const sc=[src.reduce((n,p)=>n+p[0],0)/src.length,src.reduce((n,p)=>n+p[1],0)/src.length],tc=[dst.reduce((n,p)=>n+p[0],0)/dst.length,dst.reduce((n,p)=>n+p[1],0)/dst.length];let dot=0,cross=0,norm=0;
   for(let i=0;i<src.length;i++){const x=src[i][0]-sc[0],y=src[i][1]-sc[1],u=dst[i][0]-tc[0],v=dst[i][1]-tc[1];dot+=x*u+y*v;cross+=x*v-y*u;norm+=x*x+y*y}
   if(norm<1||Math.hypot(dot,cross)<1){if(artworkLayers[id])artworkLayers[id].setAttribute("visibility","hidden");continue}
