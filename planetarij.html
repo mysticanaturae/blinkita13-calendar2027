@@ -425,14 +425,28 @@ function selectPlanet(id,openModal=true){
 function bindArtworkInteraction(){const map=document.getElementById("celestial-map");let pointerActive=false;const begin=()=>{artworkMoving=true;map.classList.add("artwork-moving");if(artworkSettleTimer)clearTimeout(artworkSettleTimer)};const settle=()=>{if(artworkSettleTimer)clearTimeout(artworkSettleTimer);artworkSettleTimer=setTimeout(()=>{artworkMoving=false;map.classList.remove("artwork-moving");refreshHitTargets()},420)};map.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("canvas")){pointerActive=true;begin()}},{passive:true});map.addEventListener("pointermove",()=>{if(pointerActive)begin()},{passive:true});const endPointer=()=>{if(pointerActive){pointerActive=false;settle()}};map.addEventListener("pointerup",endPointer,{passive:true});map.addEventListener("pointercancel",endPointer,{passive:true});map.addEventListener("wheel",()=>{begin();settle()},{passive:true});}
 function bindStarClicks(){
  const map=document.getElementById("celestial-map");
- /* Planet hit-testing runs in capture phase, before the background star picker. */
+ /* Resolve a planet click before the background star picker.
+    Prefer the actual SVG marker target. If the user hits the native
+    D3-Celestial symbol/label beside it, choose the nearest marker rather
+    than the first overlapping hit-area in DOM order. */
  map.addEventListener("click",e=>{
-  const markers=map.querySelectorAll("#planet-markers .planet-marker .hit");
-  for(const hit of markers){
-   const r=hit.getBoundingClientRect(),pad=7;
-   if(e.clientX>=r.left-pad&&e.clientX<=r.right+pad&&e.clientY>=r.top-pad&&e.clientY<=r.bottom+pad){
-    const marker=hit.closest(".planet-marker");
-    if(marker){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();selectPlanet(marker.dataset.planet,true);return}
+  const direct=e.target.closest&&e.target.closest("#planet-markers .planet-marker");
+  let chosen=direct;
+  if(!chosen){
+   let nearest=null,nearestDistance=Infinity;
+   for(const hit of map.querySelectorAll("#planet-markers .planet-marker .hit")){
+    const rect=hit.getBoundingClientRect();
+    const cx=(rect.left+rect.right)/2,cy=(rect.top+rect.bottom)/2;
+    const distance=Math.hypot(e.clientX-cx,e.clientY-cy);
+    if(distance<nearestDistance){nearestDistance=distance;nearest=hit.closest(".planet-marker")}
+   }
+   if(nearest&&nearestDistance<=24)chosen=nearest;
+  }
+  if(chosen){
+   const id=chosen.dataset.planet;
+   if(planetById[id]){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    selectPlanet(id,true);
    }
   }
  },true);
