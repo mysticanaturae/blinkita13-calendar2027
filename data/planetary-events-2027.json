@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "period": {
+    "start": "2026-12-18",
+    "end": "2027-12-17"
+  },
+  "timeZone": "America/Belize",
+  "source": "JPL Horizons geocentric apparent ephemerides + IAU Delporte constellation boundaries",
+  "status": "awaiting_verified_ephemeris",
+  "events": []
+}
