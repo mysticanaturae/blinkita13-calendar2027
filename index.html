@@ -343,7 +343,7 @@ footer{text-align:center;color:#d5e0e8;font:11px Arial,sans-serif;padding:26px 1
    </form>
   </div>
  </section>
- <div class="access-panel no-print"><b>Že imaš kodo za aplikacijo?</b><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu, in odpri vse mesece ter celoten koledar.</p><button class="secondary" onclick="openUnlock()">Vnesi kodo za odklep</button></div>
+ <div class="access-panel no-print"><b>Že imaš kodo za svoj paket BLINKITA 13?</b><p>Po potrjenem plačilu vnesi prejeto kodo. Koda za PDF odklene prenos in tiskanje celotnega koledarja; koda za paket PDF + aplikacija odklene tudi vse mesece v spletni aplikaciji.</p><button class="secondary" onclick="openUnlock()">Vnesi kodo za odklep</button><p id="accessStatus" aria-live="polite"></p></div>
  <div class="toolbar no-print">
   <a href="#calendarSheet" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">Koledar in Tzolk’in</a>
   <a href="planetarni-premiki.html" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">✦ Planetarni premiki 2027</a>
@@ -362,7 +362,7 @@ footer{text-align:center;color:#d5e0e8;font:11px Arial,sans-serif;padding:26px 1
   <div class="month-feature" id="monthFeature"><div class="month-insight" id="monthInsight"><b>NEBESNA ZANIMIVOST</b></div><img id="digitalArtStrip" class="month-art-strip" src="assets/width_550 (1).png" alt="Karibski umetniški pas"></div>
  </section>
  <div class="hidden" id="allSheets"></div>
- <div class="lock-overlay" id="unlockOverlay"><div class="lock-dialog"><h2>Odkleni BLINKITA 13</h2><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu.</p><input id="unlockCode" type="password" placeholder="Koda za odklep"><p id="unlockError" class="error"></p><button onclick="submitUnlock()">Odkleni</button><button class="secondary" onclick="closeUnlock()">Zapri</button></div></div>
+ <div class="lock-overlay" id="unlockOverlay"><div class="lock-dialog"><h2>Odkleni BLINKITA 13</h2><p>Vnesi kodo, ki si jo prejela po potrjenem plačilu. Koda določi dostop, ki pripada tvojemu paketu.</p><input id="unlockCode" type="password" autocomplete="off" placeholder="Koda za odklep"><p id="unlockError" class="error"></p><button onclick="submitUnlock()">Odkleni</button><button class="secondary" onclick="closeUnlock()">Zapri</button></div></div>
  <div class="guide-overlay" id="guideOverlay" onclick="if(event.target===this)closePrintedGuide()"><div class="guide-dialog"><button class="guide-close" onclick="closePrintedGuide()">Zapri ✕</button><div class="brand">BLINKITA 13 · VODNIK PO ŽIVEM NEBU</div><h2>Kako brati ta koledar</h2><p class="guide-opening">Preden odpreš ta koledar, za trenutek odloži uro in dvigni pogled proti nebu. Nad tabo je zemljevid, ki je obstajal dolgo pred našimi koledarji. Zvezde svetijo, planeti potujejo, Luna spreminja svojo podobo, Zemlja pa nas tiho pelje skozi prostor.</p><p>BLINKITA 13 spremlja Sončevo letno pot skozi 13 astronomskih ozvezdij ekliptike, vključno z Ophiuchusom. Ozvezdja imajo različne velikosti, zato so tudi njihovi koledarski odseki različno dolgi. Ob tem je prikazan tradicionalni majevski Tzolk’in, 260-dnevni cikel 13 številskih tonov in 20 dnevnih znamenj.</p><p>Gre za dva samostojna sistema opazovanja časa. Astronomski del sledi dejanskemu nebu, Tzolk’in pa svojemu tradicionalnemu zaporedju. V koledarju ju lahko opazuješ vzporedno, brez mešanja njunih pravil.</p><h3>13 številskih tonov</h3><div class="guide-legend" id="guideToneLegend"></div><h3>20 dnevnih znamenj</h3><div class="guide-legend" id="guideSignLegend"></div><p style="margin-top:20px;font-style:italic;color:#80622e">Legenda je zemljevid pomenov. Najlepše pa se začne brati takrat, ko jo povežeš z opazovanjem lastnega dneva.</p></div></div>
  <div class="info-overlay" id="infoOverlay" onclick="if(event.target===this)closeInfo()"><div class="info-dialog"><h3 id="infoTitle"></h3><div id="infoBody" class="info-content"></div><button onclick="closeInfo()">Zapri</button></div></div>
 </main>
@@ -470,8 +470,12 @@ function tzolkinMarkup(date){
 }
 let selected=0;
 const currentIndex=(()=>{const t=new Date(),k=dateKey(t);return months.findIndex(m=>k>=m[1]&&k<=m[2]);})();
-let unlocked=localStorage.getItem("blinkita13_unlocked")==="yes";
-const UNLOCK_CODE="BLINKITA-44-2027";
+const savedAccess=localStorage.getItem("blinkita13_access");
+const legacyFullAccess=localStorage.getItem("blinkita13_unlocked")==="yes";
+let pdfUnlocked=legacyFullAccess||savedAccess==="pdf"||savedAccess==="app";
+let appUnlocked=legacyFullAccess||savedAccess==="app";
+const PDF_UNLOCK_CODE="BLINKITA-33-2027";
+const APP_UNLOCK_CODE="BLINKITA-55-2027";
 function updatePaymentDetails(){
  const pack=document.getElementById("buyerPackage").value;
  const method=document.getElementById("paymentMethod").value;
@@ -498,10 +502,15 @@ function sendOrder(event){
  window.location.href="mailto:info@blinkita.si?subject="+subject+"&body="+body;
 }
 updatePaymentDetails();
-function openUnlock(){document.getElementById("unlockOverlay").classList.add("open");}
+function openUnlock(){document.getElementById("unlockError").textContent="";document.getElementById("unlockCode").value="";document.getElementById("unlockOverlay").classList.add("open");}
 function closeUnlock(){document.getElementById("unlockOverlay").classList.remove("open");}
-function submitUnlock(){if(document.getElementById("unlockCode").value.trim()===UNLOCK_CODE){unlocked=true;localStorage.setItem("blinkita13_unlocked","yes");closeUnlock();updateAccessUI();renderMonth(selected);alert("Koledar je odklenjen.");}else document.getElementById("unlockError").textContent="Koda ni pravilna. Poskusi znova."}
-function updateAccessUI(){document.querySelectorAll(".month").forEach((e,i)=>{e.classList.toggle("locked",!unlocked&&i!==currentIndex);e.classList.toggle("current",i===currentIndex)});const b=document.getElementById("printAllButton");if(b){b.disabled=!unlocked;b.style.opacity=unlocked?"1":".55"}}
+function submitUnlock(){
+ const code=document.getElementById("unlockCode").value.trim().toUpperCase();
+ if(code===PDF_UNLOCK_CODE){pdfUnlocked=true;if(!appUnlocked)localStorage.setItem("blinkita13_access","pdf");closeUnlock();updateAccessUI();alert("PDF koledar je odklenjen. Vnesi ime in priimek ob pripravi osebnega PDF-ja. Aplikacija ostaja zaklenjena.");return;}
+ if(code===APP_UNLOCK_CODE){pdfUnlocked=true;appUnlocked=true;localStorage.setItem("blinkita13_access","app");closeUnlock();updateAccessUI();renderMonth(selected);alert("Odklenjena sta PDF koledar in celotna aplikacija BLINKITA 13.");return;}
+ document.getElementById("unlockError").textContent="Koda ni pravilna. Preveri prejeto kodo in poskusi znova.";
+}
+function updateAccessUI(){document.querySelectorAll(".month").forEach((e,i)=>{e.classList.toggle("locked",!appUnlocked&&i!==currentIndex);e.classList.toggle("current",i===currentIndex)});const b=document.getElementById("printAllButton");if(b){b.disabled=!pdfUnlocked;b.style.opacity=pdfUnlocked?"1":".55"}const status=document.getElementById("accessStatus");if(status){status.textContent=appUnlocked?"Paket PDF + aplikacija je odklenjen.":pdfUnlocked?"PDF koledar je odklenjen za prenos in tiskanje. Spletna aplikacija ostaja zaklenjena.":"Dostop še ni odklenjen.";}}
 function openPrintedGuide(){const overlay=document.getElementById("guideOverlay");const tones=document.getElementById("guideToneLegend");const signsBox=document.getElementById("guideSignLegend");if(!tones.dataset.ready){for(let i=0;i<13;i++){const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/tone-'+(i+1)+'.png" alt=""><div><b>'+(i+1)+'. ton</b><span class="legend-keywords">'+toneKeywords[i]+'</span><p>'+toneDescriptions[i]+'</p></div>';tones.append(item)}for(let i=0;i<20;i++){const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/'+signFiles[i]+'.png" alt=""><div><b>'+signs[i][0]+' · '+signs[i][1]+'</b><span class="legend-keywords">'+signKeywords[i]+'</span><p>'+signDescriptions[i]+'</p></div>';signsBox.append(item)}tones.dataset.ready="yes"}overlay.classList.add("open");document.body.style.overflow="hidden"}function closePrintedGuide(){document.getElementById("guideOverlay").classList.remove("open");document.body.style.overflow=""}
 function openInfo(title,body){document.getElementById("infoTitle").textContent=title;document.getElementById("infoBody").textContent=body;document.getElementById("infoOverlay").classList.add("open")}
 function closeInfo(){document.getElementById("infoOverlay").classList.remove("open")}
@@ -526,7 +535,7 @@ const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year
 function dateObj(s){let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 function days(a,b){return Math.round((dateObj(b)-dateObj(a))/86400000)+1}
 function renderMonth(i){
- if(!unlocked&&i!==currentIndex){openUnlock();return;}
+ if(!appUnlocked&&i!==currentIndex){openUnlock();return;}
  selected=i; const [name,start,end]=months[i], a=dateObj(start), b=dateObj(end);
  document.getElementById('monthTitle').textContent=name;
  const slug=months[i][3]; const art=document.getElementById('monthArt'); setZodiacImage(art,`assets/zodiacs/${zodiacImages[slug]}`); art.alt=`BLINKITA simbol znamenja ${name}`; document.getElementById("calendarSheet").style.setProperty("--page-art",`url("${pageArt(i+1)}")`);
@@ -540,10 +549,10 @@ function renderMonth(i){
   x.dataset.date=dateKey(d);const noteExists=!!localStorage.getItem("blinkita13_note_"+dateKey(d))||!!localStorage.getItem("blinkita13_moon_note_"+dateKey(d));if(noteExists)x.classList.add("has-note");x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;const moonButton=x.querySelector("[data-moon-date]");if(moonButton){const openMoon=ev=>{ev.preventDefault();ev.stopPropagation();showMoonInfo(moonButton.dataset.moonDate)};moonButton.addEventListener("click",openMoon);moonButton.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){openMoon(ev)}})}x.querySelectorAll("[data-planet-date]").forEach(planetButton=>{const openPlanet=ev=>{ev.preventDefault();ev.stopPropagation();showPlanetInfo(planetButton.dataset.planetDate,Number(planetButton.dataset.planetIndex))};planetButton.addEventListener("click",openPlanet);planetButton.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){openPlanet(ev)}})});if(noteExists){const dot=document.createElement("i");dot.className="day-note-dot";dot.title="Shranjena osebna opomba";x.querySelector(".date span").append(dot)}x.style.cursor="pointer";x.title="Klikni za hitro legendo dneva";const clickedDate=dateKey(d);x.addEventListener("click",()=>showDayInfo(dateObj(clickedDate)));
   cal.append(x);
  }
- document.querySelectorAll('.month').forEach((x,j)=>{x.classList.toggle('active',j===i);x.classList.toggle('locked',!unlocked&&j!==currentIndex);x.classList.toggle('current',j===currentIndex)});
+ document.querySelectorAll('.month').forEach((x,j)=>{x.classList.toggle('active',j===i);x.classList.toggle('locked',!appUnlocked&&j!==currentIndex);x.classList.toggle('current',j===currentIndex)});
 }
 function printAll(){
- if(!unlocked){openUnlock();return;}
+ if(!pdfUnlocked){openUnlock();return;}
  const customerName=prompt("Vnesi ime in priimek kupca za personalizacijo PDF-ja:");
  if(customerName===null)return;
  const cleanCustomerName=customerName.trim().slice(0,100);
@@ -626,7 +635,7 @@ function printMonth(){
   .then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
   .then(()=>setTimeout(()=>window.print(),250));
 }
-months.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.addEventListener('click',event=>{event.preventDefault();if(!unlocked&&i!==currentIndex){openUnlock();return;}renderMonth(i);requestAnimationFrame(()=>document.getElementById("calendarSheet").scrollIntoView({behavior:"smooth",block:"start"}));});document.getElementById('months').append(b)});
+months.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.addEventListener('click',event=>{event.preventDefault();if(!appUnlocked&&i!==currentIndex){openUnlock();return;}renderMonth(i);requestAnimationFrame(()=>document.getElementById("calendarSheet").scrollIntoView({behavior:"smooth",block:"start"}));});document.getElementById('months').append(b)});
 renderMonth(currentIndex>=0?currentIndex:0);updateAccessUI();
 </script>
 </body></html>
