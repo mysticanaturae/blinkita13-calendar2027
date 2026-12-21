@@ -44,6 +44,17 @@ th{color:#98712f;font-size:10px;letter-spacing:.08em}
 .note{margin-top:16px;padding:12px 14px;border-left:3px solid var(--gold);background:#f7f5ed;color:#5a7081;font:11px/1.6 Arial,sans-serif}
 .status{text-align:center;font:13px/1.6 Arial,sans-serif;color:#526a7e}
 footer{text-align:center;color:#708393;font:11px Arial,sans-serif;padding:20px}
+.access-gate{max-width:650px;margin:28px auto;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#fffdf7,#f5f7f3);border:1px solid #d9c18c;border-radius:16px;text-align:center;box-shadow:0 8px 28px #163a5512}
+.access-gate .gift{font:700 10px Arial,sans-serif;letter-spacing:.18em;color:#a17d39}
+.access-gate h2{font:400 29px Georgia,serif;color:var(--navy);margin:12px 0}
+.access-gate p{font:13px/1.7 Arial,sans-serif;color:#526a7e}
+.access-gate .gift-value{display:inline-block;margin:5px 0 15px;padding:8px 14px;border:1px solid #d9c18c;border-radius:999px;color:#98712f;font:700 12px Arial,sans-serif}
+.access-form{display:flex;gap:8px;max-width:430px;margin:18px auto 0}
+.access-form input{flex:1;min-width:0;padding:12px;border:1px solid #cbd7df;border-radius:8px;font:14px Arial,sans-serif}
+.access-error{min-height:18px;color:#a33!important;font-size:12px!important}
+#premiumContent[hidden],#accessGate[hidden]{display:none!important}
+@media(max-width:520px){.access-form{flex-direction:column}.access-form button{width:100%}}
+
 @media(max-width:620px){.stats{grid-template-columns:1fr}.event{grid-template-columns:1fr;gap:4px}.direction{white-space:normal}.report-summary{grid-template-columns:1fr}table{font-size:10px}th,td{padding:7px 4px}}
 @page{size:A4 portrait;margin:15mm}
 @media print{
@@ -62,12 +73,25 @@ footer{text-align:center;color:#708393;font:11px Arial,sans-serif;padding:20px}
 <body>
 <header><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><h1>Planetarni premiki 2027</h1><p>Eno leto neba, deset nebesnih teles in dejanski prehodi skozi uradno določena ozvezdja. Obdobje spremljanja: 18. december 2026 – 17. december 2027 · lokalni čas Belize.</p></header>
 <main>
+<section class="access-gate" id="accessGate">
+ <div class="gift">BLINKITA 13 · POSEBNA VSEBINA</div>
+ <h2>Planetarni premiki 2027</h2>
+ <p>Celoten pregled prehodov desetih nebesnih teles skozi uradno določena ozvezdja je dodatna vsebina aplikacije BLINKITA 13.</p>
+ <div class="gift-value">DARILO OB NAKUPU PAKETA · VREDNOST 13 €</div>
+ <p>Če si kupila paket <b>PDF + aplikacija</b>, vnesi kodo za dostop, ki si jo prejela po potrjenem plačilu.</p>
+ <div class="access-form"><input id="planetaryCode" type="password" autocomplete="off" placeholder="Koda za dostop" aria-label="Koda za dostop" onkeydown="if(event.key==='Enter')unlockPlanetary()"><button type="button" onclick="unlockPlanetary()">Odkleni premike</button></div>
+ <p class="access-error" id="accessError" aria-live="polite"></p>
+ <p>Še nimaš dostopa? Planetarni premiki so vključeni kot darilo v paketu BLINKITA 13 PDF + aplikacija.</p>
+ <a class="back-link" href="index.html">← Nazaj na ponudbo koledarja</a>
+</section>
+<div id="premiumContent" hidden>
 <div class="toolbar"><a class="back-link" href="index.html">← Nazaj na koledar</a><button class="secondary" onclick="window.print()">Natisni celotno poročilo</button></div>
 <section class="intro"><h2>Kako brati planetarne premike</h2><p>Vsako nebesno telo se premika po svoji poti in s svojo hitrostjo. Zato Merkur skozi ozvezdja potuje precej hitreje kot Saturn, medtem ko se počasnejši planeti lahko v istem ozvezdju zadržujejo več mesecev ali let. Spodaj so prikazani dejanski prehodi med mejami ozvezdij, trajanje posameznega odseka ter smer gibanja ob prehodu. Retrogradni lok lahko pomeni, da planet isto mejo prečka večkrat.</p><div class="stats"><div class="stat"><b id="statEvents">—</b><span>ZAZNANI PREHODI</span></div><div class="stat"><b id="statBodies">10</b><span>NEBESNIH TELES</span></div><div class="stat"><b>88</b><span>URADNIH OZVEZDIJ V OZADJU IZRAČUNA</span></div></div></section>
 <div class="planet-nav" id="planetNav" aria-label="Izberi nebesno telo"></div>
 <div id="status" class="status">Nalagam preverjene astronomske podatke iz JPL Horizons …</div>
 <section class="overview" id="overview" hidden><h2>Letni pregled vseh prehodov</h2><p class="method">Vsaka vrstica označuje trenutek, ko telo prestopi uradno mejo ozvezdja. Datumi in ure so prikazani v lokalnem času Belize.</p><div id="overviewTable"></div></section>
 <div id="reports"></div>
+</div>
 </main>
 <footer>BLINKITA® · Tvoje nebo. Tvoja zgodba. · Astronomski izračuni: JPL Horizons · Meje: IAU</footer>
 <script>
@@ -144,9 +168,27 @@ function render(data){
   table.append(tbody);overview.append(table);
  }else overview.innerHTML='<p class="method">Podatkovna datoteka še ne vsebuje izračunanih prehodov.</p>';
 }
-fetch("data/planetary-events-2027.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Podatkovne datoteke ni mogoče prebrati.");return r.json()}).then(data=>{
- if(data.status!=="generated_from_jpl_horizons"){$("#status").textContent="Astronomski podatki se še pripravljajo. Ko bo izračun preverjen, se bodo tukaj prikazali vsi prehodi in trajanja.";return}
- render(data);
-}).catch(err=>{$("#status").textContent="Podatkov trenutno ni mogoče naložiti. "+err.message});
+let planetaryDataLoaded=false;
+function loadPlanetaryData(){
+ if(planetaryDataLoaded)return;
+ planetaryDataLoaded=true;
+ fetch("data/planetary-events-2027.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Podatkovne datoteke ni mogoče prebrati.");return r.json()}).then(data=>{
+  if(data.status!=="generated_from_jpl_horizons"){$("#status").textContent="Astronomski podatki se še pripravljajo. Ko bo izračun preverjen, se bodo tukaj prikazali vsi prehodi in trajanja.";return}
+  render(data);
+ }).catch(err=>{$("#status").textContent="Podatkov trenutno ni mogoče naložiti. "+err.message});
+}
+function unlockPlanetary(){
+ const code=$("#planetaryCode").value.trim();
+ const appUnlocked=localStorage.getItem("blinkita13_unlocked")==="yes";
+ if(appUnlocked||code==="BLINKITA-44-2027"){
+  localStorage.setItem("blinkita13_unlocked","yes");
+  localStorage.setItem("blinkita13_planetary_unlocked","yes");
+  $("#accessGate").hidden=true;$("#premiumContent").hidden=false;
+  loadPlanetaryData();
+ }else{$("#accessError").textContent="Koda ni pravilna. Preveri kodo, ki si jo prejela po potrjenem plačilu."}
+}
+if(localStorage.getItem("blinkita13_unlocked")==="yes"||localStorage.getItem("blinkita13_planetary_unlocked")==="yes"){
+ $("#accessGate").hidden=true;$("#premiumContent").hidden=false;loadPlanetaryData();
+}
 </script>
 </body></html>
