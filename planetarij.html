@@ -27,8 +27,8 @@ button{background:var(--gold);color:#101c2c;border:1px solid var(--gold);border-
 button.secondary{background:transparent;color:var(--cream)}
 button:hover{filter:brightness(1.12)}
 #celestial-map{position:relative;min-height:490px;margin-top:15px;border:1px solid #45617e;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#112e4b,#020a18 72%)}
-#celestial-map{min-width:0!important;width:100%}
-#celestial-map canvas{display:block;max-width:100%;height:auto;touch-action:pan-y}
+#celestial-map{display:block!important;min-width:0!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+#celestial-map canvas{display:block!important;max-width:100%;height:auto;touch-action:pan-y;margin:0!important}
 #celestial-map .ctrl{z-index:5}
 .sky-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:#9eb3c9;font:10px/1.5 Arial,sans-serif;letter-spacing:.08em}
 .sky-caption strong{color:#e6d2a5}
@@ -136,7 +136,7 @@ button:hover{filter:brightness(1.12)}
 .time-speed select{background:#102c4b;border:1px solid #426080;border-radius:7px;color:#fff;padding:7px}
 #timeScrubber{width:100%;margin:13px 0 4px;accent-color:#d8b66b}
 .time-scale{display:flex;justify-content:space-between}
-#celestial-map{min-height:620px}
+#celestial-map{min-height:490px;contain:layout paint}
 @media(max-width:760px){#celestial-map{min-height:420px}.time-speed{margin-left:0}}
 .planet-search{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:10px;margin-top:14px;align-items:end}
 .planet-search .field input{width:100%}
@@ -444,7 +444,7 @@ function init(){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("starModal").classList.remove("open");document.getElementById("planetModal").classList.remove("open")}});
  bindStarClicks();bindArtworkInteraction();
  const config={
-  width:0,projection:"orthographic",transform:"equatorial",center:null,geopos:[16.8661,-88.2833],follow:"zenith",orientationfixed:false,zoomlevel:1,zoomextend:18,adaptable:true,interactive:true,form:false,controls:true,lang:"en",culture:"iau",container:"celestial-map",datapath:DATA,
+  width:0,disableAnimations:true,projection:"orthographic",transform:"equatorial",center:null,geopos:[16.8661,-88.2833],follow:"zenith",orientationfixed:false,zoomlevel:1,zoomextend:18,adaptable:true,interactive:true,form:false,controls:true,lang:"en",culture:"iau",container:"celestial-map",datapath:DATA,
   stars:{show:true,limit:5,colors:true,designation:true,designationType:"desig",designationLimit:2.6,designationStyle:{fill:"#e9d9b6",font:"10px Georgia,serif",align:"left",baseline:"top"},propername:true,propernameType:"name",propernameLimit:2.0,propernameStyle:{fill:"#f1d99f",font:"12px Georgia,serif",align:"right",baseline:"bottom"},size:7,exponent:-.28,data:"stars.6.json"},
   dsos:{show:false,data:"dsos.6.json"},
   planets:{show:true,which:["ter","sol","mer","ven","lun","mar","jup","sat","ura","nep","plu"],names:true,namesType:"en",symbolType:"symbol"},
