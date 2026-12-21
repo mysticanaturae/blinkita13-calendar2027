@@ -170,6 +170,34 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
  .back-signature{margin-top:6mm}
  .back-web{margin-top:5mm}
 }
+
+/* Final A4 print layout: balanced intro, generous notes, anchored insight, readable legends */
+@media print{
+ .intro-page{padding:9mm 13mm!important;display:flex!important;flex-direction:column;justify-content:flex-start;gap:0}
+ .intro-page .sheet-top{flex:0 0 auto;padding:0 0 3mm!important;margin:0 0 2mm!important}
+ .intro-page .sheet-top h2{font-size:25pt!important;margin:2mm 0 1mm!important}
+ .intro-page p{font:9.1pt/1.36 Georgia,serif!important;margin:0 0 1.65mm!important}
+ .intro-page h3{font:700 9.2pt Georgia,serif!important;margin:2mm 0 .8mm!important}
+ .intro-page .intro-opening{font-size:9.8pt!important;line-height:1.4!important;margin:1mm 0 2mm!important;padding:1.3mm 0 1.3mm 3mm!important}
+ .intro-page .intro-closing{margin-top:1mm!important}
+ .intro-signature{margin:1.5mm 0 0!important}
+ .intro-signature span{font-size:18pt!important}
+ .intro-signature em{font-size:9pt!important}
+ .intro-page .intro-last{font-size:7.8pt!important;margin-top:1mm!important}
+ .month-page{display:flex!important;flex-direction:column!important;gap:2mm!important}
+ .month-page .month-notes{flex:1 1 auto!important;min-height:25mm!important;margin:1mm 0 2mm!important;padding:2mm 1mm 0!important}
+ .month-page .month-notes b{font-size:7.5pt!important;margin-bottom:2mm!important}
+ .month-page .writing-lines{height:100%!important;min-height:20mm!important;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7mm,#d9dfe2 7.1mm,#d9dfe2 7.25mm)!important}
+ .month-page .month-insight{flex:0 0 auto!important;margin: auto 0 10mm!important;min-height:29mm!important;padding:3mm 4mm!important;font-size:8.5pt!important;line-height:1.35!important}
+ .month-page .month-insight h4{font-size:10.5pt!important;margin-bottom:1.5mm!important}
+ .month-page .month-insight p{margin:1mm 0!important}
+ .month-page .month-art-strip{position:absolute!important;left:10mm!important;right:10mm!important;bottom:0!important;width:190mm!important;height:7mm!important;object-fit:cover!important;border-radius:0!important}
+ .sheet:has(#toneLegend) .legend-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-top:10px!important}
+ .sheet:has(#toneLegend) .legend-item{min-height:16mm!important;padding:6px!important;gap:7px!important;font:9pt/1.25 Arial,sans-serif!important}
+ .sheet:has(#toneLegend) .legend-item img{width:32px!important;height:32px!important}
+ .sheet:has(#toneLegend) .legend-item b{font-size:9.5pt!important}
+ .sheet:has(#toneLegend) h3{font-size:15pt!important;margin:12px 0 6px!important}
+}
 </style>
 </head>
 <body>
@@ -386,19 +414,26 @@ function printAll(){
  const old=selected;let all=document.getElementById('allSheets');all.innerHTML='';
  let cover=document.createElement("section");cover.className="sheet cover-page";cover.innerHTML=`<img src="assets/width_550 (1).png" alt="Karibsko nebo BLINKITA 13"><div class="cover-copy"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:10mm 0 4mm">BLINKITA 13</h2><div style="font-size:22px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:16px;margin-top:8mm">KOZMIČNI KOLEDAR 2027</p><p style="color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:10mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;all.append(cover);
  const introPage=document.createElement("section");introPage.className="sheet intro-page";introPage.innerHTML=`<div class="sheet-top"><div class="brand">B L I N K I T A  1 3 · U V O D  V  Ž I V O  N E B O</div><h2>Koledar, ki sledi nebu</h2><div class="period">13 ozvezdij · 13 neenako dolgih odsekov · 260-dnevni Tzolk’in</div></div>
- <p class="intro-opening">Preden začneš šteti dneve, se za trenutek ustavi. Poglej v nebo. Nad tabo se razprostira starodavna pokrajina svetlobe, v kateri ima vsaka zvezda svoje mesto, vsako ozvezdje svojo obliko in vsako gibanje svoj ritem. Čas, ki ga običajno lovimo po urah in koledarjih, je tukaj nekaj veliko širšega: gibanje, odnos, ponavljanje in nenehna preobrazba.</p>
- <p>BLINKITA 13 je povabilo, da skozi leto opazuješ nebo z drugačno pozornostjo. Pred tabo je zemljevid enega kroga, od 18. decembra 2026 do 17. decembra 2027. Spremljal te bo skozi trinajst ozvezdij ekliptike in ob vsakem dnevu ohranjal še drugi ritem, tradicionalni majevski Tzolk’in. Dve časovni pripovedi, vsaka s svojim izvorom in zakonitostmi, se srečata na straneh tega koledarja.</p>
+ <p class="intro-opening">Preden začneš šteti dneve, se za trenutek ustavi. Poglej v nebo. Nad tabo se razprostira pokrajina svetlobe, ki je bila tukaj dolgo pred našimi urami, urniki in opomniki. Zvezde ne poznajo ponedeljka, Sonce ne preverja elektronske pošte, planeti pa se prav nič ne vznemirjajo, če zamudiš rok. Vseeno se njihova gibanja nadaljujejo z osupljivo natančnostjo. Čas lahko zato opazuješ tudi drugače: kot gibanje, odnos, ponavljanje in nenehno preobrazbo.</p>
+ <p>BLINKITA 13 je zemljevid enega nebesnega kroga, od 18. decembra 2026 do 17. decembra 2027. Vodi te skozi trinajst ozvezdij vzdolž ekliptike, obenem pa ob vsakem dnevu ohranja še ritem tradicionalnega majevskega Tzolk’ina. Pred tabo sta dve samostojni časovni pripovedi. Vsaka ima svoje izročilo, pravila in način štetja. Ko ju spremljaš vzporedno, se odpre zanimiv prostor za primerjavo, opazovanje in osebno raziskovanje.</p>
  <h3>Zakaj se koledar začne s Strelcem?</h3>
- <p>Začetek te izdaje je postavljen na 18. december 2026, ko se Sonce na svoji navidezni letni poti nahaja pred ozvezdjem Strelca. Ta datum je izhodišče enoletnega kroga, ki se zaključi 17. decembra 2027. Od tam naprej slediš zaporedju ozvezdij vzdolž ekliptike, pasu neba, po katerem se skozi leto navidezno premika Sonce. Vsak prehod odpre novo poglavje nebesnega zemljevida.</p>
+ <p>Začetek te izdaje je postavljen na 18. december 2026, ko se Sonce na svoji navidezni letni poti nahaja pred ozvezdjem Strelca. Od tega izhodišča spremljaš enoletni krog, ki se zaključi 17. decembra 2027. Sonce seveda ne potuje okoli Zemlje; zaradi gibanja Zemlje okoli Sonca se nam skozi leto zdi, da se Sonce pomika po ozadju oddaljenih zvezd. Ta navidezna pot je osnova astronomskega prikaza v koledarju.</p>
+ <p>Vsako ozvezdje je svoje poglavje na tej poti. Nekatera spremljajo Sonce dlje, druga le krajši čas. Zato se mesečni odseki ne ravnajo po enakem številu dni. Koledar sledi izbranemu astronomskemu modelu prehodov in ti omogoča, da skozi leto opazuješ, kako se spreminja nebesno ozadje.</p>
  <h3>Zakaj trinajst ozvezdij in ne dvanajst enakih znamenj?</h3>
- <p>Pravo nebo ni razrezano na dvanajst enakih rezin, kot bi nekdo v vesolju držal ravnilo in slaščičarski nož. Uradno določena ozvezdja imajo različne meje in različne velikosti. Sončeva pot vzdolž ekliptike se dotakne trinajstih ozvezdij, tudi Ophiuchusa oziroma Kačenosca. Zato so odseki v tem koledarju neenako dolgi. Devica zavzame precejšen del poti, Škorpijon le kratek odsek. Tukaj nebo ostane takšno, kot je: raznoliko, neenakomerno in čudovito neukrotljivo.</p>
+ <p>Pravo nebo ni razrezano na dvanajst enakih rezin, kot bi nekdo v vesolju držal ravnilo in slaščičarski nož. Uradno določena ozvezdja imajo različne meje in različne velikosti. Sončeva navidezna pot vzdolž ekliptike poteka skozi trinajst ozvezdij, vključno z Ophiuchusom oziroma Kačenoscem. Njihove meje so določene na nebesni krogli, zato odseki niso enakomerni. Devica zavzame precejšen del poti, Škorpijon le kratek odsek. Nebo je pač bolj samosvoje od naših tabel in kategorij.</p>
+ <p>V tem koledarju uporabljamo astronomska ozvezdja, ne dvanajstih enakih astroloških sektorjev. To je pomembna razlika. Ozvezdje je določeno območje neba z uradnimi mejami; astrološko znamenje pa je del simbolnega sistema, ki nebo razdeli na enake odseke. Obe tradiciji imata svojo zgodovino in svoj jezik, vendar ju ni smiselno predstavljati kot isto stvar.</p>
  <h3>Zakaj ob astronomskem krogu teče Tzolk’in?</h3>
- <p>Tzolk’in je tradicionalni majevski cikel 260 dni. Povezuje 13 številskih tonov z 20 dnevnimi znamenji, zato ima vsak dan svojo kombinacijo. Njegov ritem ni izpeljan iz letne poti Sonca skozi ozvezdja. Gre za samostojen koledarski sistem z lastnim zaporedjem in pomenom. V tej izdaji ga lahko spremljaš vzporedno z astronomskim letom: eno štetje opazuje Sončevo pot po nebu, drugo ohranja neprekinjeni utrip 260-dnevnega cikla. Spoštuj njuno različnost in opazuj, kaj se v tebi prebudi, ko ju vidiš skupaj.</p>
+ <p>Tzolk’in je tradicionalni majevski cikel 260 dni. Povezuje 13 številskih tonov z 20 dnevnimi znamenji, zato vsak dan nosi svojo kombinacijo. Zaporedje se nadaljuje iz dneva v dan in se po 260 kombinacijah sklene v celoten krog. Njegov ritem ni izpeljan iz letne poti Sonca skozi ozvezdja. Gre za samostojen koledarski sistem, ki ga je treba razumeti v njegovem lastnem kulturnem in koledarskem okviru.</p>
+ <p>V tej izdaji Tzolk’in spremlja astronomsko leto vzporedno. To ne pomeni, da sta sistema zgodovinsko nastala kot enoten koledar ali da se njune enote neposredno pretvarjajo druga v drugo. Lahko pa ju opazuješ skupaj: eno štetje opisuje letno pot Sonca po ozvezdjih, drugo ohranja neprekinjeni 260-dnevni cikel. Če te zanima, kako se njuna ritma srečujeta na posamezen datum, lahko vsak dan preveriš njegovo kombinacijo in si zapišeš lastna opažanja.</p>
  <h3>Kako uporabljati ta zemljevid časa?</h3>
- <p>Vsaka mesečna stran prikazuje datumski razpon ozvezdja, zvezdni zemljevid, simbol BLINKITA, lunine faze in dnevno kombinacijo Tzolk’ina. Ob koledarju te čaka prostor za lastne zapiske, opažanja, vprašanja in drobne trenutke, ki jih ne želiš prepustiti pozabi. Nebesna zanimivost ti odpre še eno okno v vesolje. Na referenčnih straneh lahko preveriš glife Tzolk’ina, simbolno govorico planetov, 13 ozvezdij in lunine faze.</p>
- <p class="intro-closing">Datumi označujejo prehode, uporabljene v tem koledarskem modelu. Dejanske meje ozvezdij so neenake, zato tudi njihovi odseki niso enako dolgi. Koledar je zemljevid za opazovanje in raziskovanje, ne ukaz, kako moraš doživljati svoj čas.</p>
+ <p>Vsaka mesečna stran prikazuje ime ozvezdja, datumski razpon, zvezdni zemljevid, simbol BLINKITA, lunine faze in dnevno kombinacijo Tzolk’ina. Oznake ob datumih ti pomagajo hitro prepoznati dan, glifi pa omogočajo, da spremljaš zaporedje tonov in znamenj. Na referenčnih straneh najdeš legendo 13 tonov in 20 znamenj, pregled planetov, opis 13 ozvezdij ter podatke o luninih fazah.</p>
+ <p>Prostor za zapiske je namenjen tvojemu življenju, ki se nikoli ne odvija povsem po načrtu. Zapiši si datum, ki ti je ostal v spominu, vprašanje, ki se je pojavilo med opazovanjem neba, sanje, srečanje, odločitev ali preprosto nekaj, česar nočeš pozabiti. Lahko ga uporabljaš kot dnevnik opazovanj, osebni koledar ali prostor za drobne misli. Ni treba, da je vsak zapis globok. Včasih je povsem dovolj: »Danes sem končno zalila rože.« Tudi to je del časa, ki ga živimo.</p>
+ <h3>Kako brati ta koledar odgovorno?</h3>
+ <p>Astronomski podatki opisujejo položaje in gibanja nebesnih teles v določenem modelu. Simbolne razlage pa ponujajo jezik za razmislek, osebno povezovanje in raziskovanje pomenov. Koristno je vedeti, kdaj bereš podatek in kdaj simbolno interpretacijo. Noben planet ne more namesto tebe sprejeti odločitve, nobeno ozvezdje ne pozna vseh okoliščin tvojega življenja. Lahko pa ti opazovanje neba ponudi širšo perspektivo in dober razlog, da se za hip ustaviš ter pogledaš navzgor.</p>
+ <p>Če si se rodil ali rodila z občutkom, da je čas več kot številka na zaslonu, naj ti ta koledar služi kot raziskovalni sopotnik. Če si do neba šele radoveden ali radovedna, začni preprosto: opazuj, primerjaj, vprašaj in preveri. Ni ti treba poznati vseh imen zvezd, da bi te nebo nagovorilo. Dovolj je, da si vzameš trenutek in mu nameniš pozornost.</p>
+ <p class="intro-closing">Datumi označujejo prehode, uporabljene v tem koledarskem modelu. Dejanske meje ozvezdij so neenake, zato tudi njihovi odseki niso enako dolgi. BLINKITA 13 je zemljevid za opazovanje in raziskovanje, ne navodilo, kako moraš doživljati svoj čas. Naj ti pomaga povezovati znanje, radovednost in osebno izkušnjo, pri tem pa ohranjati spoštovanje do astronomije in tradicionalnega majevske koledarske dediščine.</p>
  <div class="intro-signature"><span>Blanka Thomas</span><em>Maginja Blinkita</em></div>
- <p class="intro-last">Naj ti to leto podari več trenutkov tišine, pogled v nebo in spoznanje, da si tudi ti del te velike zgodbe.</p>`;all.append(introPage);
+ <p class="intro-last">Naj ti to leto podari več trenutkov tišine, pogled v nebo in spoznanje, da si tudi ti del te velike zgodbe.</p>;all.append(introPage);
  months.forEach((m,i)=>{let section=document.createElement("section");section.className="sheet month-page";
  section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><div class="sky-composite"><img class="constellation-map" src="assets/constellations/${m[3]}.svg" alt="Zvezdni zemljevid ozvezdja ${m[0]}"><img class="zodiac-art" alt="BLINKITA simbol znamenja ${m[0]}"></div><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div>`;
  setZodiacImage(section.querySelector(".zodiac-art"),`assets/zodiacs/${zodiacImages[m[3]]}`);
