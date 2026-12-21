@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>BLINKITA · Mini planetarij</title>
+<style>
+:root{--night:#06152d;--deep:#0b2850;--gold:#d8b66b;--cream:#fff8e9;--muted:#b8c8d9;--line:#29466b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1c4b72 0,#0b2444 42%,#050e20 100%);color:#f8f1e4;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{text-align:center;padding:28px 18px 20px;border-bottom:1px solid #b58d4a66}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.25em;color:var(--gold)}h1{font-weight:400;font-size:clamp(32px,6vw,54px);margin:10px 0 5px;letter-spacing:.05em}header p{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline a{color:var(--gold);font:12px Arial,sans-serif;text-decoration:none}
+.panel{border:1px solid var(--line);background:#071a32d9;border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 12px 40px #0005}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.field label{display:block;color:var(--gold);font:700 10px Arial,sans-serif;letter-spacing:.12em;margin-bottom:7px}.field input,.field select{width:100%;background:#102c4b;border:1px solid #426080;border-radius:8px;padding:11px;color:white;font:14px Arial,sans-serif}
+button{background:#b58d4a;color:#101c2c;border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer}button.secondary{background:transparent;border:1px solid var(--gold);color:var(--cream)}
+.sky-wrap{position:relative;border:1px solid #45617e;border-radius:14px;overflow:hidden;background:#020a18;margin-top:14px;min-height:390px}
+canvas{display:block;width:100%;height:clamp(390px,58vw,650px);touch-action:pan-y}
+.sky-label{position:absolute;left:16px;top:14px;color:#e7d6b1;font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.notice{padding:12px 14px;border-left:3px solid var(--gold);background:#d5b46b12;color:#d8e3ee;font:12px/1.6 Arial,sans-serif;margin-top:14px}
+.notice strong{color:#f0d69c}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bottom h2{font-size:20px;font-weight:400;color:#e9d2a2;margin:0 0 8px}.bottom p{font:13px/1.65 Arial,sans-serif;color:var(--muted);margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.pill{font:11px Arial,sans-serif;color:#e9d2a2;border:1px solid #705d3c;border-radius:30px;padding:7px 10px;background:#b58d4a12}
+footer{text-align:center;color:#91a7bf;font:10px Arial,sans-serif;padding:25px 10px}
+@media(max-width:650px){.bottom{grid-template-columns:1fr}.sky-wrap{min-height:330px}canvas{height:420px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">BLINKITA · LIVING SKY</div><h1>Mini planetarij</h1><p>Raziskovanje neba skozi 13 ozvezdij · Kozmični koledar 2027</p></header>
+<main>
+ <div class="topline"><a href="index.html">← Nazaj na BLINKITA 13 koledar</a><span class="eyebrow">ASTRONOMSKI RAZISKOVALNIK</span></div>
+ <section class="panel">
+  <div class="controls">
+   <div class="field"><label for="place">LOKACIJA</label><select id="place"><option value="hopkins">Hopkins, Belize</option><option value="ljubljana">Ljubljana, Slovenija</option><option value="custom">Lastne koordinate</option></select></div>
+   <div class="field"><label for="date">DATUM</label><input id="date" type="date" value="2026-12-20"></div>
+   <div class="field"><label for="time">LOKALNI ČAS</label><input id="time" type="time" value="21:00"></div>
+   <div class="field"><label for="constellation">OZVEZDJE BLINKITA</label><select id="constellation"><option>Strelec</option><option>Kozorog</option><option>Vodnar</option><option>Ribi</option><option>Oven</option><option>Bik</option><option>Dvojčka</option><option>Rak</option><option>Lev</option><option>Devica</option><option>Tehtnica</option><option>Škorpijon</option><option>Ophiuchus</option></select></div>
+  </div>
+  <div class="controls" id="customCoords" hidden style="margin-top:12px">
+   <div class="field"><label for="latitude">ZEMLJEPISNA ŠIRINA</label><input id="latitude" type="number" step="0.0001" value="16.8661"></div>
+   <div class="field"><label for="longitude">ZEMLJEPISNA DOLŽINA</label><input id="longitude" type="number" step="0.0001" value="-88.2833"></div>
+  </div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button id="showSky">Prikaži izbrano nebo</button><button class="secondary" id="resetView">Ponastavi pogled</button></div>
+  <div class="sky-wrap"><div class="sky-label">BLINKITA SKY · INTERAKTIVNI PROTOTIP</div><canvas id="sky" aria-label="Predstavitveni prikaz zvezdnega neba"></canvas></div>
+  <div class="notice"><strong>Razvojna različica:</strong> ta prikaz je trenutno vizualni prototip, ne astronomsko natančna karta neba. Položaji zvezd, ozvezdij in planetov še niso povezani s preverjenim astronomskim katalogom. To bomo dodali šele po preverjanju vira podatkov in njegovih komercialnih pogojev uporabe.</div>
+ </section>
+ <section class="panel bottom">
+  <div><h2>Kako bo deloval planetarij?</h2><p>Končna različica bo izračunala dejanski pogled na nebo glede na datum, uro in geografsko lokacijo. Uporabnik bo lahko raziskoval zvezde, planete, ozvezdja in izbrane objekte globokega vesolja.</p><div class="pills"><span class="pill">13 ozvezdij</span><span class="pill">Datum in ura</span><span class="pill">Hopkins · Belize</span><span class="pill">Ljubljana</span></div></div>
+  <div><h2>Lastna identiteta BLINKITA</h2><p>Vmesnik, ilustracije, besedila in programska logika bodo razviti za BLINKITA. Za vsako zunanjo knjižnico ali katalog bomo pred vključitvijo preverili licenco, pogoje uporabe, obvezne navedbe in morebitne omejitve redistribucije.</p></div>
+ </section>
+</main>
+<footer>BLINKITA · LIVING SKY · Razvojni prototip</footer>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let seed=13,stars=[],zoom=1,offsetX=0,offsetY=0;
+function random(){seed=(seed*9301+49297)%233280;return seed/233280}
+function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function makeStars(){seed=13;stars=Array.from({length:330},()=>({x:random(),y:random(),r:.35+random()*1.35,a:.25+random()*.7,phase:random()*6.28}))}
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const g=ctx.createRadialGradient(w*.52,h*.46,10,w*.52,h*.46,Math.max(w,h)*.75);g.addColorStop(0,'#102d50');g.addColorStop(.58,'#06172e');g.addColorStop(1,'#010713');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ stars.forEach((s,i)=>{let x=((s.x-.5)*zoom+.5+offsetX)*w,y=((s.y-.5)*zoom+.5+offsetY)*h;ctx.beginPath();ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(235,225,203,'+s.a+')';ctx.fill();if(i%47===0){ctx.strokeStyle='rgba(216,182,107,.3)';ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke()}});ctx.fillStyle='#d8b66b';ctx.font='11px Georgia';ctx.fillText(document.getElementById('constellation').value.toUpperCase(),18,h-20)}
+let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;offsetX=drag.ox+(e.clientX-drag.x)/canvas.clientWidth;offsetY=drag.oy+(e.clientY-drag.y)/canvas.clientHeight;draw()});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.7,Math.min(3,zoom*(e.deltaY<0?1.12:.89)));draw()},{passive:false});
+document.getElementById('place').addEventListener('change',e=>document.getElementById('customCoords').hidden=e.target.value!=='custom');
+document.getElementById('constellation').addEventListener('change',draw);document.getElementById('showSky').addEventListener('click',()=>{draw();document.querySelector('.sky-label').textContent='IZBRANI PRIKAZ · '+document.getElementById('date').value+' · '+document.getElementById('time').value});
+document.getElementById('resetView').addEventListener('click',()=>{zoom=1;offsetX=0;offsetY=0;draw()});makeStars();new ResizeObserver(resize).observe(canvas);resize();
+</script>
+</body></html>
