@@ -285,11 +285,15 @@ footer{text-align:center;color:#6b8090;font:11px Arial,sans-serif;padding:20px}.
  .month-page .month-feature .month-insight .remember{color:#80622e!important;font-weight:700!important}
  .month-page .month-feature .month-art-strip{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 7mm!important;width:100%!important;height:7mm!important;margin:0!important;object-fit:cover!important;border-radius:0!important}
 }
-/* Keep the notes area flexible and anchor the complete feature directly above the page footer. */
+/* The general print rule sets every generated sheet to display:block.
+   Restore flex specifically for monthly pages so the notes area expands
+   and the celestial feature stays anchored at the bottom of the page. */
 @media print{
- .month-page .month-notes{flex:1 1 0!important;min-height:24mm!important;margin:1mm 0 2mm!important}
- .month-page .month-feature{flex:0 0 auto!important;margin:0!important}
- .month-page .month-feature .month-insight{margin:0!important}
+ #allSheets>.sheet.month-page{display:flex!important;flex-direction:column!important;gap:2mm!important}
+ #allSheets>.sheet.month-page .month-notes{flex:1 1 auto!important;min-height:24mm!important;margin:1mm 0 2mm!important}
+ #allSheets>.sheet.month-page .month-feature{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;margin:0 0 7mm!important;align-self:stretch!important}
+ #allSheets>.sheet.month-page .month-feature .month-insight{flex:0 0 auto!important;margin:0!important}
+ #allSheets>.sheet.month-page .month-feature .month-art-strip{position:static!important;flex:0 0 7mm!important;height:7mm!important;width:100%!important;margin:0!important}
 }
 </style>
 </head>
