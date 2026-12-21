@@ -3350,5 +3350,22 @@
       "raDeg": 140.4799077,
       "decDeg": 13.905869
     }
-  ]
+  ],
+  "initialPositions": {
+    "uranus": {
+      "constellation": "Tau",
+      "dateTime": "2026-12-18T06:00:00Z",
+      "source": "JPL Horizons geocentric apparent ephemeris + IAU Delporte boundaries"
+    },
+    "neptune": {
+      "constellation": "Psc",
+      "dateTime": "2026-12-18T06:00:00Z",
+      "source": "JPL Horizons geocentric apparent ephemeris + IAU Delporte boundaries"
+    },
+    "pluto": {
+      "constellation": "Cap",
+      "dateTime": "2026-12-18T06:00:00Z",
+      "source": "JPL Horizons geocentric apparent ephemeris + IAU Delporte boundaries"
+    }
+  }
 }
