@@ -26,7 +26,7 @@ main{max-width:1320px;margin:22px auto;padding:0 16px 44px}
 button{background:var(--gold);color:#101c2c;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
 button.secondary{background:transparent;color:var(--cream)}
 button:hover{filter:brightness(1.12)}
-#celestial-map{position:relative;min-height:490px;margin-top:15px;border:1px solid #45617e;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#112e4b,#020a18 72%)}
+#celestial-map{position:relative;min-height:490px;margin-top:15px;border:1px solid #45617e;border-radius:14px;overflow:hidden;background:#020a18}
 #celestial-map{display:block!important;min-width:0!important;width:100%!important;margin-left:0!important;margin-right:0!important}
 #celestial-map canvas{display:block!important;max-width:100%;height:auto;touch-action:pan-y;margin:0!important}
 #celestial-map .ctrl{z-index:5}
@@ -509,7 +509,7 @@ function init(){
   mw:{show:false},lines:{graticule:{show:false},equatorial:{show:false},ecliptic:{show:true,stroke:"#d8b66b",width:1.1,opacity:.85},galactic:{show:false},supergalactic:{show:false}},
   background:{fill:"#020a18",opacity:1,stroke:"#020a18",width:1},horizon:{show:true,stroke:"#80c9d1",width:1,fill:"#020a18",opacity:.22},daylight:{show:true}
  };
- Celestial.display(config);setSkyMode("horizon");
+ Celestial.display(config);currentSkyMode="horizon";document.querySelectorAll("[data-sky-mode]").forEach(b=>{const active=b.dataset.skyMode==="horizon";b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
  fetch(DATA+"constellations.borders.json").then(r=>{if(!r.ok)throw Error("Mej ozvezdij ni mogoče naložiti.");return r.json()}).then(data=>{constellationBounds=data.features||[];renderPlanetMarkers();status.innerHTML="<strong>Meje ozvezdij so pripravljene.</strong> Naloženih je "+constellationBounds.length+" uradnih območij."}).catch(err=>{status.innerHTML="<strong>Napaka pri nalaganju mej ozvezdij:</strong> "+escapeHTML(err.message)}); 
  fetch(DATA+"stars.6.json").then(r=>{if(!r.ok)throw Error("Kataloga zvezd ni mogoče naložiti.");return r.json()}).then(async data=>{starFeatures=data.features||[];const names=await fetch(DATA+"starnames.json");if(!names.ok)throw Error("Imenskega kataloga ni mogoče naložiti.");starNames=await names.json();try{const cr=await fetch(DATA+"constellations.json");if(cr.ok){const cd=await cr.json();constellationCatalog=Object.fromEntries((cd.features||[]).map(f=>[f.id,{name:sloveneConstellationNames[f.id]||f.properties?.name||f.id,latin:f.properties?.la||""}]))}}catch(e){}Celestial.addCallback(refreshHitTargets);showSky();setTimeout(()=>{refreshHitTargets();renderPlanetMarkers()},800);status.innerHTML="<strong>Planetarij je pripravljen.</strong> Naloženih je "+starFeatures.length.toLocaleString("sl-SI")+" zvezd do 6. magnitude. Klikni posamezno zvezdo za kartoteko."}).catch(err=>{status.innerHTML="<strong>Napaka pri nalaganju:</strong> "+escapeHTML(err.message)+" Preveri, ali so lokalne datoteke kataloga objavljene."});
  const localNow=new Date();document.getElementById("date").value=[localNow.getFullYear(),String(localNow.getMonth()+1).padStart(2,"0"),String(localNow.getDate()).padStart(2,"0")].join("-");
