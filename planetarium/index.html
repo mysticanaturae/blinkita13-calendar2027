@@ -19,11 +19,11 @@ main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,38px) 40px}
 label{display:grid;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 input,select,button{font:inherit;color:var(--cream);background:#0d2944;border:1px solid #47627c;border-radius:9px;padding:10px 12px}
 button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:var(--gold)}
-#celestial-map .planets{cursor:pointer;pointer-events:auto}#celestial-map .planets:hover{filter:drop-shadow(0 0 7px #f4d58a)}
+#celestial-map path.planet{cursor:pointer;pointer-events:all}#celestial-map path.planet:hover{filter:drop-shadow(0 0 7px #f4d58a)}#celestial-map path.constBoundaries,#celestial-map path.constBoundariesSel{pointer-events:stroke;cursor:pointer}
 .modal-backdrop{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#010713c9;backdrop-filter:blur(7px)}.modal-backdrop.open{display:flex}.planet-card{position:relative;width:min(520px,100%);max-height:85vh;overflow:auto;padding:30px;border:1px solid #b99b60;border-radius:20px;background:linear-gradient(150deg,#143451,#07182a 70%);box-shadow:0 25px 90px #000b}.modal-close{position:absolute;right:16px;top:14px;border:0;background:transparent;font-size:22px;color:var(--gold)}.modal-kicker{font-size:11px;letter-spacing:.2em;color:var(--gold)}.planet-card h2{font:400 38px Georgia,serif;margin:16px 0 8px}.planet-card p{line-height:1.65;color:#d3dfeb}.planet-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.planet-fact{padding:12px;border:1px solid #34516e;border-radius:10px;background:#06172a}.planet-fact small{display:block;color:var(--muted);margin-bottom:6px}.planet-fact strong{font-size:14px;color:var(--cream)}
 #sky-shell{position:relative;margin-top:16px;min-height:540px;height:min(72vh,820px);border:1px solid #34516e;border-radius:20px;overflow:hidden;background:#020a18;box-shadow:0 24px 80px #0008}
 #celestial-map{position:relative;width:100%;height:100%;min-height:540px}
-#planet-overlay{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:5} .planet-marker{pointer-events:all;cursor:pointer;outline:none}.planet-marker .hit{fill:transparent;stroke:transparent}.planet-marker .planet-core{fill:#f5d58b;stroke:#fff4d2;stroke-width:1.2}.planet-marker text{fill:#fff0c9;font:12px Georgia,serif;paint-order:stroke;stroke:#06152b;stroke-width:3px;stroke-linejoin:round}.planet-marker:hover .planet-core{fill:#80c9d1;stroke:#fff}
+
 .constellation-modal .planet-card{width:min(620px,100%)}
 #celestial-map canvas{max-width:100%}
 .status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
@@ -46,7 +46,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 <button id="showSky" type="button">Prikaži nebo</button>
 <button id="resetSky" type="button">Ponastavi pogled</button>
 </section>
-<div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span></div>
+<div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span><span><i class="dot" style="background:#d8b66b"></i>Uradne meje ozvezdij</span></div>
 <section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
 <div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
 <div class="modal-backdrop constellation-modal" id="constellationModal" role="dialog" aria-modal="true" aria-labelledby="constellationTitle"><article class="planet-card"><button class="modal-close" id="closeConstellation" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · ASTRONOMSKI ATLAS</div><h2 id="constellationTitle">Ozvezdje</h2><p id="constellationDescription"></p><div class="planet-facts" id="constellationFacts"></div></article></div>
@@ -81,52 +81,30 @@ const planetInfo={
  plu:["Pluton","Pritlikavi planet v Kuiperjevem pasu, onkraj Neptuna."]
 };
 const planetNames={sol:"Sonce",lun:"Luna",mer:"Merkur",ven:"Venera",ter:"Zemlja",mar:"Mars",jup:"Jupiter",sat:"Saturn",ura:"Uran",nep:"Neptun",plu:"Pluton"};
-function showPlanet(code){
- const body=Celestial.getPlanet(code,selectedDate());
- if(!body){status.textContent="Astronomskih podatkov za izbrano telo trenutno ni na voljo.";return}
- const pos=body.ephemeris&&body.ephemeris.pos;
- const deg=pos&&pos.length>=2?{ra:((pos[0]*180/Math.PI)%360+360)%360,dec:pos[1]*180/Math.PI}:null;
- const info=planetInfo[code]||[planetNames[code]||code,"Astronomsko telo Osončja."];
- $("planetTitle").textContent=info[0];
- $("planetDescription").textContent=info[1];
- const facts=[];
- facts.push(["Izbrani datum",$("date").value]);
- facts.push(["Izbrana ura",$("time").value]);
- if(deg){facts.push(["Rektascenzija",deg.ra.toFixed(2)+"°"]);facts.push(["Deklinacija",deg.dec.toFixed(2)+"°"])}
- facts.push(["Oznaka telesa",code.toUpperCase()]);
- $("planetFacts").replaceChildren(...facts.map(([label,value])=>{const box=document.createElement("div");box.className="planet-fact";const small=document.createElement("small");small.textContent=label;const strong=document.createElement("strong");strong.textContent=value;box.append(small,strong);return box}));
+function showPlanet(id){
+ const info=planetInfo[id]||[planetNames[id]||id,"Astronomsko telo Osončja."];
+ $("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];
+ const facts=[["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
+ $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
  $("planetModal").classList.add("open");
 }
-function bindPlanetClicks(){
- $("celestial-map").addEventListener("click",event=>{
-  const target=event.target.closest&&event.target.closest(".planets");
-  if(!target)return;
-  const code=[...target.classList].find(name=>Object.prototype.hasOwnProperty.call(planetNames,name));
-  if(code){event.preventDefault();event.stopPropagation();showPlanet(code)}
- },true);
- $("closePlanet").addEventListener("click",()=>$("planetModal").classList.remove("open"));
- $("planetModal").addEventListener("click",event=>{if(event.target.id==="planetModal")event.currentTarget.classList.remove("open")});
- document.addEventListener("keydown",event=>{if(event.key==="Escape")$("planetModal").classList.remove("open")});
-}
-function planetCoords(id,date){try{const body=Celestial.getPlanet(id,date),p=body&&body.ephemeris&&body.ephemeris.pos;if(!p)return null;return [p[0]*180/Math.PI,p[1]*180/Math.PI]}catch(e){return null}}
-function ensurePlanetOverlay(){if(planetOverlay)return planetOverlay;planetOverlay=document.createElementNS("http://www.w3.org/2000/svg","svg");planetOverlay.id="planet-overlay";planetOverlay.setAttribute("preserveAspectRatio","none");$("celestial-map").appendChild(planetOverlay);return planetOverlay}
-const planetList=[["sol","Sonce","☉"],["lun","Luna","☾"],["mer","Merkur","☿"],["ven","Venera","♀"],["mar","Mars","♂"],["jup","Jupiter","♃"],["sat","Saturn","♄"],["ura","Uran","♅"],["nep","Neptun","♆"],["plu","Pluton","♇"]];
-function renderPlanetOverlay(){
- const map=$("celestial-map"),canvas=map.querySelector("canvas"),metrics=Celestial.metrics?Celestial.metrics():null;
- if(!canvas||!Celestial.mapProjection||!Celestial.getPoint)return;
- const cr=canvas.getBoundingClientRect(),mr=map.getBoundingClientRect(),w=metrics&&metrics.width||canvas.width||cr.width,h=metrics&&metrics.height||canvas.height||cr.height;
- if(!w||!h||!cr.width||!cr.height)return;
- const svg=ensurePlanetOverlay();svg.style.left=(cr.left-mr.left)+"px";svg.style.top=(cr.top-mr.top)+"px";svg.style.width=cr.width+"px";svg.style.height=cr.height+"px";svg.setAttribute("viewBox","0 0 "+w+" "+h);
- const date=selectedDate(),items=[];
- for(const [id,name,symbol] of planetList){const coords=planetCoords(id,date);if(!coords)continue;const p=Celestial.getPoint(coords,"equatorial");if(!p||Celestial.clip(p)!==1)continue;const xy=Celestial.mapProjection(p);if(!xy||!Number.isFinite(xy[0])||!Number.isFinite(xy[1]))continue;items.push({id,name,symbol,x:xy[0],y:xy[1]})}
- svg.innerHTML=items.map(o=>'<g class="planet-marker" data-id="'+o.id+'" role="button" tabindex="0" aria-label="'+o.name+'" transform="translate('+o.x+' '+o.y+')"><circle class="hit" r="15"/><circle class="planet-core" r="5"/><text x="9" y="-8">'+o.symbol+' '+o.name+'</text></g>').join("");
- svg.querySelectorAll(".planet-marker").forEach(g=>{const open=()=>showPlanet(g.dataset.id);g.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open()});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
-}
-function pointInRing(point,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if(((a[1]>point[1])!==(b[1]>point[1]))&&(point[0]<(b[0]-a[0])*(point[1]-a[1])/(b[1]-a[1]+1e-12)+a[0]))inside=!inside}return inside}
-function findConstellation(point){for(const f of constellationBounds){const polys=f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates;for(const poly of polys){if(poly[0]&&pointInRing(point,poly[0])){let hole=false;for(let i=1;i<poly.length;i++)if(pointInRing(point,poly[i]))hole=true;if(!hole)return f.id}}}return null}
-function showPlanet(id){const body=Celestial.getPlanet(id,selectedDate()),p=body&&body.ephemeris&&body.ephemeris.pos,info=planetInfo[id];if(!info)return;$("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];const facts=[["Datum",$("date").value],["Ura",$("time").value],["Telo",id.toUpperCase()]];if(p){facts.push(["Rektascenzija",(((p[0]*180/Math.PI)%360+360)%360).toFixed(2)+"°"],["Deklinacija",(p[1]*180/Math.PI).toFixed(2)+"°"])}$("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("planetModal").classList.add("open")}
 function showConstellation(id){const name=constellationNames[id]||id;$("constellationTitle").textContent=name;$("constellationDescription").textContent="Uradno ozvezdje z lastnim območjem na nebesni sferi. Meja je povzeta iz astronomskega kataloga ozvezdij.";const facts=[["Oznaka IAU",id],["Ekliptika",["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id)?"Da · eno od 13 ozvezdij ekliptike":"Ne"]];$("constellationFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("constellationModal").classList.add("open")}
-function bindMapClicks(){const map=$("celestial-map");map.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".planet-marker"))return;const canvas=map.querySelector("canvas"),metrics=Celestial.metrics?Celestial.metrics():null;if(!canvas||!Celestial.mapProjection||!Celestial.mapProjection.invert)return;const r=canvas.getBoundingClientRect(),sx=(metrics&&metrics.width||r.width)/r.width,sy=(metrics&&metrics.height||r.height)/r.height,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sy,sky=Celestial.mapProjection.invert([x,y]);if(!sky||!Number.isFinite(sky[0])||!Number.isFinite(sky[1]))return;const id=findConstellation(sky);if(id)showConstellation(id)},true)}
+function bindMapClicks(){
+ const map=$("celestial-map");
+ map.addEventListener("click",event=>{
+  const planet=event.target.closest&&event.target.closest("path.planet");
+  if(planet){
+   const datum=window.d3&&d3.select(planet).datum();
+   const id=datum&&typeof datum.id==="function"?datum.id():datum&&datum.id;
+   if(id&&planetNames[id]){event.preventDefault();event.stopImmediatePropagation();showPlanet(id);return}
+  }
+  const boundary=event.target.closest&&event.target.closest("path.constBoundaries, path.constBoundariesSel");
+  if(boundary){
+   const feature=window.d3&&d3.select(boundary).datum(),id=feature&&feature.id;
+   if(id){event.preventDefault();event.stopImmediatePropagation();showConstellation(id)}
+  }
+ },true);
+}
 function closeModals(){["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
 function skyview(){
  const lat=Number($("lat").value),lon=Number($("lon").value);
@@ -142,7 +120,7 @@ const config={
  stars:{show:true,limit:6,colors:true,designation:false,propername:true,propernameType:"name",propernameLimit:1.8,size:7,exponent:-0.28,data:"stars.6.json"},
  dsos:{show:false,data:"dsos.6.json"},
  planets:{show:true,which:["ter","sol","mer","ven","lun","mar","jup","sat","ura","nep","plu"],names:true,namesType:"en",symbolType:"symbol"},
- constellations:{names:true,namesType:"name",lines:true,lineStyle:{stroke:"#80c9d1",width:1.1,opacity:.72},bounds:false},
+ constellations:{names:true,namesType:"name",lines:true,lineStyle:{stroke:"#80c9d1",width:1.1,opacity:.72},bounds:true,boundStyle:{stroke:"#d8b66b",width:0.8,opacity:0.62}},
  mw:{show:false},
  lines:{graticule:{show:false},equatorial:{show:false},ecliptic:{show:true,stroke:"#d8b66b",width:1,opacity:.8},galactic:{show:false},supergalactic:{show:false}},
  background:{fill:"#020a18",opacity:1,stroke:"#020a18",width:1},
@@ -154,7 +132,7 @@ try{
  $("showSky").addEventListener("click",skyview);
  $("resetSky").addEventListener("click",()=>{Celestial.rotate({center:[0,0,0]});skyview()});
  $("closePlanet").addEventListener("click",closeModals);$("closeConstellation").addEventListener("click",closeModals);["planetModal","constellationModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)closeModals()}));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals()});bindMapClicks();
- fetch(DATA+"constellations.bounds.json").then(r=>{if(!r.ok)throw Error("Ni mogoče naložiti mej ozvezdij");return r.json()}).then(d=>{constellationBounds=d.features||[];status.innerHTML="<strong>Pripravljeno.</strong> Planeti in uradne meje ozvezdij so aktivni."}).catch(e=>{status.innerHTML="<strong>Opozorilo:</strong> "+e.message});
+ status.innerHTML="<strong>Pripravljeno.</strong> Planeti in uradne meje ozvezdij so vključeni.";
  ["date","time","lat","lon"].forEach(id=>$(id).addEventListener("change",skyview));window.addEventListener("resize",()=>requestAnimationFrame(renderPlanetOverlay));
  skyview();
  status.innerHTML="<strong>Osnovni prikaz je zagnan.</strong> Preverjamo nalaganje zvezd in planetov.";
