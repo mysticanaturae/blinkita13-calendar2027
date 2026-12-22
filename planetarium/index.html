@@ -246,7 +246,7 @@ let searchMatches=[],searchActiveIndex=0;
 const normalizeSearch=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
 const searchCatalog=[
  ...Object.entries(planetNames).map(([id,name])=>({id,name,kind:"planet",aliases:planetAliases[id]||[]})),
- ...Object.entries(constellationNames).map(([id,name])=>({id,name,kind:"constellation",aliases:[constellationEnglishNames[id]||"",id]}))
+ ...Object.entries(constellationEnglishNames).map(([id,englishName])=>({id,name:constellationNames[id]||englishName,kind:"constellation",aliases:[englishName,id]}))
 ];
 function renderSearchResults(){
  const query=normalizeSearch($("skySearch").value),box=$("skySearchResults");
