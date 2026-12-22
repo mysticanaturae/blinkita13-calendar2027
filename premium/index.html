@@ -130,35 +130,48 @@ const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
 const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
 function authMessage(message){gateStatus.textContent=message}
+function explainAuthError(error){
+ const message=String(error?.message||error||"Neznana napaka");
+ if(error instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(message))
+  return "Brskalnik se ne more povezati s Supabase prijavno storitvijo. Preveriti moramo, ali je Supabase projekt aktiven in ali omrežje oziroma razširitev brskalnika ne blokira povezave. Podrobnost: "+message;
+ return message;
+}
 async function refreshPremiumAccess(){
  $("natalWorkspace").hidden=true;$("result").hidden=true;$("membershipOffer").hidden=true;
- const {data:{session},error}=await db.auth.getSession();
- if(error){authMessage("Prijave trenutno ni mogoče preveriti. Poskusi znova.");return}
- $("authSignOut").hidden=!session;
- if(!session){authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
- const {data:membership,error:membershipError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("plan","PREMIUM").eq("status","active").gt("current_period_end",new Date().toISOString()).limit(1);
- if(membershipError){authMessage("Članstva trenutno ni mogoče preveriti. Tvoj Premium prostor ostaja zaklenjen.");return}
- if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivnega Premium članstva še ni. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
- authMessage("Premium članstvo je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
- $("natalWorkspace").hidden=false;
- $("result").hidden=false;
+ try{
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  $("authSignOut").hidden=!session;
+  if(!session){authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
+  const {data:membership,error:membershipError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("plan","PREMIUM").eq("status","active").gt("current_period_end",new Date().toISOString()).limit(1);
+  if(membershipError)throw membershipError;
+  if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivnega Premium članstva še ni. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
+  authMessage("Premium članstvo je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+  $("natalWorkspace").hidden=false;$("result").hidden=false;
+ }catch(error){$("natalWorkspace").hidden=true;$("result").hidden=true;authMessage(explainAuthError(error))}
 }
 $("authSignIn").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!password){authMessage("Vnesi e-poštni naslov in geslo.");return}
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){authMessage(error.message);return}
- await refreshPremiumAccess();
+ $("authSignIn").disabled=true;
+ try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refreshPremiumAccess()}
+ catch(error){authMessage(explainAuthError(error))}
+ finally{$("authSignIn").disabled=false}
 });
 $("authSignUp").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||password.length<10){authMessage("Vnesi e-poštni naslov in geslo z najmanj 10 znaki.");return}
- const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.href.split("?")[0].split("#")[0]}});
- if(error){authMessage(error.message);return}
- authMessage(data.session?"Račun je ustvarjen. Preverjam članstvo …":"Račun je ustvarjen. Preveri e-pošto in potrdi naslov, nato se prijavi. Preusmeritev mora biti dovoljena tudi v nastavitvah Supabase.");
- if(data.session)await refreshPremiumAccess();
+ $("authSignUp").disabled=true;
+ try{
+  const redirectUrl=location.origin+location.pathname;
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl}});
+  if(error)throw error;
+  authMessage(data.session?"Račun je ustvarjen. Preverjam članstvo …":"Registracija je sprejeta. Preveri e-pošto in potrdi naslov. Če potrditvena povezava ne deluje, moramo naslov predogleda dodati med dovoljene preusmeritve v Supabase.");
+  if(data.session)await refreshPremiumAccess();
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{$("authSignUp").disabled=false}
 });
-$("authSignOut").addEventListener("click",async()=>{await db.auth.signOut();await refreshPremiumAccess()});
+$("authSignOut").addEventListener("click",async()=>{try{await db.auth.signOut();await refreshPremiumAccess()}catch(error){authMessage(explainAuthError(error))}});
 db.auth.onAuthStateChange(()=>{refreshPremiumAccess()});
 await refreshPremiumAccess();
 
