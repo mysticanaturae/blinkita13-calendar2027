@@ -15,7 +15,7 @@ header{padding:24px clamp(18px,4vw,56px) 14px;display:flex;align-items:center;ju
 h1{font:400 clamp(30px,5vw,58px) Georgia,serif;margin:12px 0 6px}
 .intro{color:var(--muted);max-width:680px;line-height:1.6;margin:0}
 main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,38px) 40px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border:1px solid #34516e;border-radius:16px;background:#07182bbd}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border:1px solid #34516e;border-radius:16px;background:#07182bbd}.search-wrap{position:relative;flex:1 1 260px;min-width:220px}.search-wrap input{width:100%}.search-results{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:40;max-height:300px;overflow:auto;padding:6px;border:1px solid #54718c;border-radius:12px;background:#07182b;box-shadow:0 16px 40px #000b}.search-results[hidden]{display:none}.search-results button{display:flex;width:100%;justify-content:space-between;gap:12px;text-align:left;border:0;background:transparent;padding:11px 12px}.search-results button:hover,.search-results button:focus{background:#173653;outline:1px solid #d8b66b}.search-results small{color:#aebed0}
 label{display:grid;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 input,select,button{font:inherit;color:var(--cream);background:#0d2944;border:1px solid #47627c;border-radius:9px;padding:10px 12px}
 button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:var(--gold)}
@@ -47,6 +47,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 <label>Dolžina<input id="lon" type="number" min="-180" max="180" step="0.0001" value="-88.2833"></label>
 <button id="showSky" type="button">Prikaži nebo</button>
 <button id="resetSky" type="button">Ponastavi pogled</button>
+<div class="search-wrap"><label for="skySearch">Poišči na nebu</label><input id="skySearch" type="search" placeholder="Luna, Merkur, Kačenosec, Ophiuchus …" autocomplete="off" aria-autocomplete="list" aria-controls="skySearchResults"><div class="search-results" id="skySearchResults" role="listbox" hidden></div></div><button id="searchSky" type="button">Najdi na nebu</button>
 </section>
 <div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span><span><i class="dot" style="background:#d8b66b"></i>Uradne meje ozvezdij</span></div>
 <section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
@@ -239,6 +240,52 @@ async function startConstellationArt(){
 }
 
 function closeModals(){selectedConstellation=null;["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
+const constellationEnglishNames={And:"Andromeda",Ant:"Antlia",Aps:"Apus",Aqr:"Aquarius",Aql:"Aquila",Ara:"Ara",Ari:"Aries",Aur:"Auriga",Boo:"Boötes",Cae:"Caelum",Cam:"Camelopardalis",Cnc:"Cancer",CVn:"Canes Venatici",CMa:"Canis Major",CMi:"Canis Minor",Cap:"Capricornus",Car:"Carina",Cas:"Cassiopeia",Cen:"Centaurus",Cep:"Cepheus",Cet:"Cetus",Cha:"Chamaeleon",Cir:"Circinus",Col:"Columba",Com:"Coma Berenices",CrA:"Corona Australis",CrB:"Corona Borealis",Crv:"Corvus",Crt:"Crater",Cru:"Crux",Cyg:"Cygnus",Del:"Delphinus",Dor:"Dorado",Dra:"Draco",Equ:"Equuleus",Eri:"Eridanus",For:"Fornax",Gem:"Gemini",Gru:"Grus",Her:"Hercules",Hor:"Horologium",Hya:"Hydra",Hyi:"Hydrus",Ind:"Indus",Lac:"Lacerta",Leo:"Leo",Lep:"Lepus",Lib:"Libra",Lup:"Lupus",Lyn:"Lynx",Lyr:"Lyra",Men:"Mensa",Mic:"Microscopium",Mon:"Monoceros",Mus:"Musca",Nor:"Norma",Oct:"Octans",Oph:"Ophiuchus",Ori:"Orion",Pav:"Pavo",Peg:"Pegasus",Per:"Perseus",Phe:"Phoenix",Pic:"Pictor",Psc:"Pisces",PsA:"Piscis Austrinus",Pup:"Puppis",Pyx:"Pyxis",Ret:"Reticulum",Sge:"Sagitta",Sgr:"Sagittarius",Sco:"Scorpius",Scl:"Sculptor",Sct:"Scutum",Ser:"Serpens",Sex:"Sextans",Tau:"Taurus",Tel:"Telescopium",Tri:"Triangulum",TrA:"Triangulum Australe",Tuc:"Tucana",UMa:"Ursa Major",UMi:"Ursa Minor",Vel:"Vela",Vir:"Virgo",Vol:"Volans",Vul:"Vulpecula"};
+const planetAliases={sol:["Sun","Sonce"],lun:["Moon","Luna"],mer:["Mercury"],ven:["Venus"],ter:["Earth","Zemlja"],mar:["Mars"],jup:["Jupiter"],sat:["Saturn"],ura:["Uranus"],nep:["Neptune"],plu:["Pluto"]};
+let searchMatches=[],searchActiveIndex=0;
+const normalizeSearch=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
+const searchCatalog=[
+ ...Object.entries(planetNames).map(([id,name])=>({id,name,kind:"planet",aliases:planetAliases[id]||[]})),
+ ...Object.entries(constellationNames).map(([id,name])=>({id,name,kind:"constellation",aliases:[constellationEnglishNames[id]||"",id]}))
+];
+function renderSearchResults(){
+ const query=normalizeSearch($("skySearch").value),box=$("skySearchResults");
+ searchMatches=query?searchCatalog.filter(item=>[item.name,item.id,...item.aliases].some(value=>normalizeSearch(value).includes(query))):[];
+ searchActiveIndex=0;box.replaceChildren();
+ searchMatches.slice(0,10).forEach((item,index)=>{
+  const button=document.createElement("button");button.type="button";button.setAttribute("role","option");button.setAttribute("aria-selected",index===0?"true":"false");
+  const title=document.createElement("span");title.textContent=item.kind==="planet"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);
+  const type=document.createElement("small");type.textContent=item.kind==="planet"?"Planet":"Ozvezdje";
+  button.append(title,type);button.addEventListener("click",()=>focusSkyObject(item));box.appendChild(button);
+ });
+ box.hidden=searchMatches.length===0;
+}
+function focusSkyObject(item){
+ closeModals();$("skySearch").value=item.kind==="planet"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);$("skySearchResults").hidden=true;
+ Celestial.stop(true);
+ if(item.kind==="constellation"){
+  const con=Celestial.constellations&&Celestial.constellations[item.id];
+  if(!con){status.textContent="Katalog ozvezdij se še nalaga. Poskusi znova čez trenutek.";return}
+  const zoom=Celestial.zoomBy()||1;
+  selectedConstellation=item.id;
+  Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[con.center[0],con.center[1],0],duration:900},{param:"zoom",value:Math.min(18,1+360/con.scale),duration:600}],false);
+  status.innerHTML="<strong>Našla sem "+item.name+".</strong> Pogled se obrača proti ozvezdju.";
+  return;
+ }
+ const body=Celestial.getPlanet(item.id,selectedDate());
+ const pos=body&&body.ephemeris&&body.ephemeris.pos;
+ if(!pos){status.textContent="Položaja telesa trenutno ni mogoče določiti. Preveri datum in poskusi znova.";return}
+ const zoom=Celestial.zoomBy()||1;
+ Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[pos[0],pos[1],0],duration:900},{param:"zoom",value:3,duration:600}],false);
+ status.innerHTML="<strong>Našla sem "+item.name+".</strong> Pogled se obrača proti njegovemu trenutnemu položaju na nebu.";
+}
+function submitSkySearch(){
+ const query=normalizeSearch($("skySearch").value);
+ if(!query)return;
+ const exact=searchCatalog.find(item=>[item.name,item.id,...item.aliases].some(value=>normalizeSearch(value)===query));
+ const item=exact||searchMatches[0];
+ if(item)focusSkyObject(item);else{renderSearchResults();status.textContent="Tega objekta nisem našla. Poskusi slovensko ali angleško ime."}
+}
 function skyview(){
  const lat=Number($("lat").value),lon=Number($("lon").value);
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent="Vnesi veljavno geografsko širino in dolžino.";return}
@@ -266,6 +313,16 @@ try{
  startConstellationArt();
  $("showSky").addEventListener("click",skyview);
  $("resetSky").addEventListener("click",()=>{Celestial.rotate({center:[0,0,0]});skyview()});
+ $("skySearch").addEventListener("input",renderSearchResults);
+ $("skySearch").addEventListener("focus",renderSearchResults);
+ $("skySearch").addEventListener("keydown",event=>{
+  if(event.key==="ArrowDown"&&searchMatches.length){event.preventDefault();searchActiveIndex=Math.min(searchActiveIndex+1,Math.min(searchMatches.length,10)-1);$("skySearchResults").querySelectorAll("button").forEach((button,index)=>button.setAttribute("aria-selected",index===searchActiveIndex?"true":"false"))}
+  else if(event.key==="ArrowUp"&&searchMatches.length){event.preventDefault();searchActiveIndex=Math.max(0,searchActiveIndex-1);$("skySearchResults").querySelectorAll("button").forEach((button,index)=>button.setAttribute("aria-selected",index===searchActiveIndex?"true":"false"))}
+  else if(event.key==="Enter"){event.preventDefault();const item=searchMatches[searchActiveIndex];if(item)focusSkyObject(item);else submitSkySearch()}
+  else if(event.key==="Escape")$("skySearchResults").hidden=true;
+ });
+ $("searchSky").addEventListener("click",submitSkySearch);
+ document.addEventListener("click",event=>{if(!event.target.closest(".search-wrap")&&event.target.id!=="searchSky")$("skySearchResults").hidden=true});
  $("closePlanet").addEventListener("click",closeModals);$("closeConstellation").addEventListener("click",closeModals);["planetModal","constellationModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)closeModals()}));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals()});bindMapClicks();
  status.innerHTML="<strong>Pripravljeno.</strong> Planeti in uradne meje ozvezdij so vključeni.";
  ["date","time","lat","lon"].forEach(id=>$(id).addEventListener("change",skyview));
