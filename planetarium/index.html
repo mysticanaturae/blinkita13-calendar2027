@@ -104,31 +104,36 @@ function pointInFeature(point,feature){
  return polygons.some(poly=>poly.length&&pointInRing(point,poly[0])&&!poly.slice(1).some(ring=>pointInRing(point,ring)));
 }
 function bindMapClicks(){
- const canvas=$("celestial-map").querySelector("canvas");
+ const map=$("celestial-map");
+ const canvas=map.querySelector("canvas");
  if(!canvas){status.textContent="Astronomsko platno ni bilo ustvarjeno.";return}
- canvas.addEventListener("click",event=>{
+ // D3-Celestial lahko nad platno postavi še druge plasti. Poslušamo na
+ // vsebniku v capture fazi, da klik prestrežemo ne glede na ciljno plast.
+ map.addEventListener("click",event=>{
   const rect=canvas.getBoundingClientRect();
-  const x=(event.clientX-rect.left)*(Celestial.metrics().width/rect.width);
-  const y=(event.clientY-rect.top)*(Celestial.metrics().height/rect.height);
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+  const metrics=Celestial.metrics();
+  const x=(event.clientX-rect.left)*(metrics.width/rect.width);
+  const y=(event.clientY-rect.top)*(metrics.height/rect.height);
   const projection=Celestial.mapProjection;
   if(!projection||typeof projection.invert!=="function")return;
   const skyPoint=projection.invert([x,y]);
   if(!skyPoint||!Number.isFinite(skyPoint[0])||!Number.isFinite(skyPoint[1]))return;
-  let nearest=null,nearestDistance=22;
+  let nearest=null,nearestDistance=28;
   for(const id of Object.keys(planetNames)){
    let body;
    try{body=Celestial.getPlanet(id,selectedDate())}catch(_){body=null}
    const pos=body&&body.ephemeris&&body.ephemeris.pos;
    if(!pos)continue;
    const screen=projection(pos);
-   if(!screen)continue;
+   if(!screen||!Number.isFinite(screen[0])||!Number.isFinite(screen[1]))continue;
    const distance=Math.hypot(screen[0]-x,screen[1]-y);
    if(distance<nearestDistance){nearestDistance=distance;nearest=id}
   }
-  if(nearest){event.preventDefault();showPlanet(nearest);return}
+  if(nearest){event.preventDefault();event.stopPropagation();showPlanet(nearest);return}
   const feature=constellationBounds.find(f=>pointInFeature(skyPoint,f));
-  if(feature&&feature.id){event.preventDefault();showConstellation(feature.id)}
- },{passive:false});
+  if(feature&&feature.id){event.preventDefault();event.stopPropagation();showConstellation(feature.id)}
+ },{capture:true,passive:false});
 }
 function closeModals(){["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
 function skyview(){
