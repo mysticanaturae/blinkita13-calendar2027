@@ -141,8 +141,9 @@ function showConstellation(id){
  const facts=[["Oznaka IAU",id],["Ekliptika",["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id)?"Da · eno od 13 ozvezdij ekliptike":"Ne"]];$("constellationFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("constellationModal").classList.add("open")}
 function pointInRing(point,ring){
  let inside=false;const x=point[0],y=point[1];
+ const nearLongitude=lon=>{while(lon-x>180)lon-=360;while(lon-x<-180)lon+=360;return lon};
  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-  const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+  const xi=nearLongitude(ring[i][0]),yi=ring[i][1],xj=nearLongitude(ring[j][0]),yj=ring[j][1];
   const cross=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);
   if(cross)inside=!inside;
  }
@@ -167,12 +168,10 @@ function bindMapClicks(){
   const y=(event.clientY-rect.top)*(metrics.height/rect.height);
   const projection=Celestial.mapProjection;
   if(!projection||typeof projection.invert!=="function")return;
-  // D3 geoProjection.invert vrne koordinate v radianih; meje IAU
-  // v GeoJSON pa so zapisane v stopinjah.
-  const inverted=projection.invert([x,y]);
-  if(!inverted||!Number.isFinite(inverted[0])||!Number.isFinite(inverted[1]))return;
-  const skyPoint=[inverted[0]*180/Math.PI,inverted[1]*180/Math.PI];
-  // GeoJSON uporablja dolžine od -180° do +180°.
+  // D3-Celestialov geoProjection.invert vrne nebesne koordinate v stopinjah,
+  // enako kot GeoJSON meje ozvezdij.
+  const skyPoint=projection.invert([x,y]);
+  if(!skyPoint||!Number.isFinite(skyPoint[0])||!Number.isFinite(skyPoint[1]))return;
   skyPoint[0]=((skyPoint[0]+180)%360+360)%360-180;
   let nearest=null,nearestDistance=28;
   for(const id of Object.keys(planetNames)){
