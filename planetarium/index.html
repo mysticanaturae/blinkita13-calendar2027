@@ -89,11 +89,17 @@ function showPlanet(id){
  const info=planetInfo[id]||[planetNames[id]||id,"Astronomsko telo Osončja."];
  $("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];
  let constellation="Podatek trenutno ni na voljo";
+ let diagnosticPosition=null,diagnosticMatches=[];
  try{
   const body=Celestial.getPlanet(id,selectedDate());
   const pos=body&&body.ephemeris&&body.ephemeris.pos;
-  const feature=pos&&constellationBounds.find(f=>pointInFeature(pos,f));
-  if(feature)constellation=constellationNames[feature.id]||feature.id;
+  if(pos){
+   diagnosticPosition=pos.map(value=>Number(value).toFixed(4)).join("°, ")+"°";
+   diagnosticMatches=constellationBounds.filter(f=>pointInFeature(pos,f)).map(f=>f.id);
+   const feature=constellationBounds.find(f=>pointInFeature(pos,f));
+   if(feature)constellation=constellationNames[feature.id]||feature.id;
+   console.info("[BLINKITA planetarium]",id,"RA/Dec:",pos,"matches:",diagnosticMatches);
+  }
  }catch(error){console.warn("Položaja planeta v ozvezdju ni bilo mogoče določiti:",error)}
  const characteristics={
   sol:[["Vrsta","Zvezda"],["Premer","približno 1.392.700 km"]],
@@ -108,7 +114,7 @@ function showPlanet(id){
   nep:[["Povprečna oddaljenost od Sonca","30,1 AU"],["Obhodni čas","164,8 leta"],["Premer","49.244 km"]],
   plu:[["Povprečna oddaljenost od Sonca","39,5 AU"],["Obhodni čas","248 let"],["Premer","2.377 km"]]
  };
- const facts=[["Trenutno ozvezdje",constellation],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
+ const facts=[["Trenutno ozvezdje",constellation],["Diagnostika RA/Dec",diagnosticPosition||"ni podatka"],["Ujemanja meja IAU",diagnosticMatches.join(", ")||"brez ujemanja"],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
  $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
  $("planetModal").classList.add("open");
 }
