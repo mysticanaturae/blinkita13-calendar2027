@@ -209,7 +209,8 @@ async function startConstellationArt(){
  }
  requestAnimationFrame(draw);
 }
-\nfunction closeModals(){["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
+
+function closeModals(){["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
 function skyview(){
  const lat=Number($("lat").value),lon=Number($("lon").value);
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent="Vnesi veljavno geografsko širino in dolžino.";return}
