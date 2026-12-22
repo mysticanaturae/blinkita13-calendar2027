@@ -87,7 +87,7 @@ td strong{color:var(--cream)}
 <div class="confirm" id="placeConfirm" aria-live="polite">Najprej poišči in izberi rojstni kraj.</div>
 </div>
 <label>Geografska širina<input id="latitude" type="number" min="-90" max="90" step="0.000001" required></label>
-<label>Geografska dolžina<input id="longitude" type="number" min="-180" max="180" step="0.000001" required></label>
+<label>Geografska dolžina<input id="longitude" type="number" min="-180" max="180" step="0.000001" required></label>\n<label class="full">Časovni pas rojstnega kraja · IANA<input id="timeZone" type="text" placeholder="Npr. America/Belize ali Europe/Ljubljana" autocomplete="off" required></label>
 </div>
 <div class="actions"><button class="primary" id="calculate" type="submit">Izračunaj moj zemljevid</button><button class="secondary" id="clearForm" type="button">Počisti podatke</button></div>
 <p class="hint">Izberi pravi kraj s seznama, da določimo njegove koordinate in časovni pas. Lokalno rojstno uro nato pretvorimo v UTC z zgodovinskim pravilom poletnega časa za izbrani datum.</p>
@@ -144,7 +144,7 @@ async function choosePlace(place){
   if(!timeZone)throw new Error("Storitev ni vrnila imena IANA časovnega pasu.");
   selectedPlace.timeZone=timeZone;
   showMessage(place.label+" · "+timeZone+" · koordinate potrjene");
- }catch(error){selectedPlace.timeZone=null;showMessage(place.label+" · časovni pas bo treba preveriti ročno ("+error.message+")")}
+ }catch(error){selectedPlace.timeZone=null;$("timeZone").value="";showMessage(place.label+" · "+error.message+" Vnesi IANA časovni pas ročno.")}
 }
 $("findPlace").addEventListener("click",findPlaces);
 $("placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlaces()}});
@@ -181,7 +181,7 @@ form.addEventListener("submit",event=>{
   if(!selectedPlace||!selectedPlace.timeZone)throw new Error("Najprej izberi rojstni kraj in preveri njegov časovni pas.");
   const date=$("birthDate").value,time=$("birthTime").value;
   const latitude=Number($("latitude").value),longitude=Number($("longitude").value);
-  const resolved=resolveBirthLocalTime(date,time,selectedPlace.timeZone);
+  const resolved=resolveBirthLocalTime(date,time,timeZone);
   if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?"))return;
   const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:resolved.selected.utcOffsetHours});
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
