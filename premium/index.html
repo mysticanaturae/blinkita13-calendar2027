@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07172b">
+<title>BLINKITA 13 · Moj rojstni zemljevid</title>
+<style>
+:root{color-scheme:dark;--night:#061326;--deep:#0b2340;--panel:#102b49;--gold:#d9b66d;--cream:#fff6e5;--muted:#aebed0;--line:#34516e;--aqua:#8acbd0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#1b4262 0,#091d34 45%,#030a15 100%);font-family:Arial,sans-serif}
+header{padding:22px clamp(18px,4vw,58px);border-bottom:1px solid #34516e88;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font:600 12px Georgia,serif;letter-spacing:.23em;color:var(--gold)}
+.header-note{font-size:11px;letter-spacing:.12em;color:var(--muted);text-align:right}
+main{max-width:1120px;margin:auto;padding:28px clamp(14px,3vw,34px) 70px}
+h1{font:400 clamp(34px,5vw,58px) Georgia,serif;margin:10px 0 8px}
+.lead{max-width:760px;color:#c1d0de;line-height:1.7;font:15px/1.7 Georgia,serif;margin:0 0 26px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#112d4bdf,#07182beF);padding:clamp(17px,3vw,28px);box-shadow:0 20px 55px #0005;margin:18px 0}
+.panel h2{font:400 27px Georgia,serif;margin:7px 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+input,button{font:inherit;color:var(--cream);background:#0a2038;border:1px solid #47627c;border-radius:10px;padding:12px 13px;min-width:0}
+input:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
+button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
+.full{grid-column:1/-1}
+.place-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary{background:linear-gradient(130deg,#f4dfaa,#c79d4d);color:#102641;border-color:#f4dfaa;font-weight:700;padding:13px 20px}
+.primary:hover{color:#102641;filter:brightness(1.08)}
+.secondary{background:transparent}
+.hint{font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+.place-results{display:grid;gap:6px;margin-top:8px}
+.place-results button{text-align:left;font-size:12px;line-height:1.5}
+.place-results[hidden]{display:none}
+.confirm{font-size:12px;color:var(--aqua);line-height:1.6;margin-top:10px;min-height:18px}
+.result{display:none}.result.visible{display:block}
+.chart-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.chart-sign{border:1px solid #6e5b39;border-radius:15px;padding:22px;background:radial-gradient(circle at 80% 0,#284b61,#0a1c30 70%)}
+.chart-sign h2{font:400 clamp(30px,4vw,42px) Georgia,serif;margin:10px 0}
+.chart-sign p{color:#c7d5e0;line-height:1.6;margin:7px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:15px;border:1px solid var(--line);border-radius:12px;background:#06182a}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.stat strong{font:400 20px Georgia,serif;color:var(--gold)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid #34516e}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+td{font-size:13px;line-height:1.55;color:#d9e3eb}
+td strong{color:var(--cream)}
+.house-list{display:grid;gap:10px}
+.house{border:1px solid var(--line);border-radius:13px;background:#071a2d;overflow:hidden}
+.house summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:14px}
+.house summary::-webkit-details-marker{display:none}
+.house-num{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#183653;color:var(--gold);font:16px Georgia,serif}
+.house-title{font:18px Georgia,serif}
+.house-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.house-body{padding:0 16px 17px 64px;color:#c8d6e2;font:13px/1.65 Georgia,serif}
+.house-body p{margin:7px 0}
+.house-body b{color:var(--gold)}
+.tag{display:inline-block;border:1px solid #56708a;border-radius:30px;padding:4px 8px;color:var(--aqua);font-size:10px;white-space:nowrap}
+.disclaimer{font-size:11px;color:#91a7bb;line-height:1.6;border-top:1px solid var(--line);padding-top:15px;margin-top:24px}
+.empty{color:var(--muted);font-size:13px}
+@media(max-width:700px){.form-grid,.chart-hero{grid-template-columns:1fr}.header-note{display:none}.house summary{grid-template-columns:34px 1fr}.house summary .tag{grid-column:2;justify-self:start}.house-body{padding-left:16px}.place-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BLINKITA · LIVING SKY</div><div style="font:400 13px Georgia,serif;color:#dce6ef;margin-top:5px">OSEBNI NEBESNI ZEMLJEVID</div></div><div class="header-note">13 OZVEZDIJ · 13 NATALNIH HIŠ</div></header>
+<main>
+<div class="eyebrow">BLINKITA 13 · PREMIUM</div>
+<h1>Tvoj rojstni zemljevid</h1>
+<p class="lead">Nebesni položaji v trenutku tvojega rojstva, postavljeni v 13 dejanskih ozvezdij ekliptike. Tvoj Ascendent določi začetek osebnega zaporedja hiš, vsako ozvezdje pa ohrani svojo pravo, neenako širino.</p>
+
+<section class="panel" aria-labelledby="formTitle">
+<div class="eyebrow">01 · VSTOPNI PODATKI</div>
+<h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
+<form id="natalForm">
+<div class="form-grid">
+<label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
+<label>Datum rojstva<input id="birthDate" name="birthDate" type="date" required></label>
+<label>Ura rojstva (lokalna)<input id="birthTime" name="birthTime" type="time" step="60" required></label>
+<div class="full">
+<label for="placeSearch">Rojstni kraj · mesto in država</label>
+<div class="place-row"><input id="placeSearch" type="search" placeholder="Npr. Ljubljana, Slovenija" autocomplete="off" required><button id="findPlace" type="button" class="secondary">Poišči kraj</button></div>
+<div class="place-results" id="placeResults" hidden></div>
+<div class="confirm" id="placeConfirm" aria-live="polite">Najprej poišči in izberi rojstni kraj.</div>
+</div>
+<label>Geografska širina<input id="latitude" type="number" min="-90" max="90" step="0.000001" required></label>
+<label>Geografska dolžina<input id="longitude" type="number" min="-180" max="180" step="0.000001" required></label>
+</div>
+<div class="actions"><button class="primary" id="calculate" type="submit">Izračunaj moj zemljevid</button><button class="secondary" id="clearForm" type="button">Počisti podatke</button></div>
+<p class="hint">Izberi pravi kraj s seznama, da določimo njegove koordinate in časovni pas. Lokalno rojstno uro nato pretvorimo v UTC z zgodovinskim pravilom poletnega časa za izbrani datum.</p>
+</form>
+</section>
+
+<section class="result" id="result" aria-live="polite">
+<div class="panel">
+<div class="eyebrow">02 · TVOJ NEBESNI PODPIS</div>
+<div class="chart-hero">
+<div class="chart-sign"><div class="eyebrow" id="profileLabel">OSEBNI ZEMLJEVID</div><h2 id="ascTitle">Ascendent</h2><p id="birthSummary"></p><p id="ascMeaning"></p></div>
+<div class="stat-grid" id="chartStats"></div>
+</div>
+</div>
+<div class="panel"><div class="eyebrow">03 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Ozvezdje</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
+<div class="panel"><div class="eyebrow">04 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
+</section>
+<div class="disclaimer">Razvojna različica Premium kalkulatorja. Izračun uporablja obstoječi BLINKITA 13 analitični model, ki ga še primerjamo z neodvisnimi astronomskimi efemeridami. Rezultat je namenjen raziskovanju in osebni refleksiji, ne predstavlja znanstvene napovedi. V tej razvojni različici se rojstni podatki ne shranjujejo v uporabniški račun; izračun se izvede v brskalniku. Iskanje kraja in časovnega pasu uporablja zunanje storitve.</div>
+</main>
+<script type="module">
+import { calculateNatalChart, NATAL_MODEL_VERSION } from "../assets/planetarium/js/natal-core.js";
+import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
+import { houseMeanings, planetThemes, zodiacMeanings } from "../assets/planetarium/js/natal-interpretations.js";
+const $=id=>document.getElementById(id);
+const form=$("natalForm"),results=$("placeResults");
+let selectedPlace=null;
+const normalize=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function showMessage(message){$("placeConfirm").textContent=message}
+function escapeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function findPlaces(){
+ const q=$("placeSearch").value.trim();if(q.length<2){showMessage("Vnesi vsaj dve črki kraja.");return}
+ const btn=$("findPlace");btn.disabled=true;showMessage("Iščem kraj …");results.hidden=true;results.replaceChildren();
+ try{
+  const url="https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=sl";
+  const response=await fetch(url);if(!response.ok)throw new Error("Iskanje kraja trenutno ni dosegljivo.");
+  const data=await response.json();const features=(data.features||[]).filter(f=>Array.isArray(f.geometry?.coordinates));
+  if(!features.length)throw new Error("Kraja nisem našel. Poskusi z bližnjim večjim mestom.");
+  features.forEach((feature)=>{
+   const p=feature.properties||{},[lon,lat]=feature.geometry.coordinates;
+   const label=[p.name,p.city,p.state,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ");
+   const button=document.createElement("button");button.type="button";button.textContent=label||"Izberi lokacijo";
+   button.addEventListener("click",()=>choosePlace({lat,lon,label:label||q}));results.append(button);
+  });
+  results.hidden=false;showMessage("Izberi pravi kraj s seznama.");
+ }catch(error){showMessage(error.message)}finally{btn.disabled=false}
+}
+async function choosePlace(place){
+ selectedPlace=place;$("latitude").value=Number(place.lat).toFixed(6);$("longitude").value=Number(place.lon).toFixed(6);$("placeSearch").value=place.label;results.hidden=true;
+ showMessage(place.label+" · določam časovni pas …");
+ try{
+  const url="https://timeapi.io/api/TimeZone/coordinate?latitude="+encodeURIComponent(place.lat)+"&longitude="+encodeURIComponent(place.lon);
+  const response=await fetch(url);if(!response.ok)throw new Error("Časovnega pasu ni bilo mogoče samodejno določiti.");
+  const zone=await response.json();const timeZone=zone.timeZone||zone.timezone||zone.ianaTimeId||zone.ianaTimeZone;
+  if(!timeZone)throw new Error("Storitev ni vrnila imena IANA časovnega pasu.");
+  selectedPlace.timeZone=timeZone;
+  showMessage(place.label+" · "+timeZone+" · koordinate potrjene");
+ }catch(error){selectedPlace.timeZone=null;showMessage(place.label+" · časovni pas bo treba preveriti ročno ("+error.message+")")}
+}
+$("findPlace").addEventListener("click",findPlaces);
+$("placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlaces()}});
+$("clearForm").addEventListener("click",()=>{form.reset();selectedPlace=null;results.hidden=true;$("result").classList.remove("visible");showMessage("Najprej poišči in izberi rojstni kraj.")});
+function degrees(value){return Number(value).toFixed(2)+"°"}
+function renderChart(chart,profileName,timeZone,offset){
+ const asc=chart.positions.find(p=>p.body==="Ascendent");
+ const ascMeaning=zodiacMeanings[asc.constellation]||{};
+ $("profileLabel").textContent=(profileName||"OSEBNI ZEMLJEVID").toLocaleUpperCase("sl");
+ $("ascTitle").textContent="Ascendent v "+asc.constellation;
+ $("birthSummary").textContent=chart.date+" · "+chart.localTime+" · "+timeZone+" · UTC"+(offset>=0?"+":"")+offset;
+ $("ascMeaning").textContent=ascMeaning.theme||"Tvoj Ascendent določa začetek osebnega zaporedja 13 hiš.";
+ const ascHouse=chart.houses[0],origin=houseMeanings[ascHouse.originIndex];
+ const stats=[
+  ["Sonce",chart.positions.find(p=>p.body==="Sonce")?.constellation],
+  ["Luna",chart.positions.find(p=>p.body==="Luna")?.constellation],
+  ["Ascendent",asc.constellation],
+  ["Model",NATAL_MODEL_VERSION]
+ ];
+ $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
+ const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
+ $("planetRows").innerHTML=chart.positions.map(p=>'<tr><td><strong>'+escapeText(p.body)+'</strong><br><span class="house-sub">'+degrees(p.eclipticLongitude)+'</span></td><td>'+escapeText(p.constellation)+'</td><td>'+((houseByBody[p.body]||"—")+". hiša")+'</td><td>'+escapeText(planetThemes[p.body]||"")+'</td></tr>').join("");
+ $("houseList").innerHTML=chart.houses.map((house,index)=>{
+  const fixed=houseMeanings[house.originIndex]||{},meaning=zodiacMeanings[house.name]||{};
+  const planets=house.planets.map(p=>p.body+" ("+degrees(p.value)+")").join(", ")||"V tej hiši ni planetov iz prikazanega nabora.";
+  return '<details class="house" '+(index===0?'open':'')+'><summary><span class="house-num">'+(index+1)+'</span><span><span class="house-title">'+escapeText(house.name)+'</span><span class="house-sub">'+escapeText(fixed.title||"Natalna hiša")+' · izvorno zaporedje '+(house.originIndex+1)+'</span></span><span class="tag">'+degrees(house.width)+' široko</span></summary><div class="house-body"><p><b>Področje:</b> '+escapeText(fixed.domain||"")+'</p><p><b>Tematika ozvezdja:</b> '+escapeText(meaning.theme||"")+'</p><p><b>Dar:</b> '+escapeText(fixed.gift||meaning.gift||"")+'</p><p><b>Izziv:</b> '+escapeText(fixed.tension||meaning.challenge||"")+'</p><p><b>Vprašanje hiše:</b> '+escapeText(fixed.question||meaning.question||"")+'</p><p><b>Planeti:</b> '+escapeText(planets)+'</p></div></details>';
+ }).join("");
+ $("result").classList.add("visible");
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+form.addEventListener("submit",event=>{
+ event.preventDefault();
+ try{
+  if(!selectedPlace||!selectedPlace.timeZone)throw new Error("Najprej izberi rojstni kraj in preveri njegov časovni pas.");
+  const date=$("birthDate").value,time=$("birthTime").value;
+  const latitude=Number($("latitude").value),longitude=Number($("longitude").value);
+  const resolved=resolveBirthLocalTime(date,time,selectedPlace.timeZone);
+  if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?"))return;
+  const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:resolved.selected.utcOffsetHours});
+  renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
+ }catch(error){alert(error.message)}
+});
+const now=new Date();
+$("birthDate").max=now.toISOString().slice(0,10);
+</script>
+</body>
+</html>
