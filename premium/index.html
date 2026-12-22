@@ -121,15 +121,26 @@ async function findPlaces(){
  const q=$("placeSearch").value.trim();if(q.length<2){showMessage("Vnesi vsaj dve črki kraja.");return}
  const btn=$("findPlace");btn.disabled=true;showMessage("Iščem kraj …");results.hidden=true;results.replaceChildren();
  try{
-  const url="https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=sl";
-  const response=await fetch(url);if(!response.ok)throw new Error("Iskanje kraja trenutno ni dosegljivo.");
-  const data=await response.json();const features=(data.features||[]).filter(f=>Array.isArray(f.geometry?.coordinates));
-  if(!features.length)throw new Error("Kraja nisem našel. Poskusi z bližnjim večjim mestom.");
-  features.forEach((feature)=>{
-   const p=feature.properties||{},[lon,lat]=feature.geometry.coordinates;
-   const label=[p.name,p.city,p.state,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ");
-   const button=document.createElement("button");button.type="button";button.textContent=label||"Izberi lokacijo";
-   button.addEventListener("click",()=>choosePlace({lat,lon,label:label||q}));results.append(button);
+  let places=[];
+  // Primarni vir: Photon. Če je nedosegljiv, uporabimo Open-Meteo geokodiranje.
+  try{
+   const url="https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=sl";
+   const response=await fetch(url);if(!response.ok)throw new Error("Photon HTTP "+response.status);
+   const data=await response.json();
+   places=(data.features||[]).filter(f=>Array.isArray(f.geometry?.coordinates)).map(f=>{
+    const p=f.properties||{},[lon,lat]=f.geometry.coordinates;
+    return {lat,lon,label:[p.name,p.city,p.state,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ")};
+   });
+  }catch(primaryError){
+   const url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=8&language=sl&format=json";
+   const response=await fetch(url);if(!response.ok)throw new Error("Iskanje krajev trenutno ni dosegljivo. Poskusi znova čez nekaj trenutkov.");
+   const data=await response.json();
+   places=(data.results||[]).map(p=>({lat:p.latitude,lon:p.longitude,label:[p.name,p.admin1,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ")}));
+  }
+  if(!places.length)throw new Error("Kraja nisem našel. Poskusi z bližnjim večjim mestom ali dodaj državo.");
+  places.forEach(place=>{
+   const button=document.createElement("button");button.type="button";button.textContent=place.label||"Izberi lokacijo";
+   button.addEventListener("click",()=>choosePlace({...place,label:place.label||q}));results.append(button);
   });
   results.hidden=false;showMessage("Izberi pravi kraj s seznama.");
  }catch(error){showMessage(error.message)}finally{btn.disabled=false}
