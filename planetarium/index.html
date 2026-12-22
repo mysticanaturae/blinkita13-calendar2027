@@ -26,8 +26,8 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 
 .constellation-modal .planet-card{width:min(620px,100%)}
 #celestial-map canvas{max-width:100%}
-#celestial-map > #constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
 #celestial-map canvas{position:relative;z-index:0}
+#celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
 .status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
 .status strong{color:var(--aqua)}
 .legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;padding:8px 4px}
