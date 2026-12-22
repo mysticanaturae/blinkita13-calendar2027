@@ -153,6 +153,7 @@ const config={
  daylight:{show:false}
 };
 try{
+ fetch(DATA+"constellations.borders.json").then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()}).then(data=>{constellationBounds=data.features||[];status.innerHTML="<strong>Meje ozvezdij naložene.</strong> Klikni znotraj območja ozvezdja za podrobnosti."}).catch(error=>{console.error("Meje ozvezdij:",error);status.textContent="Mej ozvezdij ni bilo mogoče naložiti: "+error.message});
  Celestial.display(config);
  $("showSky").addEventListener("click",skyview);
  $("resetSky").addEventListener("click",()=>{Celestial.rotate({center:[0,0,0]});skyview()});
