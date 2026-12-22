@@ -24,10 +24,10 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 #sky-shell{position:relative;margin-top:16px;min-height:540px;height:min(72vh,820px);border:1px solid #34516e;border-radius:20px;overflow:hidden;background:#020a18;box-shadow:0 24px 80px #0008}
 #celestial-map{position:relative;width:100%;height:100%;min-height:540px}
 
-.constellation-modal .planet-card{width:min(620px,100%)}#constellationArtwork{display:block;width:100%;height:260px;object-fit:contain;margin:10px 0 18px;border:1px solid #34516e;border-radius:12px;background:radial-gradient(ellipse,#173653,#061426 72%)}
+.constellation-modal .planet-card{width:min(620px,100%)}#constellationArtwork{display:block;width:100%;height:260px;object-fit:contain;margin:10px 0 18px;border:1px solid #34516e;border-radius:12px;background:transparent;mix-blend-mode:screen}
 #celestial-map canvas{max-width:100%}
 #celestial-map canvas{position:relative;z-index:0}
-#celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+#celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;mix-blend-mode:screen}
 .status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
 .status strong{color:var(--aqua)}
 .legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;padding:8px 4px}
@@ -219,6 +219,7 @@ async function startConstellationArt(){
   if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height;layer.style.width="100%";layer.style.height="100%"}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,metrics.width,metrics.height);
   for(const item of items){
+   if(selectedConstellation&&selectedConstellation!==item.meta.id)continue;
    ctx.globalAlpha=(selectedConstellation===item.meta.id)?0.72:0.27;
    const img=item.img,m=item.meta;
    if(!img.complete||!img.naturalWidth)continue;
