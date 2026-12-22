@@ -203,7 +203,7 @@ async function startConstellationArt(){
    const img=new Image();img.crossOrigin="anonymous";img.src=item.url;
    return {meta:item,img};
   }));
-  const items=constellationArtItems;
+  items=constellationArtItems;
   status.innerHTML="<strong>Ilustracije ozvezdij se nalagajo.</strong> Poravnane bodo po treh sidrnih zvezdah.";
  }catch(error){console.error("Ilustracije ozvezdij:",error);status.textContent="Ilustracij ozvezdij ni bilo mogoče naložiti: "+error.message;return}
  function draw(now){
