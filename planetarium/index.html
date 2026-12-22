@@ -24,7 +24,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 #sky-shell{position:relative;margin-top:16px;min-height:540px;height:min(72vh,820px);border:1px solid #34516e;border-radius:20px;overflow:hidden;background:#020a18;box-shadow:0 24px 80px #0008}
 #celestial-map{position:relative;width:100%;height:100%;min-height:540px}
 
-.constellation-modal .planet-card{width:min(620px,100%)}
+.constellation-modal .planet-card{width:min(620px,100%)}#constellationArtwork{display:block;width:100%;height:260px;object-fit:contain;margin:10px 0 18px;border:1px solid #34516e;border-radius:12px;background:radial-gradient(ellipse,#173653,#061426 72%)}
 #celestial-map canvas{max-width:100%}
 #celestial-map canvas{position:relative;z-index:0}
 #celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
@@ -51,7 +51,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 <div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span><span><i class="dot" style="background:#d8b66b"></i>Uradne meje ozvezdij</span></div>
 <section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
 <div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
-<div class="modal-backdrop constellation-modal" id="constellationModal" role="dialog" aria-modal="true" aria-labelledby="constellationTitle"><article class="planet-card"><button class="modal-close" id="closeConstellation" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · ASTRONOMSKI ATLAS</div><h2 id="constellationTitle">Ozvezdje</h2><p id="constellationDescription"></p><div class="planet-facts" id="constellationFacts"></div></article></div>
+<div class="modal-backdrop constellation-modal" id="constellationModal" role="dialog" aria-modal="true" aria-labelledby="constellationTitle"><article class="planet-card"><button class="modal-close" id="closeConstellation" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · ASTRONOMSKI ATLAS</div><h2 id="constellationTitle">Ozvezdje</h2><img id="constellationArtwork" alt="Umetniška upodobitev ozvezdja" /><p id="constellationDescription"></p><div class="planet-facts" id="constellationFacts"></div></article></div>
 <div class="modal-backdrop" id="planetModal" role="dialog" aria-modal="true" aria-labelledby="planetTitle"><article class="planet-card"><button class="modal-close" id="closePlanet" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · RAZISKOVALNIK OSONČJA</div><h2 id="planetTitle">Planet</h2><p id="planetDescription"></p><div class="planet-facts" id="planetFacts"></div></article></div>
 <div class="note">Nova razvojna različica · Uporablja astronomske kataloge in odprtokodno knjižnico D3-Celestial. Produkcijska različica ostaja nespremenjena.</div>
 </main>
@@ -64,7 +64,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 const DATA="../assets/planetarium/data/";
 const $=id=>document.getElementById(id);
 const status=$("status");
-let planetOverlay=null,constellationBounds=[],constellationNames={And:"Andromeda",Ant:"Črpalka",Aps:"Rajska ptica",Aqr:"Vodnar",Aql:"Orel",Ara:"Oltar",Ari:"Oven",Aur:"Voznik",Boo:"Volar",Cae:"Dleto",Cam:"Žirafa",Cap:"Kozorog",Car:"Gredelj",Cas:"Kasiopeja",Cen:"Kentaver",Cep:"Kefej",Cet:"Kit",Cha:"Kameleon",Cir:"Šestilo",Col:"Golob",Com:"Berenikini kodri",CrA:"Južna krona",CrB:"Severna krona",Crv:"Krokar",Crt:"Čaša",Cru:"Južni križ",Cyg:"Labod",Del:"Delfin",Dor:"Zlata riba",Dra:"Zmaj",Equ:"Žrebiček",Eri:"Eridan",For:"Peč",Gem:"Dvojčka",Gru:"Žerjav",Her:"Herkul",Hor:"Ura",Hya:"Vodna kača",Hyi:"Južna vodna kača",Ind:"Indijanec",Lac:"Kuščar",Leo:"Lev",Lep:"Zajec",Lib:"Tehtnica",Lup:"Volk",Lyn:"Ris",Lyr:"Lira",Men:"Mizica",Mic:"Mikroskop",Mon:"Enorog",Mus:"Muha",Nor:"Kotomer",Oct:"Oktant",Oph:"Kačenosec",Ori:"Orion",Pav:"Pav",Peg:"Pegaz",Per:"Perzej",Phe:"Feniks",Pic:"Slikar",Psc:"Ribi",PsA:"Južna riba",Pup:"Krma",Pyx:"Kompas",Ret:"Mrežica",Sge:"Puščica",Sgr:"Strelec",Sco:"Škorpijon",Scl:"Kipar",Sct:"Ščit",Ser:"Kača",Sex:"Sekstant",Tau:"Bik",Tel:"Teleskop",Tri:"Trikotnik",TrA:"Južni trikotnik",Tuc:"Tukan",UMa:"Veliki medved",UMi:"Mali medved",Vel:"Jadro",Vir:"Devica",Vol:"Leteča riba",Vul:"Lisička"};
+let planetOverlay=null,constellationBounds=[],constellationArtItems=[],selectedConstellation=null,constellationNames={And:"Andromeda",Ant:"Črpalka",Aps:"Rajska ptica",Aqr:"Vodnar",Aql:"Orel",Ara:"Oltar",Ari:"Oven",Aur:"Voznik",Boo:"Volar",Cae:"Dleto",Cam:"Žirafa",Cap:"Kozorog",Car:"Gredelj",Cas:"Kasiopeja",Cen:"Kentaver",Cep:"Kefej",Cet:"Kit",Cha:"Kameleon",Cir:"Šestilo",Col:"Golob",Com:"Berenikini kodri",CrA:"Južna krona",CrB:"Severna krona",Crv:"Krokar",Crt:"Čaša",Cru:"Južni križ",Cyg:"Labod",Del:"Delfin",Dor:"Zlata riba",Dra:"Zmaj",Equ:"Žrebiček",Eri:"Eridan",For:"Peč",Gem:"Dvojčka",Gru:"Žerjav",Her:"Herkul",Hor:"Ura",Hya:"Vodna kača",Hyi:"Južna vodna kača",Ind:"Indijanec",Lac:"Kuščar",Leo:"Lev",Lep:"Zajec",Lib:"Tehtnica",Lup:"Volk",Lyn:"Ris",Lyr:"Lira",Men:"Mizica",Mic:"Mikroskop",Mon:"Enorog",Mus:"Muha",Nor:"Kotomer",Oct:"Oktant",Oph:"Kačenosec",Ori:"Orion",Pav:"Pav",Peg:"Pegaz",Per:"Perzej",Phe:"Feniks",Pic:"Slikar",Psc:"Ribi",PsA:"Južna riba",Pup:"Krma",Pyx:"Kompas",Ret:"Mrežica",Sge:"Puščica",Sgr:"Strelec",Sco:"Škorpijon",Scl:"Kipar",Sct:"Ščit",Ser:"Kača",Sex:"Sekstant",Tau:"Bik",Tel:"Teleskop",Tri:"Trikotnik",TrA:"Južni trikotnik",Tuc:"Tukan",UMa:"Veliki medved",UMi:"Mali medved",Vel:"Jadro",Vir:"Devica",Vol:"Leteča riba",Vul:"Lisička"};
 const now=new Date();
 $("date").value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
 $("time").value=[String(now.getHours()).padStart(2,"0"),String(now.getMinutes()).padStart(2,"0")].join(":");
@@ -84,6 +84,7 @@ const planetInfo={
 };
 const planetNames={sol:"Sonce",lun:"Luna",mer:"Merkur",ven:"Venera",ter:"Zemlja",mar:"Mars",jup:"Jupiter",sat:"Saturn",ura:"Uran",nep:"Neptun",plu:"Pluton"};
 function showPlanet(id){
+ selectedConstellation=null;
  const info=planetInfo[id]||[planetNames[id]||id,"Astronomsko telo Osončja."];
  $("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];
  let constellation="Podatek trenutno ni na voljo";
@@ -110,7 +111,33 @@ function showPlanet(id){
  $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
  $("planetModal").classList.add("open");
 }
-function showConstellation(id){const name=constellationNames[id]||id;$("constellationTitle").textContent=name;$("constellationDescription").textContent="Uradno ozvezdje z lastnim območjem na nebesni sferi. Meja je povzeta iz astronomskega kataloga ozvezdij.";const facts=[["Oznaka IAU",id],["Ekliptika",["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id)?"Da · eno od 13 ozvezdij ekliptike":"Ne"]];$("constellationFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("constellationModal").classList.add("open")}
+function showConstellation(id){
+ selectedConstellation=id;
+ const name=constellationNames[id]||id;
+ $("constellationTitle").textContent=name;
+ const artwork=constellationArtItems.find(item=>item.meta.id===id);
+ const picture=$("constellationArtwork");
+ if(artwork){picture.src=artwork.img.src;picture.style.display="block";picture.alt="Umetniška upodobitev ozvezdja "+name}
+ else{picture.removeAttribute("src");picture.style.display="none"}
+ const ecliptic=["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id);
+ const descriptions={
+ Oph:["Kačenosec leži ob ekliptiki med Škorpijonom in Strelcem. Sončeva navidezna pot prečka tudi to ozvezdje, zato ga vključujemo med 13 ozvezdij ekliptike.","V simbolnem jeziku je to podoba človeka, ki drži kačo: starodaven motiv znanja, zdravljenja in preobrazbe. To je interpretacija simbola, ne astronomsko dejstvo."],
+ Sgr:["Strelec je veliko ozvezdje južnega neba, ki vsebuje smer proti središču naše Galaksije. Sonce ga na svoji navidezni poti prečka.","Lokostrelec usmerja pozornost proti daljavi. Kot simbol govori o smeri, iskanju in širšem obzorju."],
+ Sco:["Škorpijon je izrazito prepoznavno ozvezdje južnega neba z rdečkasto zvezdo Antares. Leži ob ekliptiki.","Škorpijon nosi simboliko globine, instinkta in preobrazbe. Nebo pa nam pri tem pokaže resnično razporeditev zvezd, ne značaja človeka."],
+ Leo:["Lev je zodiakalno ozvezdje, prepoznavno po loku zvezd, ki riše glavo in grivo leva. Leži ob ekliptiki.","Lev je starodavna podoba moči, ustvarjalnosti in vidnosti. Simbol je človeški zemljevid pomenov, zvezde pa ostajajo resnična nebesna telesa."],
+ Vir:["Devica je veliko ozvezdje ob ekliptiki. V njem leži Spica, ena najsvetlejših zvezd nočnega neba.","Podoba device je bila skozi kulture povezana z žetvijo, rodovitnostjo in cikli narave. To je kulturna simbolika, ne lastnost ozvezdja."],
+ Tau:["Bik je ozvezdje ob ekliptiki, v katerem najdemo zvezdni kopici Hijade in Plejade ter svetlo zvezdo Aldebaran.","Bik simbolno govori o telesnosti, vztrajnosti in plodnosti. Astronomsko pa nas spomni, da je nebo polno zvezdnih družin in razdalj."],
+ Gem:["Dvojčka sta ozvezdje ob ekliptiki, katerega najsvetlejši zvezdi sta Kastor in Poluks.","Dvojnost je močan človeški simbol: odnos, ogledalo in dve perspektivi. Na nebu sta Kastor in Poluks dve različni zvezdni zgodbi."],
+ Ari:["Oven je majhno ozvezdje ob ekliptiki. Njegove zvezde so precej manj izrazite od sosednjih ozvezdij.","Oven simbolno predstavlja začetek, pobudo in premik. Njegova resnična lega na nebu je del letnega kroga Sončeve navidezne poti."],
+ Psc:["Ribi sta obsežno, a razmeroma medlo ozvezdje ob ekliptiki. Njegove zvezde povezujejo dve ribji obliki.","Dve ribi lahko beremo kot tokove, ki se srečujejo in razhajajo. Simbolika je odprta interpretacija, ne napoved usode."],
+ Aqr:["Vodnar je veliko ozvezdje ob ekliptiki, znano po številnih šibkejših zvezdah in območjih globokega neba.","Vodnarjeva podoba izliva vodo je povezana z idejami pretoka, skupnosti in obnove. Astronomija nam pokaže dejansko lego tega ozvezdja."],
+ Cap:["Kozorog je eno najstarejših poimenovanih ozvezdij zodiakalnega pasu in leži ob ekliptiki.","Morski kozel združuje kopno in morje. Kot simbol lahko odpira razmislek o vztrajnosti, prilagajanju in prehodih."],
+ Cnc:["Rak je razmeroma medlo ozvezdje ob ekliptiki. V njem je znana zvezdna kopica Jasli oziroma Praesepe.","Rak je simbol zavetja, občutljivosti in pripadnosti. Na nebu ga najdemo med Dvojčkoma in Levom."],
+ Lib:["Tehtnica leži ob ekliptiki med Devico in Škorpijonom. Njeno ime in podoba sta povezana z merjenjem in ravnovesjem.","Tehtnica simbolno odpira vprašanje mere, odnosa in ravnotežja. Nebesne koordinate pa ostajajo natančno določljiv astronomski podatek."]
+ };
+ const note=descriptions[id]||["To je eno od 88 uradno določenih ozvezdij. Njegovo območje je določeno z astronomskimi mejami na nebesni sferi; zvezde v njem so lahko med seboj zelo različno oddaljene.","V BLINKITA ga lahko pogledamo tudi kot simbolno podobo, ki jo je človek prepoznal na nebu. Pomen je prostor za raziskovanje in osebni razmislek, ne znanstvena trditev o človekovi usodi."];
+ $("constellationDescription").textContent=note[0]+" "+note[1];
+ const facts=[["Oznaka IAU",id],["Ekliptika",["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id)?"Da · eno od 13 ozvezdij ekliptike":"Ne"]];$("constellationFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("constellationModal").classList.add("open")}
 function pointInRing(point,ring){
  let inside=false;const x=point[0],y=point[1];
  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -172,10 +199,11 @@ async function startConstellationArt(){
   if(!manifestResponse.ok||!starsResponse.ok)throw new Error("Kataloga ilustracij ni mogoče naložiti.");
   const manifest=await manifestResponse.json(),starData=await starsResponse.json();
   for(const f of starData.features||[])stars[String(f.id)]=f.geometry.coordinates;
-  items=manifest.map(item=>{
+  constellationArtItems.length=0;constellationArtItems.push(...manifest.map(item=>{
    const img=new Image();img.crossOrigin="anonymous";img.src=item.url;
    return {meta:item,img};
-  });
+  }));
+  const items=constellationArtItems;
   status.innerHTML="<strong>Ilustracije ozvezdij se nalagajo.</strong> Poravnane bodo po treh sidrnih zvezdah.";
  }catch(error){console.error("Ilustracije ozvezdij:",error);status.textContent="Ilustracij ozvezdij ni bilo mogoče naložiti: "+error.message;return}
  function draw(now){
@@ -189,8 +217,8 @@ async function startConstellationArt(){
   const width=Math.max(1,Math.round(metrics.width*dpr)),height=Math.max(1,Math.round(metrics.height*dpr));
   if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height;layer.style.width="100%";layer.style.height="100%"}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,metrics.width,metrics.height);
-  ctx.globalAlpha=.27;
   for(const item of items){
+   ctx.globalAlpha=item.meta.id===selectedConstellation?.72:.27;
    const img=item.img,m=item.meta;
    if(!img.complete||!img.naturalWidth)continue;
    const p=m.anchors.map(a=>stars[String(a.hip)]&&projection(stars[String(a.hip)]));
@@ -210,7 +238,7 @@ async function startConstellationArt(){
  requestAnimationFrame(draw);
 }
 
-function closeModals(){["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
+function closeModals(){selectedConstellation=null;["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
 function skyview(){
  const lat=Number($("lat").value),lon=Number($("lon").value);
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent="Vnesi veljavno geografsko širino in dolžino.";return}
