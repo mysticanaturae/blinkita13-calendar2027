@@ -140,10 +140,27 @@ function showConstellation(id){
  $("constellationDescription").textContent=note[0]+" "+note[1];
  const facts=[["Oznaka IAU",id],["Ekliptika",["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id)?"Da · eno od 13 ozvezdij ekliptike":"Ne"]];$("constellationFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("constellationModal").classList.add("open")}
 function pointInRing(point,ring){
- let inside=false;const x=point[0],y=point[1];
- const nearLongitude=lon=>{while(lon-x>180)lon-=360;while(lon-x<-180)lon+=360;return lon};
- for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-  const xi=nearLongitude(ring[i][0]),yi=ring[i][1],xj=nearLongitude(ring[j][0]),yj=ring[j][1];
+ // Koordinate RA čez mejo 0°/360° razgrnemo zaporedno po robovih
+ // poligona. Vsake točke ne smemo neodvisno pripenjati na klik,
+ // saj s tem nastanejo navidezno ogromni poligoni in napačna prekrivanja.
+ const vertices=[];
+ let previous=ring[0][0];
+ vertices.push([previous,ring[0][1]]);
+ for(let i=1;i<ring.length;i++){
+  let longitude=ring[i][0];
+  while(longitude-previous>180)longitude-=360;
+  while(longitude-previous< -180)longitude+=360;
+  vertices.push([longitude,ring[i][1]]);
+  previous=longitude;
+ }
+ const meanLongitude=vertices.reduce((sum,vertex)=>sum+vertex[0],0)/vertices.length;
+ let x=point[0];
+ while(x-meanLongitude>180)x-=360;
+ while(x-meanLongitude< -180)x+=360;
+ const y=point[1];
+ let inside=false;
+ for(let i=0,j=vertices.length-1;i<vertices.length;j=i++){
+  const xi=vertices[i][0],yi=vertices[i][1],xj=vertices[j][0],yj=vertices[j][1];
   const cross=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);
   if(cross)inside=!inside;
  }
