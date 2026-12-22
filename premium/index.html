@@ -34,7 +34,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
 .place-results button{text-align:left;font-size:12px;line-height:1.5}
 .place-results[hidden]{display:none}
 .confirm{font-size:12px;color:var(--aqua);line-height:1.6;margin-top:10px;min-height:18px}
-.result{display:none}.result.visible{display:block}
+.result{display:none}.result.visible{display:block}.panel[hidden],.result[hidden]{display:none!important}
 .chart-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
 .chart-sign{border:1px solid #6e5b39;border-radius:15px;padding:22px;background:radial-gradient(circle at 80% 0,#284b61,#0a1c30 70%)}
 .chart-sign h2{font:400 clamp(30px,4vw,42px) Georgia,serif;margin:10px 0}
@@ -72,7 +72,19 @@ td strong{color:var(--cream)}
 <h1>Tvoj rojstni zemljevid</h1>
 <p class="lead">Nebesni položaji v trenutku tvojega rojstva, postavljeni v 13 dejanskih ozvezdij ekliptike. Tvoj Ascendent določi začetek osebnega zaporedja hiš, vsako ozvezdje pa ohrani svojo pravo, neenako širino.</p>
 
-<section class="panel" aria-labelledby="formTitle">
+<section class="panel" id="authGate" aria-labelledby="accessTitle">
+<div class="eyebrow">ZASEBNI PROSTOR · PREMIUM</div>
+<h2 id="accessTitle">Tvoj osebni nebesni arhiv</h2>
+<p class="lead" style="margin-bottom:18px">Rojstni zemljevidi, osebni profili in nadaljnje analize so dostopni članom z aktivnim Premium članstvom.</p>
+<div class="form-grid">
+<label>E-poštni naslov<input id="authEmail" type="email" autocomplete="email" required></label>
+<label>Geslo<input id="authPassword" type="password" autocomplete="current-password" minlength="10" required></label>
+</div>
+<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button></div>
+<p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
+<div id="membershipOffer" hidden><p class="hint"><strong>Premium članstvo:</strong> 13 € / 30 dni ali 99 € / 12 mesecev. Dostop se odklene po potrditvi plačila in aktivaciji članstva.</p></div>
+</section>
+<section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
 <form id="natalForm">
@@ -94,7 +106,7 @@ td strong{color:var(--cream)}
 </form>
 </section>
 
-<section class="result" id="result" aria-live="polite">
+<section class="result" id="result" aria-live="polite" hidden>
 <div class="panel">
 <div class="eyebrow">02 · TVOJ NEBESNI PODPIS</div>
 <div class="chart-hero">
@@ -107,11 +119,49 @@ td strong{color:var(--cream)}
 </section>
 <div class="disclaimer">Razvojna različica Premium kalkulatorja. Izračun uporablja obstoječi BLINKITA 13 analitični model, ki ga še primerjamo z neodvisnimi astronomskimi efemeridami. Rezultat je namenjen raziskovanju in osebni refleksiji, ne predstavlja znanstvene napovedi. V tej razvojni različici se rojstni podatki ne shranjujejo v uporabniški račun; izračun se izvede v brskalniku. Iskanje kraja in časovnega pasu uporablja zunanje storitve.</div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import { calculateNatalChart, NATAL_MODEL_VERSION } from "../assets/planetarium/js/natal-core.js";
 import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
 import { houseMeanings, planetThemes, zodiacMeanings } from "../assets/planetarium/js/natal-interpretations.js";
 const $=id=>document.getElementById(id);
+const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
+const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
+const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
+const gateStatus=$("authStatus");
+function authMessage(message){gateStatus.textContent=message}
+async function refreshPremiumAccess(){
+ $("natalWorkspace").hidden=true;$("result").hidden=true;$("membershipOffer").hidden=true;
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){authMessage("Prijave trenutno ni mogoče preveriti. Poskusi znova.");return}
+ $("authSignOut").hidden=!session;
+ if(!session){authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
+ const {data:membership,error:membershipError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("plan","PREMIUM").eq("status","active").gt("current_period_end",new Date().toISOString()).limit(1);
+ if(membershipError){authMessage("Članstva trenutno ni mogoče preveriti. Tvoj Premium prostor ostaja zaklenjen.");return}
+ if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivnega Premium članstva še ni. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
+ authMessage("Premium članstvo je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+ $("natalWorkspace").hidden=false;
+ $("result").hidden=false;
+}
+$("authSignIn").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!password){authMessage("Vnesi e-poštni naslov in geslo.");return}
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){authMessage(error.message);return}
+ await refreshPremiumAccess();
+});
+$("authSignUp").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||password.length<10){authMessage("Vnesi e-poštni naslov in geslo z najmanj 10 znaki.");return}
+ const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.href.split("?")[0].split("#")[0]}});
+ if(error){authMessage(error.message);return}
+ authMessage(data.session?"Račun je ustvarjen. Preverjam članstvo …":"Račun je ustvarjen. Preveri e-pošto in potrdi naslov, nato se prijavi. Preusmeritev mora biti dovoljena tudi v nastavitvah Supabase.");
+ if(data.session)await refreshPremiumAccess();
+});
+$("authSignOut").addEventListener("click",async()=>{await db.auth.signOut();await refreshPremiumAccess()});
+db.auth.onAuthStateChange(()=>{refreshPremiumAccess()});
+await refreshPremiumAccess();
+
 const form=$("natalForm"),results=$("placeResults");
 let selectedPlace=null;
 const normalize=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
