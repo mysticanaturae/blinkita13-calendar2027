@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06152b">
+<title>BLINKITA · Živo nebo · Nova različica</title>
+<link rel="stylesheet" href="../assets/planetarium/vendor/celestial.css">
+<style>
+:root{color-scheme:dark;--night:#06152b;--deep:#0b2441;--gold:#d8b66b;--cream:#fff7e8;--muted:#aebed0;--line:#34516e;--aqua:#80c9d1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#163b5b 0,#091d34 42%,#030b18 100%);font-family:Arial,sans-serif}
+header{padding:24px clamp(18px,4vw,56px) 14px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #34516e88}
+.brand{font:600 13px Georgia,serif;letter-spacing:.24em;color:var(--gold)}
+h1{font:400 clamp(30px,5vw,58px) Georgia,serif;margin:12px 0 6px}
+.intro{color:var(--muted);max-width:680px;line-height:1.6;margin:0}
+main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,38px) 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border:1px solid #34516e;border-radius:16px;background:#07182bbd}
+label{display:grid;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+input,select,button{font:inherit;color:var(--cream);background:#0d2944;border:1px solid #47627c;border-radius:9px;padding:10px 12px}
+button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:var(--gold)}
+#sky-shell{position:relative;margin-top:16px;min-height:540px;height:min(72vh,820px);border:1px solid #34516e;border-radius:20px;overflow:hidden;background:#020a18;box-shadow:0 24px 80px #0008}
+#celestial-map{width:100%;height:100%;min-height:540px}
+#celestial-map canvas{max-width:100%}
+.status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
+.status strong{color:var(--aqua)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;padding:8px 4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:7px}
+.dot.aqua{background:var(--aqua)}
+.note{margin-top:24px;border-top:1px solid #34516e;padding-top:14px;color:#91a7bb;font-size:12px;line-height:1.6}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}#sky-shell{height:65vh;min-height:440px}#celestial-map{min-height:440px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BLINKITA · LIVING SKY</div><h1>Živo nebo</h1><p class="intro">Nova, čista osnova planetarija. Najprej preverimo nebo, gibanje in astronomske podatke. Nato dodajamo raziskovalne funkcije.</p></div><div class="brand">ASTRONOMSKI ATLAS</div></header>
+<main>
+<section class="toolbar" aria-label="Nastavitve neba">
+<label>Datum<input id="date" type="date"></label>
+<label>Ura<input id="time" type="time" step="60"></label>
+<label>Širina<input id="lat" type="number" min="-90" max="90" step="0.0001" value="16.8661"></label>
+<label>Dolžina<input id="lon" type="number" min="-180" max="180" step="0.0001" value="-88.2833"></label>
+<button id="showSky" type="button">Prikaži nebo</button>
+<button id="resetSky" type="button">Ponastavi pogled</button>
+</section>
+<div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span></div>
+<section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
+<div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
+<div class="note">Nova razvojna različica · Uporablja astronomske kataloge in odprtokodno knjižnico D3-Celestial. Produkcijska različica ostaja nespremenjena.</div>
+</main>
+<script src="../assets/planetarium/vendor/d3.min.js"></script>
+<script src="../assets/planetarium/vendor/d3.geo.projection.min.js"></script>
+<script src="../assets/planetarium/vendor/celestial.min.js"></script>
+<script>
+"use strict";
+(function(){
+const DATA="../assets/planetarium/data/";
+const $=id=>document.getElementById(id);
+const status=$("status");
+const now=new Date();
+$("date").value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+$("time").value=[String(now.getHours()).padStart(2,"0"),String(now.getMinutes()).padStart(2,"0")].join(":");
+function selectedDate(){const [y,m,d]=$("date").value.split("-").map(Number);const [h,min]=$("time").value.split(":").map(Number);return new Date(y,m-1,d,h,min,0)}
+function skyview(){
+ const lat=Number($("lat").value),lon=Number($("lon").value);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent="Vnesi veljavno geografsko širino in dolžino.";return}
+ Celestial.skyview({date:selectedDate(),location:[lat,lon]});
+ status.innerHTML="<strong>Nebo posodobljeno.</strong> Prikaz temelji na izbranem datumu, uri in geografskem položaju.";
+}
+const config={
+ width:0,projection:"orthographic",transform:"equatorial",center:null,
+ geopos:[16.8661,-88.2833],follow:"zenith",orientationfixed:false,
+ zoomlevel:1,zoomextend:18,adaptable:true,interactive:true,
+ form:false,controls:true,lang:"en",culture:"iau",container:"celestial-map",datapath:DATA,
+ stars:{show:true,limit:6,colors:true,designation:false,propername:true,propernameType:"name",propernameLimit:1.8,size:7,exponent:-0.28,data:"stars.6.json"},
+ dsos:{show:false,data:"dsos.6.json"},
+ planets:{show:true,which:["ter","sol","mer","ven","lun","mar","jup","sat","ura","nep","plu"],names:true,namesType:"en",symbolType:"symbol"},
+ constellations:{names:true,namesType:"name",lines:true,lineStyle:{stroke:"#80c9d1",width:1.1,opacity:.72},bounds:false},
+ mw:{show:false},
+ lines:{graticule:{show:false},equatorial:{show:false},ecliptic:{show:true,stroke:"#d8b66b",width:1,opacity:.8},galactic:{show:false},supergalactic:{show:false}},
+ background:{fill:"#020a18",opacity:1,stroke:"#020a18",width:1},
+ horizon:{show:true,stroke:"#80c9d1",width:1,fill:"#020a18",opacity:.2},
+ daylight:{show:false}
+};
+try{
+ Celestial.display(config);
+ $("showSky").addEventListener("click",skyview);
+ $("resetSky").addEventListener("click",()=>{Celestial.rotate({center:[0,0,0]});skyview()});
+ ["date","time","lat","lon"].forEach(id=>$(id).addEventListener("change",skyview));
+ skyview();
+ status.innerHTML="<strong>Osnovni prikaz je zagnan.</strong> Preverjamo nalaganje zvezd in planetov.";
+}catch(error){status.textContent="Napaka pri zagonu planetarija: "+error.message;console.error(error)}
+})();
+</script>
+</body>
+</html>
