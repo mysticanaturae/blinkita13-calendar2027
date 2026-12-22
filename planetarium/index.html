@@ -155,7 +155,7 @@ function pointInFeature(point,feature){
 }
 function bindMapClicks(){
  const map=$("celestial-map");
- const canvas=map.querySelector("canvas");
+ const canvas=map.querySelector("canvas:not(#constellation-art-layer)");
  if(!canvas){status.textContent="Astronomsko platno ni bilo ustvarjeno.";return}
  // D3-Celestial lahko nad platno postavi še druge plasti. Poslušamo na
  // vsebniku v capture fazi, da klik prestrežemo ne glede na ciljno plast.
@@ -278,7 +278,8 @@ function focusSkyObject(item){
  if(!pos){status.textContent="Položaja telesa trenutno ni mogoče določiti. Preveri datum in poskusi znova.";return}
  const zoom=Celestial.zoomBy()||1;
  Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[pos[0],pos[1],0],duration:900},{param:"zoom",value:3,duration:600}],false);
- status.innerHTML="<strong>Našla sem "+item.name+".</strong> Pogled se obrača proti njegovemu trenutnemu položaju na nebu.";
+ showPlanet(item.id);
+ status.innerHTML="<strong>Našla sem "+item.name+".</strong> Podatki o telesu so odprti, pogled pa se obrača proti njegovemu trenutnemu položaju na nebu.";
 }
 function submitSkySearch(){
  const query=normalizeSearch($("skySearch").value);
