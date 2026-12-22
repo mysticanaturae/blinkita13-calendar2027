@@ -53,7 +53,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 <section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
 <div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
 <div class="modal-backdrop constellation-modal" id="constellationModal" role="dialog" aria-modal="true" aria-labelledby="constellationTitle"><article class="planet-card"><button class="modal-close" id="closeConstellation" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · ASTRONOMSKI ATLAS</div><h2 id="constellationTitle">Ozvezdje</h2><img id="constellationArtwork" alt="Umetniška upodobitev ozvezdja" /><p id="constellationDescription"></p><div class="planet-facts" id="constellationFacts"></div></article></div>
-<div class="modal-backdrop" id="planetModal" role="dialog" aria-modal="true" aria-labelledby="planetTitle"><article class="planet-card"><button class="modal-close" id="closePlanet" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · RAZISKOVALNIK OSONČJA</div><h2 id="planetTitle">Planet</h2><p id="planetDescription"></p><div class="planet-facts" id="planetFacts"></div></article></div>
+<div class="modal-backdrop" id="planetModal" role="dialog" aria-modal="true" aria-labelledby="planetTitle"><article class="planet-card"><button class="modal-close" id="closePlanet" type="button" aria-label="Zapri">×</button><div class="modal-kicker" id="planetModalKicker">BLINKITA · RAZISKOVALNIK OSONČJA</div><h2 id="planetTitle">Planet</h2><p id="planetDescription"></p><div class="planet-facts" id="planetFacts"></div></article></div>
 <div class="note">Nova razvojna različica · Uporablja astronomske kataloge in odprtokodno knjižnico D3-Celestial. Produkcijska različica ostaja nespremenjena.</div>
 </main>
 <script src="../assets/planetarium/vendor/d3.min.js"></script>
@@ -85,6 +85,7 @@ const planetInfo={
 };
 const planetNames={sol:"Sonce",lun:"Luna",mer:"Merkur",ven:"Venera",ter:"Zemlja",mar:"Mars",jup:"Jupiter",sat:"Saturn",ura:"Uran",nep:"Neptun",plu:"Pluton"};
 function showPlanet(id){
+ $("planetModalKicker").textContent="BLINKITA · RAZISKOVALNIK OSONČJA";
  selectedConstellation=null;
  const info=planetInfo[id]||[planetNames[id]||id,"Astronomsko telo Osončja."];
  $("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];
@@ -116,6 +117,23 @@ function showPlanet(id){
  };
  const facts=[["Trenutno ozvezdje",constellation],["Diagnostika RA/Dec",diagnosticPosition||"ni podatka"],["Ujemanja meja IAU",diagnosticMatches.join(", ")||"brez ujemanja"],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
  $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
+ $("planetModal").classList.add("open");
+}
+const deepSkyObjects={
+ pleiades:{
+  name:"Plejade · M45",
+  description:"Plejade so mlada odprta zvezdna kopica v ozvezdju Bika. S prostim očesom jih vidimo kot majhno skupino svetlih zvezd, pogosto imenovano Sedem sester. V resnici kopico sestavlja več kot tisoč gravitacijsko povezanih zvezd, ki so nastale iz istega oblaka plina in prahu.",
+  ra:56.75,dec:24.1167,
+  facts:[["Vrsta","Odprta zvezdna kopica"],["Katalog","Messier 45 (M45)"],["Ozvezdje","Bik (Taurus)"],["Oddaljenost","približno 440 svetlobnih let"],["Starost","približno 100 milijonov let"],["Navidezna magnituda","približno 1,6"],["Koordinate J2000","RA 03h 47m · Dec +24° 07′"]]
+ }
+};
+function showDeepSkyObject(id){
+ const object=deepSkyObjects[id];if(!object)return;
+ selectedConstellation=null;
+ $("planetModalKicker").textContent="BLINKITA · RAZISKOVALNIK GLOBOKEGA VESOLJA";
+ $("planetTitle").textContent=object.name;
+ $("planetDescription").textContent=object.description;
+ $("planetFacts").replaceChildren(...object.facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
  $("planetModal").classList.add("open");
 }
 function showConstellation(id){
@@ -274,7 +292,8 @@ let searchMatches=[],searchActiveIndex=0;
 const normalizeSearch=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
 const searchCatalog=[
  ...Object.entries(planetNames).map(([id,name])=>({id,name,kind:"planet",aliases:planetAliases[id]||[]})),
- ...Object.entries(constellationEnglishNames).map(([id,englishName])=>({id,name:constellationNames[id]||englishName,kind:"constellation",aliases:[englishName,id]}))
+ ...Object.entries(constellationEnglishNames).map(([id,englishName])=>({id,name:constellationNames[id]||englishName,kind:"constellation",aliases:[englishName,id]})),
+ {id:"pleiades",name:"Plejade",kind:"deepSky",aliases:["Pleiades","M45","Messier 45","Sedem sester","Seven Sisters"]}
 ];
 function renderSearchResults(){
  const query=normalizeSearch($("skySearch").value),box=$("skySearchResults");
@@ -282,15 +301,23 @@ function renderSearchResults(){
  searchActiveIndex=0;box.replaceChildren();
  searchMatches.slice(0,10).forEach((item,index)=>{
   const button=document.createElement("button");button.type="button";button.setAttribute("role","option");button.setAttribute("aria-selected",index===0?"true":"false");
-  const title=document.createElement("span");title.textContent=item.kind==="planet"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);
-  const type=document.createElement("small");type.textContent=item.kind==="planet"?"Planet":"Ozvezdje";
+  const title=document.createElement("span");title.textContent=item.kind==="planet"||item.kind==="deepSky"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);
+  const type=document.createElement("small");type.textContent=item.kind==="planet"?"Planet":item.kind==="deepSky"?"Zvezdna kopica":"Ozvezdje";
   button.append(title,type);button.addEventListener("click",()=>focusSkyObject(item));box.appendChild(button);
  });
  box.hidden=searchMatches.length===0;
 }
 function focusSkyObject(item){
- closeModals();$("skySearch").value=item.kind==="planet"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);$("skySearchResults").hidden=true;
+ closeModals();$("skySearch").value=item.kind==="planet"||item.kind==="deepSky"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);$("skySearchResults").hidden=true;
  Celestial.stop(true);
+ if(item.kind==="deepSky"){
+  const object=deepSkyObjects[item.id];if(!object){status.textContent="Podatki o objektu še niso na voljo.";return}
+  const zoom=Celestial.zoomBy()||1;
+  Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[object.ra,object.dec,0],duration:900},{param:"zoom",value:7,duration:600}],false);
+  showDeepSkyObject(item.id);
+  status.innerHTML="<strong>Našla sem "+object.name+".</strong> Pogled se obrača proti zvezdni kopici v ozvezdju Bika.";
+  return;
+ }
  if(item.kind==="constellation"){
   const con=Celestial.constellations&&Celestial.constellations[item.id];
   if(!con){status.textContent="Katalog ozvezdij se še nalaga. Poskusi znova čez trenutek.";return}
