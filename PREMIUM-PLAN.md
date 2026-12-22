@@ -1,6 +1,6 @@
 # BLINKITA Planetarium Premium
 
-Status: development specification. This branch is isolated from production.
+Status: active development. The branch is isolated from production. The calculation core and historical timezone resolver have been extracted; independent ephemeris benchmarking remains outstanding.
 
 ## Product boundary
 
@@ -56,10 +56,13 @@ Premium adds a private personal astronomy/astrology workspace. It does not repla
 
 ## Calculation and quality requirements
 
-- Extract the existing natal calculation into a shared, testable core rather than independently rewriting its rules.
+- Extracted the existing natal calculation into `assets/planetarium/js/natal-core.js`, preserving the existing BLINKITA 13 algorithm and its 13-house output.
+- Extracted the existing Slovenian house, planet and constellation interpretation data into `assets/planetarium/js/natal-interpretations.js`.
+- Added `assets/planetarium/js/natal-timezone.js` to resolve historical IANA offsets, including DST gaps and repeated local times.
+- Added `tests/natal-core.test.mjs` for the 13-house model, all 13 boundaries, invalid input and historical timezone cases. Equivalent runtime checks were executed during extraction.
 - Record the calculation version and boundary dataset version with each saved chart.
 - Test repeatability, location changes, birth-time changes, historical timezone/DST, boundary-edge births and all 13 constellation assignments.
-- Compare planetary positions and transit event times with an independent ephemeris. The current natal page's calculation is a starting point, not a substitute for validation.
+- Compare planetary positions and transit event times with JPL Horizons or another independent high-precision ephemeris before commercial release. The current natal page's analytical planetary model is a starting point, not a substitute for validation. JPL Horizons documentation: https://ssd-api.jpl.nasa.gov/doc/horizons.html.
 - Keep the public planetarium's current behavior unchanged while this work is developed.
 
 ## Implementation sequence
