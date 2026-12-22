@@ -117,23 +117,32 @@ let selectedPlace=null;
 const normalize=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function showMessage(message){$("placeConfirm").textContent=message}
 function escapeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function fetchWithTimeout(url,timeoutMs=3500){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await fetch(url,{signal:controller.signal})}
+ finally{clearTimeout(timer)}
+}
 async function findPlaces(){
  const q=$("placeSearch").value.trim();if(q.length<2){showMessage("Vnesi vsaj dve črki kraja.");return}
  const btn=$("findPlace");btn.disabled=true;showMessage("Iščem kraj …");results.hidden=true;results.replaceChildren();
  try{
   let places=[];
-  // Primarni vir: Photon. Če je nedosegljiv, uporabimo Open-Meteo geokodiranje.
+  // Photon dobi največ 3,5 sekunde. Če ne odgovori ali ne najde zadetkov, preklopimo na Open-Meteo.
   try{
    const url="https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=sl";
-   const response=await fetch(url);if(!response.ok)throw new Error("Photon HTTP "+response.status);
+   const response=await fetchWithTimeout(url,3500);if(!response.ok)throw new Error("Photon HTTP "+response.status);
    const data=await response.json();
    places=(data.features||[]).filter(f=>Array.isArray(f.geometry?.coordinates)).map(f=>{
     const p=f.properties||{},[lon,lat]=f.geometry.coordinates;
     return {lat,lon,label:[p.name,p.city,p.state,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ")};
    });
+   if(!places.length)throw new Error("Photon ni vrnil zadetkov.");
   }catch(primaryError){
+   showMessage("Prvi vir je počasen, preverjam še drugi …");
    const url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=8&language=sl&format=json";
-   const response=await fetch(url);if(!response.ok)throw new Error("Iskanje krajev trenutno ni dosegljivo. Poskusi znova čez nekaj trenutkov.");
+   const response=await fetchWithTimeout(url,5000);
+   if(!response.ok)throw new Error("Iskanje krajev trenutno ni dosegljivo. Poskusi znova čez nekaj trenutkov.");
    const data=await response.json();
    places=(data.results||[]).map(p=>({lat:p.latitude,lon:p.longitude,label:[p.name,p.admin1,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ")}));
   }
@@ -143,7 +152,9 @@ async function findPlaces(){
    button.addEventListener("click",()=>choosePlace({...place,label:place.label||q}));results.append(button);
   });
   results.hidden=false;showMessage("Izberi pravi kraj s seznama.");
- }catch(error){showMessage(error.message)}finally{btn.disabled=false}
+ }catch(error){
+  showMessage(error.name==="AbortError"?"Iskanje se je predolgo odzivalo. Preveri povezavo ali poskusi z drugim zapisom kraja.":error.message);
+ }finally{btn.disabled=false}
 }
 async function choosePlace(place){
  selectedPlace=place;$("latitude").value=Number(place.lat).toFixed(6);$("longitude").value=Number(place.lon).toFixed(6);$("placeSearch").value=place.label;results.hidden=true;
