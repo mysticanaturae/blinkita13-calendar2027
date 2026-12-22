@@ -1,0 +1,77 @@
+/**
+ * BLINKITA 13 · natal calculation core
+ * Extracted from the existing 13-zodiakov.html calculator.
+ *
+ * This version preserves the established BLINKITA 13 constellation order,
+ * unequal ecliptic-longitude boundaries, planetary orbital-element model,
+ * Ascendant calculation and Ascendant-based 13-house sequence.
+ *
+ * Accuracy note: the inherited planetary positions are an approximate
+ * analytical ephemeris. Do not present this as a precision ephemeris until
+ * its outputs have been benchmarked against an independent reference.
+ *
+ * The caller must resolve the historical IANA time zone and DST offset for
+ * the birthplace and birth date, then pass utcOffsetHours explicitly.
+ */
+export const NATAL_MODEL_VERSION = "blinkita-13-natal-core-1.0.0";
+export const BOUNDARY_DATA_VERSION = "blinkita-13-ecliptic-boundaries-1";
+const D=Math.PI/180,r=x=>x*D,norm=x=>((x%360)+360)%360;
+const names=['Strelec','Kozorog','Vodnar','Ribi','Oven','Bik','Dvojčka','Rak','Lev','Devica','Tehtnica','Škorpijon','Ophiuchus'];
+const bounds=[266.238,299.656,327.488,351.650,388.687,413.417,450.140,477.988,498.038,533.851,577.810,601.047,607.638,626.238];
+const elements={
+Mercury:[.38709843,0,.20563661,.00002123,7.00559432,-.00590158,252.25166724,149472.67486623,77.45771895,.15940013,48.33961819,-.12214182],Venus:[.72332102,-.00000026,.00676399,-.00005107,3.39777545,.00043494,181.97970850,58517.81560260,131.76755713,.05679648,76.67261496,-.27274174],Earth:[1.00000018,-.00000003,.01673163,-.00003661,-.00054346,-.01337178,100.46691572,35999.37306329,102.93005885,.31795260,-5.11260389,-.24123856],Mars:[1.52371243,.00000097,.09336511,.00009149,1.85181869,-.00724757,-4.56813164,19140.29934243,-23.91744784,.45223625,49.71320984,-.26852431],Jupiter:[5.20248019,-.00002864,.04853590,.00018026,1.29861416,-.00322699,34.33479152,3034.90371757,14.27495244,.18199196,100.29282654,.13024619,-.00012452,.06064060,-.35635438,38.35125],Saturn:[9.54149883,-.00003065,.05550825,-.00032044,2.49424102,.00451969,50.07571329,1222.11494724,92.86136063,.54179478,113.63998702,-.25015002,.00025899,-.13434469,.87320147,38.35125],Uranus:[19.18797948,-.00020455,.04685740,-.00001550,.77298127,-.00180155,314.20276625,428.49512595,172.43404441,.09266985,73.96250215,.05739699,.00058331,-.97731848,.17689245,7.67025],Neptune:[30.06952752,.00006447,.00895439,.00000818,1.77005520,.00022400,304.22289287,218.46515314,46.68158724,.01009938,131.78635853,-.00606302,-.00041348,.68346318,-.10162547,7.67025]};
+
+function calc(date,time,latDeg,lonDeg,offset){let [yy,mm,dd]=date.split('-').map(Number),[hh,mi]=time.split(':').map(Number);let utc=new Date(Date.UTC(yy,mm-1,dd,hh,mi)-offset*3600000),jd=utc.getTime()/86400000+2440587.5,d=jd-2451543.5,T=(jd-2451545)/36525;
+function precess(x){return norm(x-3.82394e-5*d)}
+function heliocentric(name){let q=elements[name],a=q[0]+q[1]*T,e=q[2]+q[3]*T,I=q[4]+q[5]*T,L=q[6]+q[7]*T,p=q[8]+q[9]*T,O=q[10]+q[11]*T,M=L-p;if(q.length>12)M+=q[12]*T*T+q[13]*Math.cos(r(q[15]*T))+q[14]*Math.sin(r(q[15]*T));M=norm(M);let E=r(M);for(let n=0;n<8;n++)E-=(E-e*Math.sin(E)-r(M))/(1-e*Math.cos(E));let xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E),w=r(p-O),nn=r(O),ii=r(I);return[(Math.cos(w)*Math.cos(nn)-Math.sin(w)*Math.sin(nn)*Math.cos(ii))*xp+(-Math.sin(w)*Math.cos(nn)-Math.cos(w)*Math.sin(nn)*Math.cos(ii))*yp,(Math.cos(w)*Math.sin(nn)+Math.sin(w)*Math.cos(nn)*Math.cos(ii))*xp+(-Math.sin(w)*Math.sin(nn)+Math.cos(w)*Math.cos(nn)*Math.cos(ii))*yp,Math.sin(w)*Math.sin(ii)*xp+Math.cos(w)*Math.sin(ii)*yp]}
+let earth=heliocentric('Earth'),out={};out['Sonce']=precess(norm(Math.atan2(-earth[1],-earth[0])/D));for(let [nm,key] of [['Merkur','Mercury'],['Venera','Venus'],['Mars','Mars'],['Jupiter','Jupiter'],['Saturn','Saturn'],['Uran','Uranus'],['Neptun','Neptune']]){let p=heliocentric(key);out[nm]=precess(norm(Math.atan2(p[1]-earth[1],p[0]-earth[0])/D))}
+let S=50.03+.033459652*d,P=238.95+.003968789*d,plon=238.9508+.00400703*d-19.799*Math.sin(r(P))+19.848*Math.cos(r(P))+.897*Math.sin(r(2*P))-4.956*Math.cos(r(2*P))+.610*Math.sin(r(3*P))+1.211*Math.cos(r(3*P))-.341*Math.sin(r(4*P))-.190*Math.cos(r(4*P))+.128*Math.sin(r(5*P))-.034*Math.cos(r(5*P))-.038*Math.sin(r(6*P))+.031*Math.cos(r(6*P))+.020*Math.sin(r(S-P))-.010*Math.cos(r(S-P)),plat=-3.9082-5.453*Math.sin(r(P))-14.975*Math.cos(r(P))+3.527*Math.sin(r(2*P))+1.673*Math.cos(r(2*P))-1.051*Math.sin(r(3*P))+.328*Math.cos(r(3*P))+.179*Math.sin(r(4*P))-.292*Math.cos(r(4*P))+.019*Math.sin(r(5*P))+.100*Math.cos(r(5*P))-.031*Math.sin(r(6*P))-.026*Math.cos(r(6*P))+.011*Math.cos(r(S-P)),pr=40.72+6.68*Math.sin(r(P))+6.90*Math.cos(r(P))-1.18*Math.sin(r(2*P))-.03*Math.cos(r(2*P))+.15*Math.sin(r(3*P))-.14*Math.cos(r(3*P)),px=pr*Math.cos(r(plon))*Math.cos(r(plat))-earth[0],py=pr*Math.sin(r(plon))*Math.cos(r(plat))-earth[1];out["Pluton"]=precess(norm(Math.atan2(py,px)/D));let N=125.1228-.0529538083*d,inc=5.1454,w=318.0634+.1643573223*d,a=60.2666,e=.0549,M=norm(115.3654+13.0649929509*d),E=r(M)+e*Math.sin(r(M))*(1+e*Math.cos(r(M)));for(let n=0;n<8;n++)E-=(E-e*Math.sin(E)-r(M))/(1-e*Math.cos(E));let xv=a*(Math.cos(E)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(E),v=Math.atan2(yv,xv)/D,rr=Math.hypot(xv,yv),mx=rr*(Math.cos(r(N))*Math.cos(r(v+w))-Math.sin(r(N))*Math.sin(r(v+w))*Math.cos(r(inc))),my=rr*(Math.sin(r(N))*Math.cos(r(v+w))+Math.cos(r(N))*Math.sin(r(v+w))*Math.cos(r(inc))),mlon=norm(Math.atan2(my,mx)/D),Ms=norm(356.047+.9856002585*d),Ls=Ms+282.9404+.0000470935*d,Lm=M+w+N,elong=Lm-Ls,F=Lm-N;mlon+=-1.274*Math.sin(r(M-2*elong))+.658*Math.sin(r(2*elong))-.186*Math.sin(r(Ms))-.059*Math.sin(r(2*M-2*elong))-.057*Math.sin(r(M-2*elong+Ms))+.053*Math.sin(r(M+2*elong))+.046*Math.sin(r(2*elong-Ms))+.041*Math.sin(r(M-Ms))-.035*Math.sin(r(elong))-.031*Math.sin(r(M+Ms))-.015*Math.sin(r(2*F-2*elong))+.011*Math.sin(r(M-4*elong));out['Luna']=precess(norm(mlon));
+let lat=r(latDeg),longitude=r(lonDeg),gmst=norm(280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T-T*T*T/38710000),lst=r(norm(gmst+lonDeg)),eps=r(23.439291-.0130042*T);function horizon(lam){let ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),H=((lst-ra+Math.PI*3)%(2*Math.PI))-Math.PI;return{alt:Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H),H}}let roots=[],pa=horizon(0).alt,pl=0;for(let k=1;k<=720;k++){let ll=2*Math.PI*k/720,ca=horizon(ll).alt;if(pa*ca<0){let lo=pl,hi=ll,fa=pa;for(let j=0;j<40;j++){let mid=(lo+hi)/2,f=horizon(mid).alt;if(fa*f<=0)hi=mid;else{lo=mid;fa=f}}let root=(lo+hi)/2;roots.push({lon:norm(root/D),H:horizon(root).H})}pa=ca;pl=ll}let east=roots.find(x=>x.H<0);if(!east)throw Error('Za ta kraj in čas ascendentnega presečišča ni bilo mogoče določiti.');out['Ascendent']=precess(east.lon);
+function constellation(value){for(let i=0;i<13;i++){let x=value;if(x<bounds[i])x+=360;if(x>=bounds[i]&&x<bounds[i+1])return names[i]}return ""}let widths=bounds.slice(0,13).map((x,i)=>bounds[i+1]-x),ascSign=constellation(out['Ascendent']),ascIndex=Math.max(0,names.indexOf(ascSign)),houses=Array.from({length:13},(_,i)=>{let originIndex=(ascIndex+i)%13;return{name:names[originIndex],originIndex,width:widths[originIndex],planets:[]}});for(let [body,value]of Object.entries(out)){let sign=constellation(value),signIndex=names.indexOf(sign);if(signIndex<0)continue;let houseIndex=(signIndex-ascIndex+13)%13,start=bounds[signIndex],position=value;if(position<start)position+=360;houses[houseIndex].planets.push({body,value,within:position-start,sign,signIndex})}return{out,houses,utc}}
+
+function validateDate(value) {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value || "")) throw new Error("Vnesi veljaven datum rojstva.");
+  const [year, month, day] = value.split("-").map(Number);
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    throw new Error("Vnesi veljaven datum rojstva.");
+  }
+}
+function validateTime(value) {
+  if (!/^\\d{2}:\\d{2}$/.test(value || "")) throw new Error("Vnesi veljavno lokalno uro rojstva.");
+  const [hour, minute] = value.split(":").map(Number);
+  if (hour > 23 || minute > 59) throw new Error("Vnesi veljavno lokalno uro rojstva.");
+}
+export function calculateNatalChart({ date, time, latitude, longitude, utcOffsetHours }) {
+  validateDate(date);
+  validateTime(time);
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) throw new Error("Geografska širina ni veljavna.");
+  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) throw new Error("Geografska dolžina ni veljavna.");
+  if (!Number.isFinite(utcOffsetHours) || Math.abs(utcOffsetHours) > 14) throw new Error("UTC odmik ni veljaven.");
+  const result = calc(date, time, latitude, longitude, utcOffsetHours);
+  return {
+    modelVersion: NATAL_MODEL_VERSION,
+    boundaryDataVersion: BOUNDARY_DATA_VERSION,
+    date,
+    localTime: time,
+    latitude,
+    longitude,
+    utcOffsetHours,
+    utc: result.utc.toISOString(),
+    positions: Object.entries(result.out).map(([body, eclipticLongitude]) => ({
+      body,
+      eclipticLongitude,
+      constellation: constellationForLongitude(eclipticLongitude)
+    })),
+    houses: result.houses
+  };
+}
+export function constellationForLongitude(value) {
+  const longitude = norm(value);
+  for (let i = 0; i < 13; i++) {
+    let x = longitude;
+    if (x < bounds[i]) x += 360;
+    if (x >= bounds[i] && x < bounds[i + 1]) return names[i];
+  }
+  return "";
+}
