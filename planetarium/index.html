@@ -167,8 +167,13 @@ function bindMapClicks(){
   const y=(event.clientY-rect.top)*(metrics.height/rect.height);
   const projection=Celestial.mapProjection;
   if(!projection||typeof projection.invert!=="function")return;
-  const skyPoint=projection.invert([x,y]);
-  if(!skyPoint||!Number.isFinite(skyPoint[0])||!Number.isFinite(skyPoint[1]))return;
+  // D3 geoProjection.invert vrne koordinate v radianih; meje IAU
+  // v GeoJSON pa so zapisane v stopinjah.
+  const inverted=projection.invert([x,y]);
+  if(!inverted||!Number.isFinite(inverted[0])||!Number.isFinite(inverted[1]))return;
+  const skyPoint=[inverted[0]*180/Math.PI,inverted[1]*180/Math.PI];
+  // GeoJSON uporablja dolžine od -180° do +180°.
+  skyPoint[0]=((skyPoint[0]+180)%360+360)%360-180;
   let nearest=null,nearestDistance=28;
   for(const id of Object.keys(planetNames)){
    let body;
