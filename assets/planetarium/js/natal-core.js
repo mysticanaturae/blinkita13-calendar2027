@@ -30,7 +30,7 @@ let lat=r(latDeg),longitude=r(lonDeg),gmst=norm(280.46061837+360.98564736629*(jd
 function constellation(value){for(let i=0;i<13;i++){let x=value;if(x<bounds[i])x+=360;if(x>=bounds[i]&&x<bounds[i+1])return names[i]}return ""}let widths=bounds.slice(0,13).map((x,i)=>bounds[i+1]-x),ascSign=constellation(out['Ascendent']),ascIndex=Math.max(0,names.indexOf(ascSign)),houses=Array.from({length:13},(_,i)=>{let originIndex=(ascIndex+i)%13;return{name:names[originIndex],originIndex,width:widths[originIndex],planets:[]}});for(let [body,value]of Object.entries(out)){let sign=constellation(value),signIndex=names.indexOf(sign);if(signIndex<0)continue;let houseIndex=(signIndex-ascIndex+13)%13,start=bounds[signIndex],position=value;if(position<start)position+=360;houses[houseIndex].planets.push({body,value,within:position-start,sign,signIndex})}return{out,houses,utc}}
 
 function validateDate(value) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value || "")) throw new Error("Vnesi veljaven datum rojstva.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) throw new Error("Vnesi veljaven datum rojstva.");
   const [year, month, day] = value.split("-").map(Number);
   const check = new Date(Date.UTC(year, month - 1, day));
   if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
@@ -38,7 +38,7 @@ function validateDate(value) {
   }
 }
 function validateTime(value) {
-  if (!/^\\d{2}:\\d{2}$/.test(value || "")) throw new Error("Vnesi veljavno lokalno uro rojstva.");
+  if (!/^\d{2}:\d{2}$/.test(value || "")) throw new Error("Vnesi veljavno lokalno uro rojstva.");
   const [hour, minute] = value.split(":").map(Number);
   if (hour > 23 || minute > 59) throw new Error("Vnesi veljavno lokalno uro rojstva.");
 }
