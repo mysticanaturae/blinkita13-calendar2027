@@ -218,7 +218,7 @@ async function startConstellationArt(){
   if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height;layer.style.width="100%";layer.style.height="100%"}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,metrics.width,metrics.height);
   for(const item of items){
-   ctx.globalAlpha=item.meta.id===selectedConstellation?.72:.27;
+   ctx.globalAlpha=(selectedConstellation===item.meta.id)?0.72:0.27;
    const img=item.img,m=item.meta;
    if(!img.complete||!img.naturalWidth)continue;
    const p=m.anchors.map(a=>stars[String(a.hip)]&&projection(stars[String(a.hip)]));
