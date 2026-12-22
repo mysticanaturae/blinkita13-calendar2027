@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06152b">
+<title>BLINKITA · Živo nebo · Nova različica</title>
+<link rel="stylesheet" href="../assets/planetarium/vendor/celestial.css">
+<style>
+:root{color-scheme:dark;--night:#06152b;--deep:#0b2441;--gold:#d8b66b;--cream:#fff7e8;--muted:#aebed0;--line:#34516e;--aqua:#80c9d1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#163b5b 0,#091d34 42%,#030b18 100%);font-family:Arial,sans-serif}
+header{padding:24px clamp(18px,4vw,56px) 14px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #34516e88}
+.brand{font:600 13px Georgia,serif;letter-spacing:.24em;color:var(--gold)}
+h1{font:400 clamp(30px,5vw,58px) Georgia,serif;margin:12px 0 6px}
+.intro{color:var(--muted);max-width:680px;line-height:1.6;margin:0}
+main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,38px) 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border:1px solid #34516e;border-radius:16px;background:#07182bbd}.search-wrap{position:relative;flex:1 1 260px;min-width:220px}.search-wrap input{width:100%}.search-results{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:40;max-height:300px;overflow:auto;padding:6px;border:1px solid #54718c;border-radius:12px;background:#07182b;box-shadow:0 16px 40px #000b}.search-results[hidden]{display:none}.search-results button{display:flex;width:100%;justify-content:space-between;gap:12px;text-align:left;border:0;background:transparent;padding:11px 12px}.search-results button:hover,.search-results button:focus{background:#173653;outline:1px solid #d8b66b}.search-results small{color:#aebed0}
+label{display:grid;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+input,select,button{font:inherit;color:var(--cream);background:#0d2944;border:1px solid #47627c;border-radius:9px;padding:10px 12px}
+button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:var(--gold)}
+#celestial-map canvas{cursor:crosshair}#celestial-map path.boundaryline{pointer-events:none}
+.modal-backdrop{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#010713c9;backdrop-filter:blur(7px)}.modal-backdrop.open{display:flex}.planet-card{position:relative;width:min(520px,100%);max-height:85vh;overflow:auto;padding:30px;border:1px solid #b99b60;border-radius:20px;background:linear-gradient(150deg,#143451,#07182a 70%);box-shadow:0 25px 90px #000b}.modal-close{position:absolute;right:16px;top:14px;border:0;background:transparent;font-size:22px;color:var(--gold)}.modal-kicker{font-size:11px;letter-spacing:.2em;color:var(--gold)}.planet-card h2{font:400 38px Georgia,serif;margin:16px 0 8px}.planet-card p{line-height:1.65;color:#d3dfeb}.planet-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.planet-fact{padding:12px;border:1px solid #34516e;border-radius:10px;background:#06172a}.planet-fact small{display:block;color:var(--muted);margin-bottom:6px}.planet-fact strong{font-size:14px;color:var(--cream)}
+#sky-shell{position:relative;margin-top:16px;min-height:540px;height:min(72vh,820px);border:1px solid #34516e;border-radius:20px;overflow:hidden;background:#020a18;box-shadow:0 24px 80px #0008}
+#celestial-map{position:relative;width:100%;height:100%;min-height:540px}
+
+.constellation-modal .planet-card{width:min(620px,100%)}#constellationArtwork{display:block;width:100%;height:260px;object-fit:contain;margin:10px 0 18px;border:1px solid #34516e;border-radius:12px;background:transparent;mix-blend-mode:screen}
+#celestial-map canvas{max-width:100%}
+#celestial-map canvas{position:relative;z-index:0}
+#celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;mix-blend-mode:screen}
+.status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
+.status strong{color:var(--aqua)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;padding:8px 4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:7px}
+.dot.aqua{background:var(--aqua)}
+.note{margin-top:24px;border-top:1px solid #34516e;padding-top:14px;color:#91a7bb;font-size:12px;line-height:1.6}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}#sky-shell{height:65vh;min-height:440px}#celestial-map{min-height:440px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BLINKITA · LIVING SKY</div><h1>Živo nebo</h1><p class="intro">Nova, čista osnova planetarija. Najprej preverimo nebo, gibanje in astronomske podatke. Nato dodajamo raziskovalne funkcije.</p></div><div class="brand">ASTRONOMSKI ATLAS</div></header>
+<main>
+<section class="toolbar" aria-label="Nastavitve neba">
+<label>Datum<input id="date" type="date"></label>
+<label>Ura<input id="time" type="time" step="60"></label>
+<label>Širina<input id="lat" type="number" min="-90" max="90" step="0.0001" value="16.8661"></label>
+<label>Dolžina<input id="lon" type="number" min="-180" max="180" step="0.0001" value="-88.2833"></label>
+<button id="showSky" type="button">Prikaži nebo</button>
+<button id="resetSky" type="button">Ponastavi pogled</button>
+<div class="search-wrap"><label for="skySearch">Poišči na nebu</label><input id="skySearch" type="search" placeholder="Luna, Merkur, Kačenosec, Ophiuchus …" autocomplete="off" aria-autocomplete="list" aria-controls="skySearchResults"><div class="search-results" id="skySearchResults" role="listbox" hidden></div></div><button id="searchSky" type="button">Najdi na nebu</button>
+</section>
+<div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span><span><i class="dot" style="background:#d8b66b"></i>Uradne meje ozvezdij</span></div>
+<section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
+<div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
+<div class="modal-backdrop constellation-modal" id="constellationModal" role="dialog" aria-modal="true" aria-labelledby="constellationTitle"><article class="planet-card"><button class="modal-close" id="closeConstellation" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · ASTRONOMSKI ATLAS</div><h2 id="constellationTitle">Ozvezdje</h2><img id="constellationArtwork" alt="Umetniška upodobitev ozvezdja" /><p id="constellationDescription"></p><div class="planet-facts" id="constellationFacts"></div></article></div>
+<div class="modal-backdrop" id="planetModal" role="dialog" aria-modal="true" aria-labelledby="planetTitle"><article class="planet-card"><button class="modal-close" id="closePlanet" type="button" aria-label="Zapri">×</button><div class="modal-kicker" id="planetModalKicker">BLINKITA · RAZISKOVALNIK OSONČJA</div><h2 id="planetTitle">Planet</h2><p id="planetDescription"></p><div class="planet-facts" id="planetFacts"></div></article></div>
+<div class="note">Nova razvojna različica · Uporablja astronomske kataloge in odprtokodno knjižnico D3-Celestial. Produkcijska različica ostaja nespremenjena.</div>
+</main>
+<script src="../assets/planetarium/vendor/d3.min.js"></script>
+<script src="../assets/planetarium/vendor/d3.geo.projection.min.js"></script>
+<script src="../assets/planetarium/vendor/celestial.min.js"></script>
+<script>
+"use strict";
+(function(){
+const DATA="../assets/planetarium/data/";
+const $=id=>document.getElementById(id);
+const status=$("status");
+let planetOverlay=null,constellationBounds=[],constellationArtItems=[],selectedConstellation=null,constellationNames={And:"Andromeda",Ant:"Črpalka",Aps:"Rajska ptica",Aqr:"Vodnar",Aql:"Orel",Ara:"Oltar",Ari:"Oven",Aur:"Voznik",Boo:"Volar",Cae:"Dleto",Cam:"Žirafa",Cap:"Kozorog",Car:"Gredelj",Cas:"Kasiopeja",Cen:"Kentaver",Cep:"Kefej",Cet:"Kit",Cha:"Kameleon",Cir:"Šestilo",Col:"Golob",Com:"Berenikini kodri",CrA:"Južna krona",CrB:"Severna krona",Crv:"Krokar",Crt:"Čaša",Cru:"Južni križ",Cyg:"Labod",Del:"Delfin",Dor:"Zlata riba",Dra:"Zmaj",Equ:"Žrebiček",Eri:"Eridan",For:"Peč",Gem:"Dvojčka",Gru:"Žerjav",Her:"Herkul",Hor:"Ura",Hya:"Vodna kača",Hyi:"Južna vodna kača",Ind:"Indijanec",Lac:"Kuščar",Leo:"Lev",Lep:"Zajec",Lib:"Tehtnica",Lup:"Volk",Lyn:"Ris",Lyr:"Lira",Men:"Mizica",Mic:"Mikroskop",Mon:"Enorog",Mus:"Muha",Nor:"Kotomer",Oct:"Oktant",Oph:"Kačenosec",Ori:"Orion",Pav:"Pav",Peg:"Pegaz",Per:"Perzej",Phe:"Feniks",Pic:"Slikar",Psc:"Ribi",PsA:"Južna riba",Pup:"Krma",Pyx:"Kompas",Ret:"Mrežica",Sge:"Puščica",Sgr:"Strelec",Sco:"Škorpijon",Scl:"Kipar",Sct:"Ščit",Ser:"Kača",Sex:"Sekstant",Tau:"Bik",Tel:"Teleskop",Tri:"Trikotnik",TrA:"Južni trikotnik",Tuc:"Tukan",UMa:"Veliki medved",UMi:"Mali medved",Vel:"Jadro",Vir:"Devica",Vol:"Leteča riba",Vul:"Lisička"};
+const now=new Date();
+$("date").value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+$("time").value=[String(now.getHours()).padStart(2,"0"),String(now.getMinutes()).padStart(2,"0")].join(":");
+function selectedDate(){const [y,m,d]=$("date").value.split("-").map(Number);const [h,min]=$("time").value.split(":").map(Number);return new Date(y,m-1,d,h,min,0)}
+const planetInfo={
+ sol:["Sonce","Naša zvezda. S svojo gravitacijo drži Osončje skupaj in je glavni vir svetlobe ter energije na Zemlji."],
+ lun:["Luna","Zemljin naravni satelit. Njene mene nastajajo zaradi spreminjanja geometrije osvetlitve med Soncem, Zemljo in Luno."],
+ mer:["Merkur","Najmanjši planet Osončja in najbližji Soncu."],
+ ven:["Venera","Drugi planet od Sonca, z izjemno gosto atmosfero in zelo vročim površjem."],
+ ter:["Zemlja","Naš dom. Edini znani svet, na katerem je potrjeno življenje."],
+ mar:["Mars","Rdeči planet, s površjem, oblikovanim z udarci, vulkanizmom in starodavno vodo."],
+ jup:["Jupiter","Največji planet Osončja, plinasti velikan z obsežnim sistemom lun."],
+ sat:["Saturn","Plinasti velikan, znan po svojem obsežnem sistemu obročev."],
+ ura:["Uran","Ledeni velikan, ki se vrti izrazito nagnjen na svojo os."],
+ nep:["Neptun","Oddaljeni ledeni velikan z izjemno močnimi vetrovi."],
+ plu:["Pluton","Pritlikavi planet v Kuiperjevem pasu, onkraj Neptuna."]
+};
+const planetNames={sol:"Sonce",lun:"Luna",mer:"Merkur",ven:"Venera",ter:"Zemlja",mar:"Mars",jup:"Jupiter",sat:"Saturn",ura:"Uran",nep:"Neptun",plu:"Pluton"};
+function showPlanet(id){
+ $("planetModalKicker").textContent="BLINKITA · RAZISKOVALNIK OSONČJA";
+ selectedConstellation=null;
+ const info=planetInfo[id]||[planetNames[id]||id,"Astronomsko telo Osončja."];
+ $("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];
+ let constellation="Podatek trenutno ni na voljo";
+ let diagnosticPosition=null,diagnosticMatches=[];
+ try{
+  const body=Celestial.getPlanet(id,selectedDate());
+  const pos=body&&body.ephemeris&&body.ephemeris.pos;
+  if(pos){
+   diagnosticPosition=pos.map(value=>Number(value).toFixed(4)).join("°, ")+"°";
+   diagnosticMatches=constellationBounds.filter(f=>pointInFeature(pos,f)).map(f=>f.id);
+   const feature=constellationBounds.find(f=>pointInFeature(pos,f));
+   if(feature)constellation=constellationNames[feature.id]||feature.id;
+   console.info("[BLINKITA planetarium]",id,"RA/Dec:",pos,"matches:",diagnosticMatches);
+  }
+ }catch(error){console.warn("Položaja planeta v ozvezdju ni bilo mogoče določiti:",error)}
+ const characteristics={
+  sol:[["Vrsta","Zvezda"],["Premer","približno 1.392.700 km"]],
+  lun:[["Vrsta","Zemljin naravni satelit"],["Premer","približno 3.475 km"],["Povprečna oddaljenost od Zemlje","384.400 km"]],
+  mer:[["Povprečna oddaljenost od Sonca","0,39 AU"],["Obhodni čas","88 dni"],["Premer","4.879 km"]],
+  ven:[["Povprečna oddaljenost od Sonca","0,72 AU"],["Obhodni čas","225 dni"],["Premer","12.104 km"]],
+  ter:[["Povprečna oddaljenost od Sonca","1 AU"],["Obhodni čas","365,25 dni"],["Premer","12.742 km"]],
+  mar:[["Povprečna oddaljenost od Sonca","1,52 AU"],["Obhodni čas","687 dni"],["Premer","6.779 km"]],
+  jup:[["Povprečna oddaljenost od Sonca","5,20 AU"],["Obhodni čas","11,86 leta"],["Premer","139.820 km"]],
+  sat:[["Povprečna oddaljenost od Sonca","9,58 AU"],["Obhodni čas","29,4 leta"],["Premer","116.460 km"]],
+  ura:[["Povprečna oddaljenost od Sonca","19,2 AU"],["Obhodni čas","84 let"],["Premer","50.724 km"]],
+  nep:[["Povprečna oddaljenost od Sonca","30,1 AU"],["Obhodni čas","164,8 leta"],["Premer","49.244 km"]],
+  plu:[["Povprečna oddaljenost od Sonca","39,5 AU"],["Obhodni čas","248 let"],["Premer","2.377 km"]]
+ };
+ const facts=[["Trenutno ozvezdje",constellation],["Diagnostika RA/Dec",diagnosticPosition||"ni podatka"],["Ujemanja meja IAU",diagnosticMatches.join(", ")||"brez ujemanja"],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
+ $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
+ $("planetModal").classList.add("open");
+}
+const deepSkyObjects={
+ pleiades:{
+  name:"Plejade · M45",
+  description:"Plejade so mlada odprta zvezdna kopica v ozvezdju Bika. S prostim očesom jih vidimo kot majhno skupino svetlih zvezd, pogosto imenovano Sedem sester. V resnici kopico sestavlja več kot tisoč gravitacijsko povezanih zvezd, ki so nastale iz istega oblaka plina in prahu.",
+  ra:56.75,dec:24.1167,
+  facts:[["Vrsta","Odprta zvezdna kopica"],["Katalog","Messier 45 (M45)"],["Ozvezdje","Bik (Taurus)"],["Oddaljenost","približno 440 svetlobnih let"],["Starost","približno 100 milijonov let"],["Navidezna magnituda","približno 1,6"],["Koordinate J2000","RA 03h 47m · Dec +24° 07′"]]
+ }
+,
+ orionNebula:{"name":"Orionova meglica · M42","description":"Orionova meglica je ogromno območje plina in prahu, v katerem nastajajo nove zvezde. Je eno najbližjih velikih območij nastajanja zvezd in je s prostim očesom vidna kot mehka svetla lisa v Orionovem meču. V njenem osrčju mlade zvezde osvetljujejo okoliški plin.","ra":83.8221,"dec":-5.3911,"facts":[["Vrsta","Razpršena emisijska meglica in območje nastajanja zvezd"],["Katalog","Messier 42 (M42)"],["Ozvezdje","Orion"],["Oddaljenost","približno 1.344 svetlobnih let"],["Navidezna magnituda","približno 4,0"],["Koordinate J2000","RA 05h 35m · Dec −05° 23′"]]},
+ andromeda:{"name":"Andromedina galaksija · M31","description":"Andromedina galaksija je velika spiralna galaksija, najbližja velika soseda naše Rimske ceste. Na temnem nebu jo lahko vidimo s prostim očesom kot nežno megličasto liso. Čez več milijard let se bosta Andromedina galaksija in Rimska cesta gravitacijsko preoblikovali v skupno galaktično celoto.","ra":10.6847,"dec":41.269,"facts":[["Vrsta","Spiralna galaksija"],["Katalog","Messier 31 (M31)"],["Ozvezdje","Andromeda"],["Oddaljenost","približno 2,5 milijona svetlobnih let"],["Premer","približno 220.000 svetlobnih let"],["Navidezna magnituda","približno 3,4"],["Koordinate J2000","RA 00h 42m · Dec +41° 16′"]]},
+ hyades:{"name":"Hijade · Melotte 25","description":"Hijade so bližnja odprta zvezdna kopica, ki oblikuje značilno črko V v obrazu ozvezdja Bika. Njene zvezde so nastale približno istočasno in se skozi vesolje gibljejo kot skupina. Svetli Aldebaran je videti, kot da pripada tej skupini, vendar je v resnici precej bližje Zemlji in ni član kopice.","ra":66.75,"dec":15.87,"facts":[["Vrsta","Odprta zvezdna kopica"],["Katalog","Melotte 25"],["Ozvezdje","Bik (Taurus)"],["Oddaljenost","približno 153 svetlobnih let"],["Starost","približno 625 milijonov let"],["Posebnost","Značilna oblika črke V"],["Koordinate J2000","RA 04h 27m · Dec +15° 52′"]]},
+ beehive:{"name":"Jaslice · M44","description":"Jaslice so odprta zvezdna kopica v ozvezdju Raka. Že v majhnem daljnogledu se megličasta lisa razkrije v množico zvezd. Ime Praesepe pomeni jasli; dve bližnji zvezdi sta v tradicionalni podobi predstavljali oslička ob jaslih.","ra":130.025,"dec":19.67,"facts":[["Vrsta","Odprta zvezdna kopica"],["Katalog","Messier 44 (M44), Praesepe"],["Ozvezdje","Rak (Cancer)"],["Oddaljenost","približno 577 svetlobnih let"],["Starost","približno 600–700 milijonov let"],["Navidezna magnituda","približno 3,7"],["Koordinate J2000","RA 08h 40m · Dec +19° 40′"]]},
+ herculesCluster:{"name":"Herkulova kroglasta kopica · M13","description":"M13 je ena najbolj znanih kroglastih zvezdnih kopic severnega neba. V njej je z gravitacijo povezanih več sto tisoč zvezd, stisnjenih v gosto sferično skupino. Stare zvezde kopice so med najstarejšimi prebivalci naše Galaksije.","ra":250.4235,"dec":36.4613,"facts":[["Vrsta","Kroglasta zvezdna kopica"],["Katalog","Messier 13 (M13)"],["Ozvezdje","Herkul (Hercules)"],["Oddaljenost","približno 22.000 svetlobnih let"],["Premer","približno 145 svetlobnih let"],["Navidezna magnituda","približno 5,8"],["Koordinate J2000","RA 16h 41m · Dec +36° 28′"]]},
+ omegaCentauri:{"name":"Omega Kentavra · NGC 5139","description":"Omega Kentavra je največja in najsvetlejša znana kroglasta kopica v naši Galaksiji. Vsebuje več milijonov zvezd, zbranih v izjemno gosto območje. Astronomi raziskujejo možnost, da gre za ostanek pritlikave galaksije, ki jo je Rimska cesta v preteklosti raztrgala.","ra":201.697,"dec":-47.4795,"facts":[["Vrsta","Kroglasta zvezdna kopica"],["Katalog","NGC 5139"],["Ozvezdje","Kentaver (Centaurus)"],["Oddaljenost","približno 17.000 svetlobnih let"],["Število zvezd","več milijonov"],["Navidezna magnituda","približno 3,9"],["Koordinate J2000","RA 13h 27m · Dec −47° 29′"]]},
+ largeMagellanicCloud:{"name":"Veliki Magellanov oblak","description":"Veliki Magellanov oblak je pritlikava nepravilna galaksija in ena najbližjih spremljevalk Rimske ceste. V njej leži meglica Tarantela, eno najbolj dejavnih območij nastajanja zvezd v naši galaktični soseščini. Na južnem nebu je vidna kot samostojen svetel oblak.","ra":80.8942,"dec":-69.7561,"facts":[["Vrsta","Nepravilna pritlikava galaksija"],["Katalog","LMC"],["Ozvezdje","Zlata riba in Mizica"],["Oddaljenost","približno 160.000 svetlobnih let"],["Posebnost","Vsebuje meglico Tarantela"],["Koordinate J2000","RA 05h 23m · Dec −69° 45′"]]},
+ smallMagellanicCloud:{"name":"Mali Magellanov oblak","description":"Mali Magellanov oblak je nepravilna pritlikava galaksija, gravitacijska spremljevalka Rimske ceste. Skupaj z Velikim Magellanovim oblakom je pomemben laboratorij za raziskovanje nastajanja zvezd in razvoja galaksij z manjšo vsebnostjo težjih elementov.","ra":13.1583,"dec":-72.8003,"facts":[["Vrsta","Nepravilna pritlikava galaksija"],["Katalog","SMC"],["Ozvezdje","Tukan"],["Oddaljenost","približno 200.000 svetlobnih let"],["Posebnost","Vidna predvsem z južne poloble"],["Koordinate J2000","RA 00h 52m · Dec −72° 48′"]]},
+ ringNebula:{"name":"Meglica Prstan · M57","description":"Meglica Prstan je planetarna meglica v ozvezdju Lire. Nastala je, ko je zvezda ob koncu svojega razvoja odvrgla zunanje plasti; v središču ostaja vroča bela pritlikavka. Njena značilna obročasta oblika je posledica geometrije plinaste ovojnice.","ra":283.396,"dec":33.03,"facts":[["Vrsta","Planetarna meglica"],["Katalog","Messier 57 (M57), NGC 6720"],["Ozvezdje","Lira (Lyra)"],["Oddaljenost","približno 2.300 svetlobnih let"],["Navidezna magnituda","približno 8,8"],["Koordinate J2000","RA 18h 53m · Dec +33° 02′"]]},
+ dumbbellNebula:{"name":"Meglica Dumbbell · M27","description":"Meglica Dumbbell je planetarna meglica v Lisički. Njeno ime izhaja iz značilne oblike, ki spominja na utež. Plin je nekoč pripadal zvezdi, ki je ob koncu svojega življenja odvrgla zunanje plasti v vesolje.","ra":299.901,"dec":22.721,"facts":[["Vrsta","Planetarna meglica"],["Katalog","Messier 27 (M27), NGC 6853"],["Ozvezdje","Lisička (Vulpecula)"],["Oddaljenost","približno 1.360 svetlobnih let"],["Navidezna magnituda","približno 7,5"],["Koordinate J2000","RA 19h 59m · Dec +22° 43′"]]},
+ lagoonNebula:{"name":"Meglica Laguna · M8","description":"Meglica Laguna je velika emisijska meglica in območje nastajanja zvezd v Strelcu. V njej se oblaki plina in prahu oblikujejo pod vplivom svetlobe ter vetrov mladih, vročih zvezd. Na temnem nebu je vidna tudi z daljnogledom.","ra":270.925,"dec":-24.38,"facts":[["Vrsta","Emisijska meglica in območje nastajanja zvezd"],["Katalog","Messier 8 (M8), NGC 6523"],["Ozvezdje","Strelec (Sagittarius)"],["Oddaljenost","približno 4.100 svetlobnih let"],["Navidezna magnituda","približno 6,0"],["Koordinate J2000","RA 18h 03m · Dec −24° 23′"]]},
+ eagleNebula:{"name":"Meglica Orel · M16","description":"Meglica Orel je območje nastajanja zvezd v Kači. Najbolj znan del so Stebri stvarjenja, visoki stebri hladnega plina in prahu, v katerih nastajajo nove zvezde. Meglico osvetljuje kopica mladih, vročih zvezd.","ra":274.7,"dec":-13.8,"facts":[["Vrsta","Emisijska meglica in odprta kopica"],["Katalog","Messier 16 (M16), IC 4703"],["Ozvezdje","Kača (Serpens)"],["Oddaljenost","približno 5.700 svetlobnih let"],["Posebnost","Stebri stvarjenja"],["Koordinate J2000","RA 18h 18m · Dec −13° 48′"]]},
+ crabNebula:{"name":"Rakova meglica · M1","description":"Rakova meglica je ostanek supernove, eksplozije zvezde, ki so jo opazovalci na Zemlji zabeležili v 11. stoletju. V njenem središču je nevtronska zvezda, ki se izjemno hitro vrti in oddaja pulze sevanja. Meglica se še vedno širi.","ra":83.633,"dec":22.015,"facts":[["Vrsta","Ostanek supernove"],["Katalog","Messier 1 (M1), NGC 1952"],["Ozvezdje","Bik (Taurus)"],["Oddaljenost","približno 6.500 svetlobnih let"],["Posebnost","V središču je pulzar"],["Koordinate J2000","RA 05h 34m · Dec +22° 01′"]]},
+ doubleCluster:{"name":"Dvojna kopica v Perzeju · h in χ Persei","description":"Dvojna kopica je par svetlih odprtih zvezdnih kopic, ki sta na nebu videti kot dva gosta skupka zvezd. Obe kopici sta mladi in ležita v Perzeju. Že z daljnogledom ponudita čudovit pogled na množico modrikastih zvezd.","ra":34.75,"dec":57.13,"facts":[["Vrsta","Par odprtih zvezdnih kopic"],["Katalog","NGC 869 (h) in NGC 884 (χ)"],["Ozvezdje","Perzej (Perseus)"],["Oddaljenost","približno 7.500 svetlobnih let"],["Starost","približno 13 milijonov let"],["Koordinate J2000","RA 02h 19m · Dec +57° 08′"]]},
+ triangulumGalaxy:{"name":"Galaksija Trikotnik · M33","description":"Galaksija Trikotnik je spiralna galaksija v naši Lokalni skupini galaksij in ena najbližjih velikih sosed Rimske ceste. V zelo temnem nebu jo lahko zaznamo s prostim očesom, z daljnogledom pa kot nežno ovalno meglico. V njej je veliko območje nastajanja zvezd NGC 604.","ra":23.462,"dec":30.66,"facts":[["Vrsta","Spiralna galaksija"],["Katalog","Messier 33 (M33), NGC 598"],["Ozvezdje","Trikotnik (Triangulum)"],["Oddaljenost","približno 2,7 milijona svetlobnih let"],["Posebnost","Vsebuje veliko območje NGC 604"],["Koordinate J2000","RA 01h 33m · Dec +30° 39′"]]},
+ whirlpoolGalaxy:{"name":"Vrtinčasta galaksija · M51","description":"Vrtinčasta galaksija je spiralna galaksija, katere izraziti rokavi so lepo vidni na globokih astronomskih posnetkih. Njena manjša spremljevalka NGC 5195 gravitacijsko vpliva na njeno obliko in razvoj. Sistem je priljubljen cilj opazovanj z amaterskimi teleskopi.","ra":202.47,"dec":47.195,"facts":[["Vrsta","Spiralna galaksija z medsebojno delujočo spremljevalko"],["Katalog","Messier 51 (M51), NGC 5194"],["Ozvezdje","Lovska psa (Canes Venatici)"],["Oddaljenost","približno 31 milijonov svetlobnih let"],["Posebnost","Interakcija z galaksijo NGC 5195"],["Koordinate J2000","RA 13h 29m · Dec +47° 12′"]]}
+
+};
+function showDeepSkyObject(id){
+ const object=deepSkyObjects[id];if(!object)return;
+ selectedConstellation=null;
+ $("planetModalKicker").textContent="BLINKITA · RAZISKOVALNIK GLOBOKEGA VESOLJA";
+ $("planetTitle").textContent=object.name;
+ $("planetDescription").textContent=object.description;
+ $("planetFacts").replaceChildren(...object.facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
+ $("planetModal").classList.add("open");
+}
+function showConstellation(id){
+ selectedConstellation=id;
+ const name=constellationNames[id]||id;
+ $("constellationTitle").textContent=name;
+ const artwork=constellationArtItems.find(item=>item.meta.id===id);
+ const picture=$("constellationArtwork");
+ if(artwork){picture.src=artwork.img.src;picture.style.display="block";picture.alt="Umetniška upodobitev ozvezdja "+name}
+ else{picture.removeAttribute("src");picture.style.display="none"}
+ const ecliptic=["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id);
+ const descriptions={
+ Oph:["Kačenosec leži ob ekliptiki med Škorpijonom in Strelcem. Sončeva navidezna pot prečka tudi to ozvezdje, zato ga vključujemo med 13 ozvezdij ekliptike.","V simbolnem jeziku je to podoba človeka, ki drži kačo: starodaven motiv znanja, zdravljenja in preobrazbe. To je interpretacija simbola, ne astronomsko dejstvo."],
+ Sgr:["Strelec je veliko ozvezdje južnega neba, ki vsebuje smer proti središču naše Galaksije. Sonce ga na svoji navidezni poti prečka.","Lokostrelec usmerja pozornost proti daljavi. Kot simbol govori o smeri, iskanju in širšem obzorju."],
+ Sco:["Škorpijon je izrazito prepoznavno ozvezdje južnega neba z rdečkasto zvezdo Antares. Leži ob ekliptiki.","Škorpijon nosi simboliko globine, instinkta in preobrazbe. Nebo pa nam pri tem pokaže resnično razporeditev zvezd, ne značaja človeka."],
+ Leo:["Lev je zodiakalno ozvezdje, prepoznavno po loku zvezd, ki riše glavo in grivo leva. Leži ob ekliptiki.","Lev je starodavna podoba moči, ustvarjalnosti in vidnosti. Simbol je človeški zemljevid pomenov, zvezde pa ostajajo resnična nebesna telesa."],
+ Vir:["Devica je veliko ozvezdje ob ekliptiki. V njem leži Spica, ena najsvetlejših zvezd nočnega neba.","Podoba device je bila skozi kulture povezana z žetvijo, rodovitnostjo in cikli narave. To je kulturna simbolika, ne lastnost ozvezdja."],
+ Tau:["Bik je ozvezdje ob ekliptiki, v katerem najdemo zvezdni kopici Hijade in Plejade ter svetlo zvezdo Aldebaran.","Bik simbolno govori o telesnosti, vztrajnosti in plodnosti. Astronomsko pa nas spomni, da je nebo polno zvezdnih družin in razdalj."],
+ Gem:["Dvojčka sta ozvezdje ob ekliptiki, katerega najsvetlejši zvezdi sta Kastor in Poluks.","Dvojnost je močan človeški simbol: odnos, ogledalo in dve perspektivi. Na nebu sta Kastor in Poluks dve različni zvezdni zgodbi."],
+ Ari:["Oven je majhno ozvezdje ob ekliptiki. Njegove zvezde so precej manj izrazite od sosednjih ozvezdij.","Oven simbolno predstavlja začetek, pobudo in premik. Njegova resnična lega na nebu je del letnega kroga Sončeve navidezne poti."],
+ Psc:["Ribi sta obsežno, a razmeroma medlo ozvezdje ob ekliptiki. Njegove zvezde povezujejo dve ribji obliki.","Dve ribi lahko beremo kot tokove, ki se srečujejo in razhajajo. Simbolika je odprta interpretacija, ne napoved usode."],
+ Aqr:["Vodnar je veliko ozvezdje ob ekliptiki, znano po številnih šibkejših zvezdah in območjih globokega neba.","Vodnarjeva podoba izliva vodo je povezana z idejami pretoka, skupnosti in obnove. Astronomija nam pokaže dejansko lego tega ozvezdja."],
+ Cap:["Kozorog je eno najstarejših poimenovanih ozvezdij zodiakalnega pasu in leži ob ekliptiki.","Morski kozel združuje kopno in morje. Kot simbol lahko odpira razmislek o vztrajnosti, prilagajanju in prehodih."],
+ Cnc:["Rak je razmeroma medlo ozvezdje ob ekliptiki. V njem je znana zvezdna kopica Jasli oziroma Praesepe.","Rak je simbol zavetja, občutljivosti in pripadnosti. Na nebu ga najdemo med Dvojčkoma in Levom."],
+ Lib:["Tehtnica leži ob ekliptiki med Devico in Škorpijonom. Njeno ime in podoba sta povezana z merjenjem in ravnovesjem.","Tehtnica simbolno odpira vprašanje mere, odnosa in ravnotežja. Nebesne koordinate pa ostajajo natančno določljiv astronomski podatek."]
+ };
+ const note=descriptions[id]||["To je eno od 88 uradno določenih ozvezdij. Njegovo območje je določeno z astronomskimi mejami na nebesni sferi; zvezde v njem so lahko med seboj zelo različno oddaljene.","V BLINKITA ga lahko pogledamo tudi kot simbolno podobo, ki jo je človek prepoznal na nebu. Pomen je prostor za raziskovanje in osebni razmislek, ne znanstvena trditev o človekovi usodi."];
+ $("constellationDescription").textContent=note[0]+" "+note[1];
+ const facts=[["Oznaka IAU",id],["Ekliptika",["Sgr","Cap","Aqr","Psc","Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph"].includes(id)?"Da · eno od 13 ozvezdij ekliptike":"Ne"]];$("constellationFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));$("constellationModal").classList.add("open")}
+function pointInRing(point,ring){
+ // Koordinate RA čez mejo 0°/360° razgrnemo zaporedno po robovih
+ // poligona. Vsake točke ne smemo neodvisno pripenjati na klik,
+ // saj s tem nastanejo navidezno ogromni poligoni in napačna prekrivanja.
+ const vertices=[];
+ let previous=ring[0][0];
+ vertices.push([previous,ring[0][1]]);
+ for(let i=1;i<ring.length;i++){
+  let longitude=ring[i][0];
+  while(longitude-previous>180)longitude-=360;
+  while(longitude-previous< -180)longitude+=360;
+  vertices.push([longitude,ring[i][1]]);
+  previous=longitude;
+ }
+ const meanLongitude=vertices.reduce((sum,vertex)=>sum+vertex[0],0)/vertices.length;
+ let x=point[0];
+ while(x-meanLongitude>180)x-=360;
+ while(x-meanLongitude< -180)x+=360;
+ const y=point[1];
+ let inside=false;
+ for(let i=0,j=vertices.length-1;i<vertices.length;j=i++){
+  const xi=vertices[i][0],yi=vertices[i][1],xj=vertices[j][0],yj=vertices[j][1];
+  const cross=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);
+  if(cross)inside=!inside;
+ }
+ return inside;
+}
+function pointInFeature(point,feature){
+ const g=feature.geometry;if(!g)return false;
+ const polygons=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+ return polygons.some(poly=>poly.length&&pointInRing(point,poly[0])&&!poly.slice(1).some(ring=>pointInRing(point,ring)));
+}
+function bindMapClicks(){
+ const map=$("celestial-map");
+ const canvas=map.querySelector("canvas:not(#constellation-art-layer)");
+ if(!canvas){status.textContent="Astronomsko platno ni bilo ustvarjeno.";return}
+ // D3-Celestial lahko nad platno postavi še druge plasti. Poslušamo na
+ // vsebniku v capture fazi, da klik prestrežemo ne glede na ciljno plast.
+ map.addEventListener("click",event=>{
+  const rect=canvas.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+  const metrics=Celestial.metrics();
+  const x=(event.clientX-rect.left)*(metrics.width/rect.width);
+  const y=(event.clientY-rect.top)*(metrics.height/rect.height);
+  const projection=Celestial.mapProjection;
+  if(!projection||typeof projection.invert!=="function")return;
+  // D3-Celestialov geoProjection.invert vrne nebesne koordinate v stopinjah,
+  // enako kot GeoJSON meje ozvezdij.
+  const skyPoint=projection.invert([x,y]);
+  if(!skyPoint||!Number.isFinite(skyPoint[0])||!Number.isFinite(skyPoint[1]))return;
+  skyPoint[0]=((skyPoint[0]+180)%360+360)%360-180;
+  let nearest=null,nearestDistance=28;
+  for(const id of Object.keys(planetNames)){
+   let body;
+   try{body=Celestial.getPlanet(id,selectedDate())}catch(_){body=null}
+   const pos=body&&body.ephemeris&&body.ephemeris.pos;
+   if(!pos)continue;
+   const screen=projection(pos);
+   if(!screen||!Number.isFinite(screen[0])||!Number.isFinite(screen[1]))continue;
+   const distance=Math.hypot(screen[0]-x,screen[1]-y);
+   if(distance<nearestDistance){nearestDistance=distance;nearest=id}
+  }
+  if(nearest){event.preventDefault();event.stopPropagation();showPlanet(nearest);return}
+  const feature=constellationBounds.find(f=>pointInFeature(skyPoint,f));
+  if(feature&&feature.id){event.preventDefault();event.stopPropagation();showConstellation(feature.id)}
+ },{capture:true,passive:false});
+}
+
+async function startConstellationArt(){
+ const layer=document.createElement("canvas");
+ layer.id="constellation-art-layer";
+ $("celestial-map").appendChild(layer);
+ const ctx=layer.getContext("2d");
+ let items=[],stars={},lastDraw=0,raf=0;
+ try{
+  const [manifestResponse,starsResponse]=await Promise.all([
+   fetch(DATA+"stellarium-constellations.json"),
+   fetch(DATA+"stars.6.json")
+  ]);
+  if(!manifestResponse.ok||!starsResponse.ok)throw new Error("Kataloga ilustracij ni mogoče naložiti.");
+  const manifest=await manifestResponse.json(),starData=await starsResponse.json();
+  for(const f of starData.features||[])stars[String(f.id)]=f.geometry.coordinates;
+  constellationArtItems.length=0;constellationArtItems.push(...manifest.map(item=>{
+   const img=new Image();img.crossOrigin="anonymous";img.src=item.url;
+   return {meta:item,img};
+  }));
+  items=constellationArtItems;
+  status.innerHTML="<strong>Ilustracije ozvezdij se nalagajo.</strong> Poravnane bodo po treh sidrnih zvezdah.";
+ }catch(error){console.error("Ilustracije ozvezdij:",error);status.textContent="Ilustracij ozvezdij ni bilo mogoče naložiti: "+error.message;return}
+ function draw(now){
+  raf=requestAnimationFrame(draw);
+  if(now-lastDraw<100)return;
+  lastDraw=now;
+  const projection=Celestial.mapProjection;
+  if(!projection)return;
+  const metrics=Celestial.metrics();
+  const dpr=Math.max(1,window.devicePixelRatio||1);
+  const width=Math.max(1,Math.round(metrics.width*dpr)),height=Math.max(1,Math.round(metrics.height*dpr));
+  if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height;layer.style.width="100%";layer.style.height="100%"}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,metrics.width,metrics.height);
+  for(const item of items){
+   if(selectedConstellation&&selectedConstellation!==item.meta.id)continue;
+   ctx.globalAlpha=(selectedConstellation===item.meta.id)?0.72:0.27;
+   const img=item.img,m=item.meta;
+   if(!img.complete||!img.naturalWidth)continue;
+   const p=m.anchors.map(a=>stars[String(a.hip)]&&projection(stars[String(a.hip)]));
+   if(p.some(q=>!q||!Number.isFinite(q[0])||!Number.isFinite(q[1])))continue;
+   const [p1,p2,p3]=m.anchors.map(a=>a.pos),[q1,q2,q3]=p;
+   const ux=p2[0]-p1[0],uy=p2[1]-p1[1],vx=p3[0]-p1[0],vy=p3[1]-p1[1];
+   const det=ux*vy-vx*uy;if(Math.abs(det)<.00001)continue;
+   const Ux=q2[0]-q1[0],Uy=q2[1]-q1[1],Vx=q3[0]-q1[0],Vy=q3[1]-q1[1];
+   const a=(Ux*vy-Vx*uy)/det,c=(-Ux*vx+Vx*ux)/det;
+   const b=(Uy*vy-Vy*uy)/det,d=(-Uy*vx+Vy*ux)/det;
+   const e=q1[0]-a*p1[0]-c*p1[1],f=q1[1]-b*p1[0]-d*p1[1];
+   ctx.setTransform(dpr*a,dpr*b,dpr*c,dpr*d,dpr*e,dpr*f);
+   ctx.drawImage(img,0,0,m.size[0],m.size[1]);
+  }
+  ctx.globalAlpha=1;
+ }
+ requestAnimationFrame(draw);
+}
+
+function closeModals(){selectedConstellation=null;["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
+const constellationEnglishNames={And:"Andromeda",Ant:"Antlia",Aps:"Apus",Aqr:"Aquarius",Aql:"Aquila",Ara:"Ara",Ari:"Aries",Aur:"Auriga",Boo:"Boötes",Cae:"Caelum",Cam:"Camelopardalis",Cnc:"Cancer",CVn:"Canes Venatici",CMa:"Canis Major",CMi:"Canis Minor",Cap:"Capricornus",Car:"Carina",Cas:"Cassiopeia",Cen:"Centaurus",Cep:"Cepheus",Cet:"Cetus",Cha:"Chamaeleon",Cir:"Circinus",Col:"Columba",Com:"Coma Berenices",CrA:"Corona Australis",CrB:"Corona Borealis",Crv:"Corvus",Crt:"Crater",Cru:"Crux",Cyg:"Cygnus",Del:"Delphinus",Dor:"Dorado",Dra:"Draco",Equ:"Equuleus",Eri:"Eridanus",For:"Fornax",Gem:"Gemini",Gru:"Grus",Her:"Hercules",Hor:"Horologium",Hya:"Hydra",Hyi:"Hydrus",Ind:"Indus",Lac:"Lacerta",Leo:"Leo",Lep:"Lepus",Lib:"Libra",Lup:"Lupus",Lyn:"Lynx",Lyr:"Lyra",Men:"Mensa",Mic:"Microscopium",Mon:"Monoceros",Mus:"Musca",Nor:"Norma",Oct:"Octans",Oph:"Ophiuchus",Ori:"Orion",Pav:"Pavo",Peg:"Pegasus",Per:"Perseus",Phe:"Phoenix",Pic:"Pictor",Psc:"Pisces",PsA:"Piscis Austrinus",Pup:"Puppis",Pyx:"Pyxis",Ret:"Reticulum",Sge:"Sagitta",Sgr:"Sagittarius",Sco:"Scorpius",Scl:"Sculptor",Sct:"Scutum",Ser:"Serpens",Sex:"Sextans",Tau:"Taurus",Tel:"Telescopium",Tri:"Triangulum",TrA:"Triangulum Australe",Tuc:"Tucana",UMa:"Ursa Major",UMi:"Ursa Minor",Vel:"Vela",Vir:"Virgo",Vol:"Volans",Vul:"Vulpecula"};
+const planetAliases={sol:["Sun","Sonce"],lun:["Moon","Luna"],mer:["Mercury"],ven:["Venus"],ter:["Earth","Zemlja"],mar:["Mars"],jup:["Jupiter"],sat:["Saturn"],ura:["Uranus"],nep:["Neptune"],plu:["Pluto"]};
+let searchMatches=[],searchActiveIndex=0;
+const normalizeSearch=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
+const searchCatalog=[
+ ...Object.entries(planetNames).map(([id,name])=>({id,name,kind:"planet",aliases:planetAliases[id]||[]})),
+ ...Object.entries(constellationEnglishNames).map(([id,englishName])=>({id,name:constellationNames[id]||englishName,kind:"constellation",aliases:[englishName,id]})),
+ {id:"pleiades",name:"Plejade",kind:"deepSky",aliases:["Pleiades","M45","Messier 45","Sedem sester","Seven Sisters"]},
+ {"id":"orionNebula","name":"Orionova meglica","kind":"deepSky","aliases":["Orion Nebula","M42","Messier 42","NGC 1976"]},
+ {"id":"andromeda","name":"Andromedina galaksija","kind":"deepSky","aliases":["Andromeda Galaxy","Andromeda","M31","Messier 31","NGC 224"]},
+ {"id":"hyades","name":"Hijade","kind":"deepSky","aliases":["Hyades","Melotte 25","Collinder 50"]},
+ {"id":"beehive","name":"Jaslice","kind":"deepSky","aliases":["Beehive Cluster","Praesepe","M44","Messier 44","NGC 2632"]},
+ {"id":"herculesCluster","name":"Herkulova kopica","kind":"deepSky","aliases":["Hercules Cluster","M13","Messier 13","NGC 6205"]},
+ {"id":"omegaCentauri","name":"Omega Kentavra","kind":"deepSky","aliases":["Omega Centauri","NGC 5139","Caldwell 80"]},
+ {"id":"largeMagellanicCloud","name":"Veliki Magellanov oblak","kind":"deepSky","aliases":["Large Magellanic Cloud","LMC"]},
+ {"id":"smallMagellanicCloud","name":"Mali Magellanov oblak","kind":"deepSky","aliases":["Small Magellanic Cloud","SMC"]},
+ {"id":"ringNebula","name":"Meglica Prstan","kind":"deepSky","category":"Planetarna meglica","aliases":["Ring Nebula","M57","Messier 57","NGC 6720"]},
+ {"id":"dumbbellNebula","name":"Meglica Dumbbell","kind":"deepSky","category":"Planetarna meglica","aliases":["Dumbbell Nebula","M27","Messier 27","NGC 6853"]},
+ {"id":"lagoonNebula","name":"Meglica Laguna","kind":"deepSky","category":"Emisijska meglica","aliases":["Lagoon Nebula","M8","Messier 8","NGC 6523"]},
+ {"id":"eagleNebula","name":"Meglica Orel","kind":"deepSky","category":"Emisijska meglica","aliases":["Eagle Nebula","M16","Messier 16","IC 4703","Pillars of Creation","Stebri stvarjenja"]},
+ {"id":"crabNebula","name":"Rakova meglica","kind":"deepSky","category":"Ostanek supernove","aliases":["Crab Nebula","M1","Messier 1","NGC 1952"]},
+ {"id":"doubleCluster","name":"Dvojna kopica v Perzeju","kind":"deepSky","category":"Dvojna odprta kopica","aliases":["Double Cluster","h and Chi Persei","h Persei","Chi Persei","NGC 869","NGC 884"]},
+ {"id":"triangulumGalaxy","name":"Galaksija Trikotnik","kind":"deepSky","category":"Spiralna galaksija","aliases":["Triangulum Galaxy","M33","Messier 33","NGC 598"]},
+ {"id":"whirlpoolGalaxy","name":"Vrtinčasta galaksija","kind":"deepSky","category":"Spiralna galaksija","aliases":["Whirlpool Galaxy","M51","Messier 51","NGC 5194","NGC 5195"]}
+];
+function renderSearchResults(){
+ const query=normalizeSearch($("skySearch").value),box=$("skySearchResults");
+ searchMatches=query?searchCatalog.filter(item=>[item.name,item.id,...item.aliases].some(value=>normalizeSearch(value).includes(query))):[];
+ searchActiveIndex=0;box.replaceChildren();
+ searchMatches.slice(0,10).forEach((item,index)=>{
+  const button=document.createElement("button");button.type="button";button.setAttribute("role","option");button.setAttribute("aria-selected",index===0?"true":"false");
+  const title=document.createElement("span");title.textContent=item.kind==="planet"||item.kind==="deepSky"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);
+  const type=document.createElement("small");type.textContent=item.kind==="planet"?"Planet":item.kind==="deepSky"?(item.category||"Objekt globokega vesolja"):"Ozvezdje";
+  button.append(title,type);button.addEventListener("click",()=>focusSkyObject(item));box.appendChild(button);
+ });
+ box.hidden=searchMatches.length===0;
+}
+function focusSkyObject(item){
+ closeModals();$("skySearch").value=item.kind==="planet"||item.kind==="deepSky"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);$("skySearchResults").hidden=true;
+ Celestial.stop(true);
+ if(item.kind==="deepSky"){
+  const object=deepSkyObjects[item.id];if(!object){status.textContent="Podatki o objektu še niso na voljo.";return}
+  const zoom=Celestial.zoomBy()||1;
+  Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[object.ra,object.dec,0],duration:900},{param:"zoom",value:7,duration:600}],false);
+  showDeepSkyObject(item.id);
+  status.innerHTML="<strong>Našla sem "+object.name+".</strong> Pogled se obrača proti izbranemu objektu globokega vesolja.";
+  return;
+ }
+ if(item.kind==="constellation"){
+  const con=Celestial.constellations&&Celestial.constellations[item.id];
+  if(!con){status.textContent="Katalog ozvezdij se še nalaga. Poskusi znova čez trenutek.";return}
+  const zoom=Celestial.zoomBy()||1;
+  selectedConstellation=item.id;
+  Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[con.center[0],con.center[1],0],duration:900},{param:"zoom",value:Math.min(18,1+360/con.scale),duration:600}],false);
+  status.innerHTML="<strong>Našla sem "+item.name+".</strong> Pogled se obrača proti ozvezdju.";
+  return;
+ }
+ const body=Celestial.getPlanet(item.id,selectedDate());
+ const pos=body&&body.ephemeris&&body.ephemeris.pos;
+ if(!pos){status.textContent="Položaja telesa trenutno ni mogoče določiti. Preveri datum in poskusi znova.";return}
+ const zoom=Celestial.zoomBy()||1;
+ Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[pos[0],pos[1],0],duration:900},{param:"zoom",value:3,duration:600}],false);
+ showPlanet(item.id);
+ status.innerHTML="<strong>Našla sem "+item.name+".</strong> Podatki o telesu so odprti, pogled pa se obrača proti njegovemu trenutnemu položaju na nebu.";
+}
+function submitSkySearch(){
+ const query=normalizeSearch($("skySearch").value);
+ if(!query)return;
+ const exact=searchCatalog.find(item=>[item.name,item.id,...item.aliases].some(value=>normalizeSearch(value)===query));
+ const item=exact||searchMatches[0];
+ if(item)focusSkyObject(item);else{renderSearchResults();status.textContent="Tega objekta nisem našla. Poskusi slovensko ali angleško ime."}
+}
+function skyview(){
+ const lat=Number($("lat").value),lon=Number($("lon").value);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent="Vnesi veljavno geografsko širino in dolžino.";return}
+ Celestial.skyview({date:selectedDate(),location:[lat,lon]});
+ status.innerHTML="<strong>Nebo posodobljeno.</strong> Prikaz temelji na izbranem datumu, uri in geografskem položaju.";
+}
+const config={
+ width:0,projection:"orthographic",transform:"equatorial",center:null,
+ geopos:[16.8661,-88.2833],follow:"zenith",orientationfixed:false,
+ zoomlevel:1,zoomextend:18,adaptable:true,interactive:true,
+ form:false,controls:true,lang:"en",culture:"iau",container:"celestial-map",datapath:DATA,
+ stars:{show:true,limit:6,colors:true,designation:false,propername:true,propernameType:"name",propernameLimit:1.8,size:7,exponent:-0.28,data:"stars.6.json"},
+ dsos:{show:false,data:"dsos.6.json"},
+ planets:{show:true,which:["ter","sol","mer","ven","lun","mar","jup","sat","ura","nep","plu"],names:true,namesType:"en",symbolType:"symbol"},
+ constellations:{names:true,namesType:"name",lines:true,lineStyle:{stroke:"#80c9d1",width:1.1,opacity:.72},bounds:true,boundStyle:{stroke:"#d8b66b",width:0.8,opacity:0.62}},
+ mw:{show:false},
+ lines:{graticule:{show:false},equatorial:{show:false},ecliptic:{show:true,stroke:"#d8b66b",width:1,opacity:.8},galactic:{show:false},supergalactic:{show:false}},
+ background:{fill:"#020a18",opacity:1,stroke:"#020a18",width:1},
+ horizon:{show:true,stroke:"#80c9d1",width:1,fill:"#020a18",opacity:.2},
+ daylight:{show:false}
+};
+try{
+ fetch(DATA+"constellations.borders.json").then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()}).then(data=>{constellationBounds=data.features||[];status.innerHTML="<strong>Meje ozvezdij naložene.</strong> Klikni znotraj območja ozvezdja za podrobnosti."}).catch(error=>{console.error("Meje ozvezdij:",error);status.textContent="Mej ozvezdij ni bilo mogoče naložiti: "+error.message});
+ Celestial.display(config);
+ startConstellationArt();
+ $("showSky").addEventListener("click",skyview);
+ $("resetSky").addEventListener("click",()=>{Celestial.rotate({center:[0,0,0]});skyview()});
+ $("skySearch").addEventListener("input",renderSearchResults);
+ $("skySearch").addEventListener("focus",renderSearchResults);
+ $("skySearch").addEventListener("keydown",event=>{
+  if(event.key==="ArrowDown"&&searchMatches.length){event.preventDefault();searchActiveIndex=Math.min(searchActiveIndex+1,Math.min(searchMatches.length,10)-1);$("skySearchResults").querySelectorAll("button").forEach((button,index)=>button.setAttribute("aria-selected",index===searchActiveIndex?"true":"false"))}
+  else if(event.key==="ArrowUp"&&searchMatches.length){event.preventDefault();searchActiveIndex=Math.max(0,searchActiveIndex-1);$("skySearchResults").querySelectorAll("button").forEach((button,index)=>button.setAttribute("aria-selected",index===searchActiveIndex?"true":"false"))}
+  else if(event.key==="Enter"){event.preventDefault();const item=searchMatches[searchActiveIndex];if(item)focusSkyObject(item);else submitSkySearch()}
+  else if(event.key==="Escape")$("skySearchResults").hidden=true;
+ });
+ $("searchSky").addEventListener("click",submitSkySearch);
+ document.addEventListener("click",event=>{if(!event.target.closest(".search-wrap")&&event.target.id!=="searchSky")$("skySearchResults").hidden=true});
+ $("closePlanet").addEventListener("click",closeModals);$("closeConstellation").addEventListener("click",closeModals);["planetModal","constellationModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)closeModals()}));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals()});bindMapClicks();
+ status.innerHTML="<strong>Pripravljeno.</strong> Planeti in uradne meje ozvezdij so vključeni.";
+ ["date","time","lat","lon"].forEach(id=>$(id).addEventListener("change",skyview));
+ skyview();
+ status.innerHTML="<strong>Osnovni prikaz je zagnan.</strong> Preverjamo nalaganje zvezd in planetov.";
+}catch(error){status.textContent="Napaka pri zagonu planetarija: "+error.message;console.error(error)}
+})();
+</script>
+</body>
+</html>
