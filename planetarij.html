@@ -402,26 +402,24 @@ function renderPlanetMarkers(){const map=document.getElementById("celestial-map"
 function openPlanetStory(item){const p=item.p,con=constellationFullName(item.con),ra=((item.coords[0]%360)+360)%360,visual=document.getElementById("planetVisual"),pos={mer:"0% 0%",ven:"50% 0%",mar:"0% 50%",jup:"50% 50%",sat:"100% 50%",ura:"0% 100%",nep:"50% 100%",plu:"100% 100%"},story=planetStories[p.id]||[p.about,p.about],context={mer:"Merkur je zaradi bližine Sonca z Zemlje viden le v omejenem delu mraka. Zato ga iščemo nizko ob obzorju po sončnem zahodu ali pred vzhodom.",ven:"Venera se od Sonca na našem nebu nikoli ne oddalji zelo daleč. Zato jo opazujemo kot jutranjo ali večerno zvezdo, čeprav sama ne oddaja svetlobe.",mar:"Marsovo navidezno velikost in svetlost močno spreminja njegova oddaljenost od Zemlje. V ugodnih opozicijah je izrazito svetel in rdečkast.",jup:"Jupiter je dovolj svetel, da ga zlahka opazimo s prostim očesom. Z daljnogledom lahko ob njem poiščemo tudi štiri velike Galilejeve lune.",sat:"Saturn je najbolj znan po obročih, ki jih z manjšim teleskopom lahko ločimo od planeta. Njihov nagib glede na naš pogled se skozi leta spreminja.",ura:"Uran je v izjemno temnem nebu včasih komaj zaznaven s prostim očesom, običajno pa ga poiščemo z daljnogledom ali teleskopom.",nep:"Neptun je tako oddaljen, da ga brez optičnega pripomočka praviloma ne moremo opazovati. Njegova modrina je vidna predvsem na posnetkih vesoljskih sond in teleskopov.",plu:"Pluton je prešibek za opazovanje s prostim očesom. Njegovo mesto v planetariju je izračunano, vendar ga v resničnem nebu potrebujemo iskati z večjim teleskopom.",sol:"Sonce je edino telo v tem planetariju, ki ga nikoli ne opazujemo neposredno brez ustreznega certificiranega sončnega filtra. Neposredno gledanje lahko trajno poškoduje vid.",lun:"Luna je najbližje nebesno telo in njena lega glede na zvezde se spreminja opazno že iz večera v večer. Njena osvetljena oblika je odvisna od geometrije Sonca, Zemlje in Lune."};visual.innerHTML="";if(pos[p.id]){const crop=document.createElement("div");crop.className="planet-crop";crop.style.backgroundPosition=pos[p.id];visual.appendChild(crop)}else{const orb=document.createElement("div");orb.className="orb "+(p.id==="sol"?"sun":"moon");visual.appendChild(orb)}document.getElementById("planetTitle").textContent=p.name;document.getElementById("planetSubtitle").innerHTML='<span class="planet-symbol-large">'+p.symbol+'</span>Trenutno v ozvezdju <strong>'+(con?escapeHTML(con):"meja ozvezdja ni določena")+'</strong>';document.getElementById("planetLead").textContent=story[0];document.getElementById("planetStory").textContent=context[p.id]||p.about;document.getElementById("planetFact").innerHTML='<strong>TO SI ZAPOMNI</strong>'+escapeHTML(story[1]);document.getElementById("planetTechnical").textContent="Rektascenzija: "+ra.toFixed(2)+"°. Deklinacija: "+item.coords[1].toFixed(2)+"°. Koordinate so izračunane za izbrani datum in čas; ozvezdje je določeno z uradnimi mejami IAU.";document.getElementById("planetCredit").innerHTML=pos[p.id]?'Podoba: NASA / Johns Hopkins APL / USGS / NASA-JPL. <a href="https://spaceplace.nasa.gov/gallery-solar-system/en/" target="_blank" rel="noopener">Vir slik NASA</a>.':'Stilizirana slikovna predstavitev.';document.getElementById("starModal").classList.remove("open");document.getElementById("constellationModal").classList.remove("open");document.getElementById("planetModal").classList.add("open")}
 function updatePlanetResult(item,missingId,openModal=true){const box=document.getElementById("planetResult");if(!item){const p=planetById[missingId];box.innerHTML='<strong>'+escapeHTML(p?.name||"Izbrano telo")+'</strong> je pod obzorjem v izbranem pogledu. Izbira ostaja veljavna. Preklopi na CELESTIAL ATLAS za prikaz njegovega položaja na celotnem nebu.';return}const p=item.p,con=constellationFullName(item.con);box.innerHTML='<span class="planet-symbol">'+p.symbol+'</span><span class="planet-name">'+escapeHTML(p.name)+'</span><strong>'+escapeHTML(p.type==="dwarf"?"pritlikavi planet":p.type==="star"?"zvezda":p.type==="satellite"?"naravni satelit":"planet")+'</strong><br>'+escapeHTML(p.about)+'<br><strong>Ozvezdje:</strong> '+(con?escapeHTML(con):"ni podatka");if(openModal)openPlanetStory(item)}
 function focusPlanetOnSky(coords){
- if(!window.Celestial||!coords)return;
- try{
-  /* D3-Celestial equatorial center uses right ascension in HOURS. */
-  Celestial.rotate({center:[((coords[0]/15)%24+24)%24,coords[1],0]});
-  const current=+Celestial.zoomBy();
-  const target=3.2;
-  if(Number.isFinite(current)&&current>0)Celestial.zoomBy(target/current);
-  else Celestial.zoomBy(target);
- }catch(err){console.warn("Položaja planeta ni bilo mogoče centrirati:",err)}
+ /* Navigation is intentionally disabled for now. A planet selection must
+    never reconfigure the sky projection; the information panel can open
+    independently of map movement. We will add safe centering after the
+    projection lifecycle is verified. */
+ return;
 }
 function selectPlanet(id,openModal=true){
  if(!planetById[id])return;
  selectedPlanetId=id;
  const coords=planetCoordinates(id,makeDate());
- if(!coords){updatePlanetResult(null,id);return}
+ if(!coords){
+  const p=planetById[id];
+  updatePlanetResult({p,coords:[0,0],con:null},undefined,openModal);
+  return;
+ }
  const item={p:planetById[id],coords,con:constellationAt(coords[0],coords[1])};
- const point=Celestial.getPoint(coords,"equatorial"),visible=point&&Celestial.clip(point)===1;
- const finish=()=>{focusPlanetOnSky(coords);setTimeout(()=>{refreshHitTargets();renderPlanetMarkers();updatePlanetResult(item,undefined,openModal)},220)};
- if(!visible&&currentSkyMode!=="atlas"){setSkyMode("atlas");setTimeout(finish,700);return}
- finish();
+ updatePlanetResult(item,undefined,openModal);
+ renderPlanetMarkers();
 }
 function bindArtworkInteraction(){const map=document.getElementById("celestial-map");let pointerActive=false;const begin=()=>{artworkMoving=true;map.classList.add("artwork-moving");if(artworkSettleTimer)clearTimeout(artworkSettleTimer)};const settle=()=>{if(artworkSettleTimer)clearTimeout(artworkSettleTimer);artworkSettleTimer=setTimeout(()=>{artworkMoving=false;map.classList.remove("artwork-moving");refreshHitTargets()},420)};map.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("canvas")){pointerActive=true;begin()}},{passive:true});map.addEventListener("pointermove",()=>{if(pointerActive)begin()},{passive:true});const endPointer=()=>{if(pointerActive){pointerActive=false;settle()}};map.addEventListener("pointerup",endPointer,{passive:true});map.addEventListener("pointercancel",endPointer,{passive:true});map.addEventListener("wheel",()=>{begin();settle()},{passive:true});}
 function bindStarClicks(){
