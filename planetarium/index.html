@@ -84,7 +84,27 @@ const planetNames={sol:"Sonce",lun:"Luna",mer:"Merkur",ven:"Venera",ter:"Zemlja"
 function showPlanet(id){
  const info=planetInfo[id]||[planetNames[id]||id,"Astronomsko telo Osončja."];
  $("planetTitle").textContent=info[0];$("planetDescription").textContent=info[1];
- const facts=[["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
+ let constellation="Podatek trenutno ni na voljo";
+ try{
+  const body=Celestial.getPlanet(id,selectedDate());
+  const pos=body&&body.ephemeris&&body.ephemeris.pos;
+  const feature=pos&&constellationBounds.find(f=>pointInFeature(pos,f));
+  if(feature)constellation=constellationNames[feature.id]||feature.id;
+ }catch(error){console.warn("Položaja planeta v ozvezdju ni bilo mogoče določiti:",error)}
+ const characteristics={
+  sol:[["Vrsta","Zvezda"],["Premer","približno 1.392.700 km"]],
+  lun:[["Vrsta","Zemljin naravni satelit"],["Premer","približno 3.475 km"],["Povprečna oddaljenost od Zemlje","384.400 km"]],
+  mer:[["Povprečna oddaljenost od Sonca","0,39 AU"],["Obhodni čas","88 dni"],["Premer","4.879 km"]],
+  ven:[["Povprečna oddaljenost od Sonca","0,72 AU"],["Obhodni čas","225 dni"],["Premer","12.104 km"]],
+  ter:[["Povprečna oddaljenost od Sonca","1 AU"],["Obhodni čas","365,25 dni"],["Premer","12.742 km"]],
+  mar:[["Povprečna oddaljenost od Sonca","1,52 AU"],["Obhodni čas","687 dni"],["Premer","6.779 km"]],
+  jup:[["Povprečna oddaljenost od Sonca","5,20 AU"],["Obhodni čas","11,86 leta"],["Premer","139.820 km"]],
+  sat:[["Povprečna oddaljenost od Sonca","9,58 AU"],["Obhodni čas","29,4 leta"],["Premer","116.460 km"]],
+  ura:[["Povprečna oddaljenost od Sonca","19,2 AU"],["Obhodni čas","84 let"],["Premer","50.724 km"]],
+  nep:[["Povprečna oddaljenost od Sonca","30,1 AU"],["Obhodni čas","164,8 leta"],["Premer","49.244 km"]],
+  plu:[["Povprečna oddaljenost od Sonca","39,5 AU"],["Obhodni čas","248 let"],["Premer","2.377 km"]]
+ };
+ const facts=[["Trenutno ozvezdje",constellation],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
  $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
  $("planetModal").classList.add("open");
 }
