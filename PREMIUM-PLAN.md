@@ -1,6 +1,6 @@
 # BLINKITA Planetarium Premium
 
-Status: active development. The branch is isolated from production. The calculation core and historical timezone resolver have been extracted; independent ephemeris benchmarking remains outstanding.
+Status: active development. The branch is isolated from production. The calculation core, interpretation data, historical timezone resolver and first browser-based natal-chart interface have been added. Independent ephemeris benchmarking and authenticated profile storage remain outstanding.
 
 ## Product boundary
 
@@ -68,7 +68,7 @@ Premium adds a private personal astronomy/astrology workspace. It does not repla
 ## Implementation sequence
 
 1. Isolate and test the current 13-zodiac natal calculation core.
-2. Build the Premium natal-chart interface in this branch.
+2. Build the Premium natal-chart interface in this branch. (Initial form, place search, IANA timezone resolution, planet table and expandable 13-house interpretation view are implemented at `premium/index.html`.)
 3. Reuse the existing BLINKITA account system after verifying redirect and RLS configuration.
 4. Add secure saved-profile storage and membership entitlement checks.
 5. Validate the ephemeris and build the transit engine.
