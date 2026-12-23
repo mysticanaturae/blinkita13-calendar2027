@@ -13,7 +13,7 @@
  * The caller must resolve the historical IANA time zone and DST offset for
  * the birthplace and birth date, then pass utcOffsetHours explicitly.
  */
-export const NATAL_MODEL_VERSION = "blinkita-13-natal-core-1.3.0";
+export const NATAL_MODEL_VERSION = "blinkita-13-natal-core-1.3.1";
 export const BOUNDARY_DATA_VERSION = "blinkita-13-ecliptic-boundaries-1";
 const D=Math.PI/180,r=x=>x*D,norm=x=>((x%360)+360)%360;
 const names=['Strelec','Kozorog','Vodnar','Ribi','Oven','Bik','Dvojčka','Rak','Lev','Devica','Tehtnica','Škorpijon','Ophiuchus'];
