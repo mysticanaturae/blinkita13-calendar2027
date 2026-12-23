@@ -10,12 +10,12 @@ async function loadModule(path) {
 const core = await loadModule("assets/planetarium/js/natal-core.js");
 const timezone = await loadModule("assets/planetarium/js/natal-timezone.js");
 
-test("BLINKITA 13 returns thirteen personal houses and all eleven calculated points", () => {
+test("BLINKITA 13 returns thirteen personal houses and all seventeen calculated points", () => {
   const chart = core.calculateNatalChart({
     date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
   });
   assert.equal(chart.houses.length, 13);
-  assert.equal(chart.positions.length, 11);
+  assert.equal(chart.positions.length, 17);
   assert.equal(chart.houses[0].name, chart.positions.find(p => p.body === "Ascendent").constellation);
   assert.equal(chart.modelVersion, core.NATAL_MODEL_VERSION);
 });
@@ -67,7 +67,7 @@ test("natal positions include daily motion and retrograde flags; all thirteen ho
   });
   assert.equal(chart.houses.length, 13);
   assert.ok(chart.houses.every(h => Number.isFinite(h.cuspLongitude)));
-  assert.ok(chart.positions.filter(p => p.body !== "Ascendent").every(p =>
+  assert.ok(chart.positions.filter(p => !["Ascendent","Descendent","Sredina neba","Dno neba"].includes(p.body)).every(p =>
     Number.isFinite(p.dailyMotionDeg) && typeof p.retrograde === "boolean"
   ));
   assert.equal(chart.positions.find(p => p.body === "Ascendent").dailyMotionDeg, null);
