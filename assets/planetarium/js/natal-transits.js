@@ -13,7 +13,8 @@ const ASPECTS = [
   { name: "Trigon", angle: 120, orb: 6 },
   { name: "Opozicija", angle: 180, orb: 8 }
 ];
-const ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);\nconst ORB_LIMIT = {
+const ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);
+const ORB_LIMIT = {
   Sonce: 6, Luna: 6, Merkur: 4, Venera: 4, Mars: 4,
   Jupiter: 3, Saturn: 3, Uran: 3, Neptun: 3, Pluton: 3, Kiron: 3
 };
