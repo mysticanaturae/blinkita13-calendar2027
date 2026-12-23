@@ -134,7 +134,7 @@ const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
 const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
 const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
-let currentSessionUserId=null,currentProfileId=null,lastChart=null;
+let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0;
 function authMessage(message){gateStatus.textContent=message}
 function emailRedirectUrl(){return location.origin+location.pathname}
 function setAuthBusy(button,busy){button.disabled=busy}
@@ -275,12 +275,15 @@ $("findPlace").addEventListener("click",findPlaces);
 $("placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlaces()}});
 $("clearForm").addEventListener("click",()=>{form.reset();selectedPlace=null;results.hidden=true;$("result").classList.remove("visible");showMessage("Najprej poišči in izberi rojstni kraj.")});
 async function loadProfiles(){
- const list=$("profileList");list.replaceChildren();
+ const requestId=++profileLoadSequence;
+ const userId=currentSessionUserId;
+ const list=$("profileList");
  $("profileStatus").textContent="Nalagam shranjene profile …";
- const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,natal_model_version,boundary_data_version,created_at,updated_at").eq("user_id",currentSessionUserId).order("created_at",{ascending:false});
- if(error){$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
+ const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,natal_model_version,boundary_data_version,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false});
+ if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
+ if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
  if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
- $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
+ const fragment=document.createDocumentFragment();
  data.forEach(profile=>{
   const item=document.createElement("div");item.className="profile-item";
   const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
@@ -290,8 +293,11 @@ async function loadProfiles(){
   const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
   const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));
   const del=document.createElement("button");del.type="button";del.textContent="Izbriši";del.addEventListener("click",()=>deleteSavedProfile(profile));
-  actions.append(open,rename,del);item.append(info,actions);list.append(item);
+  actions.append(open,rename,del);item.append(info,actions);fragment.append(item);
  });
+ if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
+ list.replaceChildren(fragment);
+ $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
 }
 async function renameSavedProfile(profile){
  const next=prompt("Novo ime rojstnega profila:",profile.profile_name);
