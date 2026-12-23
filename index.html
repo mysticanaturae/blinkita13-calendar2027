@@ -296,6 +296,45 @@ footer{text-align:center;color:#d5e0e8;font:11px Arial,sans-serif;padding:26px 1
  #allSheets>.sheet.month-page .month-feature .month-insight{flex:0 0 auto!important;margin:0!important}
  #allSheets>.sheet.month-page .month-feature .month-art-strip{position:static!important;flex:0 0 7mm!important;height:7mm!important;width:100%!important;margin:0!important}
 }
+
+/* Mobile calendar layout: keep all seven columns readable on narrow screens. */
+@media(max-width:520px){
+  main{padding-left:10px;padding-right:10px}
+  .sheet{padding:12px 8px;margin:14px 0;border-radius:12px}
+  .sheet-top{padding:8px 4px 12px}
+  .sheet h2{font-size:clamp(25px,8vw,32px);line-height:1.12}
+  .sheet .period{font-size:11px;line-height:1.4}
+  .calendar{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:3px;margin-top:10px}
+  .weekday{min-width:0;padding:6px 0;font-size:8px;letter-spacing:-.25px}
+  .day{min-width:0;min-height:70px;height:auto;padding:3px 2px;border-radius:5px;overflow:hidden}
+  .day .date{min-width:0;gap:1px;font-size:11px;line-height:1.1}
+  .day .date>span:first-child{min-width:0;white-space:nowrap}
+  .day-month{display:none}
+  .date-right{font-size:9px;line-height:1}
+  .moon-mark{min-width:13px;min-height:13px;font-size:12px}
+  .day .tz{font-size:7px;line-height:1.12;letter-spacing:-.15px;margin-top:3px;overflow-wrap:anywhere}
+  .day .glyph{min-height:15px;gap:1px;margin-top:2px}
+  .day .glyph img{width:14px;height:14px}
+  .day .glyph img.tone-glyph{width:11px;height:11px}
+  .planet-entry{margin-top:2px;font-size:6px;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+  .planet-entry span{white-space:normal;overflow-wrap:anywhere;padding:1px 0;line-height:1.1}
+  .sky-composite{margin:10px auto 12px;border-radius:10px}
+  .constellation-map{height:210px}
+  .zodiac-art{width:31%;max-height:100px;right:7px;bottom:7px}
+}
+@media(max-width:370px){
+  main{padding-left:7px;padding-right:7px}
+  .sheet{padding-left:5px;padding-right:5px}
+  .calendar{gap:1px;padding:2px}
+  .weekday{font-size:7px}
+  .day{min-height:66px;padding:2px 1px}
+  .day .date{font-size:10px}
+  .day .tz{font-size:6.5px}
+  .day .glyph img{width:12px;height:12px}
+  .day .glyph img.tone-glyph{width:10px;height:10px}
+  .planet-entry{font-size:5.5px}
+}
+
 </style>
 </head>
 <body>
