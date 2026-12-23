@@ -11,7 +11,7 @@ const core = await loadModule("assets/planetarium/js/natal-core.js");
 const timezone = await loadModule("assets/planetarium/js/natal-timezone.js");
 const natalEphemerisApi = await loadModule("api/natal-ephemeris.js");
 
-test("JPL natal endpoint parses Chiron, Moon and true lunar nodes", async () => {
+test("JPL natal endpoint parses Chiron, Moon, true lunar nodes and five outer planets", async () => {
   const originalFetch = global.fetch;
   global.fetch = async url => {
     const command = new URL(url).searchParams.get("COMMAND");
@@ -42,6 +42,10 @@ test("JPL natal endpoint parses Chiron, Moon and true lunar nodes", async () => 
   assert.equal(res.body.lunarNodes.southLongitudeJ2000, 180);
   assert.ok(res.body.chiron.dailyMotionJ2000 > 0);
   assert.ok(res.body.moon.dailyMotionJ2000 > 0);
+  for (const body of ["Jupiter","Saturn","Uran","Neptun","Pluton"]) {
+    assert.equal(res.body.planets[body].longitudeJ2000, 0);
+    assert.ok(res.body.planets[body].dailyMotionJ2000 > 0);
+  }
 });
 
 test("BLINKITA 13 returns thirteen personal houses and all seventeen calculated points", () => {
@@ -94,6 +98,24 @@ test("JPL Moon position replaces the approximate point and updates its house", (
   assert.ok(moon.dailyMotionDeg > 0);
   assert.equal(moon.retrograde, false);
   assert.equal(chart.houses.flatMap(h => h.planets).filter(p => p.body === "Luna").length, 1);
+});
+
+
+test("JPL outer planets replace analytical positions and update their houses once", () => {
+  const chart = core.calculateNatalChart({
+    date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
+  });
+  const planets = Object.fromEntries(["Jupiter","Saturn","Uran","Neptun","Pluton"].map((body, index) =>
+    [body, { longitudeJ2000: 40 + index * 50, dailyMotionJ2000: index === 1 ? -0.02 : 0.01 }]
+  ));
+  core.applyJplPlanetPositions(chart, planets, "NASA/JPL Horizons");
+  for (const body of ["Jupiter","Saturn","Uran","Neptun","Pluton"]) {
+    const position = chart.positions.find(item => item.body === body);
+    assert.equal(position.ephemerisSource, "NASA/JPL Horizons");
+    assert.equal(chart.houses.flatMap(h => h.planets).filter(item => item.body === body).length, 1);
+  }
+  assert.equal(chart.positions.find(item => item.body === "Saturn").retrograde, true);
+  assert.deepEqual(chart.outerPlanetEphemeris.bodies, ["Jupiter","Saturn","Uran","Neptun","Pluton"]);
 });
 
 test("all thirteen unequal ecliptic intervals map to their established BLINKITA names", () => {
