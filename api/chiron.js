@@ -10,14 +10,14 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
   const dateTime = String(req.query?.datetime || "");
-  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(dateTime) || !Number.isFinite(Date.parse(dateTime))) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(dateTime) || !Number.isFinite(Date.parse(dateTime))) {
     return res.status(400).json({ error: "A valid UTC datetime is required." });
   }
   const jd = Date.parse(dateTime) / 86400000 + 2440587.5;
   if (jd < 2415020.5 || jd > 2488069.5) {
     return res.status(400).json({ error: "Date is outside the supported Horizons range (1900–2100)." });
   }
-  const tlist = dateTime.replace("T", " ").replace(/\\.\\d{3}Z$/, "");
+  const tlist = dateTime.replace("T", " ").replace(/\.\d{3}Z$/, "");
   const params = new URLSearchParams({
     format: "json",
     COMMAND: "'DES=20002060;'",
