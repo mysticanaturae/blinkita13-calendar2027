@@ -1,5 +1,5 @@
 import { planetThemes } from "./natal-interpretations.js";
-const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC"};
+const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC","Descendent":"DC","Sredina neba":"MC","Dno neba":"IC","Severni lunin vozel":"☊","Juzni lunin vozel":"☋"};\nconst ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);
 const COLORS = ["#d9b66d","#8acbd0","#d9a1a1","#b6a5dc","#a9c88c","#d7b58d","#88a9d2"];
 const ASPECTS = [{name:"Konjunkcija",angle:0,orb:8},{name:"Sekstil",angle:60,orb:5},{name:"Kvadrat",angle:90,orb:7},{name:"Trigon",angle:120,orb:7},{name:"Opozicija",angle:180,orb:8}];
 const ASPECT_MEANINGS = {"Konjunkcija":{"intro":"Dve planetarni načeli se srečata na istem mestu in delujeta kot ena okrepljena tema.","gift":"Močna osredotočenost in možnost, da obe načeli zavestno združiš.","challenge":"Njuna energija se lahko zlije tako močno, da težje ločiš, kaj v resnici potrebuje vsako od njiju.","question":"Kako lahko obe načeli uporabljaš zavestno, ne da bi eno preglasilo drugo?"},"Sekstil":{"intro":"Med planetarnima načeloma je odprt prostor za sodelovanje. Priložnost se pokaže, ko jo dejavno uporabiš.","gift":"Učenje, sodelovanje in spretnost povezovanja različnih sposobnosti.","challenge":"Možnost lahko ostane neizkoriščena, če čakaš, da se bo vse zgodilo samo od sebe.","question":"Kateri majhen korak bi tej povezavi dal konkreten izraz?"},"Kvadrat":{"intro":"Dve planetarni načeli zahtevata različni stvari. Napetost te spodbuja, da poiščeš bolj zrelo rešitev.","gift":"Motivacija za razvoj, odločnost in sposobnost premakniti zastale vzorce.","challenge":"Notranji pritisk se lahko izrazi kot naglica, frustracija ali občutek, da moraš izbrati samo eno stran.","question":"Kako lahko napetost spremeniš v dejanje, ki upošteva obe potrebi?"},"Trigon":{"intro":"Planetarni načeli se podpirata in pogosto sodelujeta naravno, z manj notranjega trenja.","gift":"Pretok, talent in občutek, da določene sposobnosti uporabljaš skoraj samoumevno.","challenge":"Kar pride zlahka, lahko jemlješ za samoumevno in tega ne razviješ do polnega potenciala.","question":"Katero naravno sposobnost lahko zavestno razviješ in deliš?"},"Opozicija":{"intro":"Dve planetarni načeli stojita nasproti in osvetljujeta različni potrebi, ki iščeta ravnovesje.","gift":"Sposobnost videti obe strani, se učiti skozi odnose in ustvariti širšo perspektivo.","challenge":"Lahko nihaš med skrajnostma ali eno od potreb pripisuješ drugim.","question":"Kako lahko obema stranema priznaš prostor, ne da bi se razcepila med njima?"}};
@@ -12,10 +12,10 @@ function annularPath(cx,cy,outer,inner,start,end){
 }
 function angleDifference(a,b){return Math.abs(((a-b+540)%360)-180)}
 function getAspects(positions){
- const bodies=positions.filter(p=>p.body!=="Ascendent");
+ const bodies=positions;
  const found=[];
  for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
-  const a=bodies[i],b=bodies[j],separation=angleDifference(a.eclipticLongitude,b.eclipticLongitude);
+  const a=bodies[i],b=bodies[j];if(ANGLE_BODIES.has(a.body)&&ANGLE_BODIES.has(b.body))continue;const separation=angleDifference(a.eclipticLongitude,b.eclipticLongitude);
   const aspect=ASPECTS.map(x=>({...x,distance:Math.abs(separation-x.angle)})).filter(x=>x.distance<=x.orb).sort((x,y)=>x.distance-y.distance)[0];
   if(aspect)found.push({a,b,...aspect,separation});
  }
@@ -99,11 +99,11 @@ export function renderNatalWheel(chart,mount){
     <text class="wheel-center-meta" x="400" y="428" fill="#aebed0" font-size="12" text-anchor="middle">ASCENDENT</text>
     <text class="wheel-center-meta" x="400" y="452" fill="#aebed0" font-size="11" text-anchor="middle">13 ozvezdij · 13 hiš</text>
    </svg></div>
-   <aside class="wheel-side"><div class="eyebrow">TVOJ NEBESNI PODPIS</div><h3>Planetarni položaji</h3>
+   <aside class="wheel-side"><div class="eyebrow">TVOJ NEBESNI PODPIS</div><h3>Planeti in pomembne točke</h3>
     <p class="wheel-help">Klikni planet za njegov položaj ali aspekt za razlago povezave med planetoma. ℞ označuje retrogradno gibanje.</p>
     <div class="wheel-legend">${legend}</div>
     <div class="wheel-detail" id="wheelDetail" aria-live="polite">${esc("Sonce v "+(sun?.constellation||"—")+" · Luna v "+(moon?.constellation||"—"))}<br>${esc("Ascendent v "+(asc?.constellation||"—"))}</div>
-    <div class="wheel-aspects"><h4>Aspekti med planeti</h4><ul>${aspectList||"<li>V tem zemljevidu ni aspektov znotraj izbranih orbov.</li>"}</ul></div>
+    <div class="wheel-aspects"><h4>Aspekti planetov in osi</h4><ul>${aspectList||"<li>V tem zemljevidu ni aspektov znotraj izbranih orbov.</li>"}</ul></div>
    </aside>
   </div>`;
  const detailPanel=mount.querySelector("#wheelDetail");
