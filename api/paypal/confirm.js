@@ -1,5 +1,5 @@
-const { getSubscription, planForId, membershipValues } = require("../_lib/paypal");
-const { getAuthenticatedUser, upsertMembership } = require("../_lib/supabase");
+const { getSubscription, planForId, membershipValues } = require("../../lib/paypal");
+const { getAuthenticatedUser, upsertMembership } = require("../../lib/supabase");
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
