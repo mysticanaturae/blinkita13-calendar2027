@@ -14,7 +14,7 @@ async function stateVector(target, dateTime) {
     OBJ_DATA: "NO",
     MAKE_EPHEM: "YES",
     EPHEM_TYPE: "VECTORS",
-    CENTER: "'500@399'",
+    CENTER: "500@399",
     TLIST: "'" + tlist + "'",
     TLIST_TYPE: "CAL",
     TIME_TYPE: "UT",
