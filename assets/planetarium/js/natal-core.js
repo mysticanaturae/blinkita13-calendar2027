@@ -106,7 +106,7 @@ export function constellationForLongitude(value) {
  * J2000 ecliptic frame; the app's established output uses its date-adjusted
  * longitude convention.
  */
-export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JPL Horizons") {
+export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JPL Horizons", dailyMotionJ2000 = null) {
   if (!chart || !Array.isArray(chart.positions) || !Array.isArray(chart.houses)) {
     throw new Error("Natal chart structure is invalid.");
   }
@@ -125,8 +125,9 @@ export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JP
   position.eclipticLongitude = longitude;
   position.constellation = sign;
   position.ephemerisSource = source;
-  position.dailyMotionDeg = null;
-  position.retrograde = false;
+  const dailyMotionDeg = Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null;
+  position.dailyMotionDeg = dailyMotionDeg;
+  position.retrograde = dailyMotionDeg === null ? false : dailyMotionDeg < 0;
   for (const house of chart.houses) {
     house.planets = house.planets.filter(item => item.body !== "Kiron");
   }
@@ -144,7 +145,8 @@ export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JP
     frame: "J2000 ecliptic",
     correction: "geometric",
     longitudeJ2000,
-    longitude
+    longitude,
+    dailyMotionDeg
   };
   return chart;
 }
