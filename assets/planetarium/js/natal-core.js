@@ -156,7 +156,7 @@ export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JP
  * Replace mean lunar nodes with the instantaneous ascending/descending node
  * derived from the JPL Horizons geocentric Moon state vector.
  */
-export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JPL Horizons") {
+export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JPL Horizons", dailyMotionJ2000 = null) {
   if (!chart || !Array.isArray(chart.positions) || !Array.isArray(chart.houses)) {
     throw new Error("Natal chart structure is invalid.");
   }
@@ -179,6 +179,10 @@ export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JP
     position.eclipticLongitude = longitude;
     position.constellation = sign;
     position.ephemerisSource = source;
+    if (Number.isFinite(dailyMotionJ2000)) {
+      position.dailyMotionDeg = dailyMotionJ2000 - 3.82394e-5;
+      position.retrograde = position.dailyMotionDeg < 0;
+    }
     for (const house of chart.houses) {
       house.planets = house.planets.filter(item => item.body !== body);
     }
@@ -197,7 +201,10 @@ export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JP
     method: "instantaneous ascending node from the Moon's geocentric state vector",
     northLongitudeJ2000,
     northLongitude: north,
-    southLongitude: norm(north + 180)
+    southLongitude: norm(north + 180),
+    dailyMotionJ2000,
+    dailyMotion: Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null,
+    motionMethod: "central difference of JPL true-node longitudes at ±1 day"
   };
   return chart;
 }
