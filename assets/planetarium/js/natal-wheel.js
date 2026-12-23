@@ -125,7 +125,7 @@ export function renderNatalWheel(chart,mount){
   const houseIndex=chart.houses.findIndex(h=>h.planets.some(x=>x.body===body));
   const house=houseIndex>=0?chart.houses[houseIndex]:null;
   const member=house?.planets.find(x=>x.body===body);
-  mount.querySelectorAll(".wheel-aspect-detail").forEach(el=>{el.hidden=true;el.innerHTML=""});mount.querySelectorAll(".wheel-aspect").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-expanded","false")});
+  mount.querySelectorAll(".wheel-aspect-native").forEach(el=>{el.open=false;});mount.querySelectorAll(".wheel-aspect").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-expanded","false")});
   detailPanel.innerHTML=`<strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><br>Ozvezdje: ${esc(p.constellation)}<br>Stopinja v ozvezdju: ${(member?.within??0).toFixed(3)}°<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}<br>${p.dailyMotionDeg===null?"": "Dnevno gibanje: "+p.dailyMotionDeg.toFixed(4)+"°"+(p.retrograde?" · retrogradno":" · direktno")}`;
   mount.querySelectorAll(".wheel-planet").forEach(b=>b.classList.toggle("active",b.dataset.body===body));
  };
