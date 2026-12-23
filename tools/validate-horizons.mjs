@@ -10,7 +10,9 @@
  * JPL Horizons vectors in the fixed J2000 ecliptic frame. This is a
  * developer validation tool; it is not called by the public application.
  */
-import { calculateNatalChart } from "../assets/planetarium/js/natal-core.js";
+import { readFile } from "node:fs/promises";
+const coreSource = await readFile(new URL("../assets/planetarium/js/natal-core.js", import.meta.url), "utf8");
+const { calculateNatalChart } = await import("data:text/javascript;base64," + Buffer.from(coreSource).toString("base64"));
 
 const date = process.argv[2] || "2026-12-22";
 const time = process.argv[3] || "00:00";
