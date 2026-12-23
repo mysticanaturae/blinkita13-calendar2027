@@ -35,6 +35,21 @@ test("JPL Chiron position replaces the provisional point and updates its house e
   assert.equal(houseEntries[0].sign, chiron.constellation);
 });
 
+test("JPL lunar nodes replace mean nodes and update both natal houses", () => {
+  const chart = core.calculateNatalChart({
+    date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
+  });
+  core.applyJplLunarNodes(chart, 123.456789, "NASA/JPL Horizons");
+  const north = chart.positions.find(p => p.body === "Severni lunin vozel");
+  const south = chart.positions.find(p => p.body === "Juzni lunin vozel");
+  assert.equal(north.ephemerisSource, "NASA/JPL Horizons");
+  assert.equal(south.ephemerisSource, "NASA/JPL Horizons");
+  assert.ok(Math.abs(((south.eclipticLongitude - north.eclipticLongitude + 540) % 360) - 180) < 1e-9);
+  for (const body of ["Severni lunin vozel", "Juzni lunin vozel"]) {
+    assert.equal(chart.houses.flatMap(h => h.planets).filter(p => p.body === body).length, 1);
+  }
+});
+
 test("all thirteen unequal ecliptic intervals map to their established BLINKITA names", () => {
   const starts = [266.238,299.656,327.488,351.650,388.687,413.417,450.140,477.988,498.038,533.851,577.810,601.047,607.638];
   const expected = ["Strelec","Kozorog","Vodnar","Ribi","Oven","Bik","Dvojčka","Rak","Lev","Devica","Tehtnica","Škorpijon","Ophiuchus"];
