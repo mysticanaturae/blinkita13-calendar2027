@@ -14,7 +14,9 @@ const natalEphemerisApi = await loadModule("api/natal-ephemeris.js");
 test("JPL natal endpoint parses Chiron, Moon, true lunar nodes and five outer planets", async () => {
   const originalFetch = global.fetch;
   global.fetch = async url => {
-    const command = new URL(url).searchParams.get("COMMAND");
+    const parsed = new URL(url);
+    const command = parsed.searchParams.get("COMMAND");
+    const tlist = parsed.searchParams.get("TLIST") || "";
     const isChiron = command.includes("2060;");
     const result = isChiron
       ? "$$SOE\n2460000 = test\n X = 1.0 Y = 0.0 Z = 0.0\n VX = 0.0 VY = 0.01 VZ = 0.0\n$$EOE"
@@ -40,6 +42,7 @@ test("JPL natal endpoint parses Chiron, Moon, true lunar nodes and five outer pl
   assert.equal(res.body.moon.longitudeJ2000, 0);
   assert.equal(res.body.lunarNodes.northLongitudeJ2000, 0);
   assert.equal(res.body.lunarNodes.southLongitudeJ2000, 180);
+  assert.ok(res.body.lunarNodes.dailyMotionJ2000 < 0, "true lunar node should show retrograde motion in this fixture");
   assert.ok(res.body.chiron.dailyMotionJ2000 > 0);
   assert.ok(res.body.moon.dailyMotionJ2000 > 0);
   for (const body of ["Jupiter","Saturn","Uran","Neptun","Pluton"]) {
@@ -77,11 +80,15 @@ test("JPL lunar nodes replace mean nodes and update both natal houses", () => {
   const chart = core.calculateNatalChart({
     date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
   });
-  core.applyJplLunarNodes(chart, 123.456789, "NASA/JPL Horizons");
+  core.applyJplLunarNodes(chart, 123.456789, "NASA/JPL Horizons", -0.05);
   const north = chart.positions.find(p => p.body === "Severni lunin vozel");
   const south = chart.positions.find(p => p.body === "Juzni lunin vozel");
   assert.equal(north.ephemerisSource, "NASA/JPL Horizons");
   assert.equal(south.ephemerisSource, "NASA/JPL Horizons");
+  assert.ok(north.dailyMotionDeg < 0);
+  assert.ok(south.dailyMotionDeg < 0);
+  assert.equal(north.retrograde, true);
+  assert.equal(south.retrograde, true);
   assert.ok(Math.abs(((south.eclipticLongitude - north.eclipticLongitude + 360) % 360) - 180) < 1e-9);
   for (const body of ["Severni lunin vozel", "Juzni lunin vozel"]) {
     assert.equal(chart.houses.flatMap(h => h.planets).filter(p => p.body === body).length, 1);
