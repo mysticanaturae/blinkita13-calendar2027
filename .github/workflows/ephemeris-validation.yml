@@ -30,6 +30,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check JPL API route syntax
+        run: node --input-type=module --check < api/chiron.js
       - name: Run natal core tests
         run: node --test tests/natal-core.test.mjs
       - name: Compare natal longitudes with JPL Horizons
