@@ -16,7 +16,7 @@ Premium adds a private personal astronomy/astrology workspace. It does not repla
 - The natal sequence starts with the user's Ascendant constellation. Keep the fixed BLINKITA origin sequence from Sagittarius as a separate reference layer.
 - Keep Tzolk'in as a parallel, independent time system; never use it to calculate astronomical positions or transits.
 - Support multiple saved natal profiles per account (e.g. self and family members).
-- Existing intended membership pricing: €13 / 30 days or €99 / 12 months. Calendar PDF/app purchases remain separate from the natal-analysis membership.
+- Existing intended membership pricing: €13 / month or €130 / 12 months. Calendar PDF/app purchases remain separate from the natal-analysis membership.
 
 ## Premium modules
 
@@ -51,7 +51,7 @@ Premium adds a private personal astronomy/astrology workspace. It does not repla
 - Existing BLINKITA/YOUNIQUE Supabase authentication and membership infrastructure may be reusable; verify project configuration, redirect allowlist and RLS before connecting this app.
 - Entitlement must be checked against authenticated membership data, not a client-side flag or localStorage value.
 - Do not store payment secrets in the browser or repository.
-- A payment provider has not yet been selected or verified. Do not implement or claim live checkout until the provider, webhook verification and subscription lifecycle are configured.
+- PayPal and manual bank transfer are the selected payment methods. Checkout is not yet live: configure PayPal subscription plans, verified webhooks and server-side membership lifecycle before accepting automatic recurring payments. Bank transfers require manual receipt confirmation before server-side activation.
 - Do not mark a membership active from a browser action. Only a verified server-side payment event may grant or renew paid access.
 
 ## Calculation and quality requirements
