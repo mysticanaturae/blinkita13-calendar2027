@@ -609,6 +609,16 @@ form.addEventListener("submit",event=>{
   status.textContent="Izračun ni uspel: "+(error?.message||String(error));
  }
 });
+let printHouseStates=[];
+window.addEventListener("beforeprint",()=>{
+ const houses=[...document.querySelectorAll("#houseList details.house")];
+ printHouseStates=houses.map(house=>({house,wasOpen:house.open}));
+ houses.forEach(house=>{house.open=true;});
+});
+window.addEventListener("afterprint",()=>{
+ printHouseStates.forEach(({house,wasOpen})=>{house.open=wasOpen;});
+ printHouseStates=[];
+});
 const now=new Date();
 $("birthDate").max=now.toISOString().slice(0,10);
 </script>
