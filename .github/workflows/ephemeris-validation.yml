@@ -7,6 +7,9 @@ on:
     paths:
       - "assets/planetarium/js/natal-core.js"
       - "tools/validate-horizons.mjs"
+      - "api/chiron.js"
+      - "premium/index.html"
+      - "tests/natal-core.test.mjs"
       - ".github/workflows/ephemeris-validation.yml"
   workflow_dispatch:
 
@@ -27,5 +30,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Run natal core tests
+        run: node --test tests/natal-core.test.mjs
       - name: Compare natal longitudes with JPL Horizons
         run: node --experimental-default-type=module tools/validate-horizons.mjs ${{ matrix.date }} 00:00
