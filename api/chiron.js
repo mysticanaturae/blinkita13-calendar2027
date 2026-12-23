@@ -48,8 +48,12 @@ export default async function handler(req, res) {
     if (!match) throw new Error("JPL Horizons vector could not be parsed.");
     const value = item => Number(item.replace(/[Dd]/g, "E"));
     const x = value(match[1]), y = value(match[2]), z = value(match[3]);
-    if (![x,y,z].every(Number.isFinite)) throw new Error("JPL Horizons returned invalid vector coordinates.");
+    const velocityMatch = result.match(new RegExp("VX\\s*=\\s*" + number + "\\s+VY\\s*=\\s*" + number + "\\s+VZ\\s*=\\s*" + number, "i"));
+    if (![x,y,z].every(Number.isFinite) || !velocityMatch) throw new Error("JPL Horizons returned an incomplete state vector.");
+    const vx = value(velocityMatch[1]), vy = value(velocityMatch[2]), vz = value(velocityMatch[3]);
+    if (![vx,vy,vz].every(Number.isFinite)) throw new Error("JPL Horizons returned invalid velocity coordinates.");
     const longitudeJ2000 = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    const dailyMotionJ2000 = (x * vy - y * vx) / (x * x + y * y) * 180 / Math.PI;
     return res.status(200).json({
       body: "2060 Chiron",
       source: "NASA/JPL Horizons",
@@ -59,7 +63,9 @@ export default async function handler(req, res) {
       correction: "geometric",
       datetime: dateTime,
       longitudeJ2000,
-      vectorAU: { x, y, z }
+      dailyMotionJ2000,
+      vectorAU: { x, y, z },
+      velocityAUPerDay: { x: vx, y: vy, z: vz }
     });
   } catch (error) {
     return res.status(502).json({ error: "JPL Horizons is temporarily unavailable.", detail: String(error?.message || error) });
