@@ -201,3 +201,39 @@ export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JP
   };
   return chart;
 }
+
+
+/** Replace the approximate lunar longitude with the JPL geocentric Moon vector. */
+export function applyJplMoonLongitude(chart, longitudeJ2000, dailyMotionJ2000, source = "NASA/JPL Horizons") {
+  if (!chart || !Array.isArray(chart.positions) || !Number.isFinite(longitudeJ2000) ||
+      longitudeJ2000 < 0 || longitudeJ2000 >= 360) {
+    throw new Error("JPL lunar position is invalid.");
+  }
+  const jd = Date.parse(chart.utc) / 86400000 + 2440587.5;
+  if (!Number.isFinite(jd)) throw new Error("Natal UTC timestamp is invalid.");
+  const d = jd - 2451543.5;
+  const longitude = norm(longitudeJ2000 - 3.82394e-5 * d);
+  const sign = constellationForLongitude(longitude);
+  const signIndex = names.indexOf(sign);
+  const position = chart.positions.find(item => item.body === "Luna");
+  if (!position || signIndex < 0) throw new Error("Moon is missing from the natal chart.");
+  position.eclipticLongitude = longitude;
+  position.constellation = sign;
+  position.ephemerisSource = source;
+  const motion = Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null;
+  position.dailyMotionDeg = motion;
+  position.retrograde = motion === null ? false : motion < 0;
+  for (const house of chart.houses) {
+    house.planets = house.planets.filter(item => item.body !== "Luna");
+  }
+  const houseIndex = chart.houses.findIndex(house => house.name === sign);
+  if (houseIndex >= 0) {
+    let within = longitude - bounds[signIndex];
+    if (within < 0) within += 360;
+    chart.houses[houseIndex].planets.push({
+      body: "Luna", value: longitude, within, sign, signIndex
+    });
+  }
+  chart.moonEphemeris = { source, frame: "J2000 ecliptic", longitudeJ2000, longitude, dailyMotionDeg: motion };
+  return chart;
+}
