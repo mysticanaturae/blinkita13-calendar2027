@@ -35,7 +35,7 @@ jobs:
         run: |
           node --input-type=module --check < api/natal-ephemeris.js
           node --input-type=module --check < assets/planetarium/js/natal-transits.js
-          sed -n '/<script type="module">/,/<\\/script>/p' premium/index.html | sed '1d;$d' | node --input-type=module --check
+          sed -n '/<script type="module">/,/<\/script>/p' premium/index.html | sed '1d;$d' | node --input-type=module --check
       - name: Run natal core tests
         run: node --test tests/natal-core.test.mjs
       - name: Compare natal longitudes with JPL Horizons
