@@ -1,6 +1,7 @@
 const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC"};
 const COLORS = ["#d9b66d","#8acbd0","#d9a1a1","#b6a5dc","#a9c88c","#d7b58d","#88a9d2"];
 const ASPECTS = [{name:"Konjunkcija",angle:0,orb:8},{name:"Sekstil",angle:60,orb:5},{name:"Kvadrat",angle:90,orb:7},{name:"Trigon",angle:120,orb:7},{name:"Opozicija",angle:180,orb:8}];
+const ASPECT_MEANINGS = {"Konjunkcija":{"intro":"Dve planetarni načeli se srečata na istem mestu in delujeta kot ena okrepljena tema.","gift":"Močna osredotočenost in možnost, da obe načeli zavestno združiš.","challenge":"Njuna energija se lahko zlije tako močno, da težje ločiš, kaj v resnici potrebuje vsako od njiju.","question":"Kako lahko obe načeli uporabljaš zavestno, ne da bi eno preglasilo drugo?"},"Sekstil":{"intro":"Med planetarnima načeloma je odprt prostor za sodelovanje. Priložnost se pokaže, ko jo dejavno uporabiš.","gift":"Učenje, sodelovanje in spretnost povezovanja različnih sposobnosti.","challenge":"Možnost lahko ostane neizkoriščena, če čakaš, da se bo vse zgodilo samo od sebe.","question":"Kateri majhen korak bi tej povezavi dal konkreten izraz?"},"Kvadrat":{"intro":"Dve planetarni načeli zahtevata različni stvari. Napetost te spodbuja, da poiščeš bolj zrelo rešitev.","gift":"Motivacija za razvoj, odločnost in sposobnost premakniti zastale vzorce.","challenge":"Notranji pritisk se lahko izrazi kot naglica, frustracija ali občutek, da moraš izbrati samo eno stran.","question":"Kako lahko napetost spremeniš v dejanje, ki upošteva obe potrebi?"},"Trigon":{"intro":"Planetarni načeli se podpirata in pogosto sodelujeta naravno, z manj notranjega trenja.","gift":"Pretok, talent in občutek, da določene sposobnosti uporabljaš skoraj samoumevno.","challenge":"Kar pride zlahka, lahko jemlješ za samoumevno in tega ne razviješ do polnega potenciala.","question":"Katero naravno sposobnost lahko zavestno razviješ in deliš?"},"Opozicija":{"intro":"Dve planetarni načeli stojita nasproti in osvetljujeta različni potrebi, ki iščeta ravnovesje.","gift":"Sposobnost videti obe strani, se učiti skozi odnose in ustvariti širšo perspektivo.","challenge":"Lahko nihaš med skrajnostma ali eno od potreb pripisuješ drugim.","question":"Kako lahko obema stranema priznaš prostor, ne da bi se razcepila med njima?"}};
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function polar(cx,cy,radius,angle){const a=angle*Math.PI/180;return{x:cx+radius*Math.cos(a),y:cy+radius*Math.sin(a)}}
 function annularPath(cx,cy,outer,inner,start,end){
@@ -55,7 +56,7 @@ export function renderNatalWheel(chart,mount){
  const aspects=getAspects(chart.positions);
  const aspectLines=aspects.map(a=>{
   const p1=pointMap.get(a.a.body),p2=pointMap.get(a.b.body);if(!p1||!p2)return"";
-  return `<line x1="${p1.point.x}" y1="${p1.point.y}" x2="${p2.point.x}" y2="${p2.point.y}" stroke="${a.angle===0||a.angle===180?"#d9a1a1":"#8acbd0"}" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="${a.angle===60||a.angle===120?"none":"4 3"}"><title>${esc(a.a.body+" – "+a.b.body+" · "+a.name+" · orb "+a.distance.toFixed(2)+"°")}</title></line>`;
+  return `<line class="wheel-aspect-line" data-aspect="${aspects.indexOf(a)}" tabindex="0" role="button" aria-label="${esc(a.a.body+" v aspektu "+a.name+" z "+a.b.body)}" x1="${p1.point.x}" y1="${p1.point.y}" x2="${p2.point.x}" y2="${p2.point.y}" stroke="${a.angle===0||a.angle===180?"#d9a1a1":"#8acbd0"}" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="${a.angle===60||a.angle===120?"none":"4 3"}"><title>${esc(a.a.body+" – "+a.b.body+" · "+a.name+" · orb "+a.distance.toFixed(2)+"°")}</title></line>`;
  }).join("");
  const bodyItems=[];
  chart.positions.forEach(p=>{
@@ -77,7 +78,7 @@ export function renderNatalWheel(chart,mount){
   const within=chart.houses[houseIndex]?.planets.find(x=>x.body===p.body)?.within;
   return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><small>${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
  }).join("");
- const aspectList=aspects.map(a=>`<li><strong>${esc(a.a.body)} – ${esc(a.b.body)}</strong> · ${a.name} <small>orb ${a.distance.toFixed(1)}°</small></li>`).join("");
+ const aspectList=aspects.map((a,index)=>`<li><button type="button" class="wheel-aspect" data-aspect="${index}"><strong>${esc(a.a.body)} – ${esc(a.b.body)}</strong><span>${esc(a.name)} · orb ${a.distance.toFixed(1)}°</span></button></li>`).join("");
  mount.innerHTML=`
   <div class="wheel-toolbar"><span class="wheel-note">Smer prikaza: nasprotno smeri urinega kazalca</span><button type="button" class="secondary" id="printNatalChart">Natisni / shrani PDF</button></div>
   <div class="wheel-layout">
@@ -93,13 +94,23 @@ export function renderNatalWheel(chart,mount){
     <text x="400" y="452" fill="#aebed0" font-size="11" text-anchor="middle">13 ozvezdij · 13 hiš</text>
    </svg></div>
    <aside class="wheel-side"><div class="eyebrow">TVOJ NEBESNI PODPIS</div><h3>Planetarni položaji</h3>
-    <p class="wheel-help">Klikni planet na kolesu ali seznamu za podrobnosti. ℞ označuje retrogradno gibanje.</p>
+    <p class="wheel-help">Klikni planet za njegov položaj ali aspekt za razlago povezave med planetoma. ℞ označuje retrogradno gibanje.</p>
     <div class="wheel-legend">${legend}</div>
     <div class="wheel-detail" id="wheelDetail" aria-live="polite">${esc("Sonce v "+(sun?.constellation||"—")+" · Luna v "+(moon?.constellation||"—"))}<br>${esc("Ascendent v "+(asc?.constellation||"—"))}</div>
     <div class="wheel-aspects"><h4>Aspekti med planeti</h4><ul>${aspectList||"<li>V tem zemljevidu ni aspektov znotraj izbranih orbov.</li>"}</ul></div>
    </aside>
   </div>`;
  const detailPanel=mount.querySelector("#wheelDetail");
+  const selectAspect=index=>{
+   const a=aspects[index];if(!a)return;
+   const meaning=ASPECT_MEANINGS[a.name]||{};
+   const themeA=planetThemes[a.a.body]||"življenjsko področje "+a.a.body;
+   const themeB=planetThemes[a.b.body]||"življenjsko področje "+a.b.body;
+   detailPanel.innerHTML=`<div class="aspect-detail"><div class="eyebrow">RAZLAGA ASPEKTA</div><strong>${esc(a.a.body)} + ${esc(a.b.body)} · ${esc(a.name)}</strong><p>${esc(meaning.intro||"Povezava med planetarnima načeloma.")}</p><p><b>Povezani temi:</b> ${esc(a.a.body)} prinaša ${esc(themeA)}, ${esc(a.b.body)} pa ${esc(themeB)}. Ta aspekt opisuje, kako se ti področji v tvojem zemljevidu srečujeta.</p><p><b>Dar:</b> ${esc(meaning.gift||"Možnost zavestnega sodelovanja obeh načel.")}</p><p><b>Izziv:</b> ${esc(meaning.challenge||"Poišči ravnovesje med obema potrebama.")}</p><p><b>Vprašanje zate:</b> ${esc(meaning.question||"Kako lahko to povezavo uporabiš zavestno?")}</p><small>Odstopanje od natančnega kota: ${a.distance.toFixed(2)}° · razmik: ${a.separation.toFixed(2)}°</small></div>`;
+   mount.querySelectorAll(".wheel-aspect").forEach(b=>b.classList.toggle("active",Number(b.dataset.aspect)===index));
+  };
+  mount.querySelectorAll(".wheel-aspect").forEach(b=>b.addEventListener("click",()=>selectAspect(Number(b.dataset.aspect))));
+  mount.querySelectorAll(".wheel-aspect-line").forEach(line=>{line.addEventListener("click",()=>selectAspect(Number(line.dataset.aspect)));line.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectAspect(Number(line.dataset.aspect))}})});
  const select=body=>{
   const p=positionByBody.get(body);if(!p)return;
   const houseIndex=chart.houses.findIndex(h=>h.planets.some(x=>x.body===body));
