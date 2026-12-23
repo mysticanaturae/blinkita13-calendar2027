@@ -388,9 +388,9 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
 </article>
 </div>
-<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko prekličeš v svojem PayPal računu.</p>
+<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko prekličeš v svojem PayPal računu.</p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
 </section>
-<section class="panel" id="authGate" aria-labelledby="accessTitle" hidden>
+<section class="panel" id="authGate" aria-labelledby="accessTitle" hidden hidden>
 <div class="eyebrow">NASLEDNJI KORAK · TVOJ RAČUN</div>
 <h2 id="accessTitle">Ustvari račun ali se prijavi</h2>
 <p class="lead" id="selectedPlanLabel" style="margin-bottom:18px"></p>
@@ -499,6 +499,10 @@ function chooseMembershipPlan(code){
  $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll(".choose-plan").forEach(button=>button.addEventListener("click",()=>chooseMembershipPlan(button.dataset.plan)));
+$("chooserSignOut").addEventListener("click",async()=>{
+ try{const {error}=await db.auth.signOut();if(error)throw error;selectedPlanCode=null;paypalButtonsRenderedForKey=null;$("paypal-selected-button").replaceChildren();await refreshPremiumAccess()}
+ catch(error){authMessage(explainAuthError(error))}
+});
 $("changeMembership").addEventListener("click",()=>{
  selectedPlanCode=null;paypalButtonsRenderedForKey=null;
  $("paypal-selected-button").replaceChildren();
@@ -545,7 +549,7 @@ async function refreshPremiumAccess(){
  try{
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
-  $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
+  $("authSignOut").hidden=!session;$("chooserSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
   if(!session){
    currentSessionUserId=null;currentProfileId=null;
    $("accountFields").hidden=false;
