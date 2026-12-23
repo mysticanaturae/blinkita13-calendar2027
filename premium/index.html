@@ -369,7 +369,16 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <h1>Tvoj rojstni zemljevid</h1>
 <p class="lead">Tvoj osebni nebesni podpis. Planeti, 13 ozvezdij in 13 hiš, povezani v en sam zemljevid, ki ga lahko raziskuješ, razumeš in shraniš.</p>
 
-<section class="membership-chooser" id="membershipChooser" aria-labelledby="membershipTitle">
+<section class="panel" id="entryChoice" aria-labelledby="entryTitle">
+<div class="eyebrow">BLINKITA 13 · OSEBNI NEBESNI ARHIV</div>
+<h2 id="entryTitle">Dobrodošla nazaj</h2>
+<p class="lead">Če že imaš račun, se prijavi in nadaljuj v svojem zasebnem prostoru. Če vstopaš prvič, ustvari račun in izberi članstvo.</p>
+<div class="actions">
+<button class="primary" id="entryLogin" type="button">Prijava</button>
+<button class="secondary" id="entrySignup" type="button">Ustvari račun</button>
+</div>
+</section>
+<section class="membership-chooser" id="membershipChooser" aria-labelledby="membershipTitle" hidden>
 <div class="eyebrow">ZASEBNI PROSTOR · BLINKITA 13 PREMIUM</div>
 <h2 id="membershipTitle">Tvoj osebni nebesni arhiv</h2>
 <p class="lead">Odkleni prostor za svoje rojstne zemljevide, osebne profile in nadaljnje kozmične analize. Najprej izberi članstvo. Račun in plačilo uredimo v naslednjem koraku.</p>
@@ -390,7 +399,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </div>
 <p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko prekličeš v svojem PayPal računu.</p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
 </section>
-<section class="panel" id="authGate" aria-labelledby="accessTitle" hidden hidden>
+<section class="panel" id="authGate" aria-labelledby="accessTitle" hidden>
 <div class="eyebrow">NASLEDNJI KORAK · TVOJ RAČUN</div>
 <h2 id="accessTitle">Ustvari račun ali se prijavi</h2>
 <p class="lead" id="selectedPlanLabel" style="margin-bottom:18px"></p>
@@ -401,7 +410,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </div>
 <div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button></div>
 </div>
-<div class="actions"><button class="secondary" id="changeMembership" type="button">Spremeni izbiro članstva</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
+<div class="actions"><button class="secondary" id="changeMembership" type="button">Spremeni izbiro članstva</button><button class="secondary" id="backToEntry" type="button">Nazaj na začetek</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
 <p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
 <div id="membershipOffer" hidden>
 <div class="selected-plan-summary" id="selectedPlanSummary"></div>
@@ -468,7 +477,12 @@ const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
 let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0;
 function authMessage(message){gateStatus.textContent=message}
-function emailRedirectUrl(){return location.origin+location.pathname}
+function emailRedirectUrl(){
+ const target=new URL("/premium/",location.origin);
+ target.searchParams.set("flow","confirm");
+ if(selectedPlanCode)target.searchParams.set("plan",selectedPlanCode);
+ return target.toString();
+}
 function setAuthBusy(button,busy){button.disabled=busy}
 function explainAuthError(error){
  const message=String(error?.message||error||"Neznana napaka");
@@ -482,12 +496,38 @@ function explainAuthError(error){
   return "Ta naslov je lahko že povezan z računom. Poskusi s prijavo ali ponastavitvijo gesla.";
  return message;
 }
-let selectedPlanCode=null,paypalButtonsRenderedForKey=null;
+let selectedPlanCode=null,paypalButtonsRenderedForKey=null,authFlow="entry";
+const queryParams=new URLSearchParams(location.search);
+if(["monthly","yearly"].includes(queryParams.get("plan"))){selectedPlanCode=queryParams.get("plan");authFlow="signup";}
+if(queryParams.get("flow")==="confirm"&&selectedPlanCode){$("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;}
+function showLogin(){
+ authFlow="login";selectedPlanCode=null;paypalButtonsRenderedForKey=null;
+ $("membershipChooser").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;
+ $("membershipOffer").hidden=true;$("accountFields").hidden=false;
+ $("selectedPlanLabel").textContent="Prijava v obstoječi BLINKITA 13 račun";
+ $("authSignIn").hidden=false;$("authSignUp").hidden=true;
+ authMessage("Prijavi se in preverili bomo tvoje članstvo. Če je aktivno, se odpre tvoj osebni nebesni arhiv.");
+ $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showSignup(){
+ authFlow="signup";$("entryChoice").hidden=true;$("authGate").hidden=true;$("membershipChooser").hidden=false;
+ $("membershipChooser").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("entryLogin").addEventListener("click",showLogin);
+$("entrySignup").addEventListener("click",showSignup);
+$("backToEntry").addEventListener("click",()=>{
+ selectedPlanCode=null;authFlow="entry";paypalButtonsRenderedForKey=null;
+ $("paypal-selected-button").replaceChildren();$("authGate").hidden=true;$("membershipChooser").hidden=true;$("entryChoice").hidden=false;
+ $("entryChoice").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 const planDetails={
  monthly:{label:"Mesečno članstvo",price:"13 €",period:"na mesec",planId:"P-09B71540WT151271VNMWAOCA"},
  yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:"P-19222262X2243424XNMWAO6Y"}
 };
 function chooseMembershipPlan(code){
+ authFlow="signup";$("authSignIn").hidden=false;$("authSignUp").hidden=false;
+
  if(!planDetails[code])return;
  selectedPlanCode=code;
  $("membershipChooser").hidden=true;
@@ -576,7 +616,7 @@ async function refreshPremiumAccess(){
    renderSelectedPayPalButton(session);
    return;
   }
-  $("membershipChooser").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
+  $("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
   authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
   $("openPrivateArchive").hidden=false;
   $("natalWorkspace").hidden=false;$("result").hidden=true;
