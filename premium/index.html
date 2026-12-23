@@ -629,7 +629,7 @@ async function enrichChartWithJplChiron(chart){
  const response=await fetch("/api/chiron?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
- applyJplChironLongitude(chart,payload.longitudeJ2000,payload.source||"NASA/JPL Horizons");
+ applyJplChironLongitude(chart,payload.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.dailyMotionJ2000);
 }
 function renderChart(chart,profileName,timeZone,offset){
  const asc=chart.positions.find(p=>p.body==="Ascendent");
