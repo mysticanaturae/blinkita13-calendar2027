@@ -166,7 +166,17 @@ input:focus,button:focus{outline:2px solid #d9bd80;outline-offset:3px}
 .chart-hero{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}
 .chart-sign{position:relative;overflow:hidden;border:1px solid #c5a76c88;border-radius:22px;padding:clamp(24px,4vw,42px);background:radial-gradient(circle at 88% 8%,#9d805342,transparent 34%),linear-gradient(145deg,#183951,#091a2c 75%);box-shadow:inset 0 1px 0 #ffffff16}
 .chart-sign:after{content:"✧";position:absolute;right:22px;top:12px;color:#d9bd80;font:54px Georgia,serif;opacity:.5}
-.chart-sign h2{font-size:clamp(32px,4vw,48px);line-height:1.1;color:#f7e8c9}
+.chart-sign h2{font-size:clamp(27px,3.2vw,38px);line-height:1.08;color:#f7e8c9}
+.chart-sign{padding:clamp(18px,2.4vw,28px)}
+.chart-sign p{font-size:13px;line-height:1.6;margin:5px 0}
+.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.stat{padding:13px 14px}
+.stat strong{font-size:18px}
+.ephemeris-note{grid-column:1/-1;margin-top:12px;padding:10px 13px;border:1px solid #647a8d55;border-radius:12px;background:#ffffff04;color:#aebdca;font-size:10px;line-height:1.6}
+.ephemeris-note strong{color:#dfc58c;font-weight:600}
+.ephemeris-sources{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px}
+.ephemeris-warning{margin:5px 0 0;color:#e4bb83}
+@media(max-width:620px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chart-sign p{font:14px/1.8 Georgia,serif;color:#c9d5df;max-width:620px}
 .stat-grid{gap:10px}
 .stat{border-radius:15px;padding:17px;border-color:#647a8d66;background:linear-gradient(145deg,#102a40,#091a2b)}
@@ -383,6 +393,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <div class="chart-hero">
 <div class="chart-sign"><div class="eyebrow" id="profileLabel">OSEBNI ZEMLJEVID</div><h2 id="ascTitle">Ascendent</h2><p id="birthSummary"></p><p id="ascMeaning"></p></div>
 <div class="stat-grid" id="chartStats"></div>
+<div class="ephemeris-note" id="ephemerisInfo" aria-live="polite"></div>
 </div>
 <div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
 </div>
@@ -629,7 +640,8 @@ async function enrichChartWithJplEphemerides(chart){
  const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
- if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.lunarNodes?.dailyMotionJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
+ if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.lunarNodes?.dailyMotionJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error(payload.detail||"JPL Horizons ni vrnil vseh zahtevanih položajev.");
+ chart.moonIllumination=Number.isFinite(payload.moon?.illuminationFraction)?{fraction:payload.moon.illuminationFraction,phase:payload.moon.phase}:null;
  applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000);
  applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons");
  applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons",payload.lunarNodes.dailyMotionJ2000);
@@ -644,19 +656,26 @@ function renderChart(chart,profileName,timeZone,offset){
  $("birthSummary").textContent=chart.date+" · "+chart.localTime+" · "+timeZone+" · UTC"+(offset>=0?"+":"")+offset;
  $("ascMeaning").textContent=ascMeaning.theme||"Tvoj Ascendent določa začetek osebnega zaporedja 13 hiš.";
  const ascHouse=chart.houses[0],origin=houseMeanings[ascHouse.originIndex];
+ const sun=chart.positions.find(p=>p.body==="Sonce"),moon=chart.positions.find(p=>p.body==="Luna");
+ const elongation=((moon.eclipticLongitude-sun.eclipticLongitude)%360+360)%360;
+ const fallbackIllumination=(1-Math.cos(elongation*Math.PI/180))/2;
+ const illumination=Number.isFinite(chart.moonIllumination?.fraction)?chart.moonIllumination.fraction:fallbackIllumination;
+ const moonPhase=chart.moonIllumination?.phase||(["Mlaj","Rastoči srp","Prvi krajec","Rastoča luna","Polna luna","Padajoča luna","Zadnji krajec","Padajoči srp"][Math.min(7,Math.floor(elongation/45))]);
+ const waxing=elongation<180;
  const stats=[
-  ["Sonce",chart.positions.find(p=>p.body==="Sonce")?.constellation],
-  ["Luna",chart.positions.find(p=>p.body==="Luna")?.constellation],
+  ["Sonce",sun?.constellation],
+  ["Luna",moon?.constellation],
+  ["Lunina osvetljenost",Math.round(illumination*100)+"% · "+moonPhase],
   ["Ascendent",asc.constellation],
   ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],
-  ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
-  ["Luna · vir",chart.moonEphemeris?"JPL Horizons":"začasni izračun"],
-  ["Kiron · vir",chart.chironEphemeris?"JPL Horizons":"začasni izračun"],
-  ["Lunina vozla · vir",chart.lunarNodeEphemeris?"JPL Horizons":"začasni izračun"],
-  ["Zunanji planeti · vir",chart.outerPlanetEphemeris?"JPL Horizons":"začasni izračun"],
-  ["Model",NATAL_MODEL_VERSION]
+  ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"]
  ];
  $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
+ const sources=[
+  ["Luna",chart.moonEphemeris],["Kiron",chart.chironEphemeris],
+  ["Lunina vozla",chart.lunarNodeEphemeris],["Zunanji planeti",chart.outerPlanetEphemeris]
+ ];
+ $("ephemerisInfo").innerHTML='<strong>Različica modela:</strong> '+escapeText(NATAL_MODEL_VERSION)+'<div class="ephemeris-sources">'+sources.map(([name,source])=>'<span><b>'+escapeText(name)+':</b> '+(source?'NASA/JPL Horizons · potrjeno':'BLINKITA analitični model · brez potrditve JPL')+'</span>').join("")+'</div>'+(chart.chironWarning?'<p class="ephemeris-warning">JPL Horizons: '+escapeText(chart.chironWarning)+'</p>':'');
  const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
  renderNatalWheel(chart,$("natalWheel"),$("wheelDetail"));
  renderCurrentTransits(chart,$("transitPanel"));
@@ -686,7 +705,7 @@ form.addEventListener("submit",async event=>{
   try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.chironWarning=ephemerisError.message}
   lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
-  status.textContent=chart.chironEphemeris&&chart.lunarNodeEphemeris&&chart.outerPlanetEphemeris?"Izračun uspešen · Luna, Kiron, lunina vozla in zunanji planeti preverjeni z JPL Horizons.":"Izračun uspešen, vendar JPL ephemerid vseh teles trenutno ni bilo mogoče v celoti preveriti. Pri nedosegljivih telesih je uporabljen začasni izračun.";
+  status.textContent=chart.chironEphemeris&&chart.lunarNodeEphemeris&&chart.moonEphemeris&&chart.outerPlanetEphemeris?"Izračun uspešen · Luna, Kiron, lunina vozla in zunanji planeti preverjeni z JPL Horizons.":"Izračun uspešen · nekateri položaji uporabljajo BLINKITA analitični model. Podrobnosti so navedene pod podpisom neba.";
  }catch(error){
   console.error("BLINKITA Premium natal calculation failed:",error);
   status.textContent="Izračun ni uspel: "+(error?.message||String(error));
