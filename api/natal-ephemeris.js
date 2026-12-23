@@ -13,7 +13,7 @@ const nodeLongitude = moon => {
 const shiftUtc = (dateTime, days) => new Date(Date.parse(dateTime) + days * 86400000).toISOString();
 const value = item => Number(item.replace(/[Dd]/g, "E"));
 
-async function stateVector(target, key === "moonBefore" ? shiftUtc(dateTime, -1) : key === "moonAfter" ? shiftUtc(dateTime, 1) : dateTime) {
+async function stateVector(target, dateTime) {
   const tlist = dateTime.replace("T", " ").replace(/\.\d{3}Z$/, "");
   const params = new URLSearchParams({
     format: "json",
