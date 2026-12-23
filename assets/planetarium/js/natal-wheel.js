@@ -38,8 +38,8 @@ export function renderNatalWheel(chart,mount){
    <text x="${zodiacPos.x}" y="${zodiacPos.y}" fill="#f6e9cc" font-size="14" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotation} ${zodiacPos.x} ${zodiacPos.y})">${esc(house.name)}</text>
    <text x="${housePos.x}" y="${housePos.y}" fill="#d9b66d" font-size="18" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${index+1}</text>`);
   const cuspAngle=polar(cx,cy,278,start), boundary=chart.positions.find(p=>p.body==="Ascendent")?.eclipticLongitude;
-  const cuspDeg=house.cuspLongitude??"";
-  cusps.push(`<text x="${cuspAngle.x}" y="${cuspAngle.y}" fill="#b8c9d8" font-size="9" text-anchor="middle" dominant-baseline="middle">${esc(cuspDeg!==""?Number(cuspDeg).toFixed(1)+"°":"")}</text>`);
+  const cuspDeg=house.cuspLongitude===undefined?"":"0°";
+  cusps.push(`<text x="${cuspAngle.x}" y="${cuspAngle.y}" fill="#b8c9d8" font-size="9" text-anchor="middle" dominant-baseline="middle"><title>Začetek ozvezdja · ekliptična meja ${Number(house.cuspLongitude??0).toFixed(3)}°</title>${esc(cuspDeg)}</text>`);
   angle=end;
  });
  const positionByBody=new Map(chart.positions.map(p=>[p.body,p]));
