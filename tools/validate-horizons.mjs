@@ -36,17 +36,21 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function parseVector(result) {
   const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
-  const start = result.indexOf("$SOE");
-  const end = result.indexOf("$EOE");
+  const start = result.indexOf("$$SOE");
+  const end = result.indexOf("$$EOE");
   if (start < 0 || end <= start) throw new Error("Horizons ephemeris block is missing.");
   const block = result.slice(start + 5, end);
-  const match = block.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
-  if (!match) throw new Error("Horizons vector could not be parsed. Inspect the raw API result.");
+  const position = block.match(new RegExp("X\\\\s*=\\\\s*" + number + "\\\\s+Y\\\\s*=\\\\s*" + number + "\\\\s+Z\\\\s*=\\\\s*" + number, "i"));
+  const velocity = block.match(new RegExp("VX\\\\s*=\\\\s*" + number + "\\\\s+VY\\\\s*=\\\\s*" + number + "\\\\s+VZ\\\\s*=\\\\s*" + number, "i"));
+  if (!position || !velocity) throw new Error("Horizons state vector could not be parsed.");
   const value = item => Number(item.replace(/[Dd]/g, "E"));
-  return { x: value(match[1]), y: value(match[2]), z: value(match[3]) };
+  return {
+    x:value(position[1]), y:value(position[2]), z:value(position[3]),
+    vx:value(velocity[1]), vy:value(velocity[2]), vz:value(velocity[3])
+  };
 }
 
-async function horizonsLongitude(target, utcDateTime) {
+async function horizonsState(target, utcDateTime) {
   const params = new URLSearchParams({
     format: "json",
     COMMAND: "'" + target + "'",
@@ -67,12 +71,34 @@ async function horizonsLongitude(target, utcDateTime) {
   if (!response.ok) throw new Error("Horizons HTTP " + response.status + " for target " + target);
   const payload = await response.json();
   if (payload.error) throw new Error("Horizons: " + payload.error);
-  const vector = parseVector(payload.result || "");
-  return norm(Math.atan2(vector.y, vector.x) / rad);
+  return parseVector(payload.result || "");
+}
+
+function independentAngles(date, time, latitude, longitude) {
+  const [year,month,day]=date.split("-").map(Number),[hour,minute]=time.split(":").map(Number);
+  const jd=Date.UTC(year,month-1,day,hour,minute)/86400000+2440587.5;
+  const T=(jd-2451545)/36525;
+  const gmst=norm(280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T-T*T*T/38710000)*rad;
+  const theta=gmst+longitude*rad, phi=latitude*rad;
+  const eps=(23.439291-.0130042*T)*rad;
+  const A=Math.cos(phi)*Math.cos(theta);
+  const B=Math.sin(phi)*Math.sin(eps)+Math.cos(phi)*Math.cos(eps)*Math.sin(theta);
+  const wrapPi=x=>((x+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  const candidates=[Math.atan2(-A,B),Math.atan2(-A,B)+Math.PI];
+  const rising=candidates.find(lambda=>{
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lambda),Math.cos(lambda));
+    return wrapPi(theta-ra)<0;
+  });
+  return {
+    Ascendent:norm(rising/rad),
+    Descendent:norm(rising/rad+180),
+    "Sredina neba":norm(Math.atan2(Math.sin(theta),Math.cos(theta)*Math.cos(eps))/rad),
+    "Dno neba":norm(Math.atan2(Math.sin(theta),Math.cos(theta)*Math.cos(eps))/rad+180)
+  };
 }
 
 const chart = calculateNatalChart({
-  date, time, latitude: 0, longitude: 0, utcOffsetHours: 0
+  date, time, latitude: 46.0569, longitude: 14.5058, utcOffsetHours: 0
 });
 const utcDateTime = date + " " + time;
 const utcMillis = Date.parse(utcDateTime + ":00Z");
@@ -93,8 +119,26 @@ for (const [body, target] of bodies) {
   // natal-core currently applies this approximate precession term to its
   // longitude output; reverse it to compare in Horizons' fixed J2000 frame.
   const modelJ2000 = norm(modelDateLongitude + 3.82394e-5 * d);
-  const reference = await horizonsLongitude(target, utcDateTime);
+  const state = await horizonsState(target, utcDateTime);
+  if (body === "Luna") moonState = state;
+  const reference = norm(Math.atan2(state.y, state.x) / rad);
   const delta = angleDifference(modelJ2000, reference);
   console.log([body, modelJ2000.toFixed(6) + "°", reference.toFixed(6) + "°", delta.toFixed(6) + "°"].join("\t"));
   await pause(250);
+}
+
+if (moonState) {
+  const hx=moonState.y*moonState.vz-moonState.z*moonState.vy;
+  const hy=moonState.z*moonState.vx-moonState.x*moonState.vz;
+  const nodeJ2000=norm(Math.atan2(hx,-hy)/rad);
+  for (const [body,reference] of [["Severni lunin vozel",nodeJ2000],["Juzni lunin vozel",norm(nodeJ2000+180)]]) {
+    const model=norm(modelByBody.get(body)+3.82394e-5*d);
+    console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\\t"));
+  }
+}
+
+const angles=independentAngles(date,time,46.0569,14.5058);
+for (const [body,reference] of Object.entries(angles)) {
+  const model=norm(modelByBody.get(body)+3.82394e-5*d);
+  console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\\t"));
 }
