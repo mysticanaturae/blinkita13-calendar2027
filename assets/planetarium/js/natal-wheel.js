@@ -1,4 +1,5 @@
 import { planetThemes, pointMeanings } from "./natal-interpretations.js";
+import { iauConstellationLabel } from "./natal-iau.js";
 const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC","Descendent":"DC","Sredina neba":"MC","Dno neba":"IC","Severni lunin vozel":"☊","Juzni lunin vozel":"☋","Kiron":"⚷"};
 const ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);
 const COLORS = ["#d9b66d","#8acbd0","#d9a1a1","#b6a5dc","#a9c88c","#d7b58d","#88a9d2"];
@@ -67,7 +68,7 @@ export function renderNatalWheel(chart,mount){
   const houseMember=chart.houses.find(h=>h.planets.some(x=>x.body===p.body))?.planets.find(x=>x.body===p.body);
   const degree=houseMember?.within??0;
   bodyItems.push(`<g class="wheel-body" data-body="${esc(p.body)}" tabindex="0" role="button" aria-label="${esc(p.body+" "+p.constellation+" "+degree.toFixed(2)+" stopinj"+(p.retrograde?", retrogradno":""))}">
-   <title>${esc(p.body+" · "+p.constellation+" · "+degree.toFixed(2)+"°"+(p.retrograde?" · retrogradno":""))}</title>
+   <title>${esc(p.body+" · "+iauConstellationLabel(p.astronomicalConstellation)+" · BLINKITA 13 "+p.constellation+" · "+degree.toFixed(2)+"°"+(p.retrograde?" · retrogradno":""))}</title>
    <circle cx="${q.point.x}" cy="${q.point.y}" r="17" fill="#0b2035" stroke="${p.retrograde?"#d9a1a1":"#d9b66d"}" stroke-width="1.5"/>
    <text class="wheel-planet-symbol" x="${q.point.x}" y="${q.point.y+1}" fill="#fff6e5" font-size="${symbol==="AC"?10:19}" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${symbol}</text>
    ${retro? `<text class="wheel-retrograde-symbol" x="${q.point.x+13}" y="${q.point.y-13}" fill="#f0a7a7" font-size="11" font-weight="bold">℞</text>`:""}
@@ -78,7 +79,7 @@ export function renderNatalWheel(chart,mount){
  const legend=chart.positions.map(p=>{
   const houseIndex=chart.houses.findIndex(h=>h.planets.some(x=>x.body===p.body)),house=houseIndex>=0?houseIndex+1:"—";
   const within=chart.houses[houseIndex]?.planets.find(x=>x.body===p.body)?.within;
-  return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><small>${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
+  return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><small>${esc(iauConstellationLabel(p.astronomicalConstellation))} · BLINKITA 13: ${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
  }).join("");
  const aspectList=aspects.map((a,index)=>{
   const meaning=ASPECT_MEANINGS[a.name]||{};
@@ -127,7 +128,7 @@ export function renderNatalWheel(chart,mount){
   const house=houseIndex>=0?chart.houses[houseIndex]:null;
   const member=house?.planets.find(x=>x.body===body);
   mount.querySelectorAll(".wheel-aspect-native").forEach(el=>{el.open=false;});mount.querySelectorAll(".wheel-aspect").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-expanded","false")});
-  detailPanel.innerHTML=`<strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><br>Ozvezdje: ${esc(p.constellation)}<br>Stopinja v ozvezdju: ${(member?.within??0).toFixed(3)}°<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}<br>${pointMeanings[body]?.description? "<br>"+esc(pointMeanings[body].description):""}${p.dailyMotionDeg===null?"": "Dnevno gibanje: "+p.dailyMotionDeg.toFixed(4)+"°"+(p.retrograde?" · retrogradno":" · direktno")}`;
+  detailPanel.innerHTML=`<strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><br>Astronomsko ozvezdje: ${esc(iauConstellationLabel(p.astronomicalConstellation))}<br>Znamenje BLINKITA 13: ${esc(p.constellation)}<br>Stopinja v znamenju BLINKITA 13: ${(member?.within??0).toFixed(3)}°<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}<br>${pointMeanings[body]?.description? "<br>"+esc(pointMeanings[body].description):""}${p.dailyMotionDeg===null?"": "Dnevno gibanje: "+p.dailyMotionDeg.toFixed(4)+"°"+(p.retrograde?" · retrogradno":" · direktno")}`;
   mount.querySelectorAll(".wheel-planet").forEach(b=>b.classList.toggle("active",b.dataset.body===body));
  };
  mount.querySelectorAll("[data-body]").forEach(el=>{el.addEventListener("click",()=>select(el.dataset.body));if(el.tagName.toLowerCase()==="g")el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(el.dataset.body)}})});
