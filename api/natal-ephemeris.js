@@ -72,12 +72,19 @@ export default async function handler(req, res) {
     const hx = moon.y * moon.vz - moon.z * moon.vy;
     const hy = moon.z * moon.vx - moon.x * moon.vz;
     const northNodeLongitudeJ2000 = norm(Math.atan2(hx, -hy) * 180 / Math.PI);
+    const moonLongitudeJ2000 = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI);
+    const moonDailyMotionJ2000 = (moon.x * moon.vy - moon.y * moon.vx) / (moon.x * moon.x + moon.y * moon.y) * 180 / Math.PI;
     return res.status(200).json({
       source: "NASA/JPL Horizons",
       datetime: dateTime,
       frame: "J2000 ecliptic",
       center: "Earth geocenter",
       correction: "geometric",
+      moon: {
+        target: "301 Moon",
+        longitudeJ2000: moonLongitudeJ2000,
+        dailyMotionJ2000: moonDailyMotionJ2000
+      },
       chiron: {
         target: "2060 Chiron",
         longitudeJ2000: chironLongitudeJ2000,
