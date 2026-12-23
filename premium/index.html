@@ -604,6 +604,17 @@ async function refreshPremiumAccess(){
    return;
   }
   currentSessionUserId=session.user.id;
+  const isOwner=String(session.user.email||"").trim().toLowerCase()==="blanka.thomas11@gmail.com";
+  if(isOwner){
+   selectedPlanCode=null;paypalButtonsRenderedForKey=null;
+   $("membershipOffer").hidden=true;$("membershipChooser").hidden=true;$("entryChoice").hidden=true;
+   $("authGate").hidden=false;$("accountFields").hidden=true;
+   $("authSignOut").hidden=false;$("chooserSignOut").hidden=true;
+   $("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
+   authMessage("Lastniški dostop BLINKITA 13 je aktiven. Dobrodošla v svojem osebnem nebesnem arhivu.");
+   await loadProfiles();
+   return;
+  }
   const {data:membership,error:membershipError}=await db.from("planetarium_memberships").select("id,plan_code,status,current_period_end").eq("user_id",session.user.id).eq("status","active").gt("current_period_end",new Date().toISOString()).order("current_period_end",{ascending:false}).limit(1);
   if(membershipError)throw membershipError;
   if(!membership?.length){
