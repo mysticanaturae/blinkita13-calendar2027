@@ -110,6 +110,30 @@ td strong{color:var(--cream)}
 .archive-panel{margin:22px 0 26px;padding:20px;background:linear-gradient(135deg,#102b3d 0%,#0b2032 100%);border:1px solid #a88b55;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}.archive-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}.archive-heading .eyebrow{margin:0;color:#d6b875}.archive-panel h3{margin:0;font:22px Georgia,serif;color:var(--cream)}.archive-intro{margin:7px 0 0;color:#b9cbd8;font-size:12px;line-height:1.55}.archive-panel .profile-list{margin-top:15px}.archive-panel .profile-item{background:#142f42;border-color:#49647a}.archive-panel .empty{padding:12px 0}.archive-panel .confirm{margin-bottom:0}.profile-list{display:grid;gap:8px;margin-top:12px}.profile-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#071a2d}.profile-item strong{display:block;font:16px Georgia,serif;color:var(--cream)}.profile-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.profile-actions{display:flex;gap:6px;flex-wrap:wrap}.profile-actions button{padding:8px 10px;font-size:11px}
 @media(max-width:700px){.form-grid,.chart-hero{grid-template-columns:1fr}.header-note{display:none}.house summary{grid-template-columns:34px 1fr}.house summary .tag{grid-column:2;justify-self:start}.house-body{padding-left:16px}.place-row{grid-template-columns:1fr}}
 
+/* Personal transit panel */
+.transit-intro{padding:13px 16px;margin:0 0 14px;border:1px solid #b89b654d;border-radius:12px;background:#d6b9790b;color:#d8e1e9;font-size:12px;line-height:1.65}
+.transit-intro p{margin:4px 0}
+.transit-intro strong{color:var(--gold);font:18px Georgia,serif}
+.transit-table{min-width:650px}
+.transit-aspects{margin-top:22px}
+.transit-aspects h3{font:23px Georgia,serif;color:var(--cream);margin:0 0 8px}
+.transit-aspect{margin:8px 0;border:1px solid #52677b66;border-radius:11px;background:#091b2c;overflow:hidden}
+.transit-aspect summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;padding:12px 14px}
+.transit-aspect summary::-webkit-details-marker{display:none}
+.transit-aspect summary strong{color:#f6eddd;font-size:13px}
+.transit-aspect summary span{color:var(--aqua);font-size:11px;text-align:right}
+.transit-aspect-copy{padding:0 14px 13px;color:#c8d6e2;font:13px/1.65 Georgia,serif}
+.transit-aspect-copy p{margin:7px 0}
+.transit-aspect-copy b{color:var(--gold)}
+.transit-aspect-copy small{color:var(--muted)}
+.transit-caveat{margin:18px 0 0;padding:12px 14px;border-left:2px solid #b89b65;color:#9eacba;background:#ffffff05;font-size:11px;line-height:1.65}
+@media print{
+ .transit-intro,.transit-aspect,.transit-caveat{background:#fff!important;color:#222!important;border-color:#aaa!important}
+ .transit-intro strong,.transit-aspect summary strong,.transit-aspect-copy b,.transit-aspects h3{color:#111!important}
+ .transit-aspect-copy,.transit-aspect summary span{color:#222!important}
+ .transit-aspect{break-inside:avoid!important}
+}
+
 /* BLINKITA 13 · unified high-end personal chart experience */
 :root{--night:#050d19;--deep:#0a1b2e;--panel:#102840;--gold:#d8bb7a;--cream:#f8f0df;--muted:#b6c2ce;--line:#52647a;--aqua:#9bcfd0}
 body{background:radial-gradient(ellipse at 50% -12%,#25445b 0,#0a1b2d 42%,#030811 100%);font-family:Inter,"Avenir Next",Avenir,Arial,sans-serif;letter-spacing:.005em}
@@ -328,7 +352,8 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </div>
 <div class="panel"><div class="eyebrow">03 · TVOJE ASTROLOŠKO KOLO</div><h2>13 ozvezdij · 13 hiš</h2><p class="hint">Kolo poteka v nasprotni smeri urinega kazalca. Prikazuje položaje planetov, aspekte, retrogradno gibanje in meje 13 ozvezdij.</p><div id="natalWheel"></div></div>
 <div class="panel"><div class="eyebrow">03 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Ozvezdje</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
-<div class="panel"><div class="eyebrow">04 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
+<div class="panel" id="transitPanelSection"><div class="eyebrow">04 · TVOJE NEBO ZDAJ</div><h2>Tranziti na tvoj rojstni zemljevid</h2><p class="hint">Kje so planeti danes in katera področja tvojega osebnega zemljevida trenutno aktivirajo.</p><div id="transitPanel"></div></div>
+<div class="panel"><div class="eyebrow">05 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
 </section>
 <div class="disclaimer">Razvojna različica Premium kalkulatorja. Izračun uporablja obstoječi BLINKITA 13 analitični model, ki ga še primerjamo z neodvisnimi astronomskimi efemeridami. Rezultat je namenjen raziskovanju in osebni refleksiji, ne predstavlja znanstvene napovedi. V tej razvojni različici se rojstni podatki ne shranjujejo v uporabniški račun; izračun se izvede v brskalniku. Iskanje kraja in časovnega pasu uporablja zunanje storitve.</div>
 </main>
@@ -336,6 +361,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <script type="module">
 import { calculateNatalChart, NATAL_MODEL_VERSION } from "../assets/planetarium/js/natal-core.js";
 import { renderNatalWheel } from "../assets/planetarium/js/natal-wheel.js";
+import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
 import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
 import { houseMeanings, planetThemes, zodiacMeanings } from "../assets/planetarium/js/natal-interpretations.js";
 const $=id=>document.getElementById(id);
@@ -579,6 +605,7 @@ function renderChart(chart,profileName,timeZone,offset){
  $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
  const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
  renderNatalWheel(chart,$("natalWheel"),$("wheelDetail"));
+ renderCurrentTransits(chart,$("transitPanel"));
  $("planetRows").innerHTML=chart.positions.map(p=>'<tr><td><strong>'+escapeText(p.body)+'</strong><br><span class="house-sub">'+degrees(p.eclipticLongitude)+'</span></td><td>'+escapeText(p.constellation)+'</td><td>'+((houseByBody[p.body]||"—")+". hiša")+'</td><td>'+escapeText(planetThemes[p.body]||"")+'</td></tr>').join("");
  $("houseList").innerHTML=chart.houses.map((house,index)=>{
   const fixed=houseMeanings[house.originIndex]||{},meaning=zodiacMeanings[house.name]||{};
