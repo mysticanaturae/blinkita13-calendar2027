@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * BLINKITA 13 · independent ephemeris comparison
+ * CI-triggered validation run.
  *
  * Run from the repository root:
  *   node --experimental-default-type=module tools/validate-horizons.mjs 2026-12-22 00:00
