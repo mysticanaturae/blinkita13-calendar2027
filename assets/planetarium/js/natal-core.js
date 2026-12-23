@@ -13,7 +13,7 @@
  * The caller must resolve the historical IANA time zone and DST offset for
  * the birthplace and birth date, then pass utcOffsetHours explicitly.
  */
-export const NATAL_MODEL_VERSION = "blinkita-13-natal-core-1.2.0";
+export const NATAL_MODEL_VERSION = "blinkita-13-natal-core-1.3.0";
 export const BOUNDARY_DATA_VERSION = "blinkita-13-ecliptic-boundaries-1";
 const D=Math.PI/180,r=x=>x*D,norm=x=>((x%360)+360)%360;
 const names=['Strelec','Kozorog','Vodnar','Ribi','Oven','Bik','Dvojčka','Rak','Lev','Devica','Tehtnica','Škorpijon','Ophiuchus'];
@@ -235,5 +235,55 @@ export function applyJplMoonLongitude(chart, longitudeJ2000, dailyMotionJ2000, s
     });
   }
   chart.moonEphemeris = { source, frame: "J2000 ecliptic", longitudeJ2000, longitude, dailyMotionDeg: motion };
+  return chart;
+}
+
+
+/**
+ * Replace the analytical positions of the outer planets with geocentric
+ * geometric JPL Horizons vectors in the fixed J2000 ecliptic frame.
+ */
+export function applyJplPlanetPositions(chart, planets, source = "NASA/JPL Horizons") {
+  if (!chart || !Array.isArray(chart.positions) || !Array.isArray(chart.houses) || !planets || typeof planets !== "object") {
+    throw new Error("Natal chart structure is invalid.");
+  }
+  const jd = Date.parse(chart.utc) / 86400000 + 2440587.5;
+  if (!Number.isFinite(jd)) throw new Error("Natal UTC timestamp is invalid.");
+  const d = jd - 2451543.5;
+  const bodyNames = { Jupiter: "Jupiter", Saturn: "Saturn", Uran: "Uran", Neptun: "Neptun", Pluton: "Pluton" };
+  const updated = [];
+  for (const [key, body] of Object.entries(bodyNames)) {
+    const item = planets[key];
+    if (!item) continue;
+    const longitudeJ2000 = item.longitudeJ2000;
+    const dailyMotionJ2000 = item.dailyMotionJ2000;
+    if (!Number.isFinite(longitudeJ2000) || longitudeJ2000 < 0 || longitudeJ2000 >= 360 ||
+        !Number.isFinite(dailyMotionJ2000)) {
+      throw new Error("JPL position or daily motion is invalid for " + body + ".");
+    }
+    const longitude = norm(longitudeJ2000 - 3.82394e-5 * d);
+    const sign = constellationForLongitude(longitude);
+    const signIndex = names.indexOf(sign);
+    const position = chart.positions.find(entry => entry.body === body);
+    if (!position || signIndex < 0) throw new Error(body + " is missing from the natal chart.");
+    const motion = dailyMotionJ2000 - 3.82394e-5;
+    position.eclipticLongitude = longitude;
+    position.constellation = sign;
+    position.dailyMotionDeg = motion;
+    position.retrograde = motion < 0;
+    position.ephemerisSource = source;
+    for (const house of chart.houses) house.planets = house.planets.filter(entry => entry.body !== body);
+    const houseIndex = chart.houses.findIndex(house => house.name === sign);
+    if (houseIndex >= 0) {
+      let within = longitude - bounds[signIndex];
+      if (within < 0) within += 360;
+      chart.houses[houseIndex].planets.push({ body, value: longitude, within, sign, signIndex });
+    }
+    updated.push(body);
+  }
+  chart.outerPlanetEphemeris = {
+    source, frame: "J2000 ecliptic", correction: "geometric",
+    bodies: updated
+  };
   return chart;
 }
