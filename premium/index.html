@@ -81,7 +81,7 @@ td strong{color:var(--cream)}
 <label>E-poštni naslov<input id="authEmail" type="email" autocomplete="email" required></label>
 <label>Geslo<input id="authPassword" type="password" autocomplete="current-password" minlength="10" required></label>
 </div>
-<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button></div>
+<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
 <p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
 <div id="membershipOffer" hidden><p class="hint"><strong>Premium članstvo:</strong> 13 € / 30 dni ali 99 € / 12 mesecev. Dostop se odklene po potrditvi plačila in aktivaciji članstva.</p></div>
 </section>
@@ -155,13 +155,14 @@ async function refreshPremiumAccess(){
  try{
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
-  $("authSignOut").hidden=!session;
+  $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
   if(!session){currentSessionUserId=null;currentProfileId=null;authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
   currentSessionUserId=session.user.id;
   const {data:membership,error:membershipError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("plan","PREMIUM").eq("status","active").gt("current_period_end",new Date().toISOString()).limit(1);
   if(membershipError)throw membershipError;
   if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivnega Premium članstva še ni. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
   authMessage("Premium članstvo je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+  $("openPrivateArchive").hidden=false;
   $("natalWorkspace").hidden=false;$("result").hidden=true;
   await loadProfiles();
  }catch(error){$("natalWorkspace").hidden=true;$("result").hidden=true;authMessage(explainAuthError(error))}
@@ -222,6 +223,7 @@ $("authResend").addEventListener("click",async()=>{
  }catch(error){authMessage(explainAuthError(error))}
  finally{setAuthBusy($("authResend"),false)}
 });
+$("openPrivateArchive").addEventListener("click",()=>{$("profileList").scrollIntoView({behavior:"smooth",block:"start"});$("profileList").setAttribute("tabindex","-1");$("profileList").focus({preventScroll:true});});
 $("authSignOut").addEventListener("click",async()=>{
  try{const {error}=await db.auth.signOut();if(error)throw error;await refreshPremiumAccess()}
  catch(error){authMessage(explainAuthError(error))}
