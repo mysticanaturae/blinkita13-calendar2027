@@ -85,12 +85,13 @@ export function renderNatalWheel(chart, mount, detail) {
         <div class="wheel-detail" id="wheelDetail" aria-live="polite">${esc("Sonce v "+(sun?.constellation||"—")+" · Luna v "+(moon?.constellation||"—"))}<br>${esc("Ascendent v "+(asc?.constellation||"—"))}</div>
       </aside>
     </div>`;
+  const detailPanel = mount.querySelector("#wheelDetail");
   const select = body => {
     const p=chart.positions.find(item=>item.body===body);
     if(!p)return;
     const houseIndex=chart.houses.findIndex(h=>h.planets.some(item=>item.body===body));
     const house=houseIndex>=0?chart.houses[houseIndex]:null;
-    detail.innerHTML=`<strong>${esc(p.body)}</strong><br>Ozvezdje: ${esc(p.constellation)}<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}`;
+    if(detailPanel) detailPanel.innerHTML=`<strong>${esc(p.body)}</strong><br>Ozvezdje: ${esc(p.constellation)}<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}`;
     mount.querySelectorAll(".wheel-planet").forEach(b=>b.classList.toggle("active",b.dataset.body===body));
   };
   mount.querySelectorAll("[data-body]").forEach(el=>{
