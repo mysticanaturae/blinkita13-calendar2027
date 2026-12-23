@@ -61,6 +61,31 @@ td strong{color:var(--cream)}
 .house-body b{color:var(--gold)}
 .tag{display:inline-block;border:1px solid #56708a;border-radius:30px;padding:4px 8px;color:var(--aqua);font-size:10px;white-space:nowrap}
 
+
+.wheel-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.wheel-note{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.wheel-aspects{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.wheel-aspects h4{font:17px Georgia,serif;color:var(--gold);margin:0 0 8px}
+.wheel-aspects ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.wheel-aspects li{font-size:11px;color:#dce6ef;line-height:1.5}
+.wheel-aspects small{color:var(--muted)}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,.auth-panel,#natalWorkspace,.archive-panel,.disclaimer,.wheel-toolbar button{display:none!important}
+ main{max-width:none;padding:0;margin:0}
+ .result,.result.visible{display:block!important}
+ .panel{break-inside:avoid;box-shadow:none;margin:8px 0;border-color:#999}
+ .wheel-layout{grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:12px}
+ .wheel-svg-wrap{max-width:600px}
+ .wheel-legend{max-height:none}
+ .wheel-side,.wheel-help,.wheel-note,.wheel-planet small,.wheel-aspects li{color:#222!important}
+ .wheel-detail{color:#111!important}
+ .wheel-aspects{break-inside:avoid}
+ button{display:none!important}
+ details{break-inside:avoid}
+}
+
 .wheel-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:22px;align-items:start}
 .wheel-svg-wrap{width:100%;max-width:760px;margin:auto}
 .natal-wheel{display:block;width:100%;height:auto;overflow:visible}
@@ -139,7 +164,7 @@ td strong{color:var(--cream)}
 </div>
 <div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
 </div>
-<div class="panel"><div class="eyebrow">03 · TVOJE ASTROLOŠKO KOLO</div><h2>13 ozvezdij · 13 hiš</h2><p class="hint">Kolo prikazuje dejanske položaje vseh izračunanih nebesnih teles v tvojem osebnem zaporedju 13 neenakih hiš. Klikni planet za podrobnosti.</p><div id="natalWheel"></div></div>
+<div class="panel"><div class="eyebrow">03 · TVOJE ASTROLOŠKO KOLO</div><h2>13 ozvezdij · 13 hiš</h2><p class="hint">Kolo poteka v nasprotni smeri urinega kazalca. Prikazuje položaje planetov, aspekte, retrogradno gibanje in meje 13 ozvezdij.</p><div id="natalWheel"></div></div>
 <div class="panel"><div class="eyebrow">03 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Ozvezdje</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
 <div class="panel"><div class="eyebrow">04 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
 </section>
