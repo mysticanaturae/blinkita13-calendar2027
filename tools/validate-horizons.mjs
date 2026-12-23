@@ -27,7 +27,7 @@ const bodies = [
   ["Uran", "799"],
   ["Neptun", "899"],
   ["Pluton", "999"],
-  ["Kiron", "DES=20002060;"]
+  ["Kiron", "2060;"]
 ];
 const rad = Math.PI / 180;
 const norm = value => ((value % 360) + 360) % 360;
@@ -36,7 +36,11 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function parseVector(result) {
   const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
-  const match = result.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
+  const start = result.indexOf("$SOE");
+  const end = result.indexOf("$EOE");
+  if (start < 0 || end <= start) throw new Error("Horizons ephemeris block is missing.");
+  const block = result.slice(start + 5, end);
+  const match = block.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
   if (!match) throw new Error("Horizons vector could not be parsed. Inspect the raw API result.");
   const value = item => Number(item.replace(/[Dd]/g, "E"));
   return { x: value(match[1]), y: value(match[2]), z: value(match[3]) };
@@ -63,6 +67,7 @@ async function horizonsLongitude(target, utcDateTime) {
   if (!response.ok) throw new Error("Horizons HTTP " + response.status + " for target " + target);
   const payload = await response.json();
   if (payload.error) throw new Error("Horizons: " + payload.error);
+  if (target === "2060;") console.log("JPL Chiron raw ephemeris:\\n" + String(payload.result || "").slice(0, 1800));
   const vector = parseVector(payload.result || "");
   return norm(Math.atan2(vector.y, vector.x) / rad);
 }
