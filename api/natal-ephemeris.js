@@ -78,7 +78,7 @@ export default async function handler(req, res) {
     // Keep the request rate moderate for the public Horizons service.
     for (let i = 0; i < requested.length; i += 3) {
       const batch = await Promise.all(requested.slice(i, i + 3).map(async ([key, target]) =>
-        [key, await stateVector(target, dateTime)]
+        [key, await stateVector(target, key === "moonBefore" ? shiftUtc(dateTime, -1) : key === "moonAfter" ? shiftUtc(dateTime, 1) : dateTime)]
       ));
       for (const [key, vector] of batch) vectors[key] = vector;
     }
