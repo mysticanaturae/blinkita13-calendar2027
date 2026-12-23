@@ -129,12 +129,26 @@ for (const [body, target] of bodies) {
 }
 
 if (moonState) {
-  const hx=moonState.y*moonState.vz-moonState.z*moonState.vy;
-  const hy=moonState.z*moonState.vx-moonState.x*moonState.vz;
-  const nodeJ2000=norm(Math.atan2(hx,-hy)/rad);
+  const nodeLongitude = state => {
+    const hx=state.y*state.vz-state.z*state.vy;
+    const hy=state.z*state.vx-state.x*state.vz;
+    return norm(Math.atan2(hx,-hy)/rad);
+  };
+  const nodeJ2000=nodeLongitude(moonState);
   for (const [body,reference] of [["Severni lunin vozel",nodeJ2000],["Juzni lunin vozel",norm(nodeJ2000+180)]]) {
     const model=norm(modelByBody.get(body)+3.82394e-5*d);
     console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\t"));
+  }
+  const shifted = days => new Date(utcMillis + days*86400000).toISOString().slice(0,16).replace("T"," ");
+  const [before,after] = await Promise.all([
+    horizonsState("301",shifted(-1)),
+    horizonsState("301",shifted(1))
+  ]);
+  const referenceMotion = ((nodeLongitude(after)-nodeLongitude(before)+540)%360-180)/2;
+  for (const body of ["Severni lunin vozel","Juzni lunin vozel"]) {
+    const position=chart.positions.find(item=>item.body===body);
+    const modelMotion=position.dailyMotionDeg+3.82394e-5;
+    console.log([body+" · dnevna hitrost",modelMotion.toFixed(6)+"°/dan",referenceMotion.toFixed(6)+"°/dan",Math.abs(modelMotion-referenceMotion).toFixed(6)+"°/dan"].join("\t"));
   }
 }
 
