@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   const tlist = dateTime.replace("T", " ").replace(/\.\d{3}Z$/, "");
   const params = new URLSearchParams({
     format: "json",
-    COMMAND: "'DES=20002060;'",
+    COMMAND: "'2060;'",
     OBJ_DATA: "NO",
     MAKE_EPHEM: "YES",
     EPHEM_TYPE: "VECTORS",
@@ -57,7 +57,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       body: "2060 Chiron",
       source: "NASA/JPL Horizons",
-      target: "DES=20002060",
+      target: "2060;",
       center: "Earth geocenter",
       frame: "J2000 ecliptic",
       correction: "geometric",
