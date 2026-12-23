@@ -4,7 +4,7 @@
  * CI-triggered validation run.
  *
  * Run from the repository root:
- *   node --experimental-default-type=module tools/validate-horizons.mjs 2026-12-22 00:00
+ *   node tools/validate-horizons.mjs 2026-12-22 00:00
  *
  * Compares geocentric ecliptic longitudes from natal-core with geometric
  * JPL Horizons vectors in the fixed J2000 ecliptic frame. This is a
@@ -67,7 +67,6 @@ async function horizonsLongitude(target, utcDateTime) {
   if (!response.ok) throw new Error("Horizons HTTP " + response.status + " for target " + target);
   const payload = await response.json();
   if (payload.error) throw new Error("Horizons: " + payload.error);
-  if (target === "2060;") console.log("JPL Chiron raw ephemeris:\\n" + String(payload.result || "").slice(0, 1800));
   const vector = parseVector(payload.result || "");
   return norm(Math.atan2(vector.y, vector.x) / rad);
 }
