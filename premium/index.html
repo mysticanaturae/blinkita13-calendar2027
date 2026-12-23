@@ -62,7 +62,7 @@ td strong{color:var(--cream)}
 .tag{display:inline-block;border:1px solid #56708a;border-radius:30px;padding:4px 8px;color:var(--aqua);font-size:10px;white-space:nowrap}
 .disclaimer{font-size:11px;color:#91a7bb;line-height:1.6;border-top:1px solid var(--line);padding-top:15px;margin-top:24px}
 .empty{color:var(--muted);font-size:13px}
-.profile-list{display:grid;gap:8px;margin-top:12px}.profile-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#071a2d}.profile-item strong{display:block;font:16px Georgia,serif;color:var(--cream)}.profile-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.profile-actions{display:flex;gap:6px;flex-wrap:wrap}.profile-actions button{padding:8px 10px;font-size:11px}
+.archive-panel{margin:22px 0 26px;padding:20px;background:linear-gradient(135deg,#102b3d 0%,#0b2032 100%);border:1px solid #a88b55;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}.archive-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}.archive-heading .eyebrow{margin:0;color:#d6b875}.archive-panel h3{margin:0;font:22px Georgia,serif;color:var(--cream)}.archive-intro{margin:7px 0 0;color:#b9cbd8;font-size:12px;line-height:1.55}.archive-panel .profile-list{margin-top:15px}.archive-panel .profile-item{background:#142f42;border-color:#49647a}.archive-panel .empty{padding:12px 0}.archive-panel .confirm{margin-bottom:0}.profile-list{display:grid;gap:8px;margin-top:12px}.profile-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#071a2d}.profile-item strong{display:block;font:16px Georgia,serif;color:var(--cream)}.profile-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.profile-actions{display:flex;gap:6px;flex-wrap:wrap}.profile-actions button{padding:8px 10px;font-size:11px}
 @media(max-width:700px){.form-grid,.chart-hero{grid-template-columns:1fr}.header-note{display:none}.house summary{grid-template-columns:34px 1fr}.house summary .tag{grid-column:2;justify-self:start}.house-body{padding-left:16px}.place-row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -88,7 +88,7 @@ td strong{color:var(--cream)}
 <section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
-<div class="eyebrow">MOJI SHRANJENI PROFILI</div><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p>
+<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
 <form id="natalForm" novalidate>
 <div class="form-grid">
 <label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
