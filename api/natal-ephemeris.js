@@ -1,0 +1,98 @@
+/**
+ * BLINKITA 13 · JPL Horizons natal ephemerides
+ * Geocentric geometric state vectors in the fixed J2000 ecliptic frame.
+ */
+const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
+const norm = value => ((value % 360) + 360) % 360;
+const value = item => Number(item.replace(/[Dd]/g, "E"));
+
+async function stateVector(target, dateTime) {
+  const tlist = dateTime.replace("T", " ").replace(/\\.\\d{3}Z$/, "");
+  const params = new URLSearchParams({
+    format: "json",
+    COMMAND: "'" + target + "'",
+    OBJ_DATA: "NO",
+    MAKE_EPHEM: "YES",
+    EPHEM_TYPE: "VECTORS",
+    CENTER: "'500@399'",
+    TLIST: "'" + tlist + "'",
+    TLIST_TYPE: "CAL",
+    TIME_TYPE: "UT",
+    REF_PLANE: "ECLIPTIC",
+    REF_SYSTEM: "ICRF",
+    VEC_TABLE: "2",
+    VEC_CORR: "NONE",
+    OUT_UNITS: "AU-D"
+  });
+  const response = await fetch("https://ssd.jpl.nasa.gov/api/horizons.api?" + params, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error("JPL Horizons returned HTTP " + response.status + " for " + target);
+  const payload = await response.json();
+  if (payload.error) throw new Error(payload.error);
+  const result = String(payload.result || "");
+  const start = result.indexOf("$$SOE"), end = result.indexOf("$$EOE");
+  if (start < 0 || end <= start) throw new Error("JPL Horizons ephemeris block is missing for " + target);
+  const block = result.slice(start + 5, end);
+  const position = block.match(new RegExp("X\\\\s*=\\\\s*" + number + "\\\\s+Y\\\\s*=\\\\s*" + number + "\\\\s+Z\\\\s*=\\\\s*" + number, "i"));
+  const velocity = block.match(new RegExp("VX\\\\s*=\\\\s*" + number + "\\\\s+VY\\\\s*=\\\\s*" + number + "\\\\s+VZ\\\\s*=\\\\s*" + number, "i"));
+  if (!position || !velocity) throw new Error("JPL Horizons returned an incomplete state vector for " + target);
+  const vector = {
+    x:value(position[1]), y:value(position[2]), z:value(position[3]),
+    vx:value(velocity[1]), vy:value(velocity[2]), vz:value(velocity[3])
+  };
+  if (!Object.values(vector).every(Number.isFinite)) throw new Error("JPL Horizons returned invalid state-vector values for " + target);
+  return vector;
+}
+
+export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  if (req.method !== "GET") {
+    res.setHeader("Allow", "GET");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+  const dateTime = String(req.query?.datetime || "");
+  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(dateTime) || !Number.isFinite(Date.parse(dateTime))) {
+    return res.status(400).json({ error: "A valid UTC datetime is required." });
+  }
+  const jd = Date.parse(dateTime) / 86400000 + 2440587.5;
+  if (jd < 2415020.5 || jd > 2488069.5) {
+    return res.status(400).json({ error: "Date is outside the supported Horizons range (1900–2100)." });
+  }
+  try {
+    const [chiron, moon] = await Promise.all([
+      stateVector("2060;", dateTime),
+      stateVector("301", dateTime)
+    ]);
+    const chironLongitudeJ2000 = norm(Math.atan2(chiron.y, chiron.x) * 180 / Math.PI);
+    const chironDailyMotionJ2000 = (chiron.x * chiron.vy - chiron.y * chiron.vx) /
+      (chiron.x * chiron.x + chiron.y * chiron.y) * 180 / Math.PI;
+    const hx = moon.y * moon.vz - moon.z * moon.vy;
+    const hy = moon.z * moon.vx - moon.x * moon.vz;
+    const northNodeLongitudeJ2000 = norm(Math.atan2(hx, -hy) * 180 / Math.PI);
+    return res.status(200).json({
+      source: "NASA/JPL Horizons",
+      datetime: dateTime,
+      frame: "J2000 ecliptic",
+      center: "Earth geocenter",
+      correction: "geometric",
+      chiron: {
+        target: "2060 Chiron",
+        longitudeJ2000: chironLongitudeJ2000,
+        dailyMotionJ2000: chironDailyMotionJ2000
+      },
+      lunarNodes: {
+        method: "ascending node from the Moon's geocentric position and velocity vectors",
+        northLongitudeJ2000: northNodeLongitudeJ2000,
+        southLongitudeJ2000: norm(northNodeLongitudeJ2000 + 180)
+      }
+    });
+  } catch (error) {
+    return res.status(502).json({
+      error: "JPL Horizons is temporarily unavailable.",
+      detail: String(error?.message || error)
+    });
+  }
+}
