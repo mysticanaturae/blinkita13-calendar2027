@@ -80,7 +80,7 @@ td strong{color:var(--cream)}
 <label>E-poštni naslov<input id="authEmail" type="email" autocomplete="email" required></label>
 <label>Geslo<input id="authPassword" type="password" autocomplete="current-password" minlength="10" required></label>
 </div>
-<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button></div>
+<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button></div>
 <p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
 <div id="membershipOffer" hidden><p class="hint"><strong>Premium članstvo:</strong> 13 € / 30 dni ali 99 € / 12 mesecev. Dostop se odklene po potrditvi plačila in aktivaciji članstva.</p></div>
 </section>
@@ -130,10 +130,18 @@ const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
 const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
 function authMessage(message){gateStatus.textContent=message}
+function emailRedirectUrl(){return location.origin+location.pathname}
+function setAuthBusy(button,busy){button.disabled=busy}
 function explainAuthError(error){
  const message=String(error?.message||error||"Neznana napaka");
  if(error instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(message))
-  return "Brskalnik se ne more povezati s Supabase prijavno storitvijo. Preveriti moramo, ali je Supabase projekt aktiven in ali omrežje oziroma razširitev brskalnika ne blokira povezave. Podrobnost: "+message;
+  return "Povezava s prijavno storitvijo trenutno ni uspela. Preveri internetno povezavo in poskusi znova. Podrobnost: "+message;
+ if(/invalid login credentials/i.test(message))
+  return "E-poštni naslov ali geslo nista pravilna. Preveri vnos ali izberi »Pozabljeno geslo?«.";
+ if(/email not confirmed/i.test(message))
+  return "E-poštni naslov še ni potrjen. Uporabi možnost za ponovno pošiljanje potrditvenega e-maila.";
+ if(/already registered|user already exists/i.test(message))
+  return "Ta naslov je lahko že povezan z računom. Poskusi s prijavo ali ponastavitvijo gesla.";
  return message;
 }
 async function refreshPremiumAccess(){
@@ -152,26 +160,64 @@ async function refreshPremiumAccess(){
 }
 $("authSignIn").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||!password){authMessage("Vnesi e-poštni naslov in geslo.");return}
- $("authSignIn").disabled=true;
- try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refreshPremiumAccess()}
- catch(error){authMessage(explainAuthError(error))}
- finally{$("authSignIn").disabled=false}
+ if(!email||!password){authMessage("Za prijavo vnesi e-poštni naslov in geslo.");return}
+ setAuthBusy($("authSignIn"),true);
+ try{
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  $("authResend").hidden=true;
+  await refreshPremiumAccess();
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("authSignIn"),false)}
 });
 $("authSignUp").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||password.length<10){authMessage("Vnesi e-poštni naslov in geslo z najmanj 10 znaki.");return}
- $("authSignUp").disabled=true;
+ if(!email||password.length<10){authMessage("Za nov račun vnesi veljaven e-poštni naslov in geslo z najmanj 10 znaki.");return}
+ setAuthBusy($("authSignUp"),true);
+ $("authResend").hidden=true;
  try{
-  const redirectUrl=location.origin+location.pathname;
-  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl}});
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:emailRedirectUrl()}});
   if(error)throw error;
-  authMessage(data.session?"Račun je ustvarjen. Preverjam članstvo …":"Registracija je sprejeta. Preveri e-pošto in potrdi naslov. Če potrditvena povezava ne deluje, moramo naslov predogleda dodati med dovoljene preusmeritve v Supabase.");
-  if(data.session)await refreshPremiumAccess();
+  if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+   authMessage("Videti je, da je ta e-poštni naslov že povezan z računom. Če si se že registrirala, izberi »Prijava«. Če gesla ne poznaš, uporabi »Pozabljeno geslo?«.");
+   return;
+  }
+  if(data.session){
+   authMessage("Račun je ustvarjen in prijavljen. Preverjam članstvo …");
+   await refreshPremiumAccess();
+  }else{
+   authMessage("Zahteva za registracijo je sprejeta. Če je naslov nov, preveri e-pošto in potrdi račun. Če si se že registrirala, ne ustvarjaj novega računa: izberi »Prijava« ali »Pozabljeno geslo?«.");
+   $("authResend").hidden=false;
+  }
  }catch(error){authMessage(explainAuthError(error))}
- finally{$("authSignUp").disabled=false}
+ finally{setAuthBusy($("authSignUp"),false)}
 });
-$("authSignOut").addEventListener("click",async()=>{try{await db.auth.signOut();await refreshPremiumAccess()}catch(error){authMessage(explainAuthError(error))}});
+$("authForgot").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim();
+ if(!email){authMessage("Najprej vnesi e-poštni naslov, na katerega naj pošljemo povezavo za ponastavitev gesla.");return}
+ setAuthBusy($("authForgot"),true);
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectUrl()});
+  if(error)throw error;
+  authMessage("Če je za ta naslov mogoče ponastaviti geslo, boš prejela e-pošto s povezavo. Preveri tudi mapo z neželeno pošto.");
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("authForgot"),false)}
+});
+$("authResend").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim();
+ if(!email){authMessage("Vnesi e-poštni naslov, za katerega želiš ponovno potrditveno sporočilo.");return}
+ setAuthBusy($("authResend"),true);
+ try{
+  const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:emailRedirectUrl()}});
+  if(error)throw error;
+  authMessage("Če račun čaka na potrditev, smo ponovno poslali potrditveno e-pošto. Preveri tudi mapo z neželeno pošto.");
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("authResend"),false)}
+});
+$("authSignOut").addEventListener("click",async()=>{
+ try{const {error}=await db.auth.signOut();if(error)throw error;await refreshPremiumAccess()}
+ catch(error){authMessage(explainAuthError(error))}
+});
 db.auth.onAuthStateChange(()=>{refreshPremiumAccess()});
 await refreshPremiumAccess();
 
