@@ -633,7 +633,7 @@ function renderChart(chart,profileName,timeZone,offset){
  const stats=[
   ["Sonce",chart.positions.find(p=>p.body==="Sonce")?.constellation],
   ["Luna",chart.positions.find(p=>p.body==="Luna")?.constellation],
-  ["Ascendent",asc.constellation],
+  ["Ascendent",asc.constellation],\n  ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],\n  ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
   ["Model",NATAL_MODEL_VERSION]
  ];
  $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
