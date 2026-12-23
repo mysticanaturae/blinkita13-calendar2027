@@ -25,7 +25,7 @@ const bodies = [
   ["Uran", "799"],
   ["Neptun", "899"],
   ["Pluton", "999"],
-  ["Kiron", "20002060"]
+  ["Kiron", "DES=20002060;"]
 ];
 const rad = Math.PI / 180;
 const norm = value => ((value % 360) + 360) % 360;
@@ -33,9 +33,11 @@ const angleDifference = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function parseVector(result) {
-  const match = result.match(/X\s*=\s*([+-]?[\d.]+(?:E[+-]?\d+)?)\s+Y\s*=\s*([+-]?[\d.]+(?:E[+-]?\d+)?)\s+Z\s*=\s*([+-]?[\d.]+(?:E[+-]?\d+)?)/i);
+  const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
+  const match = result.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
   if (!match) throw new Error("Horizons vector could not be parsed. Inspect the raw API result.");
-  return { x: Number(match[1]), y: Number(match[2]), z: Number(match[3]) };
+  const value = item => Number(item.replace(/[Dd]/g, "E"));
+  return { x: value(match[1]), y: value(match[2]), z: value(match[3]) };
 }
 
 async function horizonsLongitude(target, utcDateTime) {
