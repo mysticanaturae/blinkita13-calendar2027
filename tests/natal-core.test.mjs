@@ -50,6 +50,18 @@ test("JPL lunar nodes replace mean nodes and update both natal houses", () => {
   }
 });
 
+test("JPL Moon position replaces the approximate point and updates its house", () => {
+  const chart = core.calculateNatalChart({
+    date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
+  });
+  core.applyJplMoonLongitude(chart, 212.345678, 13.176, "NASA/JPL Horizons");
+  const moon = chart.positions.find(p => p.body === "Luna");
+  assert.equal(moon.ephemerisSource, "NASA/JPL Horizons");
+  assert.ok(moon.dailyMotionDeg > 0);
+  assert.equal(moon.retrograde, false);
+  assert.equal(chart.houses.flatMap(h => h.planets).filter(p => p.body === "Luna").length, 1);
+});
+
 test("all thirteen unequal ecliptic intervals map to their established BLINKITA names", () => {
   const starts = [266.238,299.656,327.488,351.650,388.687,413.417,450.140,477.988,498.038,533.851,577.810,601.047,607.638];
   const expected = ["Strelec","Kozorog","Vodnar","Ribi","Oven","Bik","Dvojčka","Rak","Lev","Devica","Tehtnica","Škorpijon","Ophiuchus"];
