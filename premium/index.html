@@ -395,7 +395,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
-import { calculateNatalChart, NATAL_MODEL_VERSION } from "../assets/planetarium/js/natal-core.js";
+import { calculateNatalChart, NATAL_MODEL_VERSION, applyJplChironLongitude } from "../assets/planetarium/js/natal-core.js";
 import { renderNatalWheel } from "../assets/planetarium/js/natal-wheel.js";
 import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
 import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
@@ -590,7 +590,7 @@ async function deleteSavedProfile(profile){
  if(currentProfileId===profile.id){currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil"}
  await loadProfiles();
 }
-function openSavedProfile(profile){
+async function openSavedProfile(profile){
  $("profileName").value=profile.profile_name;$("birthDate").value=profile.birth_date;
  $("birthTime").value=String(profile.birth_local_time).slice(0,5);
  $("placeSearch").value=profile.birth_place;$("latitude").value=profile.latitude;$("longitude").value=profile.longitude;
@@ -598,9 +598,10 @@ function openSavedProfile(profile){
  try{
   const resolved=resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
   const chart=calculateNatalChart({date:profile.birth_date,time:String(profile.birth_local_time).slice(0,5),latitude:Number(profile.latitude),longitude:Number(profile.longitude),utcOffsetHours:resolved.selected.utcOffsetHours});
+  try{await enrichChartWithJplChiron(chart)}catch(ephemerisError){chart.chironWarning=ephemerisError.message}
   currentProfileId=profile.id;lastChart=chart;$("saveProfile").textContent="Posodobi shranjeni profil";
   renderChart(chart,profile.profile_name,resolved.timeZone,resolved.selected.utcOffsetHours);
-  $("saveStatus").textContent="Odprt profil: "+profile.profile_name;
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+(chart.chironEphemeris?" · Kiron iz JPL Horizons":" · Kiron še ni preverjen: "+(chart.chironWarning||"JPL ni dosegljiv"));
  }catch(error){$("profileStatus").textContent="Profila ni bilo mogoče ponovno izračunati: "+error.message}
 }
 async function saveCurrentProfile(){
@@ -624,6 +625,12 @@ $("newProfile").addEventListener("click",()=>{
  $("result").classList.remove("visible");$("profileName").focus();
 });
 function degrees(value){return Number(value).toFixed(2)+"°"}
+async function enrichChartWithJplChiron(chart){
+ const response=await fetch("/api/chiron?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
+ const payload=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
+ applyJplChironLongitude(chart,payload.longitudeJ2000,payload.source||"NASA/JPL Horizons");
+}
 function renderChart(chart,profileName,timeZone,offset){
  const asc=chart.positions.find(p=>p.body==="Ascendent");
  const ascMeaning=zodiacMeanings[asc.constellation]||{};
@@ -638,6 +645,7 @@ function renderChart(chart,profileName,timeZone,offset){
   ["Ascendent",asc.constellation],
   ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],
   ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
+  ["Kiron · vir",chart.chironEphemeris?"JPL Horizons":"začasni izračun"],
   ["Model",NATAL_MODEL_VERSION]
  ];
  $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
@@ -654,7 +662,7 @@ function renderChart(chart,profileName,timeZone,offset){
  $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("calculate").addEventListener("click",()=>{$("calculationStatus").textContent="Zahteva za izračun je sprožena …";});
-form.addEventListener("submit",event=>{
+form.addEventListener("submit",async event=>{
  event.preventDefault();
  const status=$("calculationStatus");
  status.textContent="Preverjam rojstne podatke in računam zemljevid …";
@@ -666,9 +674,11 @@ form.addEventListener("submit",event=>{
   const resolved=resolveBirthLocalTime(date,time,timeZone);
   if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?")){status.textContent="Izračun je preklican.";return}
   const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:resolved.selected.utcOffsetHours});
+  status.textContent="Preverjam Kiron z NASA/JPL Horizons …";
+  try{await enrichChartWithJplChiron(chart)}catch(ephemerisError){chart.chironWarning=ephemerisError.message}
   lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
-  status.textContent="Izračun uspešen.";
+  status.textContent=chart.chironEphemeris?"Izračun uspešen · Kiron preverjen z JPL Horizons.":"Izračun uspešen, vendar Kirona trenutno ni bilo mogoče preveriti z JPL Horizons. Uporabljen je začasni izračun.";
  }catch(error){
   console.error("BLINKITA Premium natal calculation failed:",error);
   status.textContent="Izračun ni uspel: "+(error?.message||String(error));
