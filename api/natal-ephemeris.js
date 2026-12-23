@@ -101,7 +101,7 @@ export default async function handler(req, res) {
     const phaseCosine = Math.max(-1, Math.min(1, dot / (normEarth * normSun)));
     const illuminationFraction = (1 + phaseCosine) / 2;
     const elongation = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI - Math.atan2(sun.y, sun.x) * 180 / Math.PI);
-    const phaseIndex = Math.min(7, Math.floor(elongation / 45));
+    const phaseIndex = Math.floor(((elongation + 22.5) % 360) / 45);
     const phaseNames = ["Mlaj", "Rastoči srp", "Prvi krajec", "Rastoča luna", "Polna luna", "Padajoča luna", "Zadnji krajec", "Padajoči srp"];
     return res.status(200).json({
       source: "NASA/JPL Horizons",
