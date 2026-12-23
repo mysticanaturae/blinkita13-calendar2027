@@ -4,9 +4,16 @@
  */
 const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
 const norm = value => ((value % 360) + 360) % 360;
+const signedAngle = value => ((value + 540) % 360) - 180;
+const nodeLongitude = moon => {
+  const hx = moon.y * moon.vz - moon.z * moon.vy;
+  const hy = moon.z * moon.vx - moon.x * moon.vz;
+  return norm(Math.atan2(hx, -hy) * 180 / Math.PI);
+};
+const shiftUtc = (dateTime, days) => new Date(Date.parse(dateTime) + days * 86400000).toISOString();
 const value = item => Number(item.replace(/[Dd]/g, "E"));
 
-async function stateVector(target, dateTime) {
+async function stateVector(target, key === "moonBefore" ? shiftUtc(dateTime, -1) : key === "moonAfter" ? shiftUtc(dateTime, 1) : dateTime) {
   const tlist = dateTime.replace("T", " ").replace(/\.\d{3}Z$/, "");
   const params = new URLSearchParams({
     format: "json",
@@ -66,7 +73,7 @@ export default async function handler(req, res) {
       ["Jupiter", "599"], ["Saturn", "699"], ["Uran", "799"],
       ["Neptun", "899"], ["Pluton", "999"]
     ];
-    const requested = [["chiron", "2060;"], ["moon", "301"], ...targets];
+    const requested = [["chiron", "2060;"], ["moon", "301"], ["moonBefore", "301"], ["moonAfter", "301"], ...targets];
     const vectors = {};
     // Keep the request rate moderate for the public Horizons service.
     for (let i = 0; i < requested.length; i += 3) {
@@ -79,9 +86,10 @@ export default async function handler(req, res) {
     const chironLongitudeJ2000 = norm(Math.atan2(chiron.y, chiron.x) * 180 / Math.PI);
     const chironDailyMotionJ2000 = (chiron.x * chiron.vy - chiron.y * chiron.vx) /
       (chiron.x * chiron.x + chiron.y * chiron.y) * 180 / Math.PI;
-    const hx = moon.y * moon.vz - moon.z * moon.vy;
-    const hy = moon.z * moon.vx - moon.x * moon.vz;
-    const northNodeLongitudeJ2000 = norm(Math.atan2(hx, -hy) * 180 / Math.PI);
+    const northNodeLongitudeJ2000 = nodeLongitude(moon);
+    const northNodeBefore = nodeLongitude(vectors.moonBefore);
+    const northNodeAfter = nodeLongitude(vectors.moonAfter);
+    const northNodeDailyMotionJ2000 = signedAngle(northNodeAfter - northNodeBefore) / 2;
     const moonLongitudeJ2000 = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI);
     const moonDailyMotionJ2000 = (moon.x * moon.vy - moon.y * moon.vx) / (moon.x * moon.x + moon.y * moon.y) * 180 / Math.PI;
     return res.status(200).json({
@@ -103,6 +111,7 @@ export default async function handler(req, res) {
       lunarNodes: {
         method: "ascending node from the Moon's geocentric position and velocity vectors",
         northLongitudeJ2000: northNodeLongitudeJ2000,
+        dailyMotionJ2000: northNodeDailyMotionJ2000,
         southLongitudeJ2000: norm(northNodeLongitudeJ2000 + 180)
       },
       planets: Object.fromEntries(targets.map(([body]) => {
