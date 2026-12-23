@@ -44,11 +44,15 @@ export default async function handler(req, res) {
     if (payload.error) throw new Error(payload.error);
     const result = String(payload.result || "");
     const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
-    const match = result.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
+    const start = result.indexOf("$SOE");
+    const end = result.indexOf("$EOE");
+    if (start < 0 || end <= start) throw new Error("JPL Horizons ephemeris block is missing.");
+    const block = result.slice(start + 5, end);
+    const match = block.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
     if (!match) throw new Error("JPL Horizons vector could not be parsed.");
     const value = item => Number(item.replace(/[Dd]/g, "E"));
     const x = value(match[1]), y = value(match[2]), z = value(match[3]);
-    const velocityMatch = result.match(new RegExp("VX\\s*=\\s*" + number + "\\s+VY\\s*=\\s*" + number + "\\s+VZ\\s*=\\s*" + number, "i"));
+    const velocityMatch = block.match(new RegExp("VX\\s*=\\s*" + number + "\\s+VY\\s*=\\s*" + number + "\\s+VZ\\s*=\\s*" + number, "i"));
     if (![x,y,z].every(Number.isFinite) || !velocityMatch) throw new Error("JPL Horizons returned an incomplete state vector.");
     const vx = value(velocityMatch[1]), vy = value(velocityMatch[2]), vz = value(velocityMatch[3]);
     if (![vx,vy,vz].every(Number.isFinite)) throw new Error("JPL Horizons returned invalid velocity coordinates.");
