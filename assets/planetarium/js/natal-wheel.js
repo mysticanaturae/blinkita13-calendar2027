@@ -37,11 +37,11 @@ export function renderNatalWheel(chart,mount){
   sectors.push(`
    <path d="${annularPath(cx,cy,outer,zodiacInner,start,end)}" fill="${color}" fill-opacity=".14" stroke="#9eb2c5" stroke-opacity=".45" stroke-width="1"/>
    <path d="M ${polar(cx,cy,zodiacInner,start).x} ${polar(cx,cy,zodiacInner,start).y} L ${polar(cx,cy,houseInner,start).x} ${polar(cx,cy,houseInner,start).y}" stroke="#9eb2c5" stroke-opacity=".48"/>
-   <text x="${zodiacPos.x}" y="${zodiacPos.y}" fill="#f6e9cc" font-size="14" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotation} ${zodiacPos.x} ${zodiacPos.y})">${esc(house.name)}</text>
-   <text x="${housePos.x}" y="${housePos.y}" fill="#d9b66d" font-size="18" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${index+1}</text>`);
+   <text class="wheel-zodiac-label" x="${zodiacPos.x}" y="${zodiacPos.y}" fill="#f6e9cc" font-size="14" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotation} ${zodiacPos.x} ${zodiacPos.y})">${esc(house.name)}</text>
+   <text class="wheel-house-number" x="${housePos.x}" y="${housePos.y}" fill="#d9b66d" font-size="18" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${index+1}</text>`);
   const cuspAngle=polar(cx,cy,278,start), boundary=chart.positions.find(p=>p.body==="Ascendent")?.eclipticLongitude;
   const cuspDeg=house.cuspLongitude===undefined?"":"0°";
-  cusps.push(`<text x="${cuspAngle.x}" y="${cuspAngle.y}" fill="#b8c9d8" font-size="9" text-anchor="middle" dominant-baseline="middle"><title>Začetek ozvezdja · ekliptična meja ${Number(house.cuspLongitude??0).toFixed(3)}°</title>${esc(cuspDeg)}</text>`);
+  cusps.push(`<text class="wheel-cusp-label" x="${cuspAngle.x}" y="${cuspAngle.y}" fill="#b8c9d8" font-size="9" text-anchor="middle" dominant-baseline="middle"><title>Začetek ozvezdja · ekliptična meja ${Number(house.cuspLongitude??0).toFixed(3)}°</title>${esc(cuspDeg)}</text>`);
   angle=end;
  });
  const positionByBody=new Map(chart.positions.map(p=>[p.body,p]));
@@ -68,9 +68,9 @@ export function renderNatalWheel(chart,mount){
   bodyItems.push(`<g class="wheel-body" data-body="${esc(p.body)}" tabindex="0" role="button" aria-label="${esc(p.body+" "+p.constellation+" "+degree.toFixed(2)+" stopinj"+(p.retrograde?", retrogradno":""))}">
    <title>${esc(p.body+" · "+p.constellation+" · "+degree.toFixed(2)+"°"+(p.retrograde?" · retrogradno":""))}</title>
    <circle cx="${q.point.x}" cy="${q.point.y}" r="17" fill="#0b2035" stroke="${p.retrograde?"#d9a1a1":"#d9b66d"}" stroke-width="1.5"/>
-   <text x="${q.point.x}" y="${q.point.y+1}" fill="#fff6e5" font-size="${symbol==="AC"?10:19}" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${symbol}</text>
-   ${retro? `<text x="${q.point.x+13}" y="${q.point.y-13}" fill="#f0a7a7" font-size="11" font-weight="bold">℞</text>`:""}
-   <text x="${q.point.x}" y="${q.point.y+29}" fill="#d8e1e9" font-size="9" text-anchor="middle">${degree.toFixed(1)}°</text>
+   <text class="wheel-planet-symbol" x="${q.point.x}" y="${q.point.y+1}" fill="#fff6e5" font-size="${symbol==="AC"?10:19}" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${symbol}</text>
+   ${retro? `<text class="wheel-retrograde-symbol" x="${q.point.x+13}" y="${q.point.y-13}" fill="#f0a7a7" font-size="11" font-weight="bold">℞</text>`:""}
+   <text class="wheel-planet-degree" x="${q.point.x}" y="${q.point.y+29}" fill="#d8e1e9" font-size="9" text-anchor="middle">${degree.toFixed(1)}°</text>
   </g>`);
  });
  const asc=positionByBody.get("Ascendent"),sun=positionByBody.get("Sonce"),moon=positionByBody.get("Luna");
@@ -94,10 +94,10 @@ export function renderNatalWheel(chart,mount){
     <circle cx="400" cy="400" r="218" fill="none" stroke="#9eb2c5" stroke-opacity=".6"/>
     <circle cx="400" cy="400" r="142" fill="#0a2035" stroke="#9b8252" stroke-width="1.4"/>
     ${aspectLines}${bodyItems.join("")}
-    <text x="400" y="365" fill="#d9b66d" font-size="12" letter-spacing="3" text-anchor="middle">BLINKITA 13</text>
-    <text x="400" y="400" fill="#fff6e5" font-size="22" font-family="Georgia,serif" text-anchor="middle">${esc(asc?.constellation||"Rojstni zemljevid")}</text>
-    <text x="400" y="428" fill="#aebed0" font-size="12" text-anchor="middle">ASCENDENT</text>
-    <text x="400" y="452" fill="#aebed0" font-size="11" text-anchor="middle">13 ozvezdij · 13 hiš</text>
+    <text class="wheel-center-kicker" x="400" y="365" fill="#d9b66d" font-size="12" letter-spacing="3" text-anchor="middle">BLINKITA 13</text>
+    <text class="wheel-center-title" x="400" y="400" fill="#fff6e5" font-size="22" font-family="Georgia,serif" text-anchor="middle">${esc(asc?.constellation||"Rojstni zemljevid")}</text>
+    <text class="wheel-center-meta" x="400" y="428" fill="#aebed0" font-size="12" text-anchor="middle">ASCENDENT</text>
+    <text class="wheel-center-meta" x="400" y="452" fill="#aebed0" font-size="11" text-anchor="middle">13 ozvezdij · 13 hiš</text>
    </svg></div>
    <aside class="wheel-side"><div class="eyebrow">TVOJ NEBESNI PODPIS</div><h3>Planetarni položaji</h3>
     <p class="wheel-help">Klikni planet za njegov položaj ali aspekt za razlago povezave med planetoma. ℞ označuje retrogradno gibanje.</p>
