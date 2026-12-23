@@ -1,5 +1,6 @@
 import { planetThemes, pointMeanings } from "./natal-interpretations.js";
 import { iauConstellationLabel } from "./natal-iau.js";
+import { calculateClassicalReference } from "./classical-astrology.js";
 const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC","Descendent":"DC","Sredina neba":"MC","Dno neba":"IC","Severni lunin vozel":"☊","Juzni lunin vozel":"☋","Kiron":"⚷"};
 const ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);
 const COLORS = ["#d9b66d","#8acbd0","#d9a1a1","#b6a5dc","#a9c88c","#d7b58d","#88a9d2"];
@@ -81,6 +82,25 @@ export function renderNatalWheel(chart,mount){
   const within=chart.houses[houseIndex]?.planets.find(x=>x.body===p.body)?.within;
   return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><small>${esc(iauConstellationLabel(p.astronomicalConstellation))} · BLINKITA 13: ${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
  }).join("");
+ const classical = calculateClassicalReference(chart);
+ const classicalRows = classical.placements.map(p => {
+  const dignity = p.dignities.length ? p.dignities.join(" · ") : "Brez osnovnega dostojanstva";
+  return `<li class="classical-placement"><strong>${esc(p.body)}</strong><span>${esc(p.signSl)} · ${p.degree.toFixed(2)}°</span><small>${esc(dignity)}${p.retrograde?" · ℞":""}</small></li>`;
+ }).join("");
+ const classicalReceptions = classical.receptions.length
+  ? classical.receptions.map(r => `<li>${esc(r.planetA)} – ${esc(r.planetB)}: ${esc(r.type)}</li>`).join("")
+  : "<li>V tej karti ni zaznane recepcije po domicilnih vladarstvih.</li>";
+ const classicalPanel = `<section class="wheel-aspects classical-reference">
+  <h4>Klasična astrologija · zgodovinska referenca</h4>
+  <p class="wheel-help">Sedem tradicionalnih planetov · domicil, izgon, eksaltacija, padec in recepcija.</p>
+  <ul class="classical-placement-list">${classicalRows}</ul>
+  <details class="wheel-aspect-native classical-method">
+   <summary class="wheel-aspect"><strong>Recepcije in metodološka opomba</strong><span>Odpri podrobnosti</span></summary>
+   <div class="wheel-aspect-detail"><ul>${classicalReceptions}</ul>
+   <p>Ta del je zgodovinska primerjalna referenca, izračunana po tradicionalnem sistemu dvanajstih znamenj. Ne spreminja položajev, meja, ozvezdij ali 13 hiš BLINKITA 13. Klasična vladarstva niso prenesena na Ophiuchus ali na trinajsti sistem.</p>
+   <p>Prva različica vključuje osnovna esencialna dostojanstva in domicilno recepcijo. Triplicitete, termine, obraze, sektno pripadnost, arabske točke in časovne tehnike bomo dodajali ločeno, po jasno navedeni zgodovinski šoli.</p></div>
+  </details>
+ </section>`;
  const aspectList=aspects.map((a,index)=>{
   const meaning=ASPECT_MEANINGS[a.name]||{};
   const themeA=planetThemes[a.a.body]||"življenjsko področje "+a.a.body;
@@ -106,6 +126,7 @@ export function renderNatalWheel(chart,mount){
     <div class="wheel-legend">${legend}</div>
     <div class="wheel-detail" id="wheelDetail" aria-live="polite">${esc("Sonce v "+(sun?.constellation||"—")+" · Luna v "+(moon?.constellation||"—"))}<br>${esc("Ascendent v "+(asc?.constellation||"—"))}</div>
     <div class="wheel-aspects"><h4>Aspekti planetov in osi</h4><ul>${aspectList||"<li>V tem zemljevidu ni aspektov znotraj izbranih orbov.</li>"}</ul></div>
+    ${classicalPanel}
    </aside>
   </div>`;
  const detailPanel=mount.querySelector("#wheelDetail");
