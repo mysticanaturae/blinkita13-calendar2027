@@ -9,6 +9,40 @@ async function loadModule(path) {
 }
 const core = await loadModule("assets/planetarium/js/natal-core.js");
 const timezone = await loadModule("assets/planetarium/js/natal-timezone.js");
+const natalEphemerisApi = await loadModule("api/natal-ephemeris.js");
+
+test("JPL natal endpoint parses Chiron, Moon and true lunar nodes", async () => {
+  const originalFetch = global.fetch;
+  global.fetch = async url => {
+    const command = new URL(url).searchParams.get("COMMAND");
+    const isChiron = command.includes("2060;");
+    const result = isChiron
+      ? "$SOE\\n2460000 = test\\n X = 1.0 Y = 0.0 Z = 0.0\\n VX = 0.0 VY = 0.01 VZ = 0.0\\n$EOE"
+      : "$SOE\\n2460000 = test\\n X = 1.0 Y = 0.0 Z = 0.0\\n VX = 0.0 VY = 0.017 VZ = 0.001\\n$EOE";
+    return { ok: true, json: async () => ({ result }) };
+  };
+  const res = {
+    statusCode: 200, body: null,
+    setHeader() {},
+    status(code) { this.statusCode = code; return this; },
+    json(body) { this.body = body; return this; }
+  };
+  try {
+    await natalEphemerisApi.default({
+      method: "GET",
+      query: { datetime: "2000-01-01T12:00:00.000Z" }
+    }, res);
+  } finally {
+    global.fetch = originalFetch;
+  }
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.chiron.longitudeJ2000, 0);
+  assert.equal(res.body.moon.longitudeJ2000, 0);
+  assert.equal(res.body.lunarNodes.northLongitudeJ2000, 0);
+  assert.equal(res.body.lunarNodes.southLongitudeJ2000, 180);
+  assert.ok(res.body.chiron.dailyMotionJ2000 > 0);
+  assert.ok(res.body.moon.dailyMotionJ2000 > 0);
+});
 
 test("BLINKITA 13 returns thirteen personal houses and all seventeen calculated points", () => {
   const chart = core.calculateNatalChart({
