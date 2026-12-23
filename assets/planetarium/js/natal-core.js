@@ -73,7 +73,8 @@ export function calculateNatalChart({ date, time, latitude, longitude, utcOffset
     utcOffsetHours,
     utc: result.utc.toISOString(),
     positions: Object.entries(result.out).map(([body, eclipticLongitude]) => {
-      const isAngle = ["Ascendent", "Descendent", "Sredina neba", "Dno neba"].includes(body);\n      const dailyMotionDeg = isAngle ? null : signedDelta(before[body], after[body]) / 2;
+      const isAngle = ["Ascendent", "Descendent", "Sredina neba", "Dno neba"].includes(body);
+      const dailyMotionDeg = isAngle ? null : signedDelta(before[body], after[body]) / 2;
       return {
         body,
         eclipticLongitude,
