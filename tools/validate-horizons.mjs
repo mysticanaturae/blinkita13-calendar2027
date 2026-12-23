@@ -40,8 +40,8 @@ function parseVector(result) {
   const end = result.indexOf("$$EOE");
   if (start < 0 || end <= start) throw new Error("Horizons ephemeris block is missing.");
   const block = result.slice(start + 5, end);
-  const position = block.match(new RegExp("X\\\\s*=\\\\s*" + number + "\\\\s+Y\\\\s*=\\\\s*" + number + "\\\\s+Z\\\\s*=\\\\s*" + number, "i"));
-  const velocity = block.match(new RegExp("VX\\\\s*=\\\\s*" + number + "\\\\s+VY\\\\s*=\\\\s*" + number + "\\\\s+VZ\\\\s*=\\\\s*" + number, "i"));
+  const position = block.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
+  const velocity = block.match(new RegExp("VX\\s*=\\s*" + number + "\\s+VY\\s*=\\s*" + number + "\\s+VZ\\s*=\\s*" + number, "i"));
   if (!position || !velocity) throw new Error("Horizons state vector could not be parsed.");
   const value = item => Number(item.replace(/[Dd]/g, "E"));
   return {
@@ -109,7 +109,8 @@ const modelByBody = new Map(chart.positions.map(position => [position.body, posi
 
 console.log("BLINKITA 13 vs JPL Horizons · geocentric ecliptic longitude · " + utcDateTime + " UTC");
 console.log("Frame: fixed J2000 ecliptic · geometric vectors · Earth centre");
-console.log("Body\tBLINKITA (J2000 adjusted)\tHorizons\t|Δ|");
+console.log("Body\\tBLINKITA (J2000 adjusted)\\tHorizons\\t|Δ|");
+let moonState=null;
 for (const [body, target] of bodies) {
   const modelDateLongitude = modelByBody.get(body);
   if (!Number.isFinite(modelDateLongitude)) {
@@ -133,12 +134,12 @@ if (moonState) {
   const nodeJ2000=norm(Math.atan2(hx,-hy)/rad);
   for (const [body,reference] of [["Severni lunin vozel",nodeJ2000],["Juzni lunin vozel",norm(nodeJ2000+180)]]) {
     const model=norm(modelByBody.get(body)+3.82394e-5*d);
-    console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\\t"));
+    console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\t"));
   }
 }
 
 const angles=independentAngles(date,time,46.0569,14.5058);
 for (const [body,reference] of Object.entries(angles)) {
   const model=norm(modelByBody.get(body)+3.82394e-5*d);
-  console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\\t"));
+  console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\t"));
 }
