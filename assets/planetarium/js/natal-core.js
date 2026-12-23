@@ -49,6 +49,17 @@ export function calculateNatalChart({ date, time, latitude, longitude, utcOffset
   if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) throw new Error("Geografska dolžina ni veljavna.");
   if (!Number.isFinite(utcOffsetHours) || Math.abs(utcOffsetHours) > 14) throw new Error("UTC odmik ni veljaven.");
   const result = calc(date, time, latitude, longitude, utcOffsetHours);
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  const localMidnight = new Date(Date.UTC(year, month - 1, day, hour, minute));
+  const shifted = days => {
+    const d = new Date(localMidnight.getTime() + days * 86400000);
+    return { date: d.toISOString().slice(0, 10), time: d.toISOString().slice(11, 16) };
+  };
+  const beforeInput = shifted(-1), afterInput = shifted(1);
+  const before = calc(beforeInput.date, beforeInput.time, latitude, longitude, utcOffsetHours).out;
+  const after = calc(afterInput.date, afterInput.time, latitude, longitude, utcOffsetHours).out;
+  const signedDelta = (a, b) => ((b - a + 540) % 360) - 180;
   return {
     modelVersion: NATAL_MODEL_VERSION,
     boundaryDataVersion: BOUNDARY_DATA_VERSION,
@@ -58,11 +69,16 @@ export function calculateNatalChart({ date, time, latitude, longitude, utcOffset
     longitude,
     utcOffsetHours,
     utc: result.utc.toISOString(),
-    positions: Object.entries(result.out).map(([body, eclipticLongitude]) => ({
-      body,
-      eclipticLongitude,
-      constellation: constellationForLongitude(eclipticLongitude)
-    })),
+    positions: Object.entries(result.out).map(([body, eclipticLongitude]) => {
+      const dailyMotionDeg = body === "Ascendent" ? null : signedDelta(before[body], after[body]) / 2;
+      return {
+        body,
+        eclipticLongitude,
+        constellation: constellationForLongitude(eclipticLongitude),
+        dailyMotionDeg,
+        retrograde: dailyMotionDeg === null ? false : dailyMotionDeg < 0
+      };
+    }),
     houses: result.houses
   };
 }
