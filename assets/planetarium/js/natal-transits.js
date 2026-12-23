@@ -15,7 +15,7 @@ const ASPECTS = [
 ];
 const ORB_LIMIT = {
   Sonce: 6, Luna: 6, Merkur: 4, Venera: 4, Mars: 4,
-  Jupiter: 3, Saturn: 3, Uran: 3, Neptun: 3, Pluton: 3
+  Jupiter: 3, Saturn: 3, Uran: 3, Neptun: 3, Pluton: 3, Kiron: 3
 };
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
