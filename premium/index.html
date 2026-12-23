@@ -264,7 +264,9 @@ th,td{border-bottom-color:#52677b55;padding:14px}
  button{display:none!important}
  a{color:#111!important;text-decoration:none!important}
 }
-\n.wheel-aspects ul{list-style:none;padding:0;gap:7px}.wheel-aspect-item{min-width:0}.wheel-aspect-native>summary{list-style:none}.wheel-aspect-native>summary::-webkit-details-marker{display:none}.wheel-aspect-native[open]>summary{border-color:var(--gold);background:#d9b66d12}.wheel-aspect-detail{margin:5px 0 5px 10px;padding:10px 12px;border-left:2px solid var(--gold);border-radius:0 9px 9px 0;background:#d9b66d0b;color:#cbd8e4}.wheel-aspect-detail[hidden]{display:none}.wheel-aspect-detail .aspect-detail{font-size:11px;line-height:1.6}.wheel-aspect-detail .aspect-detail p{margin:6px 0}.wheel-aspect-detail .aspect-detail b{color:var(--gold)}.wheel-aspect-detail .aspect-detail small{display:block;margin-top:8px;color:var(--muted);font-size:10px}\n
+
+.wheel-aspects ul{list-style:none;padding:0;gap:7px}.wheel-aspect-item{min-width:0}.wheel-aspect-native>summary{list-style:none}.wheel-aspect-native>summary::-webkit-details-marker{display:none}.wheel-aspect-native[open]>summary{border-color:var(--gold);background:#d9b66d12}.wheel-aspect-detail{margin:5px 0 5px 10px;padding:10px 12px;border-left:2px solid var(--gold);border-radius:0 9px 9px 0;background:#d9b66d0b;color:#cbd8e4}.wheel-aspect-detail[hidden]{display:none}.wheel-aspect-detail .aspect-detail{font-size:11px;line-height:1.6}.wheel-aspect-detail .aspect-detail p{margin:6px 0}.wheel-aspect-detail .aspect-detail b{color:var(--gold)}.wheel-aspect-detail .aspect-detail small{display:block;margin-top:8px;color:var(--muted);font-size:10px}
+
 /* BLINKITA 13 · refined A4 print: light lettering inside the dark natal wheel */
 @page{size:A4 portrait;margin:12mm}
 @media print{
@@ -633,7 +635,9 @@ function renderChart(chart,profileName,timeZone,offset){
  const stats=[
   ["Sonce",chart.positions.find(p=>p.body==="Sonce")?.constellation],
   ["Luna",chart.positions.find(p=>p.body==="Luna")?.constellation],
-  ["Ascendent",asc.constellation],\n  ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],\n  ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
+  ["Ascendent",asc.constellation],
+  ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],
+  ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
   ["Model",NATAL_MODEL_VERSION]
  ];
  $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
