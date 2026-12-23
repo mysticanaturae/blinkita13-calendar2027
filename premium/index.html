@@ -629,10 +629,10 @@ async function enrichChartWithJplEphemerides(chart){
  const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
- if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
+ if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.lunarNodes?.dailyMotionJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
  applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000);
  applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons");
- applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons");
+ applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons",payload.lunarNodes.dailyMotionJ2000);
  applyJplPlanetPositions(chart,payload.planets,payload.source||"NASA/JPL Horizons");
 }
 
