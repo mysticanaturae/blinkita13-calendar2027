@@ -360,7 +360,18 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </div>
 <div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
 <p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
-<div id="membershipOffer" hidden><p class="hint"><strong>Premium članstvo:</strong> 13 € / mesec ali 130 € / 12 mesecev. Dostop se odklene po potrditvi plačila in aktivaciji članstva.</p></div>
+<div id="membershipOffer" hidden>
+<p class="hint"><strong>BLINKITA 13 članstvo:</strong> izberi mesečni dostop za 13 € ali letni dostop za 130 €. Naročnina se samodejno obnavlja po izbranem obračunskem obdobju. Preklic je mogoč v PayPal računu.</p>
+<div class="panel" style="margin:12px 0;padding:16px">
+<h3 style="font:400 20px Georgia,serif;margin:0 0 10px">Mesečno članstvo · 13 € / mesec</h3>
+<div id="paypal-monthly-button"></div>
+</div>
+<div class="panel" style="margin:12px 0;padding:16px">
+<h3 style="font:400 20px Georgia,serif;margin:0 0 10px">Letno članstvo · 130 € / leto</h3>
+<div id="paypal-yearly-button"></div>
+</div>
+<p class="confirm" id="paypalStatus" role="status" aria-live="polite"></p>
+</div>
 </section>
 <section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
@@ -404,6 +415,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </section>
 
 </main>
+<script src="https://www.paypal.com/sdk/js?client-id=BAACqkSaWMZpT_MRUCrwD1fkX3GcbvCJDdixY2J-af4vxaWftBfZgm9TB_vnhplMz9GXe9P32s8JqX5TDw&vault=true&intent=subscription"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import { calculateNatalChart, constellationForLongitude, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude, applyJplPlanetPositions } from "../assets/planetarium/js/natal-core.js";
@@ -433,6 +445,48 @@ function explainAuthError(error){
   return "Ta naslov je lahko že povezan z računom. Poskusi s prijavo ali ponastavitvijo gesla.";
  return message;
 }
+let paypalButtonsRenderedForUser = null;
+function renderPlanetariumPayPalButtons(session){
+ if(!window.paypal || paypalButtonsRenderedForUser === session.user.id) return;
+ paypalButtonsRenderedForUser = session.user.id;
+ const status = $("paypalStatus");
+ const definitions = [
+  { code:"monthly", planId:"P-09B71540WT151271VNMWAOCA", selector:"#paypal-monthly-button" },
+  { code:"yearly", planId:"P-19222262X2243424XNMWAO6Y", selector:"#paypal-yearly-button" }
+ ];
+ for(const item of definitions){
+  window.paypal.Buttons({
+   style:{shape:"rect",color:"gold",layout:"vertical",label:"subscribe"},
+   createSubscription:function(data,actions){
+    return actions.subscription.create({plan_id:item.planId,custom_id:session.user.id});
+   },
+   onApprove:async function(data){
+    status.textContent="PayPal je sprejel naročilo. Preverjam aktivacijo članstva …";
+    try{
+     const response=await fetch("/api/paypal/confirm",{
+      method:"POST",
+      headers:{
+       "Content-Type":"application/json",
+       "Authorization":"Bearer "+session.access_token
+      },
+      body:JSON.stringify({subscriptionID:data.subscriptionID,planCode:item.code})
+     });
+     const result=await response.json().catch(()=>({}));
+     if(!response.ok) throw new Error(result.error||"Potrditve plačila trenutno ni mogoče preveriti.");
+     status.textContent="Članstvo je aktivirano. Odpiram tvoj osebni nebesni arhiv …";
+     await refreshPremiumAccess();
+    }catch(error){
+     status.textContent=(error?.message||"Preverjanje plačila ni uspelo.")+" Če je PayPal naročilo že potrjeno, počakaj na strežniško potrditev in osveži stran.";
+    }
+   },
+   onError:function(error){
+    console.error("PayPal subscription button error:",error);
+    status.textContent="PayPal trenutno ne more dokončati naročila. Poskusi znova ali uporabi drug način plačila.";
+    paypalButtonsRenderedForUser=null;
+   }
+  }).render(item.selector);
+ }
+}
 async function refreshPremiumAccess(){
  $("natalWorkspace").hidden=true;$("result").hidden=true;$("membershipOffer").hidden=true;
  try{
@@ -443,7 +497,7 @@ async function refreshPremiumAccess(){
   currentSessionUserId=session.user.id;
   const {data:membership,error:membershipError}=await db.from("planetarium_memberships").select("id,plan_code,status,current_period_end").eq("user_id",session.user.id).eq("status","active").gt("current_period_end",new Date().toISOString()).order("current_period_end",{ascending:false}).limit(1);
   if(membershipError)throw membershipError;
-  if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivno članstvo BLINKITA 13 še ni potrjeno. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
+  if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivno članstvo BLINKITA 13 še ni potrjeno. Izberi mesečni ali letni paket za odklep dostopa.");$("membershipOffer").hidden=false;renderPlanetariumPayPalButtons(session);return}
   authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
   $("openPrivateArchive").hidden=false;
   $("natalWorkspace").hidden=false;$("result").hidden=true;
@@ -508,7 +562,7 @@ $("authResend").addEventListener("click",async()=>{
 });
 $("openPrivateArchive").addEventListener("click",()=>{$("profileList").scrollIntoView({behavior:"smooth",block:"start"});$("profileList").setAttribute("tabindex","-1");$("profileList").focus({preventScroll:true});});
 $("authSignOut").addEventListener("click",async()=>{
- try{const {error}=await db.auth.signOut();if(error)throw error;await refreshPremiumAccess()}
+ try{const {error}=await db.auth.signOut();if(error)throw error;paypalButtonsRenderedForUser=null;await refreshPremiumAccess()}
  catch(error){authMessage(explainAuthError(error))}
 });
 db.auth.onAuthStateChange((_event,session)=>{
