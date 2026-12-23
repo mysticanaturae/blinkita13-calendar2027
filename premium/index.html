@@ -596,10 +596,11 @@ async function refreshPremiumAccess(){
   if(!session){
    currentSessionUserId=null;currentProfileId=null;
    $("accountFields").hidden=false;
-   $("authGate").hidden=!selectedPlanCode;
-   $("membershipChooser").hidden=!!selectedPlanCode;
-   if(selectedPlanCode)authMessage("Izbrala si "+planDetails[selectedPlanCode].label+". Zdaj se prijavi ali ustvari račun za nadaljevanje.");
-   else authMessage("Najprej izberi mesečno ali letno članstvo.");
+   $("authGate").hidden=!(selectedPlanCode||authFlow==="login");
+   $("membershipChooser").hidden=true;
+   $("entryChoice").hidden=!!(selectedPlanCode||authFlow==="login");
+   if(selectedPlanCode)authMessage("Izbrala si "+planDetails[selectedPlanCode].label+". Zdaj ustvari račun ali se prijavi.");
+   else if(authFlow==="login")authMessage("Vnesi podatke za prijavo v svoj BLINKITA račun.");
    return;
   }
   currentSessionUserId=session.user.id;
