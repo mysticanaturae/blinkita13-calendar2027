@@ -62,10 +62,20 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Date is outside the supported Horizons range (1900–2100)." });
   }
   try {
-    const [chiron, moon] = await Promise.all([
-      stateVector("2060;", dateTime),
-      stateVector("301", dateTime)
-    ]);
+    const targets = [
+      ["Jupiter", "599"], ["Saturn", "699"], ["Uran", "799"],
+      ["Neptun", "899"], ["Pluton", "999"]
+    ];
+    const requested = [["chiron", "2060;"], ["moon", "301"], ...targets];
+    const vectors = {};
+    // Keep the request rate moderate for the public Horizons service.
+    for (let i = 0; i < requested.length; i += 3) {
+      const batch = await Promise.all(requested.slice(i, i + 3).map(async ([key, target]) =>
+        [key, await stateVector(target, dateTime)]
+      ));
+      for (const [key, vector] of batch) vectors[key] = vector;
+    }
+    const chiron = vectors.chiron, moon = vectors.moon;
     const chironLongitudeJ2000 = norm(Math.atan2(chiron.y, chiron.x) * 180 / Math.PI);
     const chironDailyMotionJ2000 = (chiron.x * chiron.vy - chiron.y * chiron.vx) /
       (chiron.x * chiron.x + chiron.y * chiron.y) * 180 / Math.PI;
@@ -94,7 +104,14 @@ export default async function handler(req, res) {
         method: "ascending node from the Moon's geocentric position and velocity vectors",
         northLongitudeJ2000: northNodeLongitudeJ2000,
         southLongitudeJ2000: norm(northNodeLongitudeJ2000 + 180)
-      }
+      },
+      planets: Object.fromEntries(targets.map(([body]) => {
+        const vector = vectors[body];
+        const longitudeJ2000 = norm(Math.atan2(vector.y, vector.x) * 180 / Math.PI);
+        const dailyMotionJ2000 = (vector.x * vector.vy - vector.y * vector.vx) /
+          (vector.x * vector.x + vector.y * vector.y) * 180 / Math.PI;
+        return [body, { target: body, longitudeJ2000, dailyMotionJ2000 }];
+      }))
     });
   } catch (error) {
     return res.status(502).json({
