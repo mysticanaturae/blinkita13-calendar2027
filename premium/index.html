@@ -397,7 +397,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
 </article>
 </div>
-<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko prekličeš v svojem PayPal računu.</p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
+<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko prekličeš v svojem PayPal računu.</p><p class="confirm" id="membershipChooserStatus" role="status" aria-live="polite"></p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
 </section>
 <section class="panel" id="authGate" aria-labelledby="accessTitle" hidden>
 <div class="eyebrow">NASLEDNJI KORAK · TVOJ RAČUN</div>
@@ -478,7 +478,7 @@ const gateStatus=$("authStatus");
 let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0;
 function authMessage(message){gateStatus.textContent=message}
 function emailRedirectUrl(){
- const target=new URL("/premium/",location.origin);
+ const target=new URL("https://koledar2027.blinkita.si/premium/");
  target.searchParams.set("flow","confirm");
  if(selectedPlanCode)target.searchParams.set("plan",selectedPlanCode);
  return target.toString();
@@ -505,7 +505,7 @@ function showLogin(){
  $("membershipChooser").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;
  $("membershipOffer").hidden=true;$("accountFields").hidden=false;
  $("selectedPlanLabel").textContent="Prijava v obstoječi BLINKITA 13 račun";
- $("authSignIn").hidden=false;$("authSignUp").hidden=true;
+ $("authSignIn").hidden=false;$("authSignUp").hidden=true;$("authSignIn").classList.add("primary");$("authSignIn").classList.remove("secondary");
  authMessage("Prijavi se in preverili bomo tvoje članstvo. Če je aktivno, se odpre tvoj osebni nebesni arhiv.");
  $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -526,7 +526,7 @@ const planDetails={
  yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:"P-19222262X2243424XNMWAO6Y"}
 };
 function chooseMembershipPlan(code){
- authFlow="signup";$("authSignIn").hidden=false;$("authSignUp").hidden=false;
+ authFlow="signup";$("authSignIn").hidden=false;$("authSignUp").hidden=false;$("authSignUp").classList.add("primary");$("authSignUp").classList.remove("secondary");$("authSignIn").classList.remove("primary");$("authSignIn").classList.add("secondary");
 
  if(!planDetails[code])return;
  selectedPlanCode=code;
@@ -549,6 +549,9 @@ $("changeMembership").addEventListener("click",()=>{
  $("membershipOffer").hidden=true;$("authGate").hidden=true;$("membershipChooser").hidden=false;
  $("membershipChooser").scrollIntoView({behavior:"smooth",block:"start"});
 });
+function returnToChooserAfterLogin(){
+ $("authGate").hidden=true;$("membershipChooser").hidden=false;$("entryChoice").hidden=true;
+}
 function renderSelectedPayPalButton(session){
  if(!window.paypal||!selectedPlanCode)return;
  const key=session.user.id+":"+selectedPlanCode;
@@ -607,9 +610,11 @@ async function refreshPremiumAccess(){
    $("authGate").hidden=!selectedPlanCode;
    $("accountFields").hidden=true;
    if(!selectedPlanCode){
-    authMessage("Račun je prijavljen. Izberi članstvo za odklep osebnega nebesnega arhiva.");
+    $("membershipChooserStatus").textContent="Račun je prijavljen, vendar z njim trenutno ni povezano aktivno članstvo. Izberi paket za nadaljevanje.";
+    returnToChooserAfterLogin();
     return;
    }
+   $("membershipChooserStatus").textContent="";
    authMessage("Račun je prijavljen. Izbrani paket je pripravljen za plačilo.");
    $("membershipOffer").hidden=false;
    $("selectedPlanSummary").innerHTML=planDetails[selectedPlanCode].label+" · "+planDetails[selectedPlanCode].price+" <small>"+(selectedPlanCode==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
