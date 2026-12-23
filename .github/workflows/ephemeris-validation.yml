@@ -6,6 +6,7 @@ on:
       - premium-planetarium
     paths:
       - "assets/planetarium/js/natal-core.js"
+      - "assets/planetarium/js/natal-transits.js"
       - "tools/validate-horizons.mjs"
       - "api/chiron.js"
       - "api/natal-ephemeris.js"
@@ -35,6 +36,7 @@ jobs:
         run: |
           node --input-type=module --check < api/chiron.js
           node --input-type=module --check < api/natal-ephemeris.js
+          node --input-type=module --check < assets/planetarium/js/natal-transits.js
       - name: Run natal core tests
         run: node --test tests/natal-core.test.mjs
       - name: Compare natal longitudes with JPL Horizons
