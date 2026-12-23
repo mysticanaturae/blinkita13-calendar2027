@@ -98,3 +98,53 @@ export function constellationForLongitude(value) {
   }
   return "";
 }
+
+
+/**
+ * Replace the provisional two-body Chiron longitude with a JPL Horizons
+ * geocentric geometric vector longitude. Input longitude is in the fixed
+ * J2000 ecliptic frame; the app's established output uses its date-adjusted
+ * longitude convention.
+ */
+export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JPL Horizons") {
+  if (!chart || !Array.isArray(chart.positions) || !Array.isArray(chart.houses)) {
+    throw new Error("Natal chart structure is invalid.");
+  }
+  if (!Number.isFinite(longitudeJ2000) || longitudeJ2000 < 0 || longitudeJ2000 >= 360) {
+    throw new Error("JPL Chiron longitude is invalid.");
+  }
+  const jd = Date.parse(chart.utc) / 86400000 + 2440587.5;
+  if (!Number.isFinite(jd)) throw new Error("Natal UTC timestamp is invalid.");
+  const d = jd - 2451543.5;
+  const longitude = norm(longitudeJ2000 - 3.82394e-5 * d);
+  const sign = constellationForLongitude(longitude);
+  const signIndex = names.indexOf(sign);
+  if (signIndex < 0) throw new Error("Chiron constellation could not be resolved.");
+  const position = chart.positions.find(item => item.body === "Kiron");
+  if (!position) throw new Error("Chiron is missing from the natal chart.");
+  position.eclipticLongitude = longitude;
+  position.constellation = sign;
+  position.ephemerisSource = source;
+  position.dailyMotionDeg = null;
+  position.retrograde = false;
+  for (const house of chart.houses) {
+    house.planets = house.planets.filter(item => item.body !== "Kiron");
+  }
+  const houseIndex = chart.houses.findIndex(house => house.name === sign);
+  if (houseIndex >= 0) {
+    const house = chart.houses[houseIndex];
+    let within = longitude - bounds[signIndex];
+    if (within < 0) within += 360;
+    house.planets.push({
+      body: "Kiron", value: longitude, within, sign, signIndex
+    });
+  }
+  chart.chironEphemeris = {
+    source,
+    frame: "J2000 ecliptic",
+    correction: "geometric",
+    longitudeJ2000,
+    longitude
+  };
+  return chart;
+}
