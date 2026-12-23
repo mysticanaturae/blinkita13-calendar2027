@@ -46,3 +46,15 @@ test("DST spring gaps are rejected and autumn repeated times are explicitly mark
   assert.equal(repeated.selectionRule, "earlier-instant");
   assert.equal(repeated.selected.utc, "2024-10-27T00:30:00.000Z");
 });
+
+test("natal positions include daily motion and retrograde flags; all thirteen houses expose cusp longitudes", () => {
+  const chart = core.calculateNatalChart({
+    date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
+  });
+  assert.equal(chart.houses.length, 13);
+  assert.ok(chart.houses.every(h => Number.isFinite(h.cuspLongitude)));
+  assert.ok(chart.positions.filter(p => p.body !== "Ascendent").every(p =>
+    Number.isFinite(p.dailyMotionDeg) && typeof p.retrograde === "boolean"
+  ));
+  assert.equal(chart.positions.find(p => p.body === "Ascendent").dailyMotionDeg, null);
+});
