@@ -62,6 +62,7 @@ td strong{color:var(--cream)}
 .tag{display:inline-block;border:1px solid #56708a;border-radius:30px;padding:4px 8px;color:var(--aqua);font-size:10px;white-space:nowrap}
 .disclaimer{font-size:11px;color:#91a7bb;line-height:1.6;border-top:1px solid var(--line);padding-top:15px;margin-top:24px}
 .empty{color:var(--muted);font-size:13px}
+.profile-list{display:grid;gap:8px;margin-top:12px}.profile-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#071a2d}.profile-item strong{display:block;font:16px Georgia,serif;color:var(--cream)}.profile-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.profile-actions{display:flex;gap:6px;flex-wrap:wrap}.profile-actions button{padding:8px 10px;font-size:11px}
 @media(max-width:700px){.form-grid,.chart-hero{grid-template-columns:1fr}.header-note{display:none}.house summary{grid-template-columns:34px 1fr}.house summary .tag{grid-column:2;justify-self:start}.house-body{padding-left:16px}.place-row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -87,6 +88,7 @@ td strong{color:var(--cream)}
 <section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
+<div class="eyebrow">MOJI SHRANJENI PROFILI</div><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p>
 <form id="natalForm">
 <div class="form-grid">
 <label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
@@ -112,7 +114,7 @@ td strong{color:var(--cream)}
 <div class="chart-hero">
 <div class="chart-sign"><div class="eyebrow" id="profileLabel">OSEBNI ZEMLJEVID</div><h2 id="ascTitle">Ascendent</h2><p id="birthSummary"></p><p id="ascMeaning"></p></div>
 <div class="stat-grid" id="chartStats"></div>
-</div>
+<div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
 </div>
 <div class="panel"><div class="eyebrow">03 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Ozvezdje</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
 <div class="panel"><div class="eyebrow">04 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
@@ -129,6 +131,7 @@ const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
 const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
 const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
+let currentSessionUserId=null,currentProfileId=null,lastChart=null;
 function authMessage(message){gateStatus.textContent=message}
 function emailRedirectUrl(){return location.origin+location.pathname}
 function setAuthBusy(button,busy){button.disabled=busy}
@@ -150,12 +153,14 @@ async function refreshPremiumAccess(){
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
   $("authSignOut").hidden=!session;
-  if(!session){authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
+  if(!session){currentSessionUserId=null;currentProfileId=null;authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
+  currentSessionUserId=session.user.id;
   const {data:membership,error:membershipError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("plan","PREMIUM").eq("status","active").gt("current_period_end",new Date().toISOString()).limit(1);
   if(membershipError)throw membershipError;
   if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivnega Premium članstva še ni. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
   authMessage("Premium članstvo je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
-  $("natalWorkspace").hidden=false;$("result").hidden=false;
+  $("natalWorkspace").hidden=false;$("result").hidden=true;
+  await loadProfiles();
  }catch(error){$("natalWorkspace").hidden=true;$("result").hidden=true;authMessage(explainAuthError(error))}
 }
 $("authSignIn").addEventListener("click",async()=>{
@@ -264,6 +269,74 @@ async function choosePlace(place){
 $("findPlace").addEventListener("click",findPlaces);
 $("placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlaces()}});
 $("clearForm").addEventListener("click",()=>{form.reset();selectedPlace=null;results.hidden=true;$("result").classList.remove("visible");showMessage("Najprej poišči in izberi rojstni kraj.")});
+async function loadProfiles(){
+ const list=$("profileList");list.replaceChildren();
+ $("profileStatus").textContent="Nalagam shranjene profile …";
+ const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,natal_model_version,boundary_data_version,created_at,updated_at").eq("user_id",currentSessionUserId).order("created_at",{ascending:false});
+ if(error){$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
+ if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
+ $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
+ data.forEach(profile=>{
+  const item=document.createElement("div");item.className="profile-item";
+  const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
+  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place;
+  info.append(title,detail);
+  const actions=document.createElement("div");actions.className="profile-actions";
+  const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
+  const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));
+  const del=document.createElement("button");del.type="button";del.textContent="Izbriši";del.addEventListener("click",()=>deleteSavedProfile(profile));
+  actions.append(open,rename,del);item.append(info,actions);list.append(item);
+ });
+}
+async function renameSavedProfile(profile){
+ const next=prompt("Novo ime rojstnega profila:",profile.profile_name);
+ if(next===null)return;
+ const name=next.trim();if(!name||name.length>70){$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 70 znakov.";return}
+ const {error}=await db.from("natal_profiles").update({profile_name:name,updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",currentSessionUserId);
+ if(error){$("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;return}
+ if(currentProfileId===profile.id)$("profileName").value=name;
+ await loadProfiles();
+}
+async function deleteSavedProfile(profile){
+ if(!confirm("Izbrišem rojstni profil »"+profile.profile_name+"«? Tega dejanja ni mogoče razveljaviti."))return;
+ const {error}=await db.from("natal_profiles").delete().eq("id",profile.id).eq("user_id",currentSessionUserId);
+ if(error){$("profileStatus").textContent="Profila ni bilo mogoče izbrisati: "+error.message;return}
+ if(currentProfileId===profile.id){currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil"}
+ await loadProfiles();
+}
+function openSavedProfile(profile){
+ $("profileName").value=profile.profile_name;$("birthDate").value=profile.birth_date;
+ $("birthTime").value=String(profile.birth_local_time).slice(0,5);
+ $("placeSearch").value=profile.birth_place;$("latitude").value=profile.latitude;$("longitude").value=profile.longitude;
+ $("timeZone").value=profile.time_zone;selectedPlace={label:profile.birth_place,lat:Number(profile.latitude),lon:Number(profile.longitude),timeZone:profile.time_zone};
+ try{
+  const resolved=resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
+  const chart=calculateNatalChart({date:profile.birth_date,time:String(profile.birth_local_time).slice(0,5),latitude:Number(profile.latitude),longitude:Number(profile.longitude),utcOffsetHours:resolved.selected.utcOffsetHours});
+  currentProfileId=profile.id;lastChart=chart;$("saveProfile").textContent="Posodobi shranjeni profil";
+  renderChart(chart,profile.profile_name,resolved.timeZone,resolved.selected.utcOffsetHours);
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name;
+ }catch(error){$("profileStatus").textContent="Profila ni bilo mogoče ponovno izračunati: "+error.message}
+}
+async function saveCurrentProfile(){
+ if(!currentSessionUserId||!lastChart){$("saveStatus").textContent="Najprej izračunaj rojstni zemljevid.";return}
+ const name=$("profileName").value.trim();
+ if(!name||name.length>70){$("saveStatus").textContent="Vnesi ime profila (največ 70 znakov).";$("profileName").focus();return}
+ if(!selectedPlace){$("saveStatus").textContent="Najprej izberi rojstni kraj.";return}
+ const payload={user_id:currentSessionUserId,profile_name:name,birth_date:$("birthDate").value,birth_local_time:$("birthTime").value,birth_place:selectedPlace.label,latitude:Number($("latitude").value),longitude:Number($("longitude").value),time_zone:$("timeZone").value.trim(),natal_model_version:lastChart.modelVersion,boundary_data_version:lastChart.boundaryDataVersion,updated_at:new Date().toISOString()};
+ let result;
+ if(currentProfileId)result=await db.from("natal_profiles").update(payload).eq("id",currentProfileId).eq("user_id",currentSessionUserId).select("id").single();
+ else result=await db.from("natal_profiles").insert(payload).select("id").single();
+ if(result.error){$("saveStatus").textContent="Shranjevanje ni uspelo. Preveri, ali je migracija natal_profiles nameščena in ali ima račun aktivno Premium članstvo. Podrobnost: "+result.error.message;return}
+ currentProfileId=result.data.id;$("saveProfile").textContent="Posodobi shranjeni profil";
+ $("saveStatus").textContent="Rojstni profil je varno shranjen v tvojem zasebnem arhivu.";
+ await loadProfiles();
+}
+$("saveProfile").addEventListener("click",saveCurrentProfile);
+$("newProfile").addEventListener("click",()=>{
+ currentProfileId=null;lastChart=null;form.reset();selectedPlace=null;results.hidden=true;
+ $("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Vnesi podatke za nov rojstni profil.";
+ $("result").classList.remove("visible");$("profileName").focus();
+});
 function degrees(value){return Number(value).toFixed(2)+"°"}
 function renderChart(chart,profileName,timeZone,offset){
  const asc=chart.positions.find(p=>p.body==="Ascendent");
@@ -299,6 +372,7 @@ form.addEventListener("submit",event=>{
   const resolved=resolveBirthLocalTime(date,time,timeZone);
   if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?"))return;
   const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:resolved.selected.utcOffsetHours});
+  lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš."; 
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
  }catch(error){alert(error.message)}
 });
