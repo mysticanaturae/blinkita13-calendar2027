@@ -86,8 +86,8 @@ export async function renderCurrentTransits(natalChart, mount) {
     if (!Number.isFinite(payload.chiron?.longitudeJ2000) || !Number.isFinite(payload.lunarNodes?.northLongitudeJ2000) || !Number.isFinite(payload.lunarNodes?.dailyMotionJ2000) || !Number.isFinite(payload.moon?.longitudeJ2000) || !payload.planets || !["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body => Number.isFinite(payload.planets[body]?.longitudeJ2000) && Number.isFinite(payload.planets[body]?.dailyMotionJ2000))) {
       throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
     }
-    applyJplChironLongitude(transitChart, payload.chiron.longitudeJ2000, payload.source || "NASA/JPL Horizons", payload.chiron.dailyMotionJ2000);
-    applyJplMoonLongitude(transitChart, payload.moon.longitudeJ2000, payload.moon.dailyMotionJ2000, payload.source || "NASA/JPL Horizons");
+    applyJplChironLongitude(transitChart, payload.chiron.longitudeJ2000, payload.source || "NASA/JPL Horizons", payload.chiron.dailyMotionJ2000, payload.chiron.latitudeJ2000);
+    applyJplMoonLongitude(transitChart, payload.moon.longitudeJ2000, payload.moon.dailyMotionJ2000, payload.source || "NASA/JPL Horizons", payload.moon.latitudeJ2000);
     applyJplLunarNodes(transitChart, payload.lunarNodes.northLongitudeJ2000, payload.source || "NASA/JPL Horizons", payload.lunarNodes.dailyMotionJ2000);
     applyJplPlanetPositions(transitChart, payload.planets, payload.source || "NASA/JPL Horizons");
     jplStatus = "Luna, Kiron, lunina vozla ter Jupiter, Saturn, Uran, Neptun in Pluton preverjeni z NASA/JPL Horizons.";
