@@ -265,36 +265,70 @@ th,td{border-bottom-color:#52677b55;padding:14px}
  a{color:#111!important;text-decoration:none!important}
 }
 \n.wheel-aspects ul{list-style:none;padding:0;gap:7px}.wheel-aspect-item{min-width:0}.wheel-aspect-native>summary{list-style:none}.wheel-aspect-native>summary::-webkit-details-marker{display:none}.wheel-aspect-native[open]>summary{border-color:var(--gold);background:#d9b66d12}.wheel-aspect-detail{margin:5px 0 5px 10px;padding:10px 12px;border-left:2px solid var(--gold);border-radius:0 9px 9px 0;background:#d9b66d0b;color:#cbd8e4}.wheel-aspect-detail[hidden]{display:none}.wheel-aspect-detail .aspect-detail{font-size:11px;line-height:1.6}.wheel-aspect-detail .aspect-detail p{margin:6px 0}.wheel-aspect-detail .aspect-detail b{color:var(--gold)}.wheel-aspect-detail .aspect-detail small{display:block;margin-top:8px;color:var(--muted);font-size:10px}\n
-/* BLINKITA 13 · print: true A4 paper and readable dark typography */
+/* BLINKITA 13 · refined A4 print: light lettering inside the dark natal wheel */
 @page{size:A4 portrait;margin:12mm}
 @media print{
- html,body{width:210mm!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
- body{-webkit-print-color-adjust:economy!important;print-color-adjust:economy!important}
- *,*::before,*::after{color:#111!important;text-shadow:none!important}
- svg text,svg tspan{fill:#111!important;stroke:none!important}
+ html,body{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+ body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ *,*::before,*::after{text-shadow:none!important}
  a,a:visited{color:#111!important}
- .eyebrow,.tag,.wheel-symbol,.wheel-degree,.wheel-aspect span,.house-num,
- .chart-sign h2,.chart-sign p,.stat strong,.stat small,
- .wheel-side h3,.wheel-planet strong,.wheel-planet small,
- .wheel-help,.wheel-note,.wheel-detail,.wheel-aspects h4,
- .wheel-aspects li,.wheel-aspect,.wheel-aspect-detail,
- .aspect-detail,.aspect-detail p,.aspect-detail b,.aspect-detail small,
- .house-title,.house-sub,.house-body,.house-body b,
- th,td,td strong,.lead,.hint,h1,h2,h3,h4,p,span,strong,small,b,em,label{
-  color:#111!important
+ /* The page stays paper-white; the astronomical wheel keeps its own night sky. */
+ #natalWheel{background:#fff!important;color:#111!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ #natalWheel .wheel-svg-wrap{
+  width:100%!important;max-width:155mm!important;margin:0 auto!important;padding:3mm!important;
+  box-sizing:border-box!important;background:#07182a!important;border:.45mm solid #b89b65!important;
+  border-radius:4mm!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important
  }
- .chart-sign,.stat,#natalWheel,.wheel-detail,.wheel-planet,.wheel-aspect,
- .wheel-aspect-native>summary,.wheel-aspect-detail,.house,.house summary,
- .house-body,.table-wrap,.result>.panel{
-  background:#fff!important;background-image:none!important
+ #natalWheel .natal-wheel{display:block!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ #natalWheel .natal-wheel text,#natalWheel .natal-wheel tspan{stroke:none!important}
+ #natalWheel .natal-wheel .wheel-zodiac-label{fill:#f6e9cc!important}
+ #natalWheel .natal-wheel .wheel-house-number{fill:#e4c47b!important}
+ #natalWheel .natal-wheel .wheel-cusp-label{fill:#c8d8e5!important}
+ #natalWheel .natal-wheel .wheel-planet-symbol{fill:#fff6e5!important}
+ #natalWheel .natal-wheel .wheel-retrograde-symbol{fill:#f0a7a7!important}
+ #natalWheel .natal-wheel .wheel-planet-degree{fill:#d8e1e9!important}
+ #natalWheel .natal-wheel .wheel-center-kicker{fill:#d9b66d!important}
+ #natalWheel .natal-wheel .wheel-center-title{fill:#fff6e5!important}
+ #natalWheel .natal-wheel .wheel-center-meta{fill:#c8d8e5!important}
+ /* Keep the information beside the wheel legible on white paper. */
+ #natalWheel .wheel-side{color:#222!important}
+ #natalWheel .wheel-side h3,#natalWheel .wheel-aspects h4{color:#59451f!important}
+ #natalWheel .wheel-planet,#natalWheel .wheel-aspect-native>summary,#natalWheel .wheel-aspect{
+  background:#fff!important;color:#222!important;border-color:#bbb!important;box-shadow:none!important
  }
- .chart-sign,.stat,.wheel-detail,.wheel-planet,.wheel-aspect,
- .wheel-aspect-native>summary,.house,.table-wrap{
-  border-color:#aaa!important;box-shadow:none!important
+ #natalWheel .wheel-planet strong,#natalWheel .wheel-planet small,#natalWheel .wheel-degree,
+ #natalWheel .wheel-help,#natalWheel .wheel-note,#natalWheel .wheel-detail,
+ #natalWheel .wheel-aspect span,#natalWheel .aspect-detail,#natalWheel .aspect-detail p,
+ #natalWheel .aspect-detail small{color:#222!important}
+ #natalWheel .wheel-aspect-line{stroke:#777!important}
+ /* Houses: force every detail body into the printed document, even if closed on screen. */
+ #houseList{display:block!important;overflow:visible!important}
+ #houseList details.house,#houseList details.house:not([open]){
+  display:block!important;position:relative!important;overflow:visible!important;height:auto!important;max-height:none!important;
+  margin:0 0 3mm!important;background:#fff!important;border:0!important;border-bottom:.35mm solid #d5c7a7!important;
+  border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important
  }
- .wheel-aspect-line{stroke:#555!important}
+ #houseList details.house>summary{display:grid!important;grid-template-columns:9mm minmax(0,1fr) auto!important;padding:2.5mm 1mm!important;color:#222!important}
+ #houseList details.house>summary::-webkit-details-marker{display:none!important}
+ #houseList details.house>.house-body,
+ #houseList details.house:not([open])>.house-body{
+  display:block!important;visibility:visible!important;position:static!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:0 2mm 3mm 12mm!important;color:#333!important
+ }
+ #houseList .house-title{font:600 11pt Georgia,serif!important;color:#17324b!important}
+ #houseList .house-sub{font:8pt Arial,sans-serif!important;color:#667789!important}
+ #houseList .house-num{background:#f2ead8!important;color:#8a6725!important;border:1px solid #d6c49c!important}
+ #houseList .tag{background:#f7f1e4!important;border-color:#d6c49c!important;color:#795d2a!important}
+ #houseList .house-body p{font:9pt/1.45 Georgia,serif!important;margin:1.2mm 0!important;color:#333!important}
+ #houseList .house-body b{color:#795d2a!important}
+ details.house:not([open])>.house-body{display:block!important;visibility:visible!important}
+ .house-list{display:block!important;grid-template-columns:1fr!important;gap:0!important}
+ .table-wrap{overflow:visible!important;border:0!important}
+ table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+ th,td{padding:2.5mm 1.5mm!important;font-size:8pt!important;color:#111!important;border-bottom:1px solid #bbb!important;overflow-wrap:anywhere!important}
+ button{display:none!important}
 }
-
 </style>
 </head>
 <body>
