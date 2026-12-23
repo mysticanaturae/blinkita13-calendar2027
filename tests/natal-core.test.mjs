@@ -44,7 +44,7 @@ test("JPL lunar nodes replace mean nodes and update both natal houses", () => {
   const south = chart.positions.find(p => p.body === "Juzni lunin vozel");
   assert.equal(north.ephemerisSource, "NASA/JPL Horizons");
   assert.equal(south.ephemerisSource, "NASA/JPL Horizons");
-  assert.ok(Math.abs(((south.eclipticLongitude - north.eclipticLongitude + 540) % 360) - 180) < 1e-9);
+  assert.ok(Math.abs(((south.eclipticLongitude - north.eclipticLongitude + 360) % 360) - 180) < 1e-9);
   for (const body of ["Severni lunin vozel", "Juzni lunin vozel"]) {
     assert.equal(chart.houses.flatMap(h => h.planets).filter(p => p.body === body).length, 1);
   }
