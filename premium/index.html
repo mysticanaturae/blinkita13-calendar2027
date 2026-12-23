@@ -134,6 +134,25 @@ td strong{color:var(--cream)}
  .transit-aspect{break-inside:avoid!important}
 }
 
+/* Premium membership selection flow */
+.membership-chooser{padding:30px 0 38px}
+.membership-chooser h2{font:400 clamp(29px,3.6vw,42px) Georgia,serif;color:#f6eddd;margin:9px 0 12px}
+.membership-chooser>.lead{max-width:760px;margin-bottom:26px}
+.membership-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.membership-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:270px;padding:26px;border:1px solid #647a8d77;border-radius:19px;background:linear-gradient(145deg,#122f48,#091a2c);box-shadow:0 18px 44px #0004}
+.membership-card-featured{border-color:#c9a96d;background:radial-gradient(ellipse at 90% 0,#b9974c22,transparent 48%),linear-gradient(145deg,#18364d,#0b1d2e)}
+.membership-card h3{font:400 25px Georgia,serif;color:#f7edda;margin:12px 0}
+.membership-price{font:400 38px Georgia,serif;color:#e2c78b;margin:4px 0 10px}
+.membership-price span{font:13px Arial,sans-serif;color:#b7c5d1}
+.membership-card p{font:13px/1.7 Georgia,serif;color:#c0ced9;max-width:380px;flex:1}
+.membership-card .primary{margin-top:18px}
+.membership-ribbon{position:absolute;top:16px;right:17px;color:#e6d09c;font-size:9px;letter-spacing:.16em}
+.membership-footnote{font-size:11px;color:#9eafbe;margin-top:18px}
+.selected-plan-summary{padding:18px 20px;margin:14px 0;border:1px solid #b89b6577;border-radius:14px;background:linear-gradient(135deg,#17364b,#0b1d2e);font:20px Georgia,serif;color:#f1dfb6}
+.selected-plan-summary small{display:block;margin-top:6px;font:11px/1.5 Arial,sans-serif;color:#b9c8d4}
+#paypal-selected-button{max-width:440px;margin:18px 0}
+@media(max-width:680px){.membership-cards{grid-template-columns:1fr}.membership-card{min-height:230px;padding:22px}}
+
 /* BLINKITA 13 · unified high-end personal chart experience */
 :root{--night:#050d19;--deep:#0a1b2e;--panel:#102840;--gold:#d8bb7a;--cream:#f8f0df;--muted:#b6c2ce;--line:#52647a;--aqua:#9bcfd0}
 body{background:radial-gradient(ellipse at 50% -12%,#25445b 0,#0a1b2d 42%,#030811 100%);font-family:Inter,"Avenir Next",Avenir,Arial,sans-serif;letter-spacing:.005em}
@@ -350,26 +369,44 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <h1>Tvoj rojstni zemljevid</h1>
 <p class="lead">Tvoj osebni nebesni podpis. Planeti, 13 ozvezdij in 13 hiš, povezani v en sam zemljevid, ki ga lahko raziskuješ, razumeš in shraniš.</p>
 
-<section class="panel" id="authGate" aria-labelledby="accessTitle">
-<div class="eyebrow">ZASEBNI PROSTOR · PREMIUM</div>
-<h2 id="accessTitle">Tvoj osebni nebesni arhiv</h2>
-<p class="lead" style="margin-bottom:18px">Rojstni zemljevidi, osebni profili in nadaljnje analize so dostopni članom z aktivnim Premium članstvom.</p>
+<section class="membership-chooser" id="membershipChooser" aria-labelledby="membershipTitle">
+<div class="eyebrow">ZASEBNI PROSTOR · BLINKITA 13 PREMIUM</div>
+<h2 id="membershipTitle">Tvoj osebni nebesni arhiv</h2>
+<p class="lead">Odkleni prostor za svoje rojstne zemljevide, osebne profile in nadaljnje kozmične analize. Najprej izberi članstvo. Račun in plačilo uredimo v naslednjem koraku.</p>
+<div class="membership-cards">
+<article class="membership-card">
+<div class="eyebrow">SVOBODA PO MESECIH</div><h3>Mesečno članstvo</h3>
+<div class="membership-price">13 € <span>/ mesec</span></div>
+<p>Prilagodljiv dostop do osebnega nebesnega arhiva. Naročnina se obnavlja mesečno.</p>
+<button class="primary choose-plan" type="button" data-plan="monthly">Izberi mesečno članstvo</button>
+</article>
+<article class="membership-card membership-card-featured">
+<div class="membership-ribbon">LETNI DOSTOP</div>
+<div class="eyebrow">CELO LETO RAZISKOVANJA</div><h3>Letno članstvo</h3>
+<div class="membership-price">130 € <span>/ leto</span></div>
+<p>Eno plačilo za celo leto dostopa. Naročnina se nato obnavlja letno.</p>
+<button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
+</article>
+</div>
+<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko prekličeš v svojem PayPal računu.</p>
+</section>
+<section class="panel" id="authGate" aria-labelledby="accessTitle" hidden>
+<div class="eyebrow">NASLEDNJI KORAK · TVOJ RAČUN</div>
+<h2 id="accessTitle">Ustvari račun ali se prijavi</h2>
+<p class="lead" id="selectedPlanLabel" style="margin-bottom:18px"></p>
+<div id="accountFields">
 <div class="form-grid">
 <label>E-poštni naslov<input id="authEmail" type="email" autocomplete="email" required></label>
 <label>Geslo<input id="authPassword" type="password" autocomplete="current-password" minlength="10" required></label>
 </div>
-<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
+<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button></div>
+</div>
+<div class="actions"><button class="secondary" id="changeMembership" type="button">Spremeni izbiro članstva</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
 <p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
 <div id="membershipOffer" hidden>
-<p class="hint"><strong>BLINKITA 13 članstvo:</strong> izberi mesečni dostop za 13 € ali letni dostop za 130 €. Naročnina se samodejno obnavlja po izbranem obračunskem obdobju. Preklic je mogoč v PayPal računu.</p>
-<div class="panel" style="margin:12px 0;padding:16px">
-<h3 style="font:400 20px Georgia,serif;margin:0 0 10px">Mesečno članstvo · 13 € / mesec</h3>
-<div id="paypal-monthly-button"></div>
-</div>
-<div class="panel" style="margin:12px 0;padding:16px">
-<h3 style="font:400 20px Georgia,serif;margin:0 0 10px">Letno članstvo · 130 € / leto</h3>
-<div id="paypal-yearly-button"></div>
-</div>
+<div class="selected-plan-summary" id="selectedPlanSummary"></div>
+<p class="hint">Naročnina se samodejno obnavlja po izbranem obračunskem obdobju. Preklic je mogoč v PayPal računu.</p>
+<div id="paypal-selected-button"></div>
 <p class="confirm" id="paypalStatus" role="status" aria-live="polite"></p>
 </div>
 </section>
@@ -445,47 +482,63 @@ function explainAuthError(error){
   return "Ta naslov je lahko že povezan z računom. Poskusi s prijavo ali ponastavitvijo gesla.";
  return message;
 }
-let paypalButtonsRenderedForUser = null;
-function renderPlanetariumPayPalButtons(session){
- if(!window.paypal || paypalButtonsRenderedForUser === session.user.id) return;
- paypalButtonsRenderedForUser = session.user.id;
- const status = $("paypalStatus");
- const definitions = [
-  { code:"monthly", planId:"P-09B71540WT151271VNMWAOCA", selector:"#paypal-monthly-button" },
-  { code:"yearly", planId:"P-19222262X2243424XNMWAO6Y", selector:"#paypal-yearly-button" }
- ];
- for(const item of definitions){
-  window.paypal.Buttons({
-   style:{shape:"rect",color:"gold",layout:"vertical",label:"subscribe"},
-   createSubscription:function(data,actions){
-    return actions.subscription.create({plan_id:item.planId,custom_id:session.user.id});
-   },
-   onApprove:async function(data){
-    status.textContent="PayPal je sprejel naročilo. Preverjam aktivacijo članstva …";
-    try{
-     const response=await fetch("/api/paypal/confirm",{
-      method:"POST",
-      headers:{
-       "Content-Type":"application/json",
-       "Authorization":"Bearer "+session.access_token
-      },
-      body:JSON.stringify({subscriptionID:data.subscriptionID,planCode:item.code})
-     });
-     const result=await response.json().catch(()=>({}));
-     if(!response.ok) throw new Error(result.error||"Potrditve plačila trenutno ni mogoče preveriti.");
-     status.textContent="Članstvo je aktivirano. Odpiram tvoj osebni nebesni arhiv …";
-     await refreshPremiumAccess();
-    }catch(error){
-     status.textContent=(error?.message||"Preverjanje plačila ni uspelo.")+" Če je PayPal naročilo že potrjeno, počakaj na strežniško potrditev in osveži stran.";
-    }
-   },
-   onError:function(error){
-    console.error("PayPal subscription button error:",error);
-    status.textContent="PayPal trenutno ne more dokončati naročila. Poskusi znova ali uporabi drug način plačila.";
-    paypalButtonsRenderedForUser=null;
+let selectedPlanCode=null,paypalButtonsRenderedForKey=null;
+const planDetails={
+ monthly:{label:"Mesečno članstvo",price:"13 €",period:"na mesec",planId:"P-09B71540WT151271VNMWAOCA"},
+ yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:"P-19222262X2243424XNMWAO6Y"}
+};
+function chooseMembershipPlan(code){
+ if(!planDetails[code])return;
+ selectedPlanCode=code;
+ $("membershipChooser").hidden=true;
+ $("authGate").hidden=false;
+ $("selectedPlanLabel").textContent=planDetails[code].label+" · "+planDetails[code].price+" / "+(code==="monthly"?"mesec":"leto");
+ $("selectedPlanSummary").innerHTML=planDetails[code].label+" · "+planDetails[code].price+" <small>"+(code==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
+ $("membershipOffer").hidden=true;
+ refreshPremiumAccess();
+ $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll(".choose-plan").forEach(button=>button.addEventListener("click",()=>chooseMembershipPlan(button.dataset.plan)));
+$("changeMembership").addEventListener("click",()=>{
+ selectedPlanCode=null;paypalButtonsRenderedForKey=null;
+ $("paypal-selected-button").replaceChildren();
+ $("membershipOffer").hidden=true;$("authGate").hidden=true;$("membershipChooser").hidden=false;
+ $("membershipChooser").scrollIntoView({behavior:"smooth",block:"start"});
+});
+function renderSelectedPayPalButton(session){
+ if(!window.paypal||!selectedPlanCode)return;
+ const key=session.user.id+":"+selectedPlanCode;
+ if(paypalButtonsRenderedForKey===key)return;
+ paypalButtonsRenderedForKey=key;
+ const item=planDetails[selectedPlanCode],container=$("paypal-selected-button"),status=$("paypalStatus");
+ container.replaceChildren();
+ window.paypal.Buttons({
+  style:{shape:"rect",color:"gold",layout:"vertical",label:"subscribe"},
+  createSubscription:function(data,actions){
+   return actions.subscription.create({plan_id:item.planId,custom_id:session.user.id});
+  },
+  onApprove:async function(data){
+   status.textContent="PayPal je sprejel naročilo. Preverjam aktivacijo članstva …";
+   try{
+    const response=await fetch("/api/paypal/confirm",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+     body:JSON.stringify({subscriptionID:data.subscriptionID,planCode:selectedPlanCode})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"Potrditve plačila trenutno ni mogoče preveriti.");
+    status.textContent="Članstvo je aktivirano. Odpiram tvoj osebni nebesni arhiv …";
+    await refreshPremiumAccess();
+   }catch(error){
+    status.textContent=(error?.message||"Preverjanje plačila ni uspelo.")+" Če je PayPal naročilo že potrjeno, počakaj na strežniško potrditev in osveži stran.";
    }
-  }).render(item.selector);
- }
+  },
+  onError:function(error){
+   console.error("PayPal subscription button error:",error);
+   status.textContent="PayPal trenutno ne more dokončati naročila. Poskusi znova ali uporabi drug način plačila.";
+   paypalButtonsRenderedForKey=null;
+  }
+ }).render("#paypal-selected-button");
 }
 async function refreshPremiumAccess(){
  $("natalWorkspace").hidden=true;$("result").hidden=true;$("membershipOffer").hidden=true;
@@ -493,11 +546,33 @@ async function refreshPremiumAccess(){
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
   $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
-  if(!session){currentSessionUserId=null;currentProfileId=null;authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
+  if(!session){
+   currentSessionUserId=null;currentProfileId=null;
+   $("accountFields").hidden=false;
+   $("authGate").hidden=!selectedPlanCode;
+   $("membershipChooser").hidden=!!selectedPlanCode;
+   if(selectedPlanCode)authMessage("Izbrala si "+planDetails[selectedPlanCode].label+". Zdaj se prijavi ali ustvari račun za nadaljevanje.");
+   else authMessage("Najprej izberi mesečno ali letno članstvo.");
+   return;
+  }
   currentSessionUserId=session.user.id;
   const {data:membership,error:membershipError}=await db.from("planetarium_memberships").select("id,plan_code,status,current_period_end").eq("user_id",session.user.id).eq("status","active").gt("current_period_end",new Date().toISOString()).order("current_period_end",{ascending:false}).limit(1);
   if(membershipError)throw membershipError;
-  if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivno članstvo BLINKITA 13 še ni potrjeno. Izberi mesečni ali letni paket za odklep dostopa.");$("membershipOffer").hidden=false;renderPlanetariumPayPalButtons(session);return}
+  if(!membership?.length){
+   $("membershipChooser").hidden=!!selectedPlanCode;
+   $("authGate").hidden=!selectedPlanCode;
+   $("accountFields").hidden=true;
+   if(!selectedPlanCode){
+    authMessage("Račun je prijavljen. Izberi članstvo za odklep osebnega nebesnega arhiva.");
+    return;
+   }
+   authMessage("Račun je prijavljen. Izbrani paket je pripravljen za plačilo.");
+   $("membershipOffer").hidden=false;
+   $("selectedPlanSummary").innerHTML=planDetails[selectedPlanCode].label+" · "+planDetails[selectedPlanCode].price+" <small>"+(selectedPlanCode==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
+   renderSelectedPayPalButton(session);
+   return;
+  }
+  $("membershipChooser").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
   authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
   $("openPrivateArchive").hidden=false;
   $("natalWorkspace").hidden=false;$("result").hidden=true;
@@ -562,7 +637,7 @@ $("authResend").addEventListener("click",async()=>{
 });
 $("openPrivateArchive").addEventListener("click",()=>{$("profileList").scrollIntoView({behavior:"smooth",block:"start"});$("profileList").setAttribute("tabindex","-1");$("profileList").focus({preventScroll:true});});
 $("authSignOut").addEventListener("click",async()=>{
- try{const {error}=await db.auth.signOut();if(error)throw error;paypalButtonsRenderedForUser=null;await refreshPremiumAccess()}
+ try{const {error}=await db.auth.signOut();if(error)throw error;selectedPlanCode=null;paypalButtonsRenderedForKey=null;$("paypal-selected-button").replaceChildren();await refreshPremiumAccess()}
  catch(error){authMessage(explainAuthError(error))}
 });
 db.auth.onAuthStateChange((_event,session)=>{
