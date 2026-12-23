@@ -1,5 +1,5 @@
-const { required, paypalRequest, getSubscription, planForId, membershipValues } = require("../_lib/paypal");
-const { upsertMembership, getMembershipBySubscription, recordWebhookEvent } = require("../_lib/supabase");
+const { required, paypalRequest, getSubscription, planForId, membershipValues } = require("../../lib/paypal");
+const { upsertMembership, getMembershipBySubscription, recordWebhookEvent } = require("../../lib/supabase");
 const HANDLED_EVENTS = new Set([
   "BILLING.SUBSCRIPTION.ACTIVATED",
   "BILLING.SUBSCRIPTION.UPDATED",
