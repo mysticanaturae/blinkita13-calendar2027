@@ -8,6 +8,7 @@ on:
       - "assets/planetarium/js/natal-core.js"
       - "tools/validate-horizons.mjs"
       - "api/chiron.js"
+      - "api/natal-ephemeris.js"
       - "premium/index.html"
       - "tests/natal-core.test.mjs"
       - ".github/workflows/ephemeris-validation.yml"
@@ -31,7 +32,9 @@ jobs:
         with:
           node-version: 24
       - name: Check JPL API route syntax
-        run: node --input-type=module --check < api/chiron.js
+        run: |
+          node --input-type=module --check < api/chiron.js
+          node --input-type=module --check < api/natal-ephemeris.js
       - name: Run natal core tests
         run: node --test tests/natal-core.test.mjs
       - name: Compare natal longitudes with JPL Horizons
