@@ -24,10 +24,11 @@ test("JPL Chiron position replaces the provisional point and updates its house e
   const chart = core.calculateNatalChart({
     date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
   });
-  core.applyJplChironLongitude(chart, 151.234567, "NASA/JPL Horizons");
+  core.applyJplChironLongitude(chart, 151.234567, "NASA/JPL Horizons", -0.002);
   const chiron = chart.positions.find(p => p.body === "Kiron");
   assert.equal(chiron.ephemerisSource, "NASA/JPL Horizons");
-  assert.equal(chiron.dailyMotionDeg, null);
+  assert.ok(chiron.dailyMotionDeg < 0);
+  assert.equal(chiron.retrograde, true);
   assert.equal(chart.chironEphemeris.longitudeJ2000, 151.234567);
   const houseEntries = chart.houses.flatMap(h => h.planets).filter(p => p.body === "Kiron");
   assert.equal(houseEntries.length, 1);
