@@ -1,0 +1,24 @@
+name: BLINKITA 13 · Ephemeris validation
+
+on:
+  push:
+    branches:
+      - premium-planetarium
+    paths:
+      - "assets/planetarium/js/natal-core.js"
+      - "tools/validate-horizons.mjs"
+      - ".github/workflows/ephemeris-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  compare-with-jpl-horizons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compare natal longitudes with JPL Horizons
+        run: node --experimental-default-type=module tools/validate-horizons.mjs 2026-12-22 00:00
