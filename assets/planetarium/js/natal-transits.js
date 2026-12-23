@@ -4,7 +4,7 @@
  * natal-core. Positions are approximate; this module must not imply
  * precision-ephemeris timing for exact hits or stations.
  */
-import { calculateNatalChart, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude } from "./natal-core.js";
+import { calculateNatalChart, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude, applyJplPlanetPositions } from "./natal-core.js";
 
 const ASPECTS = [
   { name: "Konjunkcija", angle: 0, orb: 8 },
@@ -76,14 +76,14 @@ export async function renderCurrentTransits(natalChart, mount) {
     return;
   }
 
-  let jplStatus = "JPL ni bil uporabljen; Kiron in lunina vozla so začasni.";
+  let jplStatus = "JPL ni bil uporabljen; planetarni položaji so začasni.";
   try {
     const response = await fetch("/api/natal-ephemeris?datetime=" + encodeURIComponent(transitChart.utc), {
       headers: { Accept: "application/json" }
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.detail || payload.error || "JPL Horizons ni dosegljiv.");
-    if (!Number.isFinite(payload.chiron?.longitudeJ2000) || !Number.isFinite(payload.lunarNodes?.northLongitudeJ2000) || !Number.isFinite(payload.moon?.longitudeJ2000)) {
+    if (!Number.isFinite(payload.chiron?.longitudeJ2000) || !Number.isFinite(payload.lunarNodes?.northLongitudeJ2000) || !Number.isFinite(payload.moon?.longitudeJ2000) || !payload.planets || !["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body => Number.isFinite(payload.planets[body]?.longitudeJ2000) && Number.isFinite(payload.planets[body]?.dailyMotionJ2000))) {
       throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
     }
     applyJplChironLongitude(transitChart, payload.chiron.longitudeJ2000, payload.source || "NASA/JPL Horizons", payload.chiron.dailyMotionJ2000);
