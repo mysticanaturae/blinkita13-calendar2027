@@ -407,6 +407,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import { calculateNatalChart, constellationForLongitude, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude, applyJplPlanetPositions } from "../assets/planetarium/js/natal-core.js";
+import { iauConstellationLabel } from "../assets/planetarium/js/natal-iau.js";
 import { renderNatalWheel } from "../assets/planetarium/js/natal-wheel.js";
 import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
 import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
@@ -640,10 +641,10 @@ async function enrichChartWithJplEphemerides(chart){
  const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
- if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.lunarNodes?.dailyMotionJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error(payload.detail||"JPL Horizons ni vrnil vseh zahtevanih položajev.");
+ if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.chiron?.latitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.lunarNodes?.dailyMotionJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!Number.isFinite(payload.moon?.latitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.latitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error(payload.detail||"JPL Horizons ni vrnil vseh zahtevanih položajev.");
  chart.moonIllumination=Number.isFinite(payload.moon?.illuminationFraction)?{fraction:payload.moon.illuminationFraction,phase:payload.moon.phase}:null;
- applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000);
- applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons");
+ applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000,payload.chiron.latitudeJ2000);
+ applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons",payload.moon.latitudeJ2000);
  applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons",payload.lunarNodes.dailyMotionJ2000);
  applyJplPlanetPositions(chart,payload.planets,payload.source||"NASA/JPL Horizons");
 }
@@ -679,7 +680,7 @@ function renderChart(chart,profileName,timeZone,offset){
  const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
  renderNatalWheel(chart,$("natalWheel"),$("wheelDetail"));
  renderCurrentTransits(chart,$("transitPanel"));
- $("planetRows").innerHTML=chart.positions.map(p=>'<tr><td><strong>'+escapeText(p.body)+'</strong><br><span class="house-sub">'+degrees(p.eclipticLongitude)+'</span></td><td>'+escapeText(p.constellation)+'</td><td>'+escapeText(constellationForLongitude(p.eclipticLongitude))+'</td><td>'+((houseByBody[p.body]||"—")+". hiša")+'</td><td>'+escapeText(planetThemes[p.body]||"")+'</td></tr>').join("");
+ $("planetRows").innerHTML=chart.positions.map(p=>'<tr><td><strong>'+escapeText(p.body)+'</strong><br><span class="house-sub">'+degrees(p.eclipticLongitude)+'</span></td><td>'+escapeText(iauConstellationLabel(p.astronomicalConstellation))+'</td><td>'+escapeText(p.constellation)+'</td><td>'+((houseByBody[p.body]||"—")+". hiša")+'</td><td>'+escapeText(planetThemes[p.body]||"")+'</td></tr>').join("");
  $("houseList").innerHTML=chart.houses.map((house,index)=>{
   const fixed=houseMeanings[house.originIndex]||{},meaning=zodiacMeanings[house.name]||{};
   const planets=house.planets.map(p=>p.body+" ("+degrees(p.value)+")").join(", ")||"V tej hiši ni planetov iz prikazanega nabora.";
