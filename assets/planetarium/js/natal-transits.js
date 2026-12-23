@@ -4,7 +4,7 @@
  * natal-core. Positions are approximate; this module must not imply
  * precision-ephemeris timing for exact hits or stations.
  */
-import { calculateNatalChart } from "./natal-core.js";
+import { calculateNatalChart, applyJplChironLongitude, applyJplLunarNodes } from "./natal-core.js";
 
 const ASPECTS = [
   { name: "Konjunkcija", angle: 0, orb: 8 },
@@ -58,7 +58,7 @@ function aspectMeaning(name) {
   })[name] || "";
 }
 
-export function renderCurrentTransits(natalChart, mount) {
+export async function renderCurrentTransits(natalChart, mount) {
   if (!natalChart?.positions?.length || !natalChart?.houses?.length || !mount) return;
   const now = new Date();
   const date = now.toISOString().slice(0,10);
@@ -74,6 +74,23 @@ export function renderCurrentTransits(natalChart, mount) {
   } catch (error) {
     mount.innerHTML = '<p class="empty">Tranzitnega neba trenutno ni mogoče izračunati: '+esc(error.message)+'</p>';
     return;
+  }
+
+  let jplStatus = "JPL ni bil uporabljen; Kiron in lunina vozla so začasni.";
+  try {
+    const response = await fetch("/api/natal-ephemeris?datetime=" + encodeURIComponent(transitChart.utc), {
+      headers: { Accept: "application/json" }
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.detail || payload.error || "JPL Horizons ni dosegljiv.");
+    if (!Number.isFinite(payload.chiron?.longitudeJ2000) || !Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)) {
+      throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
+    }
+    applyJplChironLongitude(transitChart, payload.chiron.longitudeJ2000, payload.source || "NASA/JPL Horizons", payload.chiron.dailyMotionJ2000);
+    applyJplLunarNodes(transitChart, payload.lunarNodes.northLongitudeJ2000, payload.source || "NASA/JPL Horizons");
+    jplStatus = "Kiron in lunina vozla preverjena z NASA/JPL Horizons.";
+  } catch (error) {
+    jplStatus = "Kiron in lunina vozla uporabljata začasni izračun: " + String(error?.message || error);
   }
 
   const transits = transitChart.positions.filter(p => !ANGLE_BODIES.has(p.body));
@@ -125,6 +142,6 @@ export function renderCurrentTransits(natalChart, mount) {
       <p class="hint">Odpri posamezen aspekt za kratko razlago. Seznam prikazuje glavne aspekte znotraj uporabljenih orbov.</p>
       ${aspectCards}
     </div>
-    <p class="transit-caveat">Pomembno: ta prva različica uporablja isti približni analitični izračun kot rojstni zemljevid. Položaji in aspekti so orientacijski; točnih trenutkov aspekta, postaj retrogradnosti in natančnih časovnih oken še ne prikazujemo. Za to bo potreben preverjen efemeridni vir.</p>
+    <p class="transit-caveat"><b>Vir:</b> ${esc(jplStatus)} Preostali planetarni položaji še uporabljajo analitični model BLINKITA 13. Točnih trenutkov aspektov, postaj retrogradnosti in natančnih časovnih oken še ne prikazujemo.</p>
   `;
 }
