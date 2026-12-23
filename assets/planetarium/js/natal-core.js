@@ -113,7 +113,7 @@ export function constellationForLongitude(value) {
  * J2000 ecliptic frame; the app's established output uses its date-adjusted
  * longitude convention.
  */
-export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JPL Horizons", dailyMotionJ2000 = null) {
+export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JPL Horizons", dailyMotionJ2000 = null, latitudeJ2000 = null) {
   if (!chart || !Array.isArray(chart.positions) || !Array.isArray(chart.houses)) {
     throw new Error("Natal chart structure is invalid.");
   }
@@ -131,6 +131,8 @@ export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JP
   if (!position) throw new Error("Chiron is missing from the natal chart.");
   position.eclipticLongitude = longitude;
   position.constellation = sign;
+  position.astronomicalConstellation = iauConstellationForEcliptic(longitudeJ2000, Number.isFinite(latitudeJ2000) ? latitudeJ2000 : 0);
+  position.eclipticLatitudeJ2000 = Number.isFinite(latitudeJ2000) ? latitudeJ2000 : null;
   position.ephemerisSource = source;
   const dailyMotionDeg = Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null;
   position.dailyMotionDeg = dailyMotionDeg;
@@ -185,6 +187,7 @@ export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JP
     if (!position || signIndex < 0) throw new Error("Lunar node is missing from the natal chart.");
     position.eclipticLongitude = longitude;
     position.constellation = sign;
+    position.astronomicalConstellation = iauConstellationForEcliptic(body === "Severni lunin vozel" ? northLongitudeJ2000 : norm(northLongitudeJ2000 + 180), 0);
     position.ephemerisSource = source;
     if (Number.isFinite(dailyMotionJ2000)) {
       position.dailyMotionDeg = dailyMotionJ2000 - 3.82394e-5;
@@ -218,7 +221,7 @@ export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JP
 
 
 /** Replace the approximate lunar longitude with the JPL geocentric Moon vector. */
-export function applyJplMoonLongitude(chart, longitudeJ2000, dailyMotionJ2000, source = "NASA/JPL Horizons") {
+export function applyJplMoonLongitude(chart, longitudeJ2000, dailyMotionJ2000, source = "NASA/JPL Horizons", latitudeJ2000 = null) {
   if (!chart || !Array.isArray(chart.positions) || !Number.isFinite(longitudeJ2000) ||
       longitudeJ2000 < 0 || longitudeJ2000 >= 360) {
     throw new Error("JPL lunar position is invalid.");
@@ -233,6 +236,8 @@ export function applyJplMoonLongitude(chart, longitudeJ2000, dailyMotionJ2000, s
   if (!position || signIndex < 0) throw new Error("Moon is missing from the natal chart.");
   position.eclipticLongitude = longitude;
   position.constellation = sign;
+  position.astronomicalConstellation = iauConstellationForEcliptic(longitudeJ2000, Number.isFinite(latitudeJ2000) ? latitudeJ2000 : 0);
+  position.eclipticLatitudeJ2000 = Number.isFinite(latitudeJ2000) ? latitudeJ2000 : null;
   position.ephemerisSource = source;
   const motion = Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null;
   position.dailyMotionDeg = motion;
@@ -283,6 +288,8 @@ export function applyJplPlanetPositions(chart, planets, source = "NASA/JPL Horiz
     const motion = dailyMotionJ2000 - 3.82394e-5;
     position.eclipticLongitude = longitude;
     position.constellation = sign;
+    position.astronomicalConstellation = iauConstellationForEcliptic(longitudeJ2000, Number.isFinite(item.latitudeJ2000) ? item.latitudeJ2000 : 0);
+    position.eclipticLatitudeJ2000 = Number.isFinite(item.latitudeJ2000) ? item.latitudeJ2000 : null;
     position.dailyMotionDeg = motion;
     position.retrograde = motion < 0;
     position.ephemerisSource = source;
