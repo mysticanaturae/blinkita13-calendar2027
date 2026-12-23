@@ -32,9 +32,10 @@ function findAspects(transitPositions, natalPositions) {
       const distance = separation(transit.eclipticLongitude, natal.eclipticLongitude);
       const limit = Math.min(ORB_LIMIT[transit.body] || 3, 8);
       const match = ASPECTS
-        .map(aspect => ({...aspect, orb: Math.abs(distance-aspect.angle)}))
-        .filter(aspect => aspect.orb <= Math.min(aspect.orb, limit))
-        .sort((a,b) => a.orb-b.orb)[0];
+        .map(aspect => ({...aspect, deviation: Math.abs(distance-aspect.angle)}))
+        .filter(aspect => aspect.deviation <= Math.min(aspect.orb, limit))
+        .sort((a,b) => a.deviation-b.deviation)[0];
+      if (match) match.orb = match.deviation;
       if (match) found.push({transit, natal, ...match, separation: distance});
     }
   }
