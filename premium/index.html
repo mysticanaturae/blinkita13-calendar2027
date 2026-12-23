@@ -347,7 +347,11 @@ $("authSignOut").addEventListener("click",async()=>{
  try{const {error}=await db.auth.signOut();if(error)throw error;await refreshPremiumAccess()}
  catch(error){authMessage(explainAuthError(error))}
 });
-db.auth.onAuthStateChange((_event,session)=>{\n // Supabase auth callbacks must not await another auth operation inside the callback.\n // Defer the refresh so the internal auth lock is released before getSession() runs.\n window.setTimeout(()=>refreshPremiumAccess(),0);\n});
+db.auth.onAuthStateChange((_event,session)=>{
+ // Do not call Supabase auth methods inside its own auth callback.
+ // Defer the access refresh until Supabase has released its internal lock.
+ window.setTimeout(()=>refreshPremiumAccess(),0);
+});
 await refreshPremiumAccess();
 
 const form=$("natalForm"),results=$("placeResults");
