@@ -20,6 +20,20 @@ test("BLINKITA 13 returns thirteen personal houses and all eleven calculated poi
   assert.equal(chart.modelVersion, core.NATAL_MODEL_VERSION);
 });
 
+test("JPL Chiron position replaces the provisional point and updates its house exactly once", () => {
+  const chart = core.calculateNatalChart({
+    date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
+  });
+  core.applyJplChironLongitude(chart, 151.234567, "NASA/JPL Horizons");
+  const chiron = chart.positions.find(p => p.body === "Kiron");
+  assert.equal(chiron.ephemerisSource, "NASA/JPL Horizons");
+  assert.equal(chiron.dailyMotionDeg, null);
+  assert.equal(chart.chironEphemeris.longitudeJ2000, 151.234567);
+  const houseEntries = chart.houses.flatMap(h => h.planets).filter(p => p.body === "Kiron");
+  assert.equal(houseEntries.length, 1);
+  assert.equal(houseEntries[0].sign, chiron.constellation);
+});
+
 test("all thirteen unequal ecliptic intervals map to their established BLINKITA names", () => {
   const starts = [266.238,299.656,327.488,351.650,388.687,413.417,450.140,477.988,498.038,533.851,577.810,601.047,607.638];
   const expected = ["Strelec","Kozorog","Vodnar","Ribi","Oven","Bik","Dvojčka","Rak","Lev","Devica","Tehtnica","Škorpijon","Ophiuchus"];
