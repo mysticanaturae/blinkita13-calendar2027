@@ -76,7 +76,7 @@ test("JPL Chiron position replaces the provisional point and updates its house e
   assert.equal(houseEntries[0].sign, chiron.constellation);
 });
 
-test("JPL lunar nodes replace mean nodes and update both natal houses", () => {
+test("JPL true lunar nodes replace mean nodes, houses, velocity and retrograde state", () => {
   const chart = core.calculateNatalChart({
     date: "2000-01-01", time: "12:00", latitude: 0, longitude: 0, utcOffsetHours: 0
   });
