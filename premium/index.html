@@ -441,10 +441,10 @@ async function refreshPremiumAccess(){
   $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
   if(!session){currentSessionUserId=null;currentProfileId=null;authMessage("Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.");return}
   currentSessionUserId=session.user.id;
-  const {data:membership,error:membershipError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("plan","PREMIUM").eq("status","active").gt("current_period_end",new Date().toISOString()).limit(1);
+  const {data:membership,error:membershipError}=await db.from("planetarium_memberships").select("id,plan_code,status,current_period_end").eq("user_id",session.user.id).eq("status","active").gt("current_period_end",new Date().toISOString()).order("current_period_end",{ascending:false}).limit(1);
   if(membershipError)throw membershipError;
-  if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivnega Premium članstva še ni. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
-  authMessage("Premium članstvo je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+  if(!membership?.length){authMessage("Račun je prijavljen, vendar aktivno članstvo BLINKITA 13 še ni potrjeno. Dostop se odklene po potrditvi plačila.");$("membershipOffer").hidden=false;return}
+  authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
   $("openPrivateArchive").hidden=false;
   $("natalWorkspace").hidden=false;$("result").hidden=true;
   await loadProfiles();
