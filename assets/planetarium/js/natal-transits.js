@@ -13,7 +13,7 @@ const ASPECTS = [
   { name: "Trigon", angle: 120, orb: 6 },
   { name: "Opozicija", angle: 180, orb: 8 }
 ];
-const ORB_LIMIT = {
+const ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);\nconst ORB_LIMIT = {
   Sonce: 6, Luna: 6, Merkur: 4, Venera: 4, Mars: 4,
   Jupiter: 3, Saturn: 3, Uran: 3, Neptun: 3, Pluton: 3, Kiron: 3
 };
@@ -27,7 +27,7 @@ const fmt = value => Number(value).toFixed(2)+"°";
 function findAspects(transitPositions, natalPositions) {
   const found = [];
   for (const transit of transitPositions) {
-    if (transit.body === "Ascendent") continue;
+    if (ANGLE_BODIES.has(transit.body)) continue;
     for (const natal of natalPositions) {
       const distance = separation(transit.eclipticLongitude, natal.eclipticLongitude);
       const limit = Math.min(ORB_LIMIT[transit.body] || 3, 8);
@@ -75,7 +75,7 @@ export function renderCurrentTransits(natalChart, mount) {
     return;
   }
 
-  const transits = transitChart.positions.filter(p => p.body !== "Ascendent");
+  const transits = transitChart.positions.filter(p => !ANGLE_BODIES.has(p.body));
   const natal = natalChart.positions;
   const aspects = findAspects(transits, natal);
   const positions = transits.map(p => {
