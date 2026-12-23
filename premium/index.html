@@ -51,7 +51,7 @@ td{font-size:13px;line-height:1.55;color:#d9e3eb}
 td strong{color:var(--cream)}
 .house-list{display:grid;gap:10px}
 .house{border:1px solid var(--line);border-radius:13px;background:#071a2d;overflow:hidden}
-.house summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:14px}
+.house summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px}.house summary>span:nth-child(2){min-width:0}.house-title,.house-sub{display:block;line-height:1.35}.house-title{overflow-wrap:anywhere}.house-sub{margin-top:5px;white-space:normal;overflow-wrap:anywhere}
 .house summary::-webkit-details-marker{display:none}
 .house-num{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#183653;color:var(--gold);font:16px Georgia,serif}
 .house-title{font:18px Georgia,serif}
