@@ -89,9 +89,10 @@ export async function renderCurrentTransits(natalChart, mount) {
     applyJplChironLongitude(transitChart, payload.chiron.longitudeJ2000, payload.source || "NASA/JPL Horizons", payload.chiron.dailyMotionJ2000);
     applyJplMoonLongitude(transitChart, payload.moon.longitudeJ2000, payload.moon.dailyMotionJ2000, payload.source || "NASA/JPL Horizons");
     applyJplLunarNodes(transitChart, payload.lunarNodes.northLongitudeJ2000, payload.source || "NASA/JPL Horizons");
-    jplStatus = "Kiron, Luna in lunina vozla preverjeni z NASA/JPL Horizons.";
+    applyJplPlanetPositions(transitChart, payload.planets, payload.source || "NASA/JPL Horizons");
+    jplStatus = "Luna, Kiron, lunina vozla ter Jupiter, Saturn, Uran, Neptun in Pluton preverjeni z NASA/JPL Horizons.";
   } catch (error) {
-    jplStatus = "Kiron, Luna in lunina vozla uporabljajo začasni izračun: " + String(error?.message || error);
+    jplStatus = "JPL položaji planetov, Kirona, Lune in luninih vozlov uporabljajo začasni izračun: " + String(error?.message || error);
   }
 
   const transits = transitChart.positions.filter(p => !ANGLE_BODIES.has(p.body));
