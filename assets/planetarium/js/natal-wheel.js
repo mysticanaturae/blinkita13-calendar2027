@@ -14,7 +14,6 @@ function getAspects(positions){
  const found=[];
  for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
   const a=bodies[i],b=bodies[j],separation=angleDifference(a.eclipticLongitude,b.eclipticLongitude);
-  const match=ASPECTS.map(x=>({...x,orb:Math.abs(separation-x.angle)})).filter(x=>x.orb<=x.orbLimit??false);
   const aspect=ASPECTS.map(x=>({...x,distance:Math.abs(separation-x.angle)})).filter(x=>x.distance<=x.orb).sort((x,y)=>x.distance-y.distance)[0];
   if(aspect)found.push({a,b,...aspect,separation});
  }
@@ -39,7 +38,7 @@ export function renderNatalWheel(chart,mount){
    <text x="${zodiacPos.x}" y="${zodiacPos.y}" fill="#f6e9cc" font-size="14" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotation} ${zodiacPos.x} ${zodiacPos.y})">${esc(house.name)}</text>
    <text x="${housePos.x}" y="${housePos.y}" fill="#d9b66d" font-size="18" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${index+1}</text>`);
   const cuspAngle=polar(cx,cy,278,start), boundary=chart.positions.find(p=>p.body==="Ascendent")?.eclipticLongitude;
-  const cuspDeg=house.originIndex===undefined?"":(chart.houseBoundaries?.[house.originIndex]??"");
+  const cuspDeg=house.cuspLongitude??"";
   cusps.push(`<text x="${cuspAngle.x}" y="${cuspAngle.y}" fill="#b8c9d8" font-size="9" text-anchor="middle" dominant-baseline="middle">${esc(cuspDeg!==""?Number(cuspDeg).toFixed(1)+"°":"")}</text>`);
   angle=end;
  });
@@ -62,7 +61,7 @@ export function renderNatalWheel(chart,mount){
  chart.positions.forEach(p=>{
   const q=pointMap.get(p.body);if(!q)return;
   const symbol=SYMBOLS[p.body]||p.body.slice(0,2),retro=p.retrograde?"℞":"";
-  const degree=p.within===undefined?0:p.within;
+  const houseMember=chart.houses.find(h=>h.planets.some(x=>x.body===p.body))?.planets.find(x=>x.body===p.body);\n  const degree=houseMember?.within??0;
   bodyItems.push(`<g class="wheel-body" data-body="${esc(p.body)}" tabindex="0" role="button" aria-label="${esc(p.body+" "+p.constellation+" "+degree.toFixed(2)+" stopinj"+(p.retrograde?", retrogradno":""))}">
    <title>${esc(p.body+" · "+p.constellation+" · "+degree.toFixed(2)+"°"+(p.retrograde?" · retrogradno":""))}</title>
    <circle cx="${q.point.x}" cy="${q.point.y}" r="17" fill="#0b2035" stroke="${p.retrograde?"#d9a1a1":"#d9b66d"}" stroke-width="1.5"/>
