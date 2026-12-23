@@ -18,9 +18,10 @@ test("JPL natal endpoint parses Chiron, Moon, true lunar nodes and five outer pl
     const command = parsed.searchParams.get("COMMAND");
     const tlist = parsed.searchParams.get("TLIST") || "";
     const isChiron = command.includes("2060;");
+    const moonY = tlist.includes("11:00") ? 0.01 : tlist.includes("13:00") ? -0.01 : 0;
     const result = isChiron
-      ? "$$SOE\n2460000 = test\n X = 1.0 Y = 0.0 Z = 0.0\n VX = 0.0 VY = 0.01 VZ = 0.0\n$$EOE"
-      : "$$SOE\n2460000 = test\n X = 1.0 Y = 0.0 Z = 0.0\n VX = 0.0 VY = 0.017 VZ = 0.001\n$$EOE"
+      ? "$SOE\n2460000 = test\n X = 1.0 Y = 0.0 Z = 0.0\n VX = 0.0 VY = 0.01 VZ = 0.0\n$EOE"
+      : "$SOE\n2460000 = test\n X = 1.0 Y = " + moonY + " Z = 0.0\n VX = 0.0 VY = 0.017 VZ = 0.001\n$EOE"
     return { ok: true, json: async () => ({ result }) };
   };
   const res = {
