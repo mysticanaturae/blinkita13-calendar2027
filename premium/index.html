@@ -660,7 +660,7 @@ function renderChart(chart,profileName,timeZone,offset){
  const elongation=((moon.eclipticLongitude-sun.eclipticLongitude)%360+360)%360;
  const fallbackIllumination=(1-Math.cos(elongation*Math.PI/180))/2;
  const illumination=Number.isFinite(chart.moonIllumination?.fraction)?chart.moonIllumination.fraction:fallbackIllumination;
- const moonPhase=chart.moonIllumination?.phase||(["Mlaj","Rastoči srp","Prvi krajec","Rastoča luna","Polna luna","Padajoča luna","Zadnji krajec","Padajoči srp"][Math.min(7,Math.floor(elongation/45))]);
+ const moonPhase=chart.moonIllumination?.phase||(["Mlaj","Rastoči srp","Prvi krajec","Rastoča luna","Polna luna","Padajoča luna","Zadnji krajec","Padajoči srp"][Math.floor(((elongation+22.5)%360)/45)]);
  const waxing=elongation<180;
  const stats=[
   ["Sonce",sun?.constellation],
