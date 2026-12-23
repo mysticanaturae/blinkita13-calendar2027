@@ -35,7 +35,7 @@ test("JPL natal endpoint parses Chiron, Moon and true lunar nodes", async () => 
   } finally {
     global.fetch = originalFetch;
   }
-  assert.equal(res.statusCode, 200);
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
   assert.equal(res.body.chiron.longitudeJ2000, 0);
   assert.equal(res.body.moon.longitudeJ2000, 0);
   assert.equal(res.body.lunarNodes.northLongitudeJ2000, 0);
