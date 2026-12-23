@@ -362,7 +362,7 @@ function renderChart(chart,profileName,timeZone,offset){
   const planets=house.planets.map(p=>p.body+" ("+degrees(p.value)+")").join(", ")||"V tej hiši ni planetov iz prikazanega nabora.";
   return '<details class="house" '+(index===0?'open':'')+'><summary><span class="house-num">'+(index+1)+'</span><span><span class="house-title">'+escapeText(house.name)+'</span><span class="house-sub">'+escapeText(fixed.title||"Natalna hiša")+' · izvorno zaporedje '+(house.originIndex+1)+'</span></span><span class="tag">'+degrees(house.width)+' široko</span></summary><div class="house-body"><p><b>Področje:</b> '+escapeText(fixed.domain||"")+'</p><p><b>Tematika ozvezdja:</b> '+escapeText(meaning.theme||"")+'</p><p><b>Dar:</b> '+escapeText(fixed.gift||meaning.gift||"")+'</p><p><b>Izziv:</b> '+escapeText(fixed.tension||meaning.challenge||"")+'</p><p><b>Vprašanje hiše:</b> '+escapeText(fixed.question||meaning.question||"")+'</p><p><b>Planeti:</b> '+escapeText(planets)+'</p></div></details>';
  }).join("");
- $("result").classList.add("visible");
+ $("result").hidden=false;$("result").classList.add("visible");
  $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
 form.addEventListener("submit",event=>{
