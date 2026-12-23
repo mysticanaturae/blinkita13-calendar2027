@@ -395,7 +395,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
-import { calculateNatalChart, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes } from "../assets/planetarium/js/natal-core.js";
+import { calculateNatalChart, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude } from "../assets/planetarium/js/natal-core.js";
 import { renderNatalWheel } from "../assets/planetarium/js/natal-wheel.js";
 import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
 import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
@@ -601,7 +601,7 @@ async function openSavedProfile(profile){
   try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.chironWarning=ephemerisError.message}
   currentProfileId=profile.id;lastChart=chart;$("saveProfile").textContent="Posodobi shranjeni profil";
   renderChart(chart,profile.profile_name,resolved.timeZone,resolved.selected.utcOffsetHours);
-  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+(chart.chironEphemeris&&chart.lunarNodeEphemeris?" · Kiron in lunina vozla iz JPL Horizons":" · JPL ephemeride niso v celoti preverjene: "+(chart.chironWarning||"JPL ni dosegljiv"));
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+(chart.chironEphemeris&&chart.lunarNodeEphemeris&&chart.moonEphemeris?" · Kiron, Luna in lunina vozla iz JPL Horizons":" · JPL ephemeride niso v celoti preverjene: "+(chart.chironWarning||"JPL ni dosegljiv"));
  }catch(error){$("profileStatus").textContent="Profila ni bilo mogoče ponovno izračunati: "+error.message}
 }
 async function saveCurrentProfile(){
@@ -629,8 +629,9 @@ async function enrichChartWithJplEphemerides(chart){
  const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
- if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000))throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
+ if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000))throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
  applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000);
+ applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons");
  applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons");
 }
 
@@ -682,7 +683,7 @@ form.addEventListener("submit",async event=>{
   try{await enrichChartWithJplChiron(chart)}catch(ephemerisError){chart.chironWarning=ephemerisError.message}
   lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
-  status.textContent=chart.chironEphemeris&&chart.lunarNodeEphemeris?"Izračun uspešen · Kiron in lunina vozla preverjena z JPL Horizons.":"Izračun uspešen, vendar JPL položajev Kirona in luninih vozlov trenutno ni bilo mogoče v celoti preveriti. Uporabljen je začasni izračun.";
+  status.textContent=chart.chironEphemeris&&chart.lunarNodeEphemeris?"Izračun uspešen · Kiron, Luna in lunina vozla preverjeni z JPL Horizons.":"Izračun uspešen, vendar JPL položajev Kirona in luninih vozlov trenutno ni bilo mogoče v celoti preveriti. Uporabljen je začasni izračun.";
  }catch(error){
   console.error("BLINKITA Premium natal calculation failed:",error);
   status.textContent="Izračun ni uspel: "+(error?.message||String(error));
