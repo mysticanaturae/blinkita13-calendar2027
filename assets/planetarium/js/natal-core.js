@@ -150,3 +150,54 @@ export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JP
   };
   return chart;
 }
+
+
+/**
+ * Replace mean lunar nodes with the instantaneous ascending/descending node
+ * derived from the JPL Horizons geocentric Moon state vector.
+ */
+export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JPL Horizons") {
+  if (!chart || !Array.isArray(chart.positions) || !Array.isArray(chart.houses)) {
+    throw new Error("Natal chart structure is invalid.");
+  }
+  if (!Number.isFinite(northLongitudeJ2000) || northLongitudeJ2000 < 0 || northLongitudeJ2000 >= 360) {
+    throw new Error("JPL lunar-node longitude is invalid.");
+  }
+  const jd = Date.parse(chart.utc) / 86400000 + 2440587.5;
+  if (!Number.isFinite(jd)) throw new Error("Natal UTC timestamp is invalid.");
+  const d = jd - 2451543.5;
+  const north = norm(northLongitudeJ2000 - 3.82394e-5 * d);
+  const points = [
+    ["Severni lunin vozel", north],
+    ["Juzni lunin vozel", norm(north + 180)]
+  ];
+  for (const [body, longitude] of points) {
+    const sign = constellationForLongitude(longitude);
+    const signIndex = names.indexOf(sign);
+    const position = chart.positions.find(item => item.body === body);
+    if (!position || signIndex < 0) throw new Error("Lunar node is missing from the natal chart.");
+    position.eclipticLongitude = longitude;
+    position.constellation = sign;
+    position.ephemerisSource = source;
+    for (const house of chart.houses) {
+      house.planets = house.planets.filter(item => item.body !== body);
+    }
+    const houseIndex = chart.houses.findIndex(house => house.name === sign);
+    if (houseIndex >= 0) {
+      let within = longitude - bounds[signIndex];
+      if (within < 0) within += 360;
+      chart.houses[houseIndex].planets.push({
+        body, value: longitude, within, sign, signIndex
+      });
+    }
+  }
+  chart.lunarNodeEphemeris = {
+    source,
+    frame: "J2000 ecliptic",
+    method: "instantaneous ascending node from the Moon's geocentric state vector",
+    northLongitudeJ2000,
+    northLongitude: north,
+    southLongitude: norm(north + 180)
+  };
+  return chart;
+}
