@@ -1,3 +1,4 @@
+import { planetThemes } from "./natal-interpretations.js";
 const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC"};
 const COLORS = ["#d9b66d","#8acbd0","#d9a1a1","#b6a5dc","#a9c88c","#d7b58d","#88a9d2"];
 const ASPECTS = [{name:"Konjunkcija",angle:0,orb:8},{name:"Sekstil",angle:60,orb:5},{name:"Kvadrat",angle:90,orb:7},{name:"Trigon",angle:120,orb:7},{name:"Opozicija",angle:180,orb:8}];
