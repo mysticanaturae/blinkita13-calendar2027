@@ -1,0 +1,128 @@
+/**
+ * BLINKITA 13 · first transit layer
+ * Uses the same analytical planetary model and constellation boundaries as
+ * natal-core. Positions are approximate; this module must not imply
+ * precision-ephemeris timing for exact hits or stations.
+ */
+import { calculateNatalChart } from "./natal-core.js";
+
+const ASPECTS = [
+  { name: "Konjunkcija", angle: 0, orb: 8 },
+  { name: "Sekstil", angle: 60, orb: 5 },
+  { name: "Kvadrat", angle: 90, orb: 6 },
+  { name: "Trigon", angle: 120, orb: 6 },
+  { name: "Opozicija", angle: 180, orb: 8 }
+];
+const ORB_LIMIT = {
+  Sonce: 6, Luna: 6, Merkur: 4, Venera: 4, Mars: 4,
+  Jupiter: 3, Saturn: 3, Uran: 3, Neptun: 3, Pluton: 3
+};
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[c]));
+const norm = value => ((value % 360) + 360) % 360;
+const separation = (a,b) => Math.abs(((a-b+540)%360)-180);
+const fmt = value => Number(value).toFixed(2)+"°";
+
+function findAspects(transitPositions, natalPositions) {
+  const found = [];
+  for (const transit of transitPositions) {
+    if (transit.body === "Ascendent") continue;
+    for (const natal of natalPositions) {
+      const distance = separation(transit.eclipticLongitude, natal.eclipticLongitude);
+      const limit = Math.min(ORB_LIMIT[transit.body] || 3, 8);
+      const match = ASPECTS
+        .map(aspect => ({...aspect, orb: Math.abs(distance-aspect.angle)}))
+        .filter(aspect => aspect.orb <= Math.min(aspect.orb, limit))
+        .sort((a,b) => a.orb-b.orb)[0];
+      if (match) found.push({transit, natal, ...match, separation: distance});
+    }
+  }
+  return found.sort((a,b) => a.orb-b.orb);
+}
+
+function houseForConstellation(chart, constellation) {
+  const index = chart.houses.findIndex(house => house.name === constellation);
+  return index < 0 ? null : index + 1;
+}
+
+function aspectMeaning(name) {
+  return ({
+    Konjunkcija: "Poudarek in zlitje dveh planetarnih tem. Dogajanje lahko postane bolj opazno.",
+    Sekstil: "Podporna možnost sodelovanja. Priložnost običajno potrebuje tudi tvojo pobudo.",
+    Kvadrat: "Napetost med potrebami, ki kliče po prilagoditvi, odločitvi ali dejanju.",
+    Trigon: "Lažji pretok med področjema. Koristno je zavestno uporabiti to, kar že deluje.",
+    Opozicija: "Dve strani iste zgodbe postaneta vidni. Ravnovesje se gradi skozi odziv in odnos."
+  })[name] || "";
+}
+
+export function renderCurrentTransits(natalChart, mount) {
+  if (!natalChart?.positions?.length || !natalChart?.houses?.length || !mount) return;
+  const now = new Date();
+  const date = now.toISOString().slice(0,10);
+  const time = now.toISOString().slice(11,16);
+  let transitChart;
+  try {
+    transitChart = calculateNatalChart({
+      date, time,
+      latitude: natalChart.latitude,
+      longitude: natalChart.longitude,
+      utcOffsetHours: 0
+    });
+  } catch (error) {
+    mount.innerHTML = '<p class="empty">Tranzitnega neba trenutno ni mogoče izračunati: '+esc(error.message)+'</p>';
+    return;
+  }
+
+  const transits = transitChart.positions.filter(p => p.body !== "Ascendent");
+  const natal = natalChart.positions;
+  const aspects = findAspects(transits, natal);
+  const positions = transits.map(p => {
+    const house = houseForConstellation(natalChart, p.constellation);
+    return { ...p, natalHouse: house };
+  });
+  const exactLabel = now.toLocaleString("sl-SI", { dateStyle:"long", timeStyle:"short" }) + " · UTC " + date + " " + time;
+
+  const rows = positions.map(p => `
+    <tr>
+      <td><strong>${esc(p.body)}${p.retrograde ? " ℞" : ""}</strong></td>
+      <td>${esc(p.constellation)}</td>
+      <td>${p.natalHouse ? p.natalHouse+". hiša" : "—"}</td>
+      <td>${fmt(p.eclipticLongitude)}</td>
+      <td>${p.dailyMotionDeg === null ? "—" : (p.dailyMotionDeg < 0 ? "retrogradno" : "direktno")}</td>
+    </tr>`).join("");
+
+  const aspectCards = aspects.length ? aspects.map(a => `
+    <details class="transit-aspect">
+      <summary>
+        <strong>${esc(a.transit.body)} → ${esc(a.natal.body)}</strong>
+        <span>${esc(a.name)} · orb ${fmt(a.orb)}</span>
+      </summary>
+      <div class="transit-aspect-copy">
+        <p>${esc(aspectMeaning(a.name))}</p>
+        <p><b>Tranzitni planet:</b> ${esc(a.transit.body)} v ${esc(a.transit.constellation)}, v tvoji ${houseForConstellation(natalChart,a.transit.constellation) || "—"}. hiši.</p>
+        <p><b>Natalna točka:</b> ${esc(a.natal.body)} v ${esc(a.natal.constellation)}.</p>
+        <small>Razmik: ${fmt(a.separation)} · odstopanje od aspekta: ${fmt(a.orb)}</small>
+      </div>
+    </details>`).join("") : '<p class="empty">V izbranih orbih trenutno ni zaznanih glavnih aspektov.</p>';
+
+  mount.innerHTML = `
+    <div class="transit-intro">
+      <p><strong>Trenutni nebesni položaji</strong></p>
+      <p>${esc(exactLabel)}</p>
+      <p>Tranzitna hiša je določena po ozvezdju, skozi katero planet prehaja v tvojem osebnem zaporedju 13 hiš.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="transit-table">
+        <thead><tr><th>Planet</th><th>Ozvezdje</th><th>Tvoja hiša</th><th>Dolžina</th><th>Gibanje</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="transit-aspects">
+      <h3>Tranziti na tvoje rojstne točke</h3>
+      <p class="hint">Odpri posamezen aspekt za kratko razlago. Seznam prikazuje glavne aspekte znotraj uporabljenih orbov.</p>
+      ${aspectCards}
+    </div>
+    <p class="transit-caveat">Pomembno: ta prva različica uporablja isti približni analitični izračun kot rojstni zemljevid. Položaji in aspekti so orientacijski; točnih trenutkov aspekta, postaj retrogradnosti in natančnih časovnih oken še ne prikazujemo. Za to bo potreben preverjen efemeridni vir.</p>
+  `;
+}
