@@ -89,7 +89,7 @@ td strong{color:var(--cream)}
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
 <div class="eyebrow">MOJI SHRANJENI PROFILI</div><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p>
-<form id="natalForm">
+<form id="natalForm" novalidate>
 <div class="form-grid">
 <label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
 <label>Datum rojstva<input id="birthDate" name="birthDate" type="date" required></label>
@@ -105,6 +105,7 @@ td strong{color:var(--cream)}
 <label class="full">Časovni pas rojstnega kraja · IANA<input id="timeZone" type="text" placeholder="Npr. America/Belize ali Europe/Ljubljana" autocomplete="off" required></label>
 </div>
 <div class="actions"><button class="primary" id="calculate" type="submit">Izračunaj moj zemljevid</button><button class="secondary" id="clearForm" type="button">Počisti podatke</button></div>
+<p class="confirm" id="calculationStatus" role="status" aria-live="polite"></p>
 <p class="hint">Izberi pravi kraj s seznama, da določimo njegove koordinate in časovni pas. Lokalno rojstno uro nato pretvorimo v UTC z zgodovinskim pravilom poletnega časa za izbrani datum.</p>
 </form>
 </section>
@@ -365,18 +366,26 @@ function renderChart(chart,profileName,timeZone,offset){
  $("result").hidden=false;$("result").classList.add("visible");
  $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
+$("calculate").addEventListener("click",()=>{$("calculationStatus").textContent="Zahteva za izračun je sprožena …";});
 form.addEventListener("submit",event=>{
  event.preventDefault();
+ const status=$("calculationStatus");
+ status.textContent="Preverjam rojstne podatke in računam zemljevid …";
  try{
-  if(!selectedPlace)throw new Error("Najprej izberi rojstni kraj s seznama.");
   const date=$("birthDate").value,time=$("birthTime").value,timeZone=$("timeZone").value.trim();
+  if(!date||!time||!$("placeSearch").value.trim()||!$("latitude").value||!$("longitude").value||!timeZone)throw new Error("Izpolni datum, uro, kraj, geografske koordinate in časovni pas.");
+  if(!selectedPlace)throw new Error("Rojstni kraj izberi s seznama rezultatov iskanja, tudi če so koordinate že izpolnjene.");
   const latitude=Number($("latitude").value),longitude=Number($("longitude").value);
   const resolved=resolveBirthLocalTime(date,time,timeZone);
-  if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?"))return;
+  if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?")){status.textContent="Izračun je preklican.";return}
   const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:resolved.selected.utcOffsetHours});
-  lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš."; 
+  lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
- }catch(error){alert(error.message)}
+  status.textContent="Izračun uspešen.";
+ }catch(error){
+  console.error("BLINKITA Premium natal calculation failed:",error);
+  status.textContent="Izračun ni uspel: "+(error?.message||String(error));
+ }
 });
 const now=new Date();
 $("birthDate").max=now.toISOString().slice(0,10);
