@@ -632,7 +632,8 @@ async function enrichChartWithJplEphemerides(chart){
  if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
  applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000);
  applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons");
- applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons");\n applyJplPlanetPositions(chart,payload.planets,payload.source||"NASA/JPL Horizons");
+ applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons");
+ applyJplPlanetPositions(chart,payload.planets,payload.source||"NASA/JPL Horizons");
 }
 
 function renderChart(chart,profileName,timeZone,offset){
@@ -651,7 +652,8 @@ function renderChart(chart,profileName,timeZone,offset){
   ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
   ["Luna · vir",chart.moonEphemeris?"JPL Horizons":"začasni izračun"],
   ["Kiron · vir",chart.chironEphemeris?"JPL Horizons":"začasni izračun"],
-  ["Lunina vozla · vir",chart.lunarNodeEphemeris?"JPL Horizons":"začasni izračun"],\n  ["Zunanji planeti · vir",chart.outerPlanetEphemeris?"JPL Horizons":"začasni izračun"],
+  ["Lunina vozla · vir",chart.lunarNodeEphemeris?"JPL Horizons":"začasni izračun"],
+  ["Zunanji planeti · vir",chart.outerPlanetEphemeris?"JPL Horizons":"začasni izračun"],
   ["Model",NATAL_MODEL_VERSION]
  ];
  $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
