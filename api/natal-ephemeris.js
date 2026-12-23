@@ -7,7 +7,7 @@ const norm = value => ((value % 360) + 360) % 360;
 const value = item => Number(item.replace(/[Dd]/g, "E"));
 
 async function stateVector(target, dateTime) {
-  const tlist = dateTime.replace("T", " ").replace(/\\.\\d{3}Z$/, "");
+  const tlist = dateTime.replace("T", " ").replace(/\.\d{3}Z$/, "");
   const params = new URLSearchParams({
     format: "json",
     COMMAND: "'" + target + "'",
@@ -35,8 +35,8 @@ async function stateVector(target, dateTime) {
   const start = result.indexOf("$$SOE"), end = result.indexOf("$$EOE");
   if (start < 0 || end <= start) throw new Error("JPL Horizons ephemeris block is missing for " + target);
   const block = result.slice(start + 5, end);
-  const position = block.match(new RegExp("X\\\\s*=\\\\s*" + number + "\\\\s+Y\\\\s*=\\\\s*" + number + "\\\\s+Z\\\\s*=\\\\s*" + number, "i"));
-  const velocity = block.match(new RegExp("VX\\\\s*=\\\\s*" + number + "\\\\s+VY\\\\s*=\\\\s*" + number + "\\\\s+VZ\\\\s*=\\\\s*" + number, "i"));
+  const position = block.match(new RegExp("X\\s*=\\s*" + number + "\\s+Y\\s*=\\s*" + number + "\\s+Z\\s*=\\s*" + number, "i"));
+  const velocity = block.match(new RegExp("VX\\s*=\\s*" + number + "\\s+VY\\s*=\\s*" + number + "\\s+VZ\\s*=\\s*" + number, "i"));
   if (!position || !velocity) throw new Error("JPL Horizons returned an incomplete state vector for " + target);
   const vector = {
     x:value(position[1]), y:value(position[2]), z:value(position[3]),
@@ -54,7 +54,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
   const dateTime = String(req.query?.datetime || "");
-  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(dateTime) || !Number.isFinite(Date.parse(dateTime))) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(dateTime) || !Number.isFinite(Date.parse(dateTime))) {
     return res.status(400).json({ error: "A valid UTC datetime is required." });
   }
   const jd = Date.parse(dateTime) / 86400000 + 2440587.5;
