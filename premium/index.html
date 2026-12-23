@@ -682,7 +682,7 @@ form.addEventListener("submit",async event=>{
   const resolved=resolveBirthLocalTime(date,time,timeZone);
   if(resolved.ambiguous&&!confirm("Ta lokalna ura se je na izbrani datum pojavila dvakrat zaradi premika ure. Privzeto uporabim prvo pojavitev ("+resolved.selected.utc+"). Je to prava ura?")){status.textContent="Izračun je preklican.";return}
   const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:resolved.selected.utcOffsetHours});
-  status.textContent="Preverjam Kiron z NASA/JPL Horizons …";
+  status.textContent="Preverjam planetarne ephemeride z NASA/JPL Horizons …";
   try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.chironWarning=ephemerisError.message}
   lastChart=chart;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
   renderChart(chart,$("profileName").value.trim(),resolved.timeZone,resolved.selected.utcOffsetHours);
