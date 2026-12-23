@@ -73,7 +73,7 @@ export default async function handler(req, res) {
       ["Jupiter", "599"], ["Saturn", "699"], ["Uran", "799"],
       ["Neptun", "899"], ["Pluton", "999"]
     ];
-    const requested = [["chiron", "2060;"], ["moon", "301"], ["moonBefore", "301"], ["moonAfter", "301"], ...targets];
+    const requested = [["chiron", "2060;"], ["moon", "301"], ["sun", "10"], ["moonBefore", "301"], ["moonAfter", "301"], ...targets];
     const vectors = {};
     // Keep the request rate moderate for the public Horizons service.
     for (let i = 0; i < requested.length; i += 3) {
@@ -92,6 +92,17 @@ export default async function handler(req, res) {
     const northNodeDailyMotionJ2000 = signedAngle(northNodeAfter - northNodeBefore) / 2;
     const moonLongitudeJ2000 = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI);
     const moonDailyMotionJ2000 = (moon.x * moon.vy - moon.y * moon.vx) / (moon.x * moon.x + moon.y * moon.y) * 180 / Math.PI;
+    const sun = vectors.sun;
+    const moonToEarth = { x: -moon.x, y: -moon.y, z: -moon.z };
+    const moonToSun = { x: sun.x - moon.x, y: sun.y - moon.y, z: sun.z - moon.z };
+    const dot = moonToEarth.x * moonToSun.x + moonToEarth.y * moonToSun.y + moonToEarth.z * moonToSun.z;
+    const normEarth = Math.hypot(moonToEarth.x, moonToEarth.y, moonToEarth.z);
+    const normSun = Math.hypot(moonToSun.x, moonToSun.y, moonToSun.z);
+    const phaseCosine = Math.max(-1, Math.min(1, dot / (normEarth * normSun)));
+    const illuminationFraction = (1 + phaseCosine) / 2;
+    const elongation = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI - Math.atan2(sun.y, sun.x) * 180 / Math.PI);
+    const phaseIndex = Math.min(7, Math.floor(elongation / 45));
+    const phaseNames = ["Mlaj", "Rastoči srp", "Prvi krajec", "Rastoča luna", "Polna luna", "Padajoča luna", "Zadnji krajec", "Padajoči srp"];
     return res.status(200).json({
       source: "NASA/JPL Horizons",
       datetime: dateTime,
@@ -101,7 +112,11 @@ export default async function handler(req, res) {
       moon: {
         target: "301 Moon",
         longitudeJ2000: moonLongitudeJ2000,
-        dailyMotionJ2000: moonDailyMotionJ2000
+        dailyMotionJ2000: moonDailyMotionJ2000,
+        illuminationFraction,
+        illuminationPercent: illuminationFraction * 100,
+        phase: phaseNames[phaseIndex],
+        waxing: elongation < 180
       },
       chiron: {
         target: "2060 Chiron",
