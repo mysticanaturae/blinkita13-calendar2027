@@ -79,7 +79,7 @@ export function renderNatalWheel(chart,mount){
   const within=chart.houses[houseIndex]?.planets.find(x=>x.body===p.body)?.within;
   return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><small>${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
  }).join("");
- const aspectList=aspects.map((a,index)=>`<li><button type="button" class="wheel-aspect" data-aspect="${index}"><strong>${esc(a.a.body)} – ${esc(a.b.body)}</strong><span>${esc(a.name)} · orb ${a.distance.toFixed(1)}°</span></button></li>`).join("");
+ const aspectList=aspects.map((a,index)=>`<li class="wheel-aspect-item" data-aspect-item="${index}"><button type="button" class="wheel-aspect" data-aspect="${index}" aria-expanded="false" aria-controls="aspectDetail${index}"><strong>${esc(a.a.body)} – ${esc(a.b.body)}</strong><span>${esc(a.name)} · orb ${a.distance.toFixed(1)}°</span></button><div class="wheel-aspect-detail" id="aspectDetail${index}" hidden></div></li>`).join("");
  mount.innerHTML=`
   <div class="wheel-toolbar"><span class="wheel-note">Smer prikaza: nasprotno smeri urinega kazalca</span><button type="button" class="secondary" id="printNatalChart">Natisni / shrani PDF</button></div>
   <div class="wheel-layout">
@@ -103,12 +103,22 @@ export function renderNatalWheel(chart,mount){
   </div>`;
  const detailPanel=mount.querySelector("#wheelDetail");
   const selectAspect=index=>{
+   const item=mount.querySelector('[data-aspect-item="'+index+'"]');
+   const button=item?.querySelector(".wheel-aspect");
+   const detail=item?.querySelector(".wheel-aspect-detail");
+   if(!item||!button||!detail)return;
+   const isOpen=!detail.hidden;
+   mount.querySelectorAll(".wheel-aspect-detail").forEach(el=>{el.hidden=true;el.innerHTML=""});
+   mount.querySelectorAll(".wheel-aspect").forEach(el=>{el.classList.remove("active");el.setAttribute("aria-expanded","false")});
+   if(isOpen)return;
    const a=aspects[index];if(!a)return;
    const meaning=ASPECT_MEANINGS[a.name]||{};
    const themeA=planetThemes[a.a.body]||"življenjsko področje "+a.a.body;
    const themeB=planetThemes[a.b.body]||"življenjsko področje "+a.b.body;
-   detailPanel.innerHTML=`<div class="aspect-detail"><div class="eyebrow">RAZLAGA ASPEKTA</div><strong>${esc(a.a.body)} + ${esc(a.b.body)} · ${esc(a.name)}</strong><p>${esc(meaning.intro||"Povezava med planetarnima načeloma.")}</p><p><b>Povezani temi:</b> ${esc(a.a.body)} prinaša ${esc(themeA)}, ${esc(a.b.body)} pa ${esc(themeB)}. Ta aspekt opisuje, kako se ti področji v tvojem zemljevidu srečujeta.</p><p><b>Dar:</b> ${esc(meaning.gift||"Možnost zavestnega sodelovanja obeh načel.")}</p><p><b>Izziv:</b> ${esc(meaning.challenge||"Poišči ravnovesje med obema potrebama.")}</p><p><b>Vprašanje zate:</b> ${esc(meaning.question||"Kako lahko to povezavo uporabiš zavestno?")}</p><small>Odstopanje od natančnega kota: ${a.distance.toFixed(2)}° · razmik: ${a.separation.toFixed(2)}°</small></div>`;
-   mount.querySelectorAll(".wheel-aspect").forEach(b=>b.classList.toggle("active",Number(b.dataset.aspect)===index));
+   detail.innerHTML=`<div class="aspect-detail"><p>${esc(meaning.intro||"Povezava med planetarnima načeloma.")}</p><p><b>Povezani temi:</b> ${esc(a.a.body)} prinaša ${esc(themeA)}, ${esc(a.b.body)} pa ${esc(themeB)}. Ta aspekt opisuje, kako se ti področji v tvojem zemljevidu srečujeta.</p><p><b>Dar:</b> ${esc(meaning.gift||"Možnost zavestnega sodelovanja obeh načel.")}</p><p><b>Izziv:</b> ${esc(meaning.challenge||"Poišči ravnovesje med obema potrebama.")}</p><p><b>Vprašanje zate:</b> ${esc(meaning.question||"Kako lahko to povezavo uporabiš zavestno?")}</p><small>Odstopanje od natančnega kota: ${a.distance.toFixed(2)}° · razmik: ${a.separation.toFixed(2)}°</small></div>`;
+   detail.hidden=false;
+   button.classList.add("active");
+   button.setAttribute("aria-expanded","true");
   };
   mount.querySelectorAll(".wheel-aspect").forEach(b=>b.addEventListener("click",()=>selectAspect(Number(b.dataset.aspect))));
   mount.querySelectorAll(".wheel-aspect-line").forEach(line=>{line.addEventListener("click",()=>selectAspect(Number(line.dataset.aspect)));line.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectAspect(Number(line.dataset.aspect))}})});
@@ -117,6 +127,7 @@ export function renderNatalWheel(chart,mount){
   const houseIndex=chart.houses.findIndex(h=>h.planets.some(x=>x.body===body));
   const house=houseIndex>=0?chart.houses[houseIndex]:null;
   const member=house?.planets.find(x=>x.body===body);
+  mount.querySelectorAll(".wheel-aspect-detail").forEach(el=>{el.hidden=true;el.innerHTML=""});mount.querySelectorAll(".wheel-aspect").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-expanded","false")});
   detailPanel.innerHTML=`<strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><br>Ozvezdje: ${esc(p.constellation)}<br>Stopinja v ozvezdju: ${(member?.within??0).toFixed(3)}°<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}<br>${p.dailyMotionDeg===null?"": "Dnevno gibanje: "+p.dailyMotionDeg.toFixed(4)+"°"+(p.retrograde?" · retrogradno":" · direktno")}`;
   mount.querySelectorAll(".wheel-planet").forEach(b=>b.classList.toggle("active",b.dataset.body===body));
  };
