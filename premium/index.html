@@ -649,6 +649,7 @@ function renderChart(chart,profileName,timeZone,offset){
   ["Ascendent",asc.constellation],
   ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],
   ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"],
+  ["Luna · vir",chart.moonEphemeris?"JPL Horizons":"začasni izračun"],
   ["Kiron · vir",chart.chironEphemeris?"JPL Horizons":"začasni izračun"],
   ["Lunina vozla · vir",chart.lunarNodeEphemeris?"JPL Horizons":"začasni izračun"],
   ["Model",NATAL_MODEL_VERSION]
