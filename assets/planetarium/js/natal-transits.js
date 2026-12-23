@@ -4,7 +4,7 @@
  * natal-core. Positions are approximate; this module must not imply
  * precision-ephemeris timing for exact hits or stations.
  */
-import { calculateNatalChart, applyJplChironLongitude, applyJplLunarNodes } from "./natal-core.js";
+import { calculateNatalChart, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude } from "./natal-core.js";
 
 const ASPECTS = [
   { name: "Konjunkcija", angle: 0, orb: 8 },
@@ -83,14 +83,15 @@ export async function renderCurrentTransits(natalChart, mount) {
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.detail || payload.error || "JPL Horizons ni dosegljiv.");
-    if (!Number.isFinite(payload.chiron?.longitudeJ2000) || !Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)) {
+    if (!Number.isFinite(payload.chiron?.longitudeJ2000) || !Number.isFinite(payload.lunarNodes?.northLongitudeJ2000) || !Number.isFinite(payload.moon?.longitudeJ2000)) {
       throw new Error("JPL Horizons ni vrnil vseh zahtevanih položajev.");
     }
     applyJplChironLongitude(transitChart, payload.chiron.longitudeJ2000, payload.source || "NASA/JPL Horizons", payload.chiron.dailyMotionJ2000);
+    applyJplMoonLongitude(transitChart, payload.moon.longitudeJ2000, payload.moon.dailyMotionJ2000, payload.source || "NASA/JPL Horizons");
     applyJplLunarNodes(transitChart, payload.lunarNodes.northLongitudeJ2000, payload.source || "NASA/JPL Horizons");
-    jplStatus = "Kiron in lunina vozla preverjena z NASA/JPL Horizons.";
+    jplStatus = "Kiron, Luna in lunina vozla preverjeni z NASA/JPL Horizons.";
   } catch (error) {
-    jplStatus = "Kiron in lunina vozla uporabljata začasni izračun: " + String(error?.message || error);
+    jplStatus = "Kiron, Luna in lunina vozla uporabljajo začasni izračun: " + String(error?.message || error);
   }
 
   const transits = transitChart.positions.filter(p => !ANGLE_BODIES.has(p.body));
