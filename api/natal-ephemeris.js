@@ -5,6 +5,7 @@
 const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
 const norm = value => ((value % 360) + 360) % 360;
 const signedAngle = value => ((value + 540) % 360) - 180;
+const eclipticLatitude = vector => Math.atan2(vector.z, Math.hypot(vector.x, vector.y)) * 180 / Math.PI;
 const nodeLongitude = moon => {
   const hx = moon.y * moon.vz - moon.z * moon.vy;
   const hy = moon.z * moon.vx - moon.x * moon.vz;
@@ -112,6 +113,7 @@ export default async function handler(req, res) {
       moon: {
         target: "301 Moon",
         longitudeJ2000: moonLongitudeJ2000,
+        latitudeJ2000: eclipticLatitude(moon),
         dailyMotionJ2000: moonDailyMotionJ2000,
         illuminationFraction,
         illuminationPercent: illuminationFraction * 100,
@@ -121,6 +123,7 @@ export default async function handler(req, res) {
       chiron: {
         target: "2060 Chiron",
         longitudeJ2000: chironLongitudeJ2000,
+        latitudeJ2000: eclipticLatitude(chiron),
         dailyMotionJ2000: chironDailyMotionJ2000
       },
       lunarNodes: {
@@ -134,7 +137,7 @@ export default async function handler(req, res) {
         const longitudeJ2000 = norm(Math.atan2(vector.y, vector.x) * 180 / Math.PI);
         const dailyMotionJ2000 = (vector.x * vector.vy - vector.y * vector.vx) /
           (vector.x * vector.x + vector.y * vector.y) * 180 / Math.PI;
-        return [body, { target: body, longitudeJ2000, dailyMotionJ2000 }];
+        return [body, { target: body, longitudeJ2000, latitudeJ2000: eclipticLatitude(vector), dailyMotionJ2000 }];
       }))
     });
   } catch (error) {
