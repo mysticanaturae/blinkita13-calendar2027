@@ -1,5 +1,6 @@
 -- BLINKITA 13 · independent Planetarium access for members and the verified owner.
 -- Replaces the old natal_profiles policies that depended on YOUNIQUE PREMIUM.
+-- The owner email is already confirmed in Supabase Auth; email_verified is not a standard Supabase JWT claim.
 -- Run once in the existing Supabase SQL Editor before deploying the matching application code.
 
 drop policy if exists "Premium members can read own natal profiles" on public.natal_profiles;
@@ -15,8 +16,7 @@ using (
   and (
     (
       lower(coalesce(auth.jwt() ->> 'email', '')) = 'blanka.thomas11@gmail.com'
-      and coalesce(auth.jwt() ->> 'email_verified', 'false') = 'true'
-    )
+          )
     or exists (
       select 1 from public.planetarium_memberships m
       where m.user_id = auth.uid()
@@ -35,8 +35,7 @@ with check (
   and (
     (
       lower(coalesce(auth.jwt() ->> 'email', '')) = 'blanka.thomas11@gmail.com'
-      and coalesce(auth.jwt() ->> 'email_verified', 'false') = 'true'
-    )
+          )
     or exists (
       select 1 from public.planetarium_memberships m
       where m.user_id = auth.uid()
@@ -55,8 +54,7 @@ using (
   and (
     (
       lower(coalesce(auth.jwt() ->> 'email', '')) = 'blanka.thomas11@gmail.com'
-      and coalesce(auth.jwt() ->> 'email_verified', 'false') = 'true'
-    )
+          )
     or exists (
       select 1 from public.planetarium_memberships m
       where m.user_id = auth.uid()
@@ -71,8 +69,7 @@ with check (
   and (
     (
       lower(coalesce(auth.jwt() ->> 'email', '')) = 'blanka.thomas11@gmail.com'
-      and coalesce(auth.jwt() ->> 'email_verified', 'false') = 'true'
-    )
+          )
     or exists (
       select 1 from public.planetarium_memberships m
       where m.user_id = auth.uid()
@@ -91,8 +88,7 @@ using (
   and (
     (
       lower(coalesce(auth.jwt() ->> 'email', '')) = 'blanka.thomas11@gmail.com'
-      and coalesce(auth.jwt() ->> 'email_verified', 'false') = 'true'
-    )
+          )
     or exists (
       select 1 from public.planetarium_memberships m
       where m.user_id = auth.uid()

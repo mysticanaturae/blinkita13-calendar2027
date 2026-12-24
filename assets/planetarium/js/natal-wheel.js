@@ -1,12 +1,15 @@
-import { planetThemes, pointMeanings } from "./natal-interpretations.js";
+import { planetThemes, pointMeanings, bodyInterpretations, retrogradeInterpretations, zodiacMeanings, houseMeanings } from "./natal-interpretations.js";
 import { iauConstellationLabel } from "./natal-iau.js";
-import { calculateClassicalReference } from "./classical-astrology.js";
+import { classifyDailyMotion } from "./natal-core.js";
+import { NATAL_ASPECTS, NATAL_ASPECT_MEANINGS, findNearestNatalAspect } from "./natal-aspect-data.js";
 const SYMBOLS = {"Sonce":"☉","Luna":"☽","Merkur":"☿","Venera":"♀","Mars":"♂","Jupiter":"♃","Saturn":"♄","Uran":"♅","Neptun":"♆","Pluton":"♇","Ascendent":"AC","Descendent":"DC","Sredina neba":"MC","Dno neba":"IC","Severni lunin vozel":"☊","Juzni lunin vozel":"☋","Kiron":"⚷"};
 const ANGLE_BODIES = new Set(["Ascendent","Descendent","Sredina neba","Dno neba"]);
 const COLORS = ["#d9b66d","#8acbd0","#d9a1a1","#b6a5dc","#a9c88c","#d7b58d","#88a9d2"];
-const ASPECTS = [{name:"Konjunkcija",angle:0,orb:8},{name:"Sekstil",angle:60,orb:5},{name:"Kvadrat",angle:90,orb:7},{name:"Trigon",angle:120,orb:7},{name:"Opozicija",angle:180,orb:8}];
-const ASPECT_MEANINGS = {"Konjunkcija":{"intro":"Dve planetarni načeli se srečata na istem mestu in delujeta kot ena okrepljena tema.","gift":"Močna osredotočenost in možnost, da obe načeli zavestno združiš.","challenge":"Njuna energija se lahko zlije tako močno, da težje ločiš, kaj v resnici potrebuje vsako od njiju.","question":"Kako lahko obe načeli uporabljaš zavestno, ne da bi eno preglasilo drugo?"},"Sekstil":{"intro":"Med planetarnima načeloma je odprt prostor za sodelovanje. Priložnost se pokaže, ko jo dejavno uporabiš.","gift":"Učenje, sodelovanje in spretnost povezovanja različnih sposobnosti.","challenge":"Možnost lahko ostane neizkoriščena, če čakaš, da se bo vse zgodilo samo od sebe.","question":"Kateri majhen korak bi tej povezavi dal konkreten izraz?"},"Kvadrat":{"intro":"Dve planetarni načeli zahtevata različni stvari. Napetost te spodbuja, da poiščeš bolj zrelo rešitev.","gift":"Motivacija za razvoj, odločnost in sposobnost premakniti zastale vzorce.","challenge":"Notranji pritisk se lahko izrazi kot naglica, frustracija ali občutek, da moraš izbrati samo eno stran.","question":"Kako lahko napetost spremeniš v dejanje, ki upošteva obe potrebi?"},"Trigon":{"intro":"Planetarni načeli se podpirata in pogosto sodelujeta naravno, z manj notranjega trenja.","gift":"Pretok, talent in občutek, da določene sposobnosti uporabljaš skoraj samoumevno.","challenge":"Kar pride zlahka, lahko jemlješ za samoumevno in tega ne razviješ do polnega potenciala.","question":"Katero naravno sposobnost lahko zavestno razviješ in deliš?"},"Opozicija":{"intro":"Dve planetarni načeli stojita nasproti in osvetljujeta različni potrebi, ki iščeta ravnovesje.","gift":"Sposobnost videti obe strani, se učiti skozi odnose in ustvariti širšo perspektivo.","challenge":"Lahko nihaš med skrajnostma ali eno od potreb pripisuješ drugim.","question":"Kako lahko obema stranema priznaš prostor, ne da bi se razcepila med njima?"}};
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export function formatDailyMotion(value, motionState = classifyDailyMotion(value)) {
+ if (!Number.isFinite(value)) return "—";
+ return (motionState === "stationary" ? 0 : value).toFixed(4) + "°";
+}
 function polar(cx,cy,radius,angle){const a=angle*Math.PI/180;return{x:cx+radius*Math.cos(a),y:cy+radius*Math.sin(a)}}
 function annularPath(cx,cy,outer,inner,start,end){
  const a=polar(cx,cy,outer,start),b=polar(cx,cy,outer,end),c=polar(cx,cy,inner,end),d=polar(cx,cy,inner,start);
@@ -14,17 +17,22 @@ function annularPath(cx,cy,outer,inner,start,end){
  return `M ${a.x} ${a.y} A ${outer} ${outer} 0 ${large} ${sweep} ${b.x} ${b.y} L ${c.x} ${c.y} A ${inner} ${inner} 0 ${large} ${reverse} ${d.x} ${d.y} Z`;
 }
 function angleDifference(a,b){return Math.abs(((a-b+540)%360)-180)}
-function getAspects(positions){
+export function getAspects(positions){
  const bodies=positions;
  const found=[];
  for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
   const a=bodies[i],b=bodies[j];if(ANGLE_BODIES.has(a.body)&&ANGLE_BODIES.has(b.body))continue;const separation=angleDifference(a.eclipticLongitude,b.eclipticLongitude);
-  const aspect=ASPECTS.map(x=>({...x,distance:Math.abs(separation-x.angle)})).filter(x=>x.distance<=x.orb).sort((x,y)=>x.distance-y.distance)[0];
+  const match=findNearestNatalAspect(separation);
+  const aspect=match?{...match,distance:match.deviation}:null;
   if(aspect)found.push({a,b,...aspect,separation});
  }
  return found;
 }
 export function renderNatalWheel(chart,mount){
+ if(mount.__blinkitaAspectSelectionHandler){
+  document.removeEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
+  mount.__blinkitaAspectSelectionHandler=null;
+ }
  if(!chart?.houses?.length||chart.houses.length!==13){mount.innerHTML='<p class="empty">Za prikaz kolesa potrebujemo vseh 13 izračunanih hiš.</p>';return}
  const cx=400,cy=400,outer=365,zodiacInner=292,houseInner=218;
  let angle=-90;
@@ -65,12 +73,12 @@ export function renderNatalWheel(chart,mount){
  const bodyItems=[];
  chart.positions.forEach(p=>{
   const q=pointMap.get(p.body);if(!q)return;
-  const symbol=SYMBOLS[p.body]||p.body.slice(0,2),retro=p.retrograde?"℞":"";
+  const symbol=SYMBOLS[p.body]||p.body.slice(0,2),retro=(p.motionState||classifyDailyMotion(p.dailyMotionDeg))==="retrograde"?"℞":"";
   const houseMember=chart.houses.find(h=>h.planets.some(x=>x.body===p.body))?.planets.find(x=>x.body===p.body);
   const degree=houseMember?.within??0;
-  bodyItems.push(`<g class="wheel-body" data-body="${esc(p.body)}" tabindex="0" role="button" aria-label="${esc(p.body+" "+p.constellation+" "+degree.toFixed(2)+" stopinj"+(p.retrograde?", retrogradno":""))}">
-   <title>${esc(p.body+" · "+iauConstellationLabel(p.astronomicalConstellation)+" · BLINKITA 13 "+p.constellation+" · "+degree.toFixed(2)+"°"+(p.retrograde?" · retrogradno":""))}</title>
-   <circle cx="${q.point.x}" cy="${q.point.y}" r="17" fill="#0b2035" stroke="${p.retrograde?"#d9a1a1":"#d9b66d"}" stroke-width="1.5"/>
+  bodyItems.push(`<g class="wheel-body" data-body="${esc(p.body)}" tabindex="0" role="button" aria-label="${esc(p.body+" "+p.constellation+" "+degree.toFixed(2)+" stopinj"+((p.motionState||classifyDailyMotion(p.dailyMotionDeg))==="retrograde"?", retrogradno":""))}">
+   <title>${esc(p.body+" · "+iauConstellationLabel(p.astronomicalConstellation)+" · BLINKITA 13 "+p.constellation+" · "+degree.toFixed(2)+"°"+((p.motionState||classifyDailyMotion(p.dailyMotionDeg))==="retrograde"?" · retrogradno":""))}</title>
+   <circle cx="${q.point.x}" cy="${q.point.y}" r="17" fill="#0b2035" stroke="${(p.motionState||classifyDailyMotion(p.dailyMotionDeg))==="retrograde"?"#d9a1a1":"#d9b66d"}" stroke-width="1.5"/>
    <text class="wheel-planet-symbol" x="${q.point.x}" y="${q.point.y+1}" fill="#fff6e5" font-size="${symbol==="AC"?10:19}" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${symbol}</text>
    ${retro? `<text class="wheel-retrograde-symbol" x="${q.point.x+13}" y="${q.point.y-13}" fill="#f0a7a7" font-size="11" font-weight="bold">℞</text>`:""}
    <text class="wheel-planet-degree" x="${q.point.x}" y="${q.point.y+29}" fill="#d8e1e9" font-size="9" text-anchor="middle">${degree.toFixed(1)}°</text>
@@ -80,29 +88,10 @@ export function renderNatalWheel(chart,mount){
  const legend=chart.positions.map(p=>{
   const houseIndex=chart.houses.findIndex(h=>h.planets.some(x=>x.body===p.body)),house=houseIndex>=0?houseIndex+1:"—";
   const within=chart.houses[houseIndex]?.planets.find(x=>x.body===p.body)?.within;
-  return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><small>${esc(iauConstellationLabel(p.astronomicalConstellation))} · BLINKITA 13: ${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
+  return `<button type="button" class="wheel-planet" data-body="${esc(p.body)}"><span class="wheel-symbol">${SYMBOLS[p.body]||"•"}</span><span><strong>${esc(p.body)} ${(p.motionState||classifyDailyMotion(p.dailyMotionDeg))==="retrograde"?"℞":""}</strong><small>${esc(iauConstellationLabel(p.astronomicalConstellation))} · BLINKITA 13: ${esc(p.constellation)} · ${house}. hiša</small></span><span class="wheel-degree">${p.eclipticLongitude.toFixed(1)}°</span></button>`;
  }).join("");
- const classical = calculateClassicalReference(chart);
- const classicalRows = classical.placements.map(p => {
-  const dignity = p.dignities.length ? p.dignities.join(" · ") : "Brez osnovnega dostojanstva";
-  return `<li class="classical-placement"><strong>${esc(p.body)}</strong><span>${esc(p.signSl)} · ${p.degree.toFixed(2)}°</span><small>${esc(dignity)}${p.retrograde?" · ℞":""}</small></li>`;
- }).join("");
- const classicalReceptions = classical.receptions.length
-  ? classical.receptions.map(r => `<li>${esc(r.planetA)} – ${esc(r.planetB)}: ${esc(r.type)}</li>`).join("")
-  : "<li>V tej karti ni zaznane recepcije po domicilnih vladarstvih.</li>";
- const classicalPanel = `<section class="wheel-aspects classical-reference">
-  <h4>Klasična astrologija · zgodovinska referenca</h4>
-  <p class="wheel-help">Sedem tradicionalnih planetov · domicil, izgon, eksaltacija, padec in recepcija.</p>
-  <ul class="classical-placement-list">${classicalRows}</ul>
-  <details class="wheel-aspect-native classical-method">
-   <summary class="wheel-aspect"><strong>Recepcije in metodološka opomba</strong><span>Odpri podrobnosti</span></summary>
-   <div class="wheel-aspect-detail"><ul>${classicalReceptions}</ul>
-   <p>Ta del je zgodovinska primerjalna referenca, izračunana po tradicionalnem sistemu dvanajstih znamenj. Ne spreminja položajev, meja, ozvezdij ali 13 hiš BLINKITA 13. Klasična vladarstva niso prenesena na Ophiuchus ali na trinajsti sistem.</p>
-   <p>Prva različica vključuje osnovna esencialna dostojanstva in domicilno recepcijo. Triplicitete, termine, obraze, sektno pripadnost, arabske točke in časovne tehnike bomo dodajali ločeno, po jasno navedeni zgodovinski šoli.</p></div>
-  </details>
- </section>`;
  const aspectList=aspects.map((a,index)=>{
-  const meaning=ASPECT_MEANINGS[a.name]||{};
+  const meaning=NATAL_ASPECT_MEANINGS[a.name]||{};
   const themeA=planetThemes[a.a.body]||"življenjsko področje "+a.a.body;
   const themeB=planetThemes[a.b.body]||"življenjsko področje "+a.b.body;
   return `<li class="wheel-aspect-item" data-aspect-item="${index}"><details class="wheel-aspect-native" data-aspect-detail="${index}"><summary class="wheel-aspect"><strong>${esc(a.a.body)} – ${esc(a.b.body)}</strong><span>${esc(a.name)} · orb ${a.distance.toFixed(1)}°</span></summary><div class="wheel-aspect-detail"><div class="aspect-detail"><p>${esc(meaning.intro||"Povezava med planetarnima načeloma.")}</p><p><b>Povezani temi:</b> ${esc(a.a.body)} prinaša ${esc(themeA)}, ${esc(a.b.body)} pa ${esc(themeB)}. Ta aspekt opisuje, kako se ti področji v tvojem zemljevidu srečujeta.</p><p><b>Dar:</b> ${esc(meaning.gift||"Možnost zavestnega sodelovanja obeh načel.")}</p><p><b>Izziv:</b> ${esc(meaning.challenge||"Poišči ravnovesje med obema potrebama.")}</p><p><b>Vprašanje zate:</b> ${esc(meaning.question||"Kako lahko to povezavo uporabiš zavestno?")}</p><small>Odstopanje od natančnega kota: ${a.distance.toFixed(2)}° · razmik: ${a.separation.toFixed(2)}°</small></div></div></details></li>`;
@@ -126,30 +115,76 @@ export function renderNatalWheel(chart,mount){
     <div class="wheel-legend">${legend}</div>
     <div class="wheel-detail" id="wheelDetail" aria-live="polite">${esc("Sonce v "+(sun?.constellation||"—")+" · Luna v "+(moon?.constellation||"—"))}<br>${esc("Ascendent v "+(asc?.constellation||"—"))}</div>
     <div class="wheel-aspects"><h4>Aspekti planetov in osi</h4><ul>${aspectList||"<li>V tem zemljevidu ni aspektov znotraj izbranih orbov.</li>"}</ul></div>
-    ${classicalPanel}
    </aside>
   </div>`;
  const detailPanel=mount.querySelector("#wheelDetail");
-  const selectAspect=index=>{
+  const selectAspect=(index,forceOpen=false)=>{
    const detail=mount.querySelector('[data-aspect-detail="'+index+'"]');
    if(!detail)return;
    const wasOpen=detail.open;
    mount.querySelectorAll(".wheel-aspect-native").forEach(el=>{el.open=false;});
-   detail.open=!wasOpen;
+   detail.open=forceOpen?true:!wasOpen;
   };
+  mount.__blinkitaAspectSelectionHandler=event=>{
+   if(!mount.isConnected){
+    document.removeEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
+    mount.__blinkitaAspectSelectionHandler=null;
+    return;
+   }
+   const {a,b}=event.detail||{};
+   if(!a||!b)return;
+   const index=aspects.findIndex(item=>
+    (item.a.body===a&&item.b.body===b)||(item.a.body===b&&item.b.body===a)
+   );
+   if(index<0)return;
+   mount.querySelectorAll(".wheel-aspect-line").forEach(line=>line.classList.remove("selected"));
+   const line=mount.querySelector('.wheel-aspect-line[data-aspect="'+index+'"]');
+   if(line)line.classList.add("selected");
+   mount.querySelectorAll("[data-aspect-item]").forEach(item=>item.classList.toggle("selected",Number(item.dataset.aspectItem)===index));
+   selectAspect(index,true);
+  };
+  document.addEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
   mount.querySelectorAll(".wheel-aspect-native").forEach(detail=>{
    detail.addEventListener("toggle",()=>{
-    if(detail.open)mount.querySelectorAll(".wheel-aspect-native").forEach(other=>{if(other!==detail)other.open=false;});
+    if(detail.open){
+     mount.querySelectorAll(".wheel-aspect-native").forEach(other=>{if(other!==detail)other.open=false;});
+     const index=Number(detail.dataset.aspectDetail);
+     const item=aspects[index];
+     if(item)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
+    }
    });
   });
-  mount.querySelectorAll(".wheel-aspect-line").forEach(line=>{line.addEventListener("click",()=>selectAspect(Number(line.dataset.aspect)));line.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectAspect(Number(line.dataset.aspect))}})});
+  const activateAspectLine=index=>{
+   const item=aspects[index];
+   if(!item)return;
+   selectAspect(index,true);
+   document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
+  };
+  mount.querySelectorAll(".wheel-aspect-line").forEach(line=>{
+   line.addEventListener("click",()=>activateAspectLine(Number(line.dataset.aspect)));
+   line.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activateAspectLine(Number(line.dataset.aspect));}});
+  });
  const select=body=>{
   const p=positionByBody.get(body);if(!p)return;
   const houseIndex=chart.houses.findIndex(h=>h.planets.some(x=>x.body===body));
   const house=houseIndex>=0?chart.houses[houseIndex]:null;
   const member=house?.planets.find(x=>x.body===body);
   mount.querySelectorAll(".wheel-aspect-native").forEach(el=>{el.open=false;});mount.querySelectorAll(".wheel-aspect").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-expanded","false")});
-  detailPanel.innerHTML=`<strong>${esc(p.body)} ${p.retrograde?"℞":""}</strong><br>Astronomsko ozvezdje: ${esc(iauConstellationLabel(p.astronomicalConstellation))}<br>Znamenje BLINKITA 13: ${esc(p.constellation)}<br>Stopinja v znamenju BLINKITA 13: ${(member?.within??0).toFixed(3)}°<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}<br>${pointMeanings[body]?.description? "<br>"+esc(pointMeanings[body].description):""}${p.dailyMotionDeg===null?"": "Dnevno gibanje: "+p.dailyMotionDeg.toFixed(4)+"°"+(p.retrograde?" · retrogradno":" · direktno")}`;
+  const interpretation=bodyInterpretations[body];
+  const zodiac=zodiacMeanings[p.constellation];
+  const houseMeaning=houseIndex>=0?houseMeanings[house.originIndex]:null;
+  const motionState=p.motionState||classifyDailyMotion(p.dailyMotionDeg);
+  const motionLabel=ANGLE_BODIES.has(body)?"ni relevantno za kotno točko":({retrograde:"retrogradno",direct:"direktno",stationary:"stacionarno",unknown:"smer ni potrjen"}[motionState]);
+  const retrogradeMeaning=retrogradeInterpretations[body];
+  const retrogradeContext=retrogradeMeaning&&zodiac&&houseMeaning
+   ? `<div class="retrograde-context"><p><b>Kako se retrogradnost povezuje s tvojim ozvezdjem in hišo:</b> Retrogradno načelo ${esc(body)} se lahko najprej predeluje skozi lastno simboliko: ${esc(retrogradeMeaning.expression)} Ozvezdje ${esc(p.constellation)} temu doda način izražanja: ${esc(zodiac.expression)}. V ${houseIndex+1}. hiši, ki opisuje ${esc(houseMeaning.domain.toLowerCase())}, se lahko ta notranji proces sreča z vprašanjem ${esc(houseMeaning.core.toLowerCase())}. Skupaj to odpira zelo konkretno temo: kako se ${esc(retrogradeMeaning.title.toLowerCase())} izrazi na tem življenjskem področju in skozi način, ki ga opisuje tvoje ozvezdje. To je simbolna povezava za osebno raziskovanje, ne napoved dogodkov ali trditev o značaju.</p><p><b>Možna opora:</b> ${esc(retrogradeMeaning.gift)}. <b>Na kaj bodi pozoren:</b> ${esc(retrogradeMeaning.challenge)}.</p><p><b>Vprašanje za tvojo konkretno postavitev:</b> Kako se lahko notranji proces, ki ga opisuje retrogradnost, prevede v zavestno izbiro prav na področju ${esc(houseMeaning.title.toLowerCase())}?</p></div>`
+   : "";
+  const placementIntro=interpretation&&zodiac&&houseMeaning
+   ? `<section class="placement-interpretation"><h4>Tvoj osebni izraz · telo, ozvezdje in hiša</h4><p><b>${esc(body)}</b> prinaša ${esc(planetThemes[body]||"svojo simboliko")} v ozvezdje <b>${esc(p.constellation)}</b>, ki poudarja ${esc(zodiac.theme.toLowerCase())}. V tvojem zemljevidu se to izraža skozi <b>${houseIndex+1}. hišo · ${esc(houseMeaning.title)}</b>, področje ${esc(houseMeaning.domain.toLowerCase())}</p><p>V tem ozvezdju se ta življenjska funkcija izraža skozi ${esc(zodiac.expression)}. V ${houseIndex+1}. hiši se srečuje s temo ${esc(houseMeaning.core.toLowerCase())}. Tako dobi simbolika konkreten življenjski kontekst, ki ga lahko raziskuješ skozi svoje izkušnje.</p></section>`
+   :"";
+  const zodiacPanel=zodiac?`<section class="placement-interpretation"><h4>Ozvezdje ${esc(p.constellation)}</h4><p><b>Osrednja tema:</b> ${esc(zodiac.theme)}</p><p><b>Izraz:</b> ${esc(zodiac.expression)}</p><p><b>Dar:</b> ${esc(zodiac.gift)}</p><p><b>Izziv:</b> ${esc(zodiac.challenge)}</p><p><b>Vprašanje:</b> ${esc(zodiac.question)}</p></section>`:"";
+  const housePanel=houseMeaning?`<section class="placement-interpretation"><h4>${houseIndex+1}. hiša · ${esc(houseMeaning.title)}</h4><p><b>Življenjsko področje:</b> ${esc(houseMeaning.domain)}</p><p><b>Osrednja tema:</b> ${esc(houseMeaning.core)}</p><p><b>Dar:</b> ${esc(houseMeaning.gift)}</p><p><b>Napetost:</b> ${esc(houseMeaning.tension)}</p><p><b>Vprašanje:</b> ${esc(houseMeaning.question)}</p></section>`:"";
+  detailPanel.innerHTML=`<strong>${esc(p.body)} ${motionState==="retrograde"?"℞":""}</strong><br>Gibanje: ${motionLabel}<br>Astronomsko ozvezdje: ${esc(iauConstellationLabel(p.astronomicalConstellation))}<br>Znamenje BLINKITA 13: ${esc(p.constellation)}<br>Stopinja v znamenju BLINKITA 13: ${(member?.within??0).toFixed(3)}°<br>Ekliptična dolžina: ${p.eclipticLongitude.toFixed(3)}°<br>Natalna hiša: ${house?houseIndex+1:"—"}<br>${pointMeanings[body]?.description? "<br>"+esc(pointMeanings[body].description):""}${placementIntro}${zodiacPanel}${housePanel}${interpretation?`<section class="body-interpretation"><h4>${esc(interpretation.title)}</h4><p>${esc(interpretation.essence)}</p><p><b>Kako se izraža:</b> ${esc(interpretation.expression)}</p><p><b>Dar:</b> ${esc(interpretation.gift)}</p><p><b>Senca:</b> ${esc(interpretation.shadow)}</p><p><b>Pot razvoja:</b> ${esc(interpretation.growth)}</p><p><b>Vprašanje zate:</b> ${esc(interpretation.question)}</p></section>`:""}${motionState==="retrograde"&&retrogradeInterpretations[body]?`<section class="placement-interpretation retrograde-interpretation"><h4>${esc(retrogradeInterpretations[body].title)}</h4><p>${esc(retrogradeInterpretations[body].essence)}</p><p><b>Kako se lahko izraža:</b> ${esc(retrogradeInterpretations[body].expression)}</p><p><b>Dar:</b> ${esc(retrogradeInterpretations[body].gift)}</p><p><b>Izziv:</b> ${esc(retrogradeInterpretations[body].challenge)}</p><p><b>Vprašanje zate:</b> ${esc(retrogradeInterpretations[body].question)}</p>${retrogradeContext}<small>Retrogradnost je izpeljana iz izračunanega dnevnega navideznega gibanja. Vir: ${esc(p.ephemerisSource||"analitični približek natalnega modela")}. Pri približnem modelu je oznaka orientacijska.</small></section>`:""}${p.dailyMotionDeg===null?"": "<br>Dnevno gibanje: "+formatDailyMotion(p.dailyMotionDeg,motionState)+(" · "+motionLabel)}`;
   mount.querySelectorAll(".wheel-planet").forEach(b=>b.classList.toggle("active",b.dataset.body===body));
  };
  mount.querySelectorAll("[data-body]").forEach(el=>{el.addEventListener("click",()=>select(el.dataset.body));if(el.tagName.toLowerCase()==="g")el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(el.dataset.body)}})});

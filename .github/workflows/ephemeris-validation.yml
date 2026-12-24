@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - premium-planetarium
+      - planetarium-before-paypal-rebuild
     paths:
       - "assets/planetarium/js/natal-core.js"
       - "assets/planetarium/js/natal-transits.js"
@@ -21,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         date:
-          - "1978-03-10"
+          - "1985-06-15"
           - "2000-01-01"
           - "2026-12-22"
     steps:

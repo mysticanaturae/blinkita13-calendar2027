@@ -10,29 +10,34 @@
  * JPL Horizons vectors in the fixed J2000 ecliptic frame. This is a
  * developer validation tool; it is not called by the public application.
  */
-import { readFile } from "node:fs/promises";
-const coreSource = await readFile(new URL("../assets/planetarium/js/natal-core.js", import.meta.url), "utf8");
-const { calculateNatalChart } = await import("data:text/javascript;base64," + Buffer.from(coreSource).toString("base64"));
+const { calculateNatalChart } = await import(new URL("../assets/planetarium/js/natal-core.js", import.meta.url));
 
 const date = process.argv[2] || "2026-12-22";
 const time = process.argv[3] || "00:00";
 const bodies = [
-  ["Sonce", "10"],
-  ["Luna", "301"],
-  ["Merkur", "199"],
-  ["Venera", "299"],
-  ["Mars", "499"],
-  ["Jupiter", "599"],
-  ["Saturn", "699"],
-  ["Uran", "799"],
-  ["Neptun", "899"],
-  ["Pluton", "999"],
-  ["Kiron", "2060;"]
+  ["Sonce", "10", 0.05],
+  ["Luna", "301", 0.45],
+  ["Merkur", "199", 0.05],
+  ["Venera", "299", 0.05],
+  ["Mars", "499", 0.05],
+  ["Jupiter", "599", 0.20],
+  ["Saturn", "699", 0.45],
+  ["Uran", "799", 0.20],
+  ["Neptun", "899", 0.10],
+  ["Pluton", "999", 0.45],
+  ["Kiron", "2060;", 1.50]
 ];
 const rad = Math.PI / 180;
 const norm = value => ((value % 360) + 360) % 360;
 const angleDifference = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const failures = [];
+function check(label, actual, limit, unit = "°") {
+  const passed = Number.isFinite(actual) && actual <= limit;
+  console.log((passed ? "PASS" : "FAIL") + " · " + label + " · " +
+    (Number.isFinite(actual) ? actual.toFixed(6) : "missing") + unit + " (limit " + limit + unit + ")");
+  if (!passed) failures.push(label + ": " + actual + unit + " exceeds " + limit + unit);
+}
 
 function parseVector(result) {
   const number = "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[EeDd][+-]?\\d+)?)";
@@ -106,28 +111,33 @@ if (!Number.isFinite(utcMillis)) throw new Error("Invalid UTC date/time.");
 const jd = utcMillis / 86400000 + 2440587.5;
 const d = jd - 2451543.5;
 const modelByBody = new Map(chart.positions.map(position => [position.body, position.eclipticLongitude]));
+const statesByBody = new Map();
+const shifted = days => new Date(utcMillis + days*86400000).toISOString().slice(0,16).replace("T"," ");
+const longitude = state => norm(Math.atan2(state.y,state.x)/rad);
+const longitudeMotion = state =>
+  (state.x*state.vy-state.y*state.vx)/(state.x*state.x+state.y*state.y)/rad;
 
 console.log("BLINKITA 13 vs JPL Horizons · geocentric ecliptic longitude · " + utcDateTime + " UTC");
 console.log("Frame: fixed J2000 ecliptic · geometric vectors · Earth centre");
-console.log("Body\\tBLINKITA (J2000 adjusted)\\tHorizons\\t|Δ|");
-let moonState=null;
-for (const [body, target] of bodies) {
+console.log("Body\tBLINKITA (J2000 adjusted)\tHorizons\t|Δ|");
+for (const [body, target, tolerance] of bodies) {
   const modelDateLongitude = modelByBody.get(body);
   if (!Number.isFinite(modelDateLongitude)) {
     console.log(body + "\tMISSING IN BLINKITA MODEL\t—\t—");
+    failures.push(body + ": missing from BLINKITA model");
     continue;
   }
-  // natal-core currently applies this approximate precession term to its
-  // longitude output; reverse it to compare in Horizons' fixed J2000 frame.
   const modelJ2000 = norm(modelDateLongitude + 3.82394e-5 * d);
   const state = await horizonsState(target, utcDateTime);
-  if (body === "Luna") moonState = state;
-  const reference = norm(Math.atan2(state.y, state.x) / rad);
+  statesByBody.set(body,state);
+  const reference = longitude(state);
   const delta = angleDifference(modelJ2000, reference);
   console.log([body, modelJ2000.toFixed(6) + "°", reference.toFixed(6) + "°", delta.toFixed(6) + "°"].join("\t"));
+  check(body, delta, tolerance);
   await pause(250);
 }
 
+const moonState=statesByBody.get("Luna");
 if (moonState) {
   const nodeLongitude = state => {
     const hx=state.y*state.vz-state.z*state.vy;
@@ -135,25 +145,52 @@ if (moonState) {
     return norm(Math.atan2(hx,-hy)/rad);
   };
   const nodeJ2000=nodeLongitude(moonState);
-  for (const [body,reference] of [["Severni lunin vozel",nodeJ2000],["Juzni lunin vozel",norm(nodeJ2000+180)]]) {
-    const model=norm(modelByBody.get(body)+3.82394e-5*d);
-    console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\t"));
-  }
-  const shifted = days => new Date(utcMillis + days*86400000).toISOString().slice(0,16).replace("T"," ");
+  const meanNorth=norm(modelByBody.get("Severni lunin vozel")+3.82394e-5*d);
+  const meanSouth=norm(modelByBody.get("Juzni lunin vozel")+3.82394e-5*d);
+  console.log("Lunina vozla: srednja in trenutna vozla sta različna modela; razlika je informativna, ne test napake.");
+  console.log(["Severni lunin vozel · razlika srednji/trenutni",angleDifference(meanNorth,nodeJ2000).toFixed(6)+"°","informativno"].join("\t"));
+  console.log(["Juzni lunin vozel · razlika srednji/trenutni",angleDifference(meanSouth,norm(nodeJ2000+180)).toFixed(6)+"°","informativno"].join("\t"));
+
   const [before,after] = await Promise.all([
     horizonsState("301",shifted(-1)),
     horizonsState("301",shifted(1))
   ]);
   const referenceMotion = ((nodeLongitude(after)-nodeLongitude(before)+540)%360-180)/2;
-  for (const body of ["Severni lunin vozel","Juzni lunin vozel"]) {
-    const position=chart.positions.find(item=>item.body===body);
-    const modelMotion=position.dailyMotionDeg+3.82394e-5;
-    console.log([body+" · dnevna hitrost",modelMotion.toFixed(6)+"°/dan",referenceMotion.toFixed(6)+"°/dan",Math.abs(modelMotion-referenceMotion).toFixed(6)+"°/dan"].join("\t"));
-  }
+  const nodeDirection=referenceMotion < 0 ? "RETROGRADNO" : referenceMotion > 0 ? "DIREKTNO" : "STACIONARNO";
+  console.log(["Severni lunin vozel · JPL trenutna hitrost",referenceMotion.toFixed(6)+"°/dan",nodeDirection].join("\t"));
+  console.log(["Juzni lunin vozel · JPL trenutna hitrost",referenceMotion.toFixed(6)+"°/dan",nodeDirection].join("\t"));
+  if(!Number.isFinite(referenceMotion)) failures.push("JPL true lunar-node daily motion is not finite");
 }
 
+console.log("\nJPL planetary apparent motion · velocity-vector derivative vs ±1-day longitude difference");
+for (const [body,target] of [["Merkur","199"],["Venera","299"],["Mars","499"],["Jupiter","599"],["Saturn","699"],["Uran","799"],["Neptun","899"],["Pluton","999"]]) {
+  const state=statesByBody.get(body);
+  if(!state) continue;
+  const vectorMotion=longitudeMotion(state);
+  const [before,after]=await Promise.all([
+    horizonsState(target,shifted(-1)),
+    horizonsState(target,shifted(1))
+  ]);
+  const finiteDifference=((longitude(after)-longitude(before)+540)%360-180)/2;
+  const motionDelta=Math.abs(vectorMotion-finiteDifference);
+  const direction=vectorMotion < 0 ? "RETROGRADNO ℞" : vectorMotion > 0 ? "DIREKTNO" : "STACIONARNO";
+  console.log([body,vectorMotion.toFixed(6)+"°/dan",finiteDifference.toFixed(6)+"°/dan",direction].join("\t"));
+  check(body+" · JPL daily-motion consistency",motionDelta,0.001,"°/dan");
+  if(Math.abs(vectorMotion)>0.01 && Math.abs(finiteDifference)>0.01 && Math.sign(vectorMotion)!==Math.sign(finiteDifference)) {
+    failures.push(body+": JPL retrograde direction disagrees with independent ±1-day longitude difference");
+  }
+  await pause(250);
+}
 const angles=independentAngles(date,time,46.0569,14.5058);
 for (const [body,reference] of Object.entries(angles)) {
   const model=norm(modelByBody.get(body)+3.82394e-5*d);
-  console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",angleDifference(model,reference).toFixed(6)+"°"].join("\t"));
+  const delta=angleDifference(model,reference);
+  console.log([body,model.toFixed(6)+"°",reference.toFixed(6)+"°",delta.toFixed(6)+"°"].join("\t"));
+  check(body,delta,0.02);
+}
+if (failures.length) {
+  console.error("\nEphemeris validation failed:\n- " + failures.join("\n- "));
+  process.exitCode = 1;
+} else {
+  console.log("\nEphemeris validation passed: all comparisons are within calibrated tolerances.");
 }

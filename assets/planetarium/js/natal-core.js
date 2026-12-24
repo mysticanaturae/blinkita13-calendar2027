@@ -20,6 +20,14 @@ export const BOUNDARY_DATA_VERSION = "blinkita-13-ecliptic-boundaries-1+iau-delp
 const D=Math.PI/180,r=x=>x*D,norm=x=>((x%360)+360)%360;
 const names=['Strelec','Kozorog','Vodnar','Ribi','Oven','Bik','Dvojčka','Rak','Lev','Devica','Tehtnica','Škorpijon','Ophiuchus'];
 const bounds=[266.238,299.656,327.488,351.650,388.687,413.417,450.140,477.988,498.038,533.851,577.810,601.047,607.638,626.238];
+/** Speeds below half the last displayed decimal are shown as zero. */
+export const STATIONARY_MOTION_THRESHOLD_DEG_PER_DAY = 0.00005;
+export function classifyDailyMotion(value) {
+  if (!Number.isFinite(value)) return "unknown";
+  if (Math.abs(value) < STATIONARY_MOTION_THRESHOLD_DEG_PER_DAY) return "stationary";
+  return value < 0 ? "retrograde" : "direct";
+}
+
 const elements={
 Mercury:[.38709843,0,.20563661,.00002123,7.00559432,-.00590158,252.25166724,149472.67486623,77.45771895,.15940013,48.33961819,-.12214182],Venus:[.72332102,-.00000026,.00676399,-.00005107,3.39777545,.00043494,181.97970850,58517.81560260,131.76755713,.05679648,76.67261496,-.27274174],Earth:[1.00000018,-.00000003,.01673163,-.00003661,-.00054346,-.01337178,100.46691572,35999.37306329,102.93005885,.31795260,-5.11260389,-.24123856],Mars:[1.52371243,.00000097,.09336511,.00009149,1.85181869,-.00724757,-4.56813164,19140.29934243,-23.91744784,.45223625,49.71320984,-.26852431],Jupiter:[5.20248019,-.00002864,.04853590,.00018026,1.29861416,-.00322699,34.33479152,3034.90371757,14.27495244,.18199196,100.29282654,.13024619,-.00012452,.06064060,-.35635438,38.35125],Saturn:[9.54149883,-.00003065,.05550825,-.00032044,2.49424102,.00451969,50.07571329,1222.11494724,92.86136063,.54179478,113.63998702,-.25015002,.00025899,-.13434469,.87320147,38.35125],Uranus:[19.18797948,-.00020455,.04685740,-.00001550,.77298127,-.00180155,314.20276625,428.49512595,172.43404441,.09266985,73.96250215,.05739699,.00058331,-.97731848,.17689245,7.67025],Neptune:[30.06952752,.00006447,.00895439,.00000818,1.77005520,.00022400,304.22289287,218.46515314,46.68158724,.01009938,131.78635853,-.00606302,-.00041348,.68346318,-.10162547,7.67025]};
 
@@ -37,7 +45,7 @@ let S=50.03+.033459652*d,P=238.95+.003968789*d,plon=238.9508+.00400703*d-19.799*
 // are not integrated, so this is a provisional position, not a Horizons ephemeris.
 {const a=13.68426760850124,e=0.3797656311453571,inc=r(6.930574468846328),node=r(209.2961258613147),peri=r(339.2878326589729),M0=r(216.7198966018106),dt=jd-2461200.5,n=r(0.0194702593257484),M=M0+n*dt;let E=M;for(let k=0;k<12;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));const xv=a*(Math.cos(E)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(E),w=peri;const x=(Math.cos(node)*Math.cos(w)-Math.sin(node)*Math.sin(w)*Math.cos(inc))*xv+(-Math.cos(node)*Math.sin(w)-Math.sin(node)*Math.cos(w)*Math.cos(inc))*yv;const y=(Math.sin(node)*Math.cos(w)+Math.cos(node)*Math.sin(w)*Math.cos(inc))*xv+(-Math.sin(node)*Math.sin(w)+Math.cos(node)*Math.cos(w)*Math.cos(inc))*yv;const z=Math.sin(w)*Math.sin(inc)*xv+Math.cos(w)*Math.sin(inc)*yv;const gx=x-earth[0],gy=y-earth[1],gz=z-earth[2];out["Kiron"]=precess(norm(Math.atan2(gy,gx)/D));setAstronomical("Kiron",gx,gy,gz);}let N=125.1228-.0529538083*d,inc=5.1454,w=318.0634+.1643573223*d,a=60.2666,e=.0549,M=norm(115.3654+13.0649929509*d),E=r(M)+e*Math.sin(r(M))*(1+e*Math.cos(r(M)));for(let n=0;n<8;n++)E-=(E-e*Math.sin(E)-r(M))/(1-e*Math.cos(E));let xv=a*(Math.cos(E)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(E),v=Math.atan2(yv,xv)/D,rr=Math.hypot(xv,yv),mx=rr*(Math.cos(r(N))*Math.cos(r(v+w))-Math.sin(r(N))*Math.sin(r(v+w))*Math.cos(r(inc))),my=rr*(Math.sin(r(N))*Math.cos(r(v+w))+Math.cos(r(N))*Math.sin(r(v+w))*Math.cos(r(inc))),mlon=norm(Math.atan2(my,mx)/D),Ms=norm(356.047+.9856002585*d),Ls=Ms+282.9404+.0000470935*d,Lm=M+w+N,elong=Lm-Ls,F=Lm-N;mlon+=-1.274*Math.sin(r(M-2*elong))+.658*Math.sin(r(2*elong))-.186*Math.sin(r(Ms))-.059*Math.sin(r(2*M-2*elong))-.057*Math.sin(r(M-2*elong+Ms))+.053*Math.sin(r(M+2*elong))+.046*Math.sin(r(2*elong-Ms))+.041*Math.sin(r(M-Ms))-.035*Math.sin(r(elong))-.031*Math.sin(r(M+Ms))-.015*Math.sin(r(2*F-2*elong))+.011*Math.sin(r(M-4*elong));out['Luna']=precess(norm(mlon));const mlat=5.128*Math.sin(r(F))+.280*Math.sin(r(M+F))+.277*Math.sin(r(M-F))+.173*Math.sin(r(2*elong-F))+.055*Math.sin(r(2*elong+F-M))+.046*Math.sin(r(2*elong-F-M))+.033*Math.sin(r(2*elong+F))+.017*Math.sin(r(2*M+F))+.009*Math.sin(r(2*elong+M-F))+.008*Math.sin(r(2*M-F))+.007*Math.sin(r(2*elong-M-F));setAstronomical('Luna',Math.cos(r(mlon))*Math.cos(r(mlat)),Math.sin(r(mlon))*Math.cos(r(mlat)),Math.sin(r(mlat)));
 let lat=r(latDeg),longitude=r(lonDeg),gmst=norm(280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T-T*T*T/38710000),lst=r(norm(gmst+lonDeg)),eps=r(23.439291-.0130042*T);function horizon(lam){let ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),H=((lst-ra+Math.PI*3)%(2*Math.PI))-Math.PI;return{alt:Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H),H}}let roots=[],pa=horizon(0).alt,pl=0;for(let k=1;k<=720;k++){let ll=2*Math.PI*k/720,ca=horizon(ll).alt;if(pa*ca<0){let lo=pl,hi=ll,fa=pa;for(let j=0;j<40;j++){let mid=(lo+hi)/2,f=horizon(mid).alt;if(fa*f<=0)hi=mid;else{lo=mid;fa=f}}let root=(lo+hi)/2;roots.push({lon:norm(root/D),H:horizon(root).H})}pa=ca;pl=ll}let east=roots.find(x=>x.H<0);if(!east)throw Error('Za ta kraj in čas ascendentnega presečišča ni bilo mogoče določiti.');out['Ascendent']=precess(east.lon);let mc=precess(norm(Math.atan2(Math.sin(lst),Math.cos(lst)*Math.cos(eps))/D));out['Sredina neba']=mc;out['Dno neba']=norm(mc+180);out['Descendent']=norm(out['Ascendent']+180);out['Severni lunin vozel']=precess(norm(N));out['Juzni lunin vozel']=precess(norm(N+180));
-for(const body of ['Ascendent','Descendent','Sredina neba','Dno neba','Severni lunin vozel','Juzni lunin vozel']){const lon=body==='Severni lunin vozel'?N:body==='Juzni lunin vozel'?N+180:out[body];setAstronomical(body,Math.cos(r(lon)),Math.sin(r(lon)),0);}
+for(const body of ['Ascendent','Descendent','Sredina neba','Dno neba','Severni lunin vozel','Juzni lunin vozel']){const isNode=body==='Severni lunin vozel'||body==='Juzni lunin vozel',lon=isNode?(body==='Severni lunin vozel'?N:N+180):norm(out[body]+3.82394e-5*d);setAstronomical(body,Math.cos(r(lon)),Math.sin(r(lon)),0);}
 function constellation(value){for(let i=0;i<13;i++){let x=value;if(x<bounds[i])x+=360;if(x>=bounds[i]&&x<bounds[i+1])return names[i]}return ""}let widths=bounds.slice(0,13).map((x,i)=>bounds[i+1]-x),ascSign=constellation(out['Ascendent']),ascIndex=Math.max(0,names.indexOf(ascSign)),houses=Array.from({length:13},(_,i)=>{let originIndex=(ascIndex+i)%13;return{name:names[originIndex],originIndex,width:widths[originIndex],cuspLongitude:norm(bounds[originIndex]),planets:[]}});for(let [body,value]of Object.entries(out)){let sign=constellation(value),signIndex=names.indexOf(sign);if(signIndex<0)continue;let houseIndex=(signIndex-ascIndex+13)%13,start=bounds[signIndex],position=value;if(position<start)position+=360;houses[houseIndex].planets.push({body,value,within:position-start,sign,signIndex})}return{out,houses,utc,astronomical}}
 
 function validateDate(value) {
@@ -90,7 +98,8 @@ export function calculateNatalChart({ date, time, latitude, longitude, utcOffset
         astronomicalConstellation,
         constellation: constellationForLongitude(eclipticLongitude),
         dailyMotionDeg,
-        retrograde: dailyMotionDeg === null ? false : dailyMotionDeg < 0
+        motionState: classifyDailyMotion(dailyMotionDeg),
+        retrograde: classifyDailyMotion(dailyMotionDeg) === "retrograde"
       };
     }),
     houses: result.houses
@@ -136,7 +145,8 @@ export function applyJplChironLongitude(chart, longitudeJ2000, source = "NASA/JP
   position.ephemerisSource = source;
   const dailyMotionDeg = Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null;
   position.dailyMotionDeg = dailyMotionDeg;
-  position.retrograde = dailyMotionDeg === null ? false : dailyMotionDeg < 0;
+  position.motionState = classifyDailyMotion(dailyMotionDeg);
+  position.retrograde = position.motionState === "retrograde";
   for (const house of chart.houses) {
     house.planets = house.planets.filter(item => item.body !== "Kiron");
   }
@@ -191,7 +201,8 @@ export function applyJplLunarNodes(chart, northLongitudeJ2000, source = "NASA/JP
     position.ephemerisSource = source;
     if (Number.isFinite(dailyMotionJ2000)) {
       position.dailyMotionDeg = dailyMotionJ2000 - 3.82394e-5;
-      position.retrograde = position.dailyMotionDeg < 0;
+      position.motionState = classifyDailyMotion(position.dailyMotionDeg);
+      position.retrograde = position.motionState === "retrograde";
     }
     for (const house of chart.houses) {
       house.planets = house.planets.filter(item => item.body !== body);
@@ -241,7 +252,8 @@ export function applyJplMoonLongitude(chart, longitudeJ2000, dailyMotionJ2000, s
   position.ephemerisSource = source;
   const motion = Number.isFinite(dailyMotionJ2000) ? dailyMotionJ2000 - 3.82394e-5 : null;
   position.dailyMotionDeg = motion;
-  position.retrograde = motion === null ? false : motion < 0;
+  position.motionState = classifyDailyMotion(motion);
+  position.retrograde = position.motionState === "retrograde";
   for (const house of chart.houses) {
     house.planets = house.planets.filter(item => item.body !== "Luna");
   }
@@ -291,7 +303,8 @@ export function applyJplPlanetPositions(chart, planets, source = "NASA/JPL Horiz
     position.astronomicalConstellation = iauConstellationForEcliptic(longitudeJ2000, Number.isFinite(item.latitudeJ2000) ? item.latitudeJ2000 : 0);
     position.eclipticLatitudeJ2000 = Number.isFinite(item.latitudeJ2000) ? item.latitudeJ2000 : null;
     position.dailyMotionDeg = motion;
-    position.retrograde = motion < 0;
+    position.motionState = classifyDailyMotion(motion);
+    position.retrograde = position.motionState === "retrograde";
     position.ephemerisSource = source;
     for (const house of chart.houses) house.planets = house.planets.filter(entry => entry.body !== body);
     const houseIndex = chart.houses.findIndex(house => house.name === sign);

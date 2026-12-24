@@ -60,6 +60,8 @@ function aspectMeaning(name) {
 
 export async function renderCurrentTransits(natalChart, mount) {
   if (!natalChart?.positions?.length || !natalChart?.houses?.length || !mount) return;
+  const renderSequence = (mount.__blinkitaTransitRenderSequence || 0) + 1;
+  mount.__blinkitaTransitRenderSequence = renderSequence;
   const now = new Date();
   const date = now.toISOString().slice(0,10);
   const time = now.toISOString().slice(11,16);
@@ -94,6 +96,8 @@ export async function renderCurrentTransits(natalChart, mount) {
   } catch (error) {
     jplStatus = "JPL položaji planetov, Kirona, Lune in luninih vozlov uporabljajo začasni izračun: " + String(error?.message || error);
   }
+
+  if (mount.__blinkitaTransitRenderSequence !== renderSequence || !mount.isConnected) return;
 
   const transits = transitChart.positions.filter(p => !ANGLE_BODIES.has(p.body));
   const natal = natalChart.positions;

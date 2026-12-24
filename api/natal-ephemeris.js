@@ -55,7 +55,8 @@ async function stateVector(target, dateTime) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+  // Never let validation errors or transient upstream failures poison the CDN cache.
+  res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
@@ -101,9 +102,31 @@ export default async function handler(req, res) {
     const normSun = Math.hypot(moonToSun.x, moonToSun.y, moonToSun.z);
     const phaseCosine = Math.max(-1, Math.min(1, dot / (normEarth * normSun)));
     const illuminationFraction = (1 + phaseCosine) / 2;
+    // Differentiate the Earth–Moon–Sun phase geometry using the Horizons
+    // state-vector velocities. Positive d(illumination)/dt means waxing.
+    const earthVelocity = { x: -moon.vx, y: -moon.vy, z: -moon.vz };
+    const sunRelativeVelocity = { x: sun.vx - moon.vx, y: sun.vy - moon.vy, z: sun.vz - moon.vz };
+    const dotRate =
+      earthVelocity.x * moonToSun.x + earthVelocity.y * moonToSun.y + earthVelocity.z * moonToSun.z +
+      moonToEarth.x * sunRelativeVelocity.x + moonToEarth.y * sunRelativeVelocity.y + moonToEarth.z * sunRelativeVelocity.z;
+    const earthRadialRate =
+      (moonToEarth.x * earthVelocity.x + moonToEarth.y * earthVelocity.y + moonToEarth.z * earthVelocity.z) / (normEarth * normEarth);
+    const sunRadialRate =
+      (moonToSun.x * sunRelativeVelocity.x + moonToSun.y * sunRelativeVelocity.y + moonToSun.z * sunRelativeVelocity.z) / (normSun * normSun);
+    const phaseCosineRate = dotRate / (normEarth * normSun) - phaseCosine * (earthRadialRate + sunRadialRate);
+    const illuminationRatePerDay = phaseCosineRate / 2;
     const elongation = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI - Math.atan2(sun.y, sun.x) * 180 / Math.PI);
-    const phaseIndex = Math.floor(((elongation + 22.5) % 360) / 45);
+    const waxing = Math.abs(illuminationRatePerDay) > 1e-12 ? illuminationRatePerDay > 0 : elongation < 180;
+    const phaseAngle = Math.acos(phaseCosine) * 180 / Math.PI;
+    let phaseIndex;
+    if (waxing) {
+      phaseIndex = Math.min(4, Math.floor((180 - phaseAngle + 22.5) / 45));
+    } else {
+      const waningIndex = Math.floor((phaseAngle + 22.5) / 45);
+      phaseIndex = waningIndex >= 4 ? 0 : 4 + waningIndex;
+    }
     const phaseNames = ["Mlaj", "Rastoči srp", "Prvi krajec", "Rastoča luna", "Polna luna", "Padajoča luna", "Zadnji krajec", "Padajoči srp"];
+    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
     return res.status(200).json({
       source: "NASA/JPL Horizons",
       datetime: dateTime,
@@ -117,8 +140,10 @@ export default async function handler(req, res) {
         dailyMotionJ2000: moonDailyMotionJ2000,
         illuminationFraction,
         illuminationPercent: illuminationFraction * 100,
+        illuminationRatePerDay,
+        phaseAngle,
         phase: phaseNames[phaseIndex],
-        waxing: elongation < 180
+        waxing
       },
       chiron: {
         target: "2060 Chiron",
