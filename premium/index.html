@@ -376,6 +376,56 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 .wheel-aspect-item.selected .wheel-aspect{border-color:var(--gold);background:#d9b66d18}
 .aspect-cell.selected,.aspect-result.selected{outline:1px solid var(--gold);background:#d9b66d18;border-radius:5px}
 @media print{.transit-aspects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2mm!important}.transit-aspects>h3,.transit-aspects>.hint{grid-column:1/-1!important}.transit-aspect{break-inside:avoid!important;page-break-inside:avoid!important}.house-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2mm!important}.house{break-inside:avoid!important;page-break-inside:avoid!important}}
+
+/* BLINKITA 13 · print readability: dark ink everywhere except the night-sky wheel */
+@media print{
+  #result>.panel:not(:nth-child(2)),
+  #result>.panel:not(:nth-child(2)) *{color:#171717!important}
+  #result>.panel:not(:nth-child(2)) .eyebrow,
+  #result>.panel:not(:nth-child(2)) .chart-synthesis>h3,
+  #result>.panel:not(:nth-child(2)) .chart-synthesis-block h4{color:#252525!important}
+  #result>.panel:not(:nth-child(2)) .chart-sign,
+  #result>.panel:not(:nth-child(2)) .stat,
+  #result>.panel:not(:nth-child(2)) .chart-synthesis,
+  #result>.panel:not(:nth-child(2)) .placement-interpretation,
+  #result>.panel:not(:nth-child(2)) .body-interpretation,
+  #result>.panel:not(:nth-child(2)) .transit-intro,
+  #result>.panel:not(:nth-child(2)) .transit-aspect,
+  #result>.panel:not(:nth-child(2)) .aspect-matrix-detail,
+  #result>.panel:not(:nth-child(2)) .aspect-result,
+  #result>.panel:not(:nth-child(2)) .aspect-network-result,
+  #result>.panel:not(:nth-child(2)) .house,
+  #result>.panel:not(:nth-child(2)) .classical-placement,
+  #result>.panel:not(:nth-child(2)) .aspect-matrix-table td{
+    background:#fff!important;border-color:#c8c8c8!important;box-shadow:none!important
+  }
+  #result>.panel:not(:nth-child(2)) th,
+  #result>.panel:not(:nth-child(2)) td{color:#171717!important;border-color:#c8c8c8!important}
+  /* The complete astronomical wheel panel retains its dark, luminous identity. */
+  #result>.panel:nth-child(2){
+    background:#07182a!important;color:#f6eddd!important;border-color:#b89b65!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important
+  }
+  #result>.panel:nth-child(2)>.eyebrow,
+  #result>.panel:nth-child(2)>h2,
+  #result>.panel:nth-child(2)>.hint{color:#f6eddd!important}
+  #natalWheel{background:#07182a!important;color:#f6eddd!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #natalWheel .wheel-side,#natalWheel .wheel-detail,
+  #natalWheel .wheel-planet,#natalWheel .wheel-aspect-native>summary,
+  #natalWheel .wheel-aspect{background:#0a2035!important;color:#f6eddd!important;border-color:#52647a!important}
+  #natalWheel .wheel-side *,
+  #natalWheel .wheel-detail *,
+  #natalWheel .wheel-planet *,
+  #natalWheel .wheel-aspect-native>summary *,
+  #natalWheel .wheel-aspect *,
+  #natalWheel .aspect-detail,
+  #natalWheel .aspect-detail p,
+  #natalWheel .aspect-detail small{color:#f6eddd!important}
+  #natalWheel .wheel-aspects h4,
+  #natalWheel .wheel-side h3,
+  #natalWheel .wheel-aspect-native>summary strong{color:#e4c47b!important}
+}
+
 </style>
 </head>
 <body>
