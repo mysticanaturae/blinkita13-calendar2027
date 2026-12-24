@@ -138,6 +138,7 @@ export function renderNatalAspectMatrix(chart,mount) {
     '<div class="aspect-matrix-detail" id="aspectMatrixDetail" aria-live="polite">Izberi povezavo v matriki ali sintezo telesa za podrobnosti.</div>'+
     '<p class="aspect-matrix-note">Odmik je razlika med dejanskim kotom in natančnim aspektom. Smer približevanja oziroma oddaljevanja prikažemo samo, kadar je gibanje obeh teles dovolj zanesljivo določeno.</p>';
   const detail=mount.querySelector("#aspectMatrixDetail");
+  const revealDetail=()=>{detail.classList.add("is-visible");detail.scrollIntoView?.({behavior:"smooth",block:"nearest"});};
   const show=(item,notify=true)=>{
     if(notify)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
     const meaning=NATAL_ASPECT_MEANINGS[item.name]||{};
@@ -166,6 +167,7 @@ export function renderNatalAspectMatrix(chart,mount) {
       '<p><strong>Vprašanje zate:</strong> '+esc(meaning.question)+'</p>'+
       '<small>Natančni kot: '+item.exactAngle+'° · dejanski razmik: '+item.actualAngle.toFixed(3)+'° · odmik: '+item.deviation.toFixed(3)+'° · dovoljeni orb: '+item.allowedOrb+'°</small>'+
       '<p class="aspect-motion">'+esc(item.motion)+'</p>';
+    revealDetail();
   };
 
   const showNetwork=group=>{
@@ -186,6 +188,8 @@ export function renderNatalAspectMatrix(chart,mount) {
     const placement='<p><strong>Osebni kontekst:</strong> '+esc(body.constellation||'ozvezdje ni določeno')+(bodyZodiac?' · '+esc(bodyZodiac.theme):'')+(bodyHouse?' · '+esc(bodyHouse.title.toLowerCase())+' ('+esc(bodyHouse.domain)+')':'')+'.</p>';
     const balance='<section class="aspect-placement aspect-placement-synthesis"><h4>Kako se povezave sestavljajo</h4>'+quality.map(line=>'<p>'+esc(line)+'</p>').join("")+'<p>Podporne in napetostne povezave se lahko pojavijo hkrati. To ni ocena, ali je zemljevid dober ali slab, temveč prikaz različnih načinov, kako se isto življenjsko načelo srečuje z drugimi.</p></section>';
     detail.innerHTML='<h3>Celostna sinteza · '+esc(body.body)+'</h3><p>'+esc(body.body)+' je povezovalno središče '+links.length+' zaznanih aspektov. Njegova tema, '+esc(THEMES[body.body])+', se srečuje z več različnimi načeli in življenjskimi področji.</p>'+placement+balance+'<section class="aspect-placement"><h4>Vse povezave tega telesa</h4><ul>'+relationLines+'</ul></section><p><strong>Vprašanje za celoto:</strong> Kako lahko '+esc(body.body)+' zavestno povežeš s temi različnimi potrebami, ne da bi eno povezavo povzdignil nad vse druge?</p><small>Sinteza uporablja samo zaznane aspekte znotraj določenih orbov ter dejanske položaje teles, ozvezdij in hiš. Gre za simbolno interpretacijo, ne za napoved dogodkov.</small>';
+    mount.querySelectorAll('[data-network-index]').forEach(el=>el.classList.toggle('selected',Number(el.dataset.networkIndex)===networks.indexOf(group)));
+    revealDetail();
   };
   mount.__blinkitaAspectSelectionHandler=event=>{
     if(!mount.isConnected){
@@ -208,9 +212,9 @@ export function renderNatalAspectMatrix(chart,mount) {
     show(item,false);
   };
   document.addEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
-  mount.querySelectorAll("[data-network-index]").forEach(button=>button.addEventListener("click",()=>{const group=networks[Number(button.dataset.networkIndex)];if(group)showNetwork(group);}));
+  mount.querySelectorAll("[data-network-index]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const group=networks[Number(event.currentTarget.dataset.networkIndex)];if(group)showNetwork(group);}));
   const selectByKey=key=>{const item=result.aspects.find(x=>x.a.body+"|"+x.b.body===key||x.b.body+"|"+x.a.body===key);if(item)show(item);};
-  mount.querySelectorAll("[data-aspect-key]").forEach(button=>button.addEventListener("click",()=>selectByKey(button.dataset.aspectKey)));
-  mount.querySelectorAll("[data-aspect-index]").forEach(button=>button.addEventListener("click",()=>{const item=result.aspects[Number(button.dataset.aspectIndex)];if(item)show(item);}));
+  mount.querySelectorAll("[data-aspect-key]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();selectByKey(event.currentTarget.dataset.aspectKey);}));
+  mount.querySelectorAll("[data-aspect-index]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const item=result.aspects[Number(event.currentTarget.dataset.aspectIndex)];if(item)show(item);}));
   return result;
 }

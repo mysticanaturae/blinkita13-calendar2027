@@ -110,7 +110,7 @@ export async function renderCurrentTransits(natalChart, mount) {
 
   const rows = positions.map(p => `
     <tr>
-      <td><strong>${esc(p.body)}${p.retrograde ? " ℞" : ""}</strong></td>
+      <td><button type="button" class="transit-position-trigger" data-transit-body="${esc(p.body)}" aria-expanded="false"><strong>${esc(p.body)}${p.retrograde ? " ℞" : ""}</strong></button></td>
       <td>${esc(p.constellation)}</td>
       <td>${p.natalHouse ? p.natalHouse+". hiša" : "—"}</td>
       <td>${fmt(p.eclipticLongitude)}</td>
@@ -118,7 +118,7 @@ export async function renderCurrentTransits(natalChart, mount) {
     </tr>`).join("");
 
   const aspectCards = aspects.length ? aspects.map(a => `
-    <details class="transit-aspect">
+    <details class="transit-aspect" name="blinkita-transit-aspects">
       <summary>
         <strong>${esc(a.transit.body)} → ${esc(a.natal.body)}</strong>
         <span>${esc(a.name)} · orb ${fmt(a.orb)}</span>
@@ -146,10 +146,22 @@ export async function renderCurrentTransits(natalChart, mount) {
         <tbody>${rows}</tbody>
       </table>
     </div>
+    <div id="transitPositionDetail" class="transit-position-detail" aria-live="polite">Izberi planet v zgornji tabeli za podrobnosti njegove trenutne postavitve.</div>
     <div class="transit-aspects">
       <h3>Tranziti na tvoje rojstne točke</h3>
       <p class="hint">Odpri posamezen aspekt za kratko razlago. Seznam prikazuje glavne aspekte znotraj uporabljenih orbov.</p>
       ${aspectCards}
     </div>
   `;
+  const positionDetail=mount.querySelector("#transitPositionDetail");
+  mount.querySelectorAll("[data-transit-body]").forEach(button=>button.addEventListener("click",()=>{
+    const position=positions.find(item=>item.body===button.dataset.transitBody);
+    if(!position)return;
+    mount.querySelectorAll("[data-transit-body]").forEach(item=>item.setAttribute("aria-expanded",String(item===button)));
+    positionDetail.innerHTML='<h3>'+esc(position.body)+(position.retrograde?' ℞':'')+' · trenutna postavitev</h3><p><strong>Ozvezdje BLINKITA 13:</strong> '+esc(position.constellation)+'</p><p><strong>Področje osebnega zemljevida:</strong> '+(position.natalHouse?position.natalHouse+'. hiša':'ni določeno')+'</p><p><strong>Ekliptična dolžina:</strong> '+fmt(position.eclipticLongitude)+'</p><p><strong>Gibanje:</strong> '+(position.dailyMotionDeg===null?'ni določeno':position.dailyMotionDeg<0?'retrogradno':'direktno')+'</p><p>Ta prikaz pokaže, kje se trenutno nahaja planet v tvojem zaporedju 13 ozvezdij in katero področje osebnega zemljevida je povezano z njegovim prehodom.</p>';
+    positionDetail.scrollIntoView?.({behavior:"smooth",block:"nearest"});
+  }));
+  mount.querySelectorAll(".transit-aspect").forEach(detail=>detail.addEventListener("toggle",()=>{
+    if(detail.open)mount.querySelectorAll(".transit-aspect").forEach(other=>{if(other!==detail)other.open=false;});
+  }));
 }
