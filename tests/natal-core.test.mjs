@@ -13,6 +13,7 @@ const natalEphemerisApi = await loadModule("api/natal-ephemeris.js");
 const natalWheel = await loadModule("assets/planetarium/js/natal-wheel.js");
 const natalAspects = await loadModule("assets/planetarium/js/natal-aspects.js");
 const natalAspectData = await loadModule("assets/planetarium/js/natal-aspect-data.js");
+const natalInterpretations = await loadModule("assets/planetarium/js/natal-interpretations.js");
 
 
 test("natal wheel module loads with the shared motion-state classifier", () => {
@@ -45,6 +46,69 @@ test("natal wheel and aspect matrix use the same inclusive orb boundary rules", 
     assert.equal(wheelMatches[0].name, aspect.name);
     assert.equal(matrixMatch.name, aspect.name);
     assert.equal(wheelMatches[0].distance, matrixMatch.deviation);
+  }
+});
+
+test("13 house meanings and zodiac meanings cover the complete BLINKITA 13 sequence", () => {
+  const expected=["Strelec","Kozorog","Vodnar","Ribi","Oven","Bik","Dvojčka","Rak","Lev","Devica","Tehtnica","Škorpijon","Ophiuchus"];
+  const houseFields=["name","title","domain","core","question","gift","tension"];
+  assert.equal(natalInterpretations.houseMeanings.length,13);
+  assert.deepEqual(natalInterpretations.houseMeanings.map(h=>h.name),expected);
+  assert.deepEqual(Object.keys(natalInterpretations.zodiacMeanings),expected);
+  for(const house of natalInterpretations.houseMeanings){
+    for(const field of houseFields){
+      assert.equal(typeof house[field],"string",house.name+" is missing "+field);
+      assert.ok(house[field].trim().length>0,house.name+" has an empty "+field);
+    }
+  }
+  const zodiacFields=["theme","expression","gift","challenge","question"];
+  for(const sign of expected){
+    const meaning=natalInterpretations.zodiacMeanings[sign];
+    for(const field of zodiacFields){
+      assert.equal(typeof meaning[field],"string",sign+" is missing "+field);
+      assert.ok(meaning[field].trim().length>0,sign+" has an empty "+field);
+    }
+  }
+});
+
+test("complete interpretations exist for all eleven core bodies", () => {
+  const expected=["Sonce","Luna","Merkur","Venera","Mars","Jupiter","Saturn","Uran","Neptun","Pluton","Kiron"];
+  const required=["title","essence","expression","gift","shadow","growth","question"];
+  assert.deepEqual(Object.keys(natalInterpretations.bodyInterpretations).sort(),expected.slice().sort());
+  for(const body of expected){
+    const entry=natalInterpretations.bodyInterpretations[body];
+    for(const field of required)assert.equal(typeof entry[field],"string",body+" is missing "+field);
+    for(const field of required)assert.ok(entry[field].trim().length>0,body+" has an empty "+field);
+  }
+});
+
+test("every shared natal aspect has a complete interpretation", () => {
+  const required=["intro","gift","challenge","question"];
+  assert.deepEqual(Object.keys(natalAspectData.NATAL_ASPECT_MEANINGS).sort(),natalAspectData.NATAL_ASPECTS.map(x=>x.name).sort());
+  for(const aspect of natalAspectData.NATAL_ASPECTS){
+    const meaning=natalAspectData.NATAL_ASPECT_MEANINGS[aspect.name];
+    for(const field of required)assert.equal(typeof meaning[field],"string",aspect.name+" is missing "+field);
+    for(const field of required)assert.ok(meaning[field].trim().length>0,aspect.name+" has an empty "+field);
+  }
+});
+
+test("wheel and eleven-body matrix agree for every detected core-body pair", () => {
+  const coreBodies=["Sonce","Luna","Merkur","Venera","Mars","Jupiter","Saturn","Uran","Neptun","Pluton","Kiron"];
+  const positions=coreBodies.map((body,index)=>({body,eclipticLongitude:(index*37)%360}));
+  const wheel=natalWheel.getAspects(positions);
+  const matrix=natalAspects.calculateNatalAspectMatrix({positions});
+  const pairKey=item=>[item.a.body,item.b.body].sort().join("|");
+  const wheelCore=new Map(wheel.filter(item=>coreBodies.includes(item.a.body)&&coreBodies.includes(item.b.body)).map(item=>[pairKey(item),item]));
+  const matrixCore=new Map(matrix.aspects.map(item=>[pairKey(item),item]));
+  assert.equal(matrix.bodies.length,11);
+  assert.equal(coreBodies.length*(coreBodies.length-1)/2,55);
+  assert.deepEqual([...wheelCore.keys()].sort(),[...matrixCore.keys()].sort());
+  for(const [key,item] of matrixCore){
+    const wheelItem=wheelCore.get(key);
+    assert.equal(wheelItem.name,item.name,key+" aspect name differs");
+    assert.equal(wheelItem.angle,item.exactAngle,key+" exact angle differs");
+    assert.ok(Math.abs(wheelItem.distance-item.deviation)<1e-10,key+" orb deviation differs");
+    assert.ok(Math.abs(wheelItem.separation-item.actualAngle)<1e-10,key+" actual separation differs");
   }
 });
 

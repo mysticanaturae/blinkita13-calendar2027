@@ -131,6 +131,9 @@ export async function renderCurrentTransits(natalChart, mount) {
       </div>
     </details>`).join("") : '<p class="empty">V izbranih orbih trenutno ni zaznanih glavnih aspektov.</p>';
 
+  mount.__blinkitaTransitDiagnostics = { capturedAt: new Date().toISOString(), status: jplStatus };
+  console.debug("[BLINKITA 13 internal transit ephemeris diagnostics]", mount.__blinkitaTransitDiagnostics);
+
   mount.innerHTML = `
     <div class="transit-intro">
       <p><strong>Trenutni nebesni položaji</strong></p>
@@ -148,6 +151,5 @@ export async function renderCurrentTransits(natalChart, mount) {
       <p class="hint">Odpri posamezen aspekt za kratko razlago. Seznam prikazuje glavne aspekte znotraj uporabljenih orbov.</p>
       ${aspectCards}
     </div>
-    <p class="transit-caveat"><b>Vir:</b> ${esc(jplStatus)} Preostali planetarni položaji še uporabljajo analitični model BLINKITA 13. Točnih trenutkov aspektov, postaj retrogradnosti in natančnih časovnih oken še ne prikazujemo.</p>
   `;
 }

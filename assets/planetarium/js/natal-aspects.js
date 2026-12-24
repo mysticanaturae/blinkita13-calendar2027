@@ -136,7 +136,7 @@ export function renderNatalAspectMatrix(chart,mount) {
     '<p class="aspect-matrix-note">Matrika primerja dejanske ekliptične dolžine vseh 11 teles. Aspekt se določi po kotni razdalji, ne po sosedstvu ozvezdij. Število zaznanih povezav: '+result.aspects.length+'.</p>'+
     '<div class="aspect-matrix-results"><h3>Zaznani aspekti</h3>'+(list||'<p>V izbranih orbih ni zaznanih aspektov.</p>')+'</div>'+networkSection+
     '<div class="aspect-matrix-detail" id="aspectMatrixDetail" aria-live="polite">Izberi povezavo v matriki ali sintezo telesa za podrobnosti.</div>'+
-    '<p class="aspect-matrix-note">Odmik je razlika med dejanskim kotom in natančnim aspektom. Približevanje oziroma oddaljevanje prikažemo samo, kadar imata obe telesi razpoložljivo gibanje iz NASA/JPL Horizons; sicer smer ostane nepotrjena.</p>';
+    '<p class="aspect-matrix-note">Odmik je razlika med dejanskim kotom in natančnim aspektom. Smer približevanja oziroma oddaljevanja prikažemo samo, kadar je gibanje obeh teles dovolj zanesljivo določeno.</p>';
   const detail=mount.querySelector("#aspectMatrixDetail");
   const show=(item,notify=true)=>{
     if(notify)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
