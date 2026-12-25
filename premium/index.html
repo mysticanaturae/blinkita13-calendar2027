@@ -476,7 +476,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
 </article>
 </div>
-<p class="membership-footnote">PayPal plačilo bo na voljo, ko bo varno preizkušeno. Po aktivaciji boš naročnino lahko upravljal/a v svojem PayPal računu.</p><p class="confirm" id="membershipChooserStatus" role="status" aria-live="polite"></p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
+<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko kadar koli upravljaš v svojem PayPal računu.</p><p class="confirm" id="membershipChooserStatus" role="status" aria-live="polite"></p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
 </section>
 <section class="panel" id="authGate" aria-labelledby="accessTitle" hidden>
 <div class="eyebrow">NASLEDNJI KORAK · TVOJ RAČUN</div>
@@ -502,7 +502,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <div id="membershipOffer" hidden>
  <div class="selected-plan-summary" id="selectedPlanSummary"></div>
  <p class="hint">Po aktivaciji se bo naročnina samodejno obnavljala po izbranem obračunskem obdobju. Preklic bo mogoč v PayPal računu.</p>
- <div id="paypal-selected-button" class="paypal-checkout-placeholder">PayPal checkout bo omogočen po varnem preizkusu v PayPal Sandboxu.</div>
+ <div id="paypal-selected-button"></div>
  <p class="confirm" id="paypalStatus" role="status" aria-live="polite"></p>
 </div>
 </section>
@@ -550,6 +550,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </section>
 
 </main>
+<script src="https://www.paypal.com/sdk/js?client-id=BAACqkSaWMZpT_MRUCrwD1fkX3GcbvCJDdixY2J-af4vxaWftBfZgm9TB_vnhplMz9GXe9P32s8JqX5TDw&vault=true&intent=subscription"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import { calculateNatalChart, constellationForLongitude, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude, applyJplPlanetPositions } from "../assets/planetarium/js/natal-core.js";
@@ -567,8 +568,10 @@ const gateStatus=$("authStatus");
 let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0,profileOpenSequence=0,openingProfileId=null,profileSaveInProgress=false,premiumAccessSequence=0;let premiumFormStateReady=false;
 function authMessage(message){gateStatus.textContent=message}
 function emailRedirectUrl(){
- // Return auth links to the exact environment where the request was started.
- return window.location.origin + "/premium/";
+ const target=new URL("/premium/",window.location.origin);
+ target.searchParams.set("flow","confirm");
+ if(selectedPlanCode)target.searchParams.set("plan",selectedPlanCode);
+ return target.toString();
 }
 function setAuthBusy(button,busy){button.disabled=busy}
 function explainAuthError(error){
@@ -583,22 +586,29 @@ function explainAuthError(error){
   return "Ta naslov je lahko že povezan z računom. Poskusi s prijavo ali ponastavitvijo gesla.";
  return message;
 }
-let selectedPlanCode=null,authFlow="entry";
+let selectedPlanCode=null,paypalButtonsRenderedForKey=null,authFlow="entry";
+const queryParams=new URLSearchParams(window.location.search);
+if(["monthly","yearly"].includes(queryParams.get("plan"))){selectedPlanCode=queryParams.get("plan");authFlow="signup";}
+if(queryParams.get("flow")==="confirm"&&selectedPlanCode){
+ $("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;
+}
 const planDetails={
  monthly:{label:"Mesečno članstvo",price:"13 €",period:"na mesec",planId:"P-09B71540WT151271VNMWAOCA"},
  yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:"P-19222262X2243424XNMWAO6Y"}
 };
 function chooseMembershipPlan(code){
  if(!planDetails[code])return;
- selectedPlanCode=code;authFlow="signup";
+ selectedPlanCode=code;authFlow="signup";paypalButtonsRenderedForKey=null;
  $("membershipChooser").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;
  $("accountFields").hidden=false;$("membershipOffer").hidden=true;
  $("authSignIn").hidden=false;$("authSignUp").hidden=false;
  $("authSignIn").classList.remove("primary");$("authSignIn").classList.add("secondary");
  $("authSignUp").classList.add("primary");$("authSignUp").classList.remove("secondary");
  $("selectedPlanLabel").textContent=planDetails[code].label+" · "+planDetails[code].price+" / "+(code==="monthly"?"mesec":"leto");
+ $("selectedPlanSummary").innerHTML=planDetails[code].label+" · "+planDetails[code].price+" <small>"+(code==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
  $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
  authMessage("Izbrala si "+planDetails[code].label+". Zdaj ustvari račun ali se prijavi.");
+ refreshPremiumAccess();
 }
 document.querySelectorAll(".choose-plan").forEach(button=>button.addEventListener("click",()=>chooseMembershipPlan(button.dataset.plan)));
 $("chooserSignOut").addEventListener("click",async()=>{
@@ -609,10 +619,40 @@ $("chooserSignOut").addEventListener("click",async()=>{
 function returnToChooserAfterLogin(){
  $("authGate").hidden=true;$("membershipChooser").hidden=false;$("entryChoice").hidden=true;
 }
-function renderSelectedPayPalButton(){
- const container=$("paypal-selected-button");
- if(!container)return;
- container.textContent="PayPal Sandbox še ni povezan. Plačila so trenutno izklopljena, dokler ne preveriva testnih poverilnic in webhooka.";
+function renderSelectedPayPalButton(session){
+ if(!window.paypal||!selectedPlanCode||!session)return;
+ const key=session.user.id+":"+selectedPlanCode;
+ if(paypalButtonsRenderedForKey===key)return;
+ paypalButtonsRenderedForKey=key;
+ const item=planDetails[selectedPlanCode],container=$("paypal-selected-button"),status=$("paypalStatus");
+ container.replaceChildren();
+ window.paypal.Buttons({
+  style:{shape:"rect",color:"gold",layout:"vertical",label:"subscribe"},
+  createSubscription:function(data,actions){
+   return actions.subscription.create({plan_id:item.planId,custom_id:session.user.id});
+  },
+  onApprove:async function(data){
+   status.textContent="PayPal je sprejel naročilo. Preverjam aktivacijo članstva …";
+   try{
+    const response=await fetch("/api/paypal/confirm",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+     body:JSON.stringify({subscriptionID:data.subscriptionID,planCode:selectedPlanCode})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"Potrditve plačila trenutno ni mogoče preveriti.");
+    status.textContent="Članstvo je aktivirano. Odpiram tvoj osebni nebesni arhiv …";
+    await refreshPremiumAccess();
+   }catch(error){
+    status.textContent=(error?.message||"Preverjanje plačila ni uspelo.")+" Če je PayPal naročilo že potrjeno, počakaj na strežniško potrditev in osveži stran.";
+   }
+  },
+  onError:function(error){
+   console.error("PayPal subscription button error:",error);
+   status.textContent="PayPal trenutno ne more dokončati naročila. Poskusi znova ali uporabi drug način plačila.";
+   paypalButtonsRenderedForKey=null;
+  }
+ }).render("#paypal-selected-button");
 }
 function showLogin(){
  authFlow="login";$("entryChoice").hidden=true;$("authGate").hidden=false;$("membershipOffer").hidden=true;$("accountFields").hidden=false;
@@ -621,15 +661,14 @@ function showLogin(){
  $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showSignup(){
- authFlow="signup";$("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=false;$("membershipOffer").hidden=true;
- $("authSignIn").hidden=true;$("authSignUp").hidden=false;$("authSignUp").classList.add("primary");$("authSignUp").classList.remove("secondary");
- authMessage("Ustvari svoj BLINKITA račun in potrdi e-poštni naslov.");
- $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
+ authFlow="signup";selectedPlanCode=null;paypalButtonsRenderedForKey=null;
+ $("entryChoice").hidden=true;$("authGate").hidden=true;$("membershipChooser").hidden=false;
+ $("membershipChooser").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("entryLogin").addEventListener("click",showLogin);
 $("entrySignup").addEventListener("click",showSignup);
 $("backToEntry").addEventListener("click",()=>{
- authFlow="entry";selectedPlanCode=null;$("authGate").hidden=true;$("membershipOffer").hidden=true;$("membershipChooser").hidden=true;$("entryChoice").hidden=false;
+ authFlow="entry";selectedPlanCode=null;paypalButtonsRenderedForKey=null;$("paypal-selected-button").replaceChildren();$("authGate").hidden=true;$("membershipOffer").hidden=true;$("membershipChooser").hidden=true;$("entryChoice").hidden=false;
  $("entryChoice").scrollIntoView({behavior:"smooth",block:"start"});
 });
 async function refreshPremiumAccess(){
@@ -662,10 +701,11 @@ async function refreshPremiumAccess(){
    currentSessionUserId=null;currentProfileId=null;lastChart=null;
    clearPrivateChartView();
    $("accountFields").hidden=false;
-   $("authGate").hidden=!(authFlow==="login"||authFlow==="signup");
-   $("entryChoice").hidden=authFlow==="login"||authFlow==="signup";
-   if(authFlow==="login")authMessage("Vnesi podatke za prijavo v svoj BLINKITA račun.");
-   else if(authFlow==="signup")authMessage("Ustvari svoj BLINKITA račun.");
+   $("membershipChooser").hidden=!!selectedPlanCode||authFlow!=="signup";
+   $("authGate").hidden=!(selectedPlanCode||authFlow==="login");
+   $("entryChoice").hidden=!!selectedPlanCode||authFlow!=="entry";
+   if(selectedPlanCode)authMessage("Izbrala si "+planDetails[selectedPlanCode].label+". Zdaj ustvari račun ali se prijavi.");
+   else if(authFlow==="login")authMessage("Vnesi podatke za prijavo v svoj BLINKITA račun.");
    return;
   }
   const isOwner=String(session.user.email||"").trim().toLowerCase()==="blanka.thomas11@gmail.com";
@@ -681,8 +721,16 @@ async function refreshPremiumAccess(){
   if(!membership?.length){
    currentProfileId=null;lastChart=null;
    clearPrivateChartView();
-   $("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;$("natalWorkspace").hidden=true;
-   authMessage("Račun je prijavljen, vendar aktivno članstvo BLINKITA 13 še ni potrjeno.");
+   $("entryChoice").hidden=true;$("accountFields").hidden=true;$("natalWorkspace").hidden=true;
+   if(!selectedPlanCode){
+    $("authGate").hidden=true;$("membershipChooser").hidden=false;
+    $("membershipChooserStatus").textContent="Račun je prijavljen, vendar z njim trenutno ni povezano aktivno članstvo. Izberi paket za nadaljevanje.";
+    return;
+   }
+   $("membershipChooser").hidden=true;$("authGate").hidden=false;$("membershipOffer").hidden=false;
+   $("selectedPlanSummary").innerHTML=planDetails[selectedPlanCode].label+" · "+planDetails[selectedPlanCode].price+" <small>"+(selectedPlanCode==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
+   authMessage("Račun je prijavljen. Izbrani paket je pripravljen za plačilo.");
+   renderSelectedPayPalButton(session);
    return;
   }
   $("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
