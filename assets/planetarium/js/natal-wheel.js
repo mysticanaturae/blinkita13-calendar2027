@@ -131,8 +131,8 @@ export function renderNatalWheel(chart,mount){
     mount.__blinkitaAspectSelectionHandler=null;
     return;
    }
-   const {a,b}=event.detail||{};
-   if(!a||!b)return;
+   const {a,b,source}=event.detail||{};
+   if(source==="wheel"||!a||!b)return;
    const index=aspects.findIndex(item=>
     (item.a.body===a&&item.b.body===b)||(item.a.body===b&&item.b.body===a)
    );
@@ -150,7 +150,7 @@ export function renderNatalWheel(chart,mount){
      mount.querySelectorAll(".wheel-aspect-native").forEach(other=>{if(other!==detail)other.open=false;});
      const index=Number(detail.dataset.aspectDetail);
      const item=aspects[index];
-     if(item)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
+     if(item)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body,source:"wheel"}}));
     }
    });
   });
@@ -158,7 +158,7 @@ export function renderNatalWheel(chart,mount){
    const item=aspects[index];
    if(!item)return;
    selectAspect(index,true);
-   document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
+   document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body,source:"wheel"}}));
   };
   mount.querySelectorAll(".wheel-aspect-line").forEach(line=>{
    line.addEventListener("click",()=>activateAspectLine(Number(line.dataset.aspect)));
