@@ -550,7 +550,25 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </section>
 
 </main>
-<script src="https://www.paypal.com/sdk/js?client-id=BAACqkSaWMZpT_MRUCrwD1fkX3GcbvCJDdixY2J-af4vxaWftBfZgm9TB_vnhplMz9GXe9P32s8JqX5TDw&vault=true&intent=subscription"></script>
+<script>
+window.paypalSdkReady=(async()=>{
+ const response=await fetch("/api/paypal/config",{headers:{Accept:"application/json"},cache:"no-store"});
+ const config=await response.json().catch(()=>({}));
+ if(!response.ok||!config.clientId)throw new Error(config.error||"PayPal configuration is unavailable.");
+ const params=new URLSearchParams({ "client-id":config.clientId, vault:"true", intent:"subscription" });
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://www.paypal.com/sdk/js?"+params.toString();
+  script.onload=resolve;
+  script.onerror=()=>reject(new Error("PayPal SDK could not be loaded."));
+  document.head.appendChild(script);
+ });
+ return true;
+})().catch(error=>{
+ console.error("PayPal SDK initialization failed:",error);
+ return false;
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import { calculateNatalChart, constellationForLongitude, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude, applyJplPlanetPositions } from "../assets/planetarium/js/natal-core.js";
@@ -619,8 +637,16 @@ $("chooserSignOut").addEventListener("click",async()=>{
 function returnToChooserAfterLogin(){
  $("authGate").hidden=true;$("membershipChooser").hidden=false;$("entryChoice").hidden=true;
 }
-function renderSelectedPayPalButton(session){
- if(!window.paypal||!selectedPlanCode||!session)return;
+async function renderSelectedPayPalButton(session){
+ if(!selectedPlanCode||!session)return;
+ const status=$("paypalStatus");
+ status.textContent="Povezujem varno PayPal plačilo …";
+ const sdkReady=await window.paypalSdkReady;
+ if(!sdkReady||!window.paypal){
+  status.textContent="PayPal trenutno ni dosegljiv. Osveži stran in poskusi znova.";
+  return;
+ }
+ if(!session||!selectedPlanCode)return;
  const key=session.user.id+":"+selectedPlanCode;
  if(paypalButtonsRenderedForKey===key)return;
  paypalButtonsRenderedForKey=key;
