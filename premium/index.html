@@ -558,7 +558,8 @@ window.paypalSdkReady=(async()=>{
  const params=new URLSearchParams({ "client-id":config.clientId, vault:"true", intent:"subscription" });
  await new Promise((resolve,reject)=>{
   const script=document.createElement("script");
-  script.src="https://www.paypal.com/sdk/js?"+params.toString();
+  const sdkHost=config.environment==="sandbox"?"https://www.sandbox.paypal.com":"https://www.paypal.com";
+  script.src=sdkHost+"/sdk/js?"+params.toString();
   script.onload=resolve;
   script.onerror=()=>reject(new Error("PayPal SDK could not be loaded."));
   document.head.appendChild(script);
