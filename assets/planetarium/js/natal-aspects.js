@@ -62,10 +62,6 @@ export function calculateNatalAspectMatrix(chart) {
   return { bodies, aspects, expectedBodies:BODY_ORDER, missingBodies:BODY_ORDER.filter(name=>!byName.has(name)) };
 }
 export function renderNatalAspectMatrix(chart,mount) {
-  if(mount.__blinkitaAspectSelectionHandler){
-    document.removeEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
-    mount.__blinkitaAspectSelectionHandler=null;
-  }
   const result=calculateNatalAspectMatrix(chart);
   if (result.bodies.length !== BODY_ORDER.length) {
     mount.innerHTML = '<p class="aspect-matrix-warning">Matrika potrebuje vseh 11 teles. Trenutno manjkajo: '+esc(result.missingBodies.join(", ")||"neveljavni položaji")+'.</p>';
@@ -139,8 +135,7 @@ export function renderNatalAspectMatrix(chart,mount) {
     '<p class="aspect-matrix-note">Odmik je razlika med dejanskim kotom in natančnim aspektom. Smer približevanja oziroma oddaljevanja prikažemo samo, kadar je gibanje obeh teles dovolj zanesljivo določeno.</p>';
   const detail=mount.querySelector("#aspectMatrixDetail");
   const revealDetail=()=>{detail.classList.add("is-visible");};
-  const show=(item,notify=true)=>{
-    if(notify)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body,source:"matrix"}}));
+  const show=item=>{
     const meaning=NATAL_ASPECT_MEANINGS[item.name]||{};
     const placementFor=position=>{
       const zodiac=zodiacMeanings[position.constellation];
@@ -191,27 +186,6 @@ export function renderNatalAspectMatrix(chart,mount) {
     mount.querySelectorAll('[data-network-index]').forEach(el=>el.classList.toggle('selected',Number(el.dataset.networkIndex)===networks.indexOf(group)));
     revealDetail();
   };
-  mount.__blinkitaAspectSelectionHandler=event=>{
-    if(!mount.isConnected){
-      document.removeEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
-      mount.__blinkitaAspectSelectionHandler=null;
-      return;
-    }
-    const {a,b,source}=event.detail||{};
-    if(source==="matrix"||!a||!b)return;
-    const item=result.aspects.find(x=>(x.a.body===a&&x.b.body===b)||(x.a.body===b&&x.b.body===a));
-    if(!item)return;
-    const key=item.a.body+"|"+item.b.body;
-    mount.querySelectorAll(".aspect-cell,.aspect-result").forEach(el=>el.classList.remove("selected"));
-    mount.querySelectorAll("[data-aspect-key]").forEach(el=>{
-      if(el.dataset.aspectKey===key||el.dataset.aspectKey===item.b.body+"|"+item.a.body)el.classList.add("selected");
-    });
-    mount.querySelectorAll("[data-aspect-index]").forEach(el=>{
-      if(Number(el.dataset.aspectIndex)===result.aspects.indexOf(item))el.classList.add("selected");
-    });
-    show(item,false);
-  };
-  document.addEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
   mount.querySelectorAll("[data-network-index]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const group=networks[Number(event.currentTarget.dataset.networkIndex)];if(group)showNetwork(group);}));
   const selectByKey=key=>{const item=result.aspects.find(x=>x.a.body+"|"+x.b.body===key||x.b.body+"|"+x.a.body===key);if(item)show(item);};
   mount.querySelectorAll("[data-aspect-key]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();selectByKey(event.currentTarget.dataset.aspectKey);}));
