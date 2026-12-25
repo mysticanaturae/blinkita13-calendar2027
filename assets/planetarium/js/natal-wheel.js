@@ -29,10 +29,6 @@ export function getAspects(positions){
  return found;
 }
 export function renderNatalWheel(chart,mount){
- if(mount.__blinkitaAspectSelectionHandler){
-  document.removeEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
-  mount.__blinkitaAspectSelectionHandler=null;
- }
  if(!chart?.houses?.length||chart.houses.length!==13){mount.innerHTML='<p class="empty">Za prikaz kolesa potrebujemo vseh 13 izračunanih hiš.</p>';return}
  const cx=400,cy=400,outer=365,zodiacInner=292,houseInner=218;
  let angle=-90;
@@ -125,40 +121,10 @@ export function renderNatalWheel(chart,mount){
    mount.querySelectorAll(".wheel-aspect-native").forEach(el=>{el.open=false;});
    detail.open=forceOpen?true:!wasOpen;
   };
-  mount.__blinkitaAspectSelectionHandler=event=>{
-   if(!mount.isConnected){
-    document.removeEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
-    mount.__blinkitaAspectSelectionHandler=null;
-    return;
-   }
-   const {a,b,source}=event.detail||{};
-   if(source==="wheel"||!a||!b)return;
-   const index=aspects.findIndex(item=>
-    (item.a.body===a&&item.b.body===b)||(item.a.body===b&&item.b.body===a)
-   );
-   if(index<0)return;
-   mount.querySelectorAll(".wheel-aspect-line").forEach(line=>line.classList.remove("selected"));
-   const line=mount.querySelector('.wheel-aspect-line[data-aspect="'+index+'"]');
-   if(line)line.classList.add("selected");
-   mount.querySelectorAll("[data-aspect-item]").forEach(item=>item.classList.toggle("selected",Number(item.dataset.aspectItem)===index));
-   selectAspect(index,true);
-  };
-  document.addEventListener("blinkita:natal-aspect-selected",mount.__blinkitaAspectSelectionHandler);
-  mount.querySelectorAll(".wheel-aspect-native").forEach(detail=>{
-   detail.addEventListener("toggle",()=>{
-    if(detail.open){
-     mount.querySelectorAll(".wheel-aspect-native").forEach(other=>{if(other!==detail)other.open=false;});
-     const index=Number(detail.dataset.aspectDetail);
-     const item=aspects[index];
-     if(item)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body,source:"wheel"}}));
-    }
-   });
-  });
-  const activateAspectLine=index=>{
+
    const item=aspects[index];
    if(!item)return;
    selectAspect(index,true);
-   document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body,source:"wheel"}}));
   };
   mount.querySelectorAll(".wheel-aspect-line").forEach(line=>{
    line.addEventListener("click",()=>activateAspectLine(Number(line.dataset.aspect)));
