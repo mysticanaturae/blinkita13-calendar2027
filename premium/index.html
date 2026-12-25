@@ -192,6 +192,15 @@ input:focus,button:focus{outline:2px solid #d9bd80;outline-offset:3px}
 .ephemeris-note strong{color:#dfc58c;font-weight:600}
 .ephemeris-sources{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px}
 .ephemeris-warning{margin:5px 0 0;color:#e4bb83}
+.time-scale-note{grid-column:1/-1;margin-top:10px;padding:14px 16px;border:1px solid #b89b6555;border-radius:13px;background:linear-gradient(145deg,#d6b9790c,#ffffff03);color:#dce6ef;font-size:12px;line-height:1.7}
+.time-scale-note h3{margin:0 0 7px;color:var(--gold);font:19px Georgia,serif}
+.time-scale-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.time-scale-item{padding:9px 11px;border:1px solid #647a8d55;border-radius:9px;background:#071a2d}
+.time-scale-item small{display:block;color:#aebdca;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.time-scale-item strong{display:block;margin-top:3px;color:#f0d69b;font-size:13px;overflow-wrap:anywhere}
+.time-scale-source{margin:7px 0 0;color:#c1ced8;font-size:11px}
+.time-scale-caveat{margin:8px 0 0;padding-top:8px;border-top:1px solid #b89b6544;color:#e4bb83;font-size:11px}
+@media(max-width:620px){.time-scale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chart-sign p{font:14px/1.8 Georgia,serif;color:#c9d5df;max-width:620px}
 .stat-grid{gap:10px}
@@ -363,6 +372,10 @@ th,td{border-bottom-color:#52677b55;padding:14px}
   h1,h2,h3,h4,.chart-sign h2,.chart-sign p,.lead,.hint,
   .stat small,.stat strong,.confirm,#saveStatus{color:#222!important}
   #ephemerisInfo{display:none!important}
+  .time-scale-note{color:#222!important;background:#fff!important;border-color:#999!important;break-inside:avoid}
+  .time-scale-note h3,.time-scale-item strong,.time-scale-source,.time-scale-caveat,.time-scale-item small{color:#222!important}
+  .time-scale-item{background:#fff!important;border-color:#aaa!important}
+  .time-scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   #natalWheel .natal-wheel .wheel-zodiac-label{fill:#f6e9cc!important}
   #natalWheel .natal-wheel .wheel-house-number{fill:#e4c47b!important}
   #natalWheel .natal-wheel .wheel-cusp-label{fill:#c8d8e5!important}
@@ -514,7 +527,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </div>
 <div class="actions"><button class="primary" id="calculate" type="submit">Izračunaj moj zemljevid</button><button class="secondary" id="clearForm" type="button">Počisti podatke</button></div>
 <p class="confirm" id="calculationStatus" role="status" aria-live="polite"></p>
-<p class="hint">Izberi pravi kraj s seznama, da določimo njegove koordinate in časovni pas. Lokalno rojstno uro nato pretvorimo v UTC z zgodovinskim pravilom poletnega časa za izbrani datum.</p>
+<p class="hint">Izberi pravi kraj s seznama, da določimo njegove koordinate in časovni pas. Lokalno rojstno uro pretvorimo v UTC po pravilih izbranega IANA časovnega pasu; dvoumne ure ob jesenskem premiku moraš potrditi. Shranjeni profili ohranijo tudi točen UTC-trenutek, zato kasnejša sprememba pravil časovnega pasu ne spremeni že shranjenega rojstnega trenutka. Za rojstva pred letom 1970 so zgodovinski časovni zapisi lahko nepopolni ali krajevno nenatančni, zato jih po možnosti preveri z zgodovinskim rojstnim zapisom.</p>
 </form>
 </section>
 
@@ -525,6 +538,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <div class="chart-sign"><div class="eyebrow" id="profileLabel">OSEBNI ZEMLJEVID</div><h2 id="ascTitle">Ascendent</h2><p id="birthSummary"></p><p id="ascMeaning"></p></div>
 <div class="stat-grid" id="chartStats"></div>
 <div class="ephemeris-note" id="ephemerisInfo" aria-live="polite"></div>
+<div class="time-scale-note" id="timeScaleInfo" aria-live="polite"></div>
 </div>
 <div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
 </div>
@@ -543,7 +557,7 @@ import { iauConstellationLabel } from "../assets/planetarium/js/natal-iau.js";
 import { renderNatalWheel } from "../assets/planetarium/js/natal-wheel.js";
 import { renderNatalAspectMatrix } from "../assets/planetarium/js/natal-aspects.js";
 import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
-import { resolveBirthLocalTime } from "../assets/planetarium/js/natal-timezone.js";
+import { resolveBirthLocalTime, resolveSavedBirthInstant } from "../assets/planetarium/js/natal-timezone.js";
 import { houseMeanings, planetThemes, zodiacMeanings } from "../assets/planetarium/js/natal-interpretations.js";
 const $=id=>document.getElementById(id);
 const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
@@ -783,10 +797,10 @@ db.auth.onAuthStateChange((event,session)=>{
 await refreshPremiumAccess();
 
 const form=$("natalForm"),results=$("placeResults");
-let selectedPlace=null,selectedBirthUtcOffsetMinutes=null;
+let selectedPlace=null,selectedBirthUtcOffsetMinutes=null,selectedBirthUtcOffsetSeconds=null;
 function clearPrivateChartView(){
  if(!premiumFormStateReady)return;
- form.reset();selectedPlace=null;selectedBirthUtcOffsetMinutes=null;
+ form.reset();selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
  results.hidden=true;results.replaceChildren();
  $("placeConfirm").textContent="Najprej poišči in izberi rojstni kraj.";
  $("calculationStatus").textContent="";
@@ -798,7 +812,7 @@ function clearPrivateChartView(){
  $("profileLabel").textContent="OSEBNI ZEMLJEVID";
  $("ascTitle").textContent="Ascendent";
  $("birthSummary").textContent="";$("ascMeaning").textContent="";
- $("chartStats").replaceChildren();$("ephemerisInfo").textContent="";
+ $("chartStats").replaceChildren();$("ephemerisInfo").textContent="";$("timeScaleInfo").replaceChildren();
  ["natalWheel","natalAspectMatrix","planetRows","transitPanel","houseList"].forEach(id=>$(id)?.replaceChildren());
 }
 premiumFormStateReady=true;
@@ -811,7 +825,7 @@ async function findPlaces(){
  if(q.length<2){showMessage("Vnesi mesto in državo.");return}
  const requestId=++placeLookupSequence;
  const btn=$("findPlace");btn.disabled=true;
- selectedPlace=null;selectedBirthUtcOffsetMinutes=null;
+ selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
  $("latitude").value="";$("longitude").value="";$("timeZone").value="";
  currentProfileId=null;lastChart=null;
  $("result").hidden=true;$("result").classList.remove("visible");
@@ -838,7 +852,7 @@ async function findPlaces(){
 async function choosePlace(place){
  const requestId=++placeLookupSequence;
  selectedPlace=place;$("latitude").value=Number(place.lat).toFixed(6);$("longitude").value=Number(place.lon).toFixed(6);$("placeSearch").value=place.label;results.hidden=true;
- selectedBirthUtcOffsetMinutes=null;currentProfileId=null;lastChart=null;
+ selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;currentProfileId=null;lastChart=null;
  $("result").hidden=true;$("result").classList.remove("visible");
  $("timeZone").value="";
  showMessage(place.label+" · določam časovni pas …");
@@ -858,7 +872,7 @@ function invalidateNatalChartAfterEdit(field){
  profileOpenSequence++;
  openingProfileId=null;
  currentProfileId=null;lastChart=null;
- selectedBirthUtcOffsetMinutes=null;
+ selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
  if(field==="placeSearch"||field==="latitude"||field==="longitude"){
   placeLookupSequence++;
   selectedPlace=null;
@@ -894,7 +908,7 @@ async function loadProfiles(){
  const userId=currentSessionUserId;
  const list=$("profileList");
  $("profileStatus").textContent="Nalagam shranjene profile …";
- const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,natal_model_version,boundary_data_version,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false});
+ const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,birth_utc_offset_seconds,birth_utc_datetime,natal_model_version,boundary_data_version,time_scale_metadata,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false});
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
  if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
  if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
@@ -965,7 +979,7 @@ async function deleteSavedProfile(profile){
   }else{
    lastChart=null;
    selectedPlace=null;
-   selectedBirthUtcOffsetMinutes=null;
+   selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
    form.reset();
    results.hidden=true;
    $("result").classList.remove("visible");
@@ -990,16 +1004,30 @@ async function openSavedProfile(profile){
  $("timeZone").value=profile.time_zone;selectedPlace={label:profile.birth_place,lat:Number(profile.latitude),lon:Number(profile.longitude),timeZone:profile.time_zone};
  const formSnapshot={profileName:$("profileName").value,birthDate:$("birthDate").value,birthTime:$("birthTime").value,placeSearch:$("placeSearch").value,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value,place:{...selectedPlace}};
  try{
-  const resolved=resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
-  const savedCandidate=Number.isFinite(profile.birth_utc_offset_minutes)?resolved.candidates.find(candidate=>candidate.utcOffsetMinutes===profile.birth_utc_offset_minutes):null;
+  const hasSavedUtcInstant=typeof profile.birth_utc_datetime==="string"&&profile.birth_utc_datetime.length>0;
+  const resolved=hasSavedUtcInstant?{timeZone:profile.time_zone}:resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
+  const savedInstant=hasSavedUtcInstant?resolveSavedBirthInstant(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.birth_utc_datetime):null;
+  const hasSavedOffsetSeconds=Number.isFinite(profile.birth_utc_offset_seconds);
+  const hasSavedOffsetMinutes=Number.isFinite(profile.birth_utc_offset_minutes);
+  const savedCandidate=hasSavedUtcInstant
+   ?savedInstant
+   :hasSavedOffsetSeconds
+    ?resolved.candidates.find(candidate=>candidate.utcOffsetSeconds===profile.birth_utc_offset_seconds)
+    :hasSavedOffsetMinutes
+     ?resolved.candidates.find(candidate=>candidate.utcOffsetMinutes===profile.birth_utc_offset_minutes)
+     :null;
+  if(!hasSavedUtcInstant&&(hasSavedOffsetSeconds||hasSavedOffsetMinutes)&&!savedCandidate)throw new Error("Shranjeni UTC odmik se ne ujema več z zgodovinskimi pravili izbranega časovnega pasu. Zemljevida nisem tiho preračunala z drugim trenutkom. Preveri rojstni zapis in ponovno izračunaj profil.");
+  if(!hasSavedUtcInstant&&resolved.ambiguous&&!savedCandidate)throw new Error("Ta shranjeni profil nima podatka, katera od dveh ponovljenih lokalnih ur je bila izbrana. Ponovno izračunaj profil in izberi pravilno pojavitev.");
   const selectedCandidate=savedCandidate||resolved.selected;
-  selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;
-  formSnapshot.utcOffset=selectedBirthUtcOffsetMinutes;
+  selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;selectedBirthUtcOffsetSeconds=selectedCandidate.utcOffsetSeconds;
+  formSnapshot.utcOffset=selectedBirthUtcOffsetMinutes;formSnapshot.utcOffsetSeconds=selectedBirthUtcOffsetSeconds;
   const chart=calculateNatalChart({date:profile.birth_date,time:String(profile.birth_local_time).slice(0,5),latitude:Number(profile.latitude),longitude:Number(profile.longitude),utcOffsetHours:selectedCandidate.utcOffsetHours});
+  chart.savedTimeScaleMetadata=profile.time_scale_metadata&&typeof profile.time_scale_metadata==="object"?profile.time_scale_metadata:null;
+  if(hasSavedUtcInstant&&chart.utc!==savedInstant.utc)throw new Error("Izračunani UTC-trenutek se ne ujema s shranjenim rojstnim trenutkom. Profil sem ustavila zaradi varnosti.");
   try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=ephemerisError.message}
   const requestIsCurrent=()=>requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence;
   if(!requestIsCurrent())return;
-  const formIsUnchanged=$("profileName").value===formSnapshot.profileName&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.placeSearch&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value===formSnapshot.timeZone&&selectedPlace?.label===formSnapshot.place.label&&selectedPlace?.lat===formSnapshot.place.lat&&selectedPlace?.lon===formSnapshot.place.lon&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset;
+  const formIsUnchanged=$("profileName").value===formSnapshot.profileName&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.placeSearch&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value===formSnapshot.timeZone&&selectedPlace?.label===formSnapshot.place.label&&selectedPlace?.lat===formSnapshot.place.lat&&selectedPlace?.lon===formSnapshot.place.lon&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset&&selectedBirthUtcOffsetSeconds===formSnapshot.utcOffsetSeconds;
   openingProfileId=null;
   if(!formIsUnchanged){
    $("saveProfile").textContent="Shrani rojstni profil";
@@ -1009,7 +1037,7 @@ async function openSavedProfile(profile){
   currentProfileId=profile.id;lastChart=chart;
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
-  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+".";
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
  }catch(error){
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
    openingProfileId=null;currentProfileId=null;lastChart=null;
@@ -1034,9 +1062,9 @@ async function saveCurrentProfile(){
  const viewSequence=profileOpenSequence;
  const chartSnapshot=lastChart;
  const placeSnapshot={...selectedPlace};
- const formSnapshot={name,birthDate:$("birthDate").value,birthTime:$("birthTime").value,birthPlace:placeSnapshot.label,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value.trim(),utcOffset:selectedBirthUtcOffsetMinutes};
- const payload={user_id:userId,profile_name:formSnapshot.name,birth_date:formSnapshot.birthDate,birth_local_time:formSnapshot.birthTime,birth_place:formSnapshot.birthPlace,latitude:Number(formSnapshot.latitude),longitude:Number(formSnapshot.longitude),time_zone:formSnapshot.timeZone,birth_utc_offset_minutes:formSnapshot.utcOffset,natal_model_version:chartSnapshot.modelVersion,boundary_data_version:chartSnapshot.boundaryDataVersion,updated_at:new Date().toISOString()};
- const viewIsUnchanged=()=>userId===currentSessionUserId&&targetProfileId===currentProfileId&&viewSequence===profileOpenSequence&&chartSnapshot===lastChart&&selectedPlace?.label===placeSnapshot.label&&selectedPlace?.lat===placeSnapshot.lat&&selectedPlace?.lon===placeSnapshot.lon&&$("profileName").value.trim()===formSnapshot.name&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.birthPlace&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value.trim()===formSnapshot.timeZone&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset;
+ const formSnapshot={name,birthDate:$("birthDate").value,birthTime:$("birthTime").value,birthPlace:placeSnapshot.label,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value.trim(),utcOffset:selectedBirthUtcOffsetMinutes,utcOffsetSeconds:selectedBirthUtcOffsetSeconds};
+ const payload={user_id:userId,profile_name:formSnapshot.name,birth_date:formSnapshot.birthDate,birth_local_time:formSnapshot.birthTime,birth_place:formSnapshot.birthPlace,latitude:Number(formSnapshot.latitude),longitude:Number(formSnapshot.longitude),time_zone:formSnapshot.timeZone,birth_utc_offset_minutes:Math.round(formSnapshot.utcOffset),birth_utc_offset_seconds:formSnapshot.utcOffsetSeconds,birth_utc_datetime:chartSnapshot.utc,natal_model_version:chartSnapshot.modelVersion,boundary_data_version:chartSnapshot.boundaryDataVersion,time_scale_metadata:{schemaVersion:1,capturedAt:new Date().toISOString(),utc:chartSnapshot.utc,modelVersion:chartSnapshot.modelVersion,boundaryDataVersion:chartSnapshot.boundaryDataVersion,timeScales:chartSnapshot.timeScales||null},updated_at:new Date().toISOString()};
+ const viewIsUnchanged=()=>userId===currentSessionUserId&&targetProfileId===currentProfileId&&viewSequence===profileOpenSequence&&chartSnapshot===lastChart&&selectedPlace?.label===placeSnapshot.label&&selectedPlace?.lat===placeSnapshot.lat&&selectedPlace?.lon===placeSnapshot.lon&&$("profileName").value.trim()===formSnapshot.name&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.birthPlace&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value.trim()===formSnapshot.timeZone&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset&&selectedBirthUtcOffsetSeconds===formSnapshot.utcOffsetSeconds;
  profileSaveInProgress=true;
  $("saveProfile").disabled=true;
  $("saveStatus").textContent="Shranjujem rojstni profil …";
@@ -1068,43 +1096,113 @@ $("saveProfile").addEventListener("click",saveCurrentProfile);
 $("newProfile").addEventListener("click",()=>{
  profileOpenSequence++;
  openingProfileId=null;
- currentProfileId=null;lastChart=null;form.reset();selectedPlace=null;selectedBirthUtcOffsetMinutes=null;results.hidden=true;
+ currentProfileId=null;lastChart=null;form.reset();selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;results.hidden=true;
  if(!profileSaveInProgress)$("saveProfile").disabled=false;
  $("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Vnesi podatke za nov rojstni profil.";
  $("result").hidden=true;$("result").classList.remove("visible");$("profileName").focus();
 });
 function degrees(value){return Number(value).toFixed(2)+"°"}
 function recordEphemerisDiagnostics(chart){
+ const sourceFor=(body,fallback="BLINKITA 13 analitični model")=>chart.positions.find(position=>position.body===body)?.ephemerisSource||fallback;
  const sources=[
   {body:"Sonce, Merkur, Venera, Mars",source:"BLINKITA 13 analitični model"},
-  {body:"Luna",source:chart.moonEphemeris?.source||"BLINKITA 13 analitični model"},
-  {body:"Kiron",source:chart.chironEphemeris?.source||"začasni Keplerjev približek"},
-  {body:"Lunina vozla",source:chart.lunarNodeEphemeris?.source||"BLINKITA 13 srednja vozla"},
-  {body:"Jupiter, Saturn, Uran, Neptun, Pluton",source:chart.outerPlanetEphemeris?.source||"BLINKITA 13 analitični model"},
+  {body:"Luna",source:sourceFor("Luna")},
+  {body:"Kiron",source:sourceFor("Kiron","začasni Keplerjev približek")},
+  {body:"Lunina vozla",source:sourceFor("Severni lunin vozel","BLINKITA 13 srednja vozla")},
+  ...["Jupiter","Saturn","Uran","Neptun","Pluton"].map(body=>({body,source:sourceFor(body)})),
   {body:"Lunina osvetljenost in faza",source:chart.moonIllumination?"NASA/JPL Horizons":"BLINKITA 13 približek · ekliptična razlika dolžin"},
-  {body:"Ascendent, Descendent, MC, IC",source:"astronomski izračun iz časa in koordinat"}
+  {body:"Planetarni položaji",source:"geometrijski geocentrični položaji glede na središče Zemlje"},
+  {body:"Topocentrična paralaksa Lune",source:"ni uporabljena v osnovnem natalnem izračunu"},
+  {body:"Ascendent, Descendent, MC, IC",source:"lokalni geometrijski horizont in meridian iz UTC časa ter koordinat kraja"}
  ];
- chart.ephemerisDiagnostics={capturedAt:new Date().toISOString(),sources,warning:chart.ephemerisWarning||null};
+ chart.ephemerisDiagnostics={
+  capturedAt:new Date().toISOString(),
+  status:chart.ephemerisStatus||"local-fallback",
+  sources,
+  warnings:chart.ephemerisWarnings||[],
+  warning:chart.ephemerisWarning||null
+ };
  console.debug("[BLINKITA 13 internal ephemeris diagnostics]",chart.ephemerisDiagnostics);
 }
 async function enrichChartWithJplEphemerides(chart){
  const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
- if(!Number.isFinite(payload.chiron?.longitudeJ2000)||!Number.isFinite(payload.chiron?.latitudeJ2000)||!Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)||!Number.isFinite(payload.lunarNodes?.dailyMotionJ2000)||!Number.isFinite(payload.moon?.longitudeJ2000)||!Number.isFinite(payload.moon?.latitudeJ2000)||!payload.planets||!["Jupiter","Saturn","Uran","Neptun","Pluton"].every(body=>Number.isFinite(payload.planets[body]?.longitudeJ2000)&&Number.isFinite(payload.planets[body]?.latitudeJ2000)&&Number.isFinite(payload.planets[body]?.dailyMotionJ2000)))throw new Error(payload.detail||"JPL Horizons ni vrnil vseh zahtevanih položajev.");
- chart.moonIllumination=Number.isFinite(payload.moon?.illuminationFraction)?{fraction:payload.moon.illuminationFraction,phase:payload.moon.phase,waxing:typeof payload.moon.waxing==="boolean"?payload.moon.waxing:null}:null;
- applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,payload.source||"NASA/JPL Horizons",payload.chiron.dailyMotionJ2000,payload.chiron.latitudeJ2000);
- applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons",payload.moon.latitudeJ2000);
- applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,payload.source||"NASA/JPL Horizons",payload.lunarNodes.dailyMotionJ2000);
- applyJplPlanetPositions(chart,payload.planets,payload.source||"NASA/JPL Horizons");
+ const validChiron=Number.isFinite(payload.chiron?.longitudeJ2000)&&Number.isFinite(payload.chiron?.latitudeJ2000)&&Number.isFinite(payload.chiron?.dailyMotionJ2000);
+ const validMoon=Number.isFinite(payload.moon?.longitudeJ2000)&&Number.isFinite(payload.moon?.latitudeJ2000)&&Number.isFinite(payload.moon?.dailyMotionJ2000);
+ const validNodes=Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)&&Number.isFinite(payload.lunarNodes?.dailyMotionJ2000);
+ const validPlanets=payload.planets&&Object.entries(payload.planets).some(([body,item])=>
+  ["Jupiter","Saturn","Uran","Neptun","Pluton"].includes(body)&&
+  Number.isFinite(item?.longitudeJ2000)&&Number.isFinite(item?.latitudeJ2000)&&Number.isFinite(item?.dailyMotionJ2000)
+ );
+ if(!validChiron&&!validMoon&&!validNodes&&!validPlanets)throw new Error(payload.detail||"JPL Horizons ni vrnil uporabnih položajev.");
+ chart.ephemerisStatus=payload.partial?"partial":"complete";
+ chart.ephemerisWarnings=Array.isArray(payload.warnings)?payload.warnings:[];
+ chart.moonIllumination=Number.isFinite(payload.moon?.illuminationFraction)?{
+  fraction:payload.moon.illuminationFraction,
+  phase:payload.moon.phase,
+  waxing:typeof payload.moon.waxing==="boolean"?payload.moon.waxing:null
+ }:null;
+ const source=payload.source||"NASA/JPL Horizons";
+ if(validChiron)applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,source,payload.chiron.dailyMotionJ2000,payload.chiron.latitudeJ2000);
+ if(validMoon)applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,source,payload.moon.latitudeJ2000);
+ if(validNodes)applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,source,payload.lunarNodes.dailyMotionJ2000);
+ if(validPlanets)applyJplPlanetPositions(chart,payload.planets,source);
 }
 
+function formatUtcOffset(offsetHours){const total=Math.round(offsetHours*3600),sign=total>=0?"+":"-",absolute=Math.abs(total),hours=String(Math.floor(absolute/3600)).padStart(2,"0"),minutes=String(Math.floor(absolute%3600/60)).padStart(2,"0"),seconds=absolute%60;return "UTC"+sign+hours+":"+minutes+(seconds?":"+String(seconds).padStart(2,"0"):"")}
+function formatTimeScaleSeconds(value,digits=3){
+ if(!Number.isFinite(value))return "ni na voljo";
+ return (value>0?"+":"")+value.toFixed(digits)+" s";
+}
+function renderTimeScaleInfo(chart){
+ const scale=chart.timeScales||{};
+ const regimes={
+  "pre-utc-civil-label":"Pred UTC · zgodovinski civilni zapis",
+  "historical-utc":"Zgodovinski UTC · 1961–1971",
+  "modern-utc":"Sodobni UTC · od 1972"
+ };
+ const dut1=Number.isFinite(scale.dut1Seconds)?formatTimeScaleSeconds(scale.dut1Seconds,6):"ni definiran v tem obdobju";
+ const ut1Tai=Number.isFinite(scale.ut1MinusTaiSeconds)?formatTimeScaleSeconds(scale.ut1MinusTaiSeconds,6):"ni na voljo";
+ const deltaT=formatTimeScaleSeconds(scale.deltaTSeconds,3);
+ const ttUtc=Number.isFinite(scale.ttMinusUtcSeconds)?formatTimeScaleSeconds(scale.ttMinusUtcSeconds,3):"ni definiran";
+ const uncertainty=Number.isFinite(scale.uncertaintySeconds)?"±"+scale.uncertaintySeconds.toFixed(4)+" s":"ni določena";
+ const methodLabels={
+  "iers-c04":"IERS C04 · izmerjeni UT1−UTC",
+  "iers-c01-derived":"IERS C01 · UT1−TAI pretvorjen z zgodovinskim TAI−UTC",
+  "assumed-zero-outside-frozen-IERS-coverage":"DUT1=0 · izrecna predpostavka zunaj zamrznjenega nabora IERS",
+  "not-defined-for-this-regime":"DUT1 se za ta časovni režim ne uporablja",
+  "not-applicable":"ni uporabljivo",
+  "supplied":"DUT1 podan kot vhodni podatek"
+ };
+ const method=methodLabels[scale.dut1Method]||scale.dut1Method||"ni podatka";
+ const source=scale.source||"Vir časovne skale ni naveden.";
+ let caveat="";
+ if(scale.utcRegime==="pre-utc-civil-label"){
+  caveat="Pred uvedbo UTC ta zapis ni UTC v današnjem pomenu. Lokalni zgodovinski čas je rekonstruiran s časovnim pasom IANA; zgodovinska pravila so lahko nepopolna ali krajevno nenatančna. Če je na voljo, je uporabljena meritev IERS C01 UT1−TAI, sicer zgodovinska ocena ΔT.";
+ }else if(scale.dut1Method==="assumed-zero-outside-frozen-IERS-coverage"){
+  caveat="Za ta datum zamrznjeni podatkovni nabor IERS nima ustrezne meritve. DUT1=0 je računska predpostavka, ne izmerjena vrednost; negotovost zato ni navedena.";
+ }else if(scale.utcRegime==="historical-utc"){
+  caveat="Med letoma 1961 in 1971 je UTC uporabljal zgodovinske frekvenčne odmike in skoke. Pretvorba upošteva takratno definicijo TAI−UTC.";
+ }
+ const items=[
+  ["Časovni režim",regimes[scale.utcRegime]||scale.utcRegime||"ni naveden"],
+  ["DUT1 · UT1−UTC",dut1],
+  ["UT1−TAI",ut1Tai],
+  ["ΔT · TT−UT1",deltaT],
+  ["TT−UTC",ttUtc],
+  ["Negotovost EOP",uncertainty]
+ ];
+ const saved=chart.savedTimeScaleMetadata;
+ const savedNote=saved&&saved.timeScales?'<p class="time-scale-source"><b>Arhivirana časovna diagnostika:</b> shranjena '+escapeText(saved.capturedAt||"brez časovnega žiga")+' · model '+escapeText(saved.modelVersion||"ni naveden")+' · meje '+escapeText(saved.boundaryDataVersion||"niso navedene")+' · UTC '+escapeText(saved.utc||"ni naveden")+'<br><b>Prvotni časovni režim:</b> '+escapeText(saved.timeScales.utcRegime||"ni naveden")+' · <b>Prvotni vir:</b> '+escapeText(saved.timeScales.source||"ni naveden")+' · <b>Prvotna metoda DUT1:</b> '+escapeText(saved.timeScales.dut1Method||"ni navedena")+'</p>':"";
+ $("timeScaleInfo").innerHTML='<h3>Časovna rekonstrukcija rojstva</h3><div class="time-scale-grid">'+items.map(([label,value])=>'<div class="time-scale-item"><small>'+escapeText(label)+'</small><strong>'+escapeText(value)+'</strong></div>').join("")+'</div><p class="time-scale-source"><b>Metoda:</b> '+escapeText(method)+'<br><b>Vir:</b> '+escapeText(source)+(scale.eopSeries?'<br><b>Serija:</b> '+escapeText(scale.eopSeries):"")+'</p>'+(caveat?'<p class="time-scale-caveat">'+escapeText(caveat)+'</p>':"")+savedNote;
+}
 function renderChart(chart,profileName,timeZone,offset){
  const asc=chart.positions.find(p=>p.body==="Ascendent");
  const ascMeaning=zodiacMeanings[asc.constellation]||{};
  $("profileLabel").textContent=(profileName||"OSEBNI ZEMLJEVID").toLocaleUpperCase("sl");
  $("ascTitle").textContent="Ascendent v "+asc.constellation;
- $("birthSummary").textContent=chart.date+" · "+chart.localTime+" · "+timeZone+" · UTC"+(offset>=0?"+":"")+offset;
+ $("birthSummary").textContent=chart.date+" · "+chart.localTime+" · "+timeZone+" · "+formatUtcOffset(offset);
  $("ascMeaning").textContent=ascMeaning.theme||"Tvoj Ascendent določa začetek osebnega zaporedja 13 hiš.";
  const ascHouse=chart.houses[0],origin=houseMeanings[ascHouse.originIndex];
  const sun=chart.positions.find(p=>p.body==="Sonce"),moon=chart.positions.find(p=>p.body==="Luna");
@@ -1125,6 +1223,8 @@ function renderChart(chart,profileName,timeZone,offset){
  recordEphemerisDiagnostics(chart);
  $("ephemerisInfo").hidden=true;
  $("ephemerisInfo").textContent="";
+ renderTimeScaleInfo(chart);
+
  const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
  renderNatalWheel(chart,$("natalWheel"),$("wheelDetail"));
  renderNatalAspectMatrix(chart,$("natalAspectMatrix"));
@@ -1187,10 +1287,10 @@ form.addEventListener("submit",async event=>{
    $("saveStatus").textContent="Zemljevid ni bil prikazan, ker so se vhodni podatki med izračunom spremenili.";
    return;
   }
-  selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;
+  selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;selectedBirthUtcOffsetSeconds=selectedCandidate.utcOffsetSeconds;
   lastChart=chart;currentProfileId=null;$("saveProfile").disabled=false;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
   renderChart(chart,profileName,resolved.timeZone,selectedCandidate.utcOffsetHours);
-  status.textContent="Izračun uspešen. Tvoj nebesni zemljevid je pripravljen.";
+  status.textContent="Izračun uspešen. Tvoj nebesni zemljevid je pripravljen."+(resolved.historicalTimeWarning?" "+resolved.historicalTimeWarning:"");
  }catch(error){
   console.error("BLINKITA Premium natal calculation failed:",error);
   if(requestIsCurrent()){
