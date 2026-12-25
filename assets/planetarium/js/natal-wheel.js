@@ -121,7 +121,7 @@ export function renderNatalWheel(chart,mount){
    mount.querySelectorAll(".wheel-aspect-native").forEach(el=>{el.open=false;});
    detail.open=forceOpen?true:!wasOpen;
   };
-
+  const activateAspectLine=index=>{
    const item=aspects[index];
    if(!item)return;
    selectAspect(index,true);
