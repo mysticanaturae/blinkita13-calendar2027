@@ -138,9 +138,9 @@ export function renderNatalAspectMatrix(chart,mount) {
     '<div class="aspect-matrix-detail" id="aspectMatrixDetail" aria-live="polite">Izberi povezavo v matriki ali sintezo telesa za podrobnosti.</div>'+
     '<p class="aspect-matrix-note">Odmik je razlika med dejanskim kotom in natančnim aspektom. Smer približevanja oziroma oddaljevanja prikažemo samo, kadar je gibanje obeh teles dovolj zanesljivo določeno.</p>';
   const detail=mount.querySelector("#aspectMatrixDetail");
-  const revealDetail=()=>{detail.classList.add("is-visible");detail.scrollIntoView?.({behavior:"smooth",block:"nearest"});};
+  const revealDetail=()=>{detail.classList.add("is-visible");};
   const show=(item,notify=true)=>{
-    if(notify)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body}}));
+    if(notify)document.dispatchEvent(new CustomEvent("blinkita:natal-aspect-selected",{detail:{a:item.a.body,b:item.b.body,source:"matrix"}}));
     const meaning=NATAL_ASPECT_MEANINGS[item.name]||{};
     const placementFor=position=>{
       const zodiac=zodiacMeanings[position.constellation];
@@ -197,8 +197,8 @@ export function renderNatalAspectMatrix(chart,mount) {
       mount.__blinkitaAspectSelectionHandler=null;
       return;
     }
-    const {a,b}=event.detail||{};
-    if(!a||!b)return;
+    const {a,b,source}=event.detail||{};
+    if(source==="matrix"||!a||!b)return;
     const item=result.aspects.find(x=>(x.a.body===a&&x.b.body===b)||(x.a.body===b&&x.b.body===a));
     if(!item)return;
     const key=item.a.body+"|"+item.b.body;
