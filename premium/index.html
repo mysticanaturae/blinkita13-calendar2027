@@ -650,7 +650,7 @@ async function renderSelectedPayPalButton(session){
  const key=session.user.id+":"+selectedPlanCode;
  if(paypalButtonsRenderedForKey===key)return;
  paypalButtonsRenderedForKey=key;
- const item=planDetails[selectedPlanCode],container=$("paypal-selected-button"),status=$("paypalStatus");
+ const item=planDetails[selectedPlanCode],container=$("paypal-selected-button");
  container.replaceChildren();
  window.paypal.Buttons({
   style:{shape:"rect",color:"gold",layout:"vertical",label:"subscribe"},
