@@ -75,95 +75,141 @@ export default async function handler(req, res) {
       ["Jupiter", "599"], ["Saturn", "699"], ["Uran", "799"],
       ["Neptun", "899"], ["Pluton", "999"]
     ];
-    const requested = [["chiron", "2060;"], ["moon", "301"], ["sun", "10"], ["moonBefore", "301"], ["moonAfter", "301"], ...targets];
+    const requested = [["chiron", "2060;"], ["moon", "301"], ["sun", "10"],
+      ["moonBefore", "301"], ["moonAfter", "301"], ...targets];
     const vectors = {};
-    // Keep the request rate moderate for the public Horizons service.
+    const failures = [];
+    // Query in small batches, but isolate failures: one unavailable target must
+    // not discard valid state vectors returned for the other bodies.
     for (let i = 0; i < requested.length; i += 3) {
-      const batch = await Promise.all(requested.slice(i, i + 3).map(async ([key, target]) =>
+      const batch = await Promise.allSettled(requested.slice(i, i + 3).map(async ([key, target]) =>
         [key, await stateVector(target, key === "moonBefore" ? shiftUtc(dateTime, -1) : key === "moonAfter" ? shiftUtc(dateTime, 1) : dateTime)]
       ));
-      for (const [key, vector] of batch) vectors[key] = vector;
+      batch.forEach((result, index) => {
+        const [key, target] = requested[i + index];
+        if (result.status === "fulfilled") {
+          vectors[result.value[0]] = result.value[1];
+        } else {
+          failures.push({ key, target, error: String(result.reason?.message || result.reason || "Unknown Horizons error") });
+        }
+      });
     }
-    const chiron = vectors.chiron, moon = vectors.moon;
-    const chironLongitudeJ2000 = norm(Math.atan2(chiron.y, chiron.x) * 180 / Math.PI);
-    const chironDailyMotionJ2000 = (chiron.x * chiron.vy - chiron.y * chiron.vx) /
-      (chiron.x * chiron.x + chiron.y * chiron.y) * 180 / Math.PI;
-    const northNodeLongitudeJ2000 = nodeLongitude(moon);
-    const northNodeBefore = nodeLongitude(vectors.moonBefore);
-    const northNodeAfter = nodeLongitude(vectors.moonAfter);
-    const northNodeDailyMotionJ2000 = signedAngle(northNodeAfter - northNodeBefore) / 2;
-    const moonLongitudeJ2000 = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI);
-    const moonDailyMotionJ2000 = (moon.x * moon.vy - moon.y * moon.vx) / (moon.x * moon.x + moon.y * moon.y) * 180 / Math.PI;
-    const sun = vectors.sun;
-    const moonToEarth = { x: -moon.x, y: -moon.y, z: -moon.z };
-    const moonToSun = { x: sun.x - moon.x, y: sun.y - moon.y, z: sun.z - moon.z };
-    const dot = moonToEarth.x * moonToSun.x + moonToEarth.y * moonToSun.y + moonToEarth.z * moonToSun.z;
-    const normEarth = Math.hypot(moonToEarth.x, moonToEarth.y, moonToEarth.z);
-    const normSun = Math.hypot(moonToSun.x, moonToSun.y, moonToSun.z);
-    const phaseCosine = Math.max(-1, Math.min(1, dot / (normEarth * normSun)));
-    const illuminationFraction = (1 + phaseCosine) / 2;
-    // Differentiate the Earth–Moon–Sun phase geometry using the Horizons
-    // state-vector velocities. Positive d(illumination)/dt means waxing.
-    const earthVelocity = { x: -moon.vx, y: -moon.vy, z: -moon.vz };
-    const sunRelativeVelocity = { x: sun.vx - moon.vx, y: sun.vy - moon.vy, z: sun.vz - moon.vz };
-    const dotRate =
-      earthVelocity.x * moonToSun.x + earthVelocity.y * moonToSun.y + earthVelocity.z * moonToSun.z +
-      moonToEarth.x * sunRelativeVelocity.x + moonToEarth.y * sunRelativeVelocity.y + moonToEarth.z * sunRelativeVelocity.z;
-    const earthRadialRate =
-      (moonToEarth.x * earthVelocity.x + moonToEarth.y * earthVelocity.y + moonToEarth.z * earthVelocity.z) / (normEarth * normEarth);
-    const sunRadialRate =
-      (moonToSun.x * sunRelativeVelocity.x + moonToSun.y * sunRelativeVelocity.y + moonToSun.z * sunRelativeVelocity.z) / (normSun * normSun);
-    const phaseCosineRate = dotRate / (normEarth * normSun) - phaseCosine * (earthRadialRate + sunRadialRate);
-    const illuminationRatePerDay = phaseCosineRate / 2;
-    const elongation = norm(Math.atan2(moon.y, moon.x) * 180 / Math.PI - Math.atan2(sun.y, sun.x) * 180 / Math.PI);
-    const waxing = Math.abs(illuminationRatePerDay) > 1e-12 ? illuminationRatePerDay > 0 : elongation < 180;
-    const phaseAngle = Math.acos(phaseCosine) * 180 / Math.PI;
-    let phaseIndex;
-    if (waxing) {
-      phaseIndex = Math.min(4, Math.floor((180 - phaseAngle + 22.5) / 45));
-    } else {
-      const waningIndex = Math.floor((phaseAngle + 22.5) / 45);
-      phaseIndex = waningIndex >= 4 ? 0 : 4 + waningIndex;
+
+    const moonVector = vectors.moon;
+    const sunVector = vectors.sun;
+    let moon = null;
+    let lunarNodes = null;
+    let chiron = null;
+
+    if (moonVector) {
+      const longitudeJ2000 = norm(Math.atan2(moonVector.y, moonVector.x) * 180 / Math.PI);
+      const dailyMotionJ2000 = (moonVector.x * moonVector.vy - moonVector.y * moonVector.vx) /
+        (moonVector.x * moonVector.x + moonVector.y * moonVector.y) * 180 / Math.PI;
+      moon = {
+        target: "301 Moon",
+        longitudeJ2000,
+        latitudeJ2000: eclipticLatitude(moonVector),
+        dailyMotionJ2000
+      };
+
+      if (sunVector) {
+        const moonToEarth = { x: -moonVector.x, y: -moonVector.y, z: -moonVector.z };
+        const moonToSun = { x: sunVector.x - moonVector.x, y: sunVector.y - moonVector.y, z: sunVector.z - moonVector.z };
+        const dot = moonToEarth.x * moonToSun.x + moonToEarth.y * moonToSun.y + moonToEarth.z * moonToSun.z;
+        const normEarth = Math.hypot(moonToEarth.x, moonToEarth.y, moonToEarth.z);
+        const normSun = Math.hypot(moonToSun.x, moonToSun.y, moonToSun.z);
+        const phaseCosine = Math.max(-1, Math.min(1, dot / (normEarth * normSun)));
+        const illuminationFraction = (1 + phaseCosine) / 2;
+        const earthVelocity = { x: -moonVector.vx, y: -moonVector.vy, z: -moonVector.vz };
+        const sunRelativeVelocity = { x: sunVector.vx - moonVector.vx, y: sunVector.vy - moonVector.vy, z: sunVector.vz - moonVector.vz };
+        const dotRate =
+          earthVelocity.x * moonToSun.x + earthVelocity.y * moonToSun.y + earthVelocity.z * moonToSun.z +
+          moonToEarth.x * sunRelativeVelocity.x + moonToEarth.y * sunRelativeVelocity.y + moonToEarth.z * sunRelativeVelocity.z;
+        const earthRadialRate =
+          (moonToEarth.x * earthVelocity.x + moonToEarth.y * earthVelocity.y + moonToEarth.z * earthVelocity.z) / (normEarth * normEarth);
+        const sunRadialRate =
+          (moonToSun.x * sunRelativeVelocity.x + moonToSun.y * sunRelativeVelocity.y + moonToSun.z * sunRelativeVelocity.z) / (normSun * normSun);
+        const phaseCosineRate = dotRate / (normEarth * normSun) - phaseCosine * (earthRadialRate + sunRadialRate);
+        const illuminationRatePerDay = phaseCosineRate / 2;
+        const elongation = norm(Math.atan2(moonVector.y, moonVector.x) * 180 / Math.PI - Math.atan2(sunVector.y, sunVector.x) * 180 / Math.PI);
+        const waxing = Math.abs(illuminationRatePerDay) > 1e-12 ? illuminationRatePerDay > 0 : elongation < 180;
+        const phaseAngle = Math.acos(phaseCosine) * 180 / Math.PI;
+        let phaseIndex;
+        if (waxing) {
+          phaseIndex = Math.min(4, Math.floor((180 - phaseAngle + 22.5) / 45));
+        } else {
+          const waningIndex = Math.floor((phaseAngle + 22.5) / 45);
+          phaseIndex = waningIndex >= 4 ? 0 : 4 + waningIndex;
+        }
+        const phaseNames = ["Mlaj", "Rastoči srp", "Prvi krajec", "Rastoča luna", "Polna luna", "Padajoča luna", "Zadnji krajec", "Padajoči srp"];
+        Object.assign(moon, {
+          illuminationFraction,
+          illuminationPercent: illuminationFraction * 100,
+          illuminationRatePerDay,
+          phaseAngle,
+          phase: phaseNames[phaseIndex],
+          waxing
+        });
+      }
+
+      if (vectors.moonBefore && vectors.moonAfter) {
+        const northNodeLongitudeJ2000 = nodeLongitude(moonVector);
+        const northNodeBefore = nodeLongitude(vectors.moonBefore);
+        const northNodeAfter = nodeLongitude(vectors.moonAfter);
+        lunarNodes = {
+          method: "ascending node from the Moon's geocentric position and velocity vectors",
+          northLongitudeJ2000: northNodeLongitudeJ2000,
+          dailyMotionJ2000: signedAngle(northNodeAfter - northNodeBefore) / 2,
+          southLongitudeJ2000: norm(northNodeLongitudeJ2000 + 180)
+        };
+      }
     }
-    const phaseNames = ["Mlaj", "Rastoči srp", "Prvi krajec", "Rastoča luna", "Polna luna", "Padajoča luna", "Zadnji krajec", "Padajoči srp"];
-    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+
+    if (vectors.chiron) {
+      const vector = vectors.chiron;
+      chiron = {
+        target: "2060 Chiron",
+        longitudeJ2000: norm(Math.atan2(vector.y, vector.x) * 180 / Math.PI),
+        latitudeJ2000: eclipticLatitude(vector),
+        dailyMotionJ2000: (vector.x * vector.vy - vector.y * vector.vx) /
+          (vector.x * vector.x + vector.y * vector.y) * 180 / Math.PI
+      };
+    }
+
+    const planets = Object.fromEntries(targets.filter(([body]) => vectors[body]).map(([body]) => {
+      const vector = vectors[body];
+      return [body, {
+        target: body,
+        longitudeJ2000: norm(Math.atan2(vector.y, vector.x) * 180 / Math.PI),
+        latitudeJ2000: eclipticLatitude(vector),
+        dailyMotionJ2000: (vector.x * vector.vy - vector.y * vector.vx) /
+          (vector.x * vector.x + vector.y * vector.y) * 180 / Math.PI
+      }];
+    }));
+
+    const hasUsableData = Boolean(chiron || moon || lunarNodes || Object.keys(planets).length);
+    if (!hasUsableData) {
+      return res.status(502).json({
+        error: "JPL Horizons is temporarily unavailable.",
+        detail: failures.map(item => item.error).join("; ") || "No usable state vectors were returned."
+      });
+    }
+
+    const partial = failures.length > 0;
+    res.setHeader("Cache-Control", partial ? "no-store" : "public, s-maxage=86400, stale-while-revalidate=604800");
     return res.status(200).json({
       source: "NASA/JPL Horizons",
       datetime: dateTime,
       frame: "J2000 ecliptic",
       center: "Earth geocenter",
       correction: "geometric",
-      moon: {
-        target: "301 Moon",
-        longitudeJ2000: moonLongitudeJ2000,
-        latitudeJ2000: eclipticLatitude(moon),
-        dailyMotionJ2000: moonDailyMotionJ2000,
-        illuminationFraction,
-        illuminationPercent: illuminationFraction * 100,
-        illuminationRatePerDay,
-        phaseAngle,
-        phase: phaseNames[phaseIndex],
-        waxing
-      },
-      chiron: {
-        target: "2060 Chiron",
-        longitudeJ2000: chironLongitudeJ2000,
-        latitudeJ2000: eclipticLatitude(chiron),
-        dailyMotionJ2000: chironDailyMotionJ2000
-      },
-      lunarNodes: {
-        method: "ascending node from the Moon's geocentric position and velocity vectors",
-        northLongitudeJ2000: northNodeLongitudeJ2000,
-        dailyMotionJ2000: northNodeDailyMotionJ2000,
-        southLongitudeJ2000: norm(northNodeLongitudeJ2000 + 180)
-      },
-      planets: Object.fromEntries(targets.map(([body]) => {
-        const vector = vectors[body];
-        const longitudeJ2000 = norm(Math.atan2(vector.y, vector.x) * 180 / Math.PI);
-        const dailyMotionJ2000 = (vector.x * vector.vy - vector.y * vector.vx) /
-          (vector.x * vector.x + vector.y * vector.y) * 180 / Math.PI;
-        return [body, { target: body, longitudeJ2000, latitudeJ2000: eclipticLatitude(vector), dailyMotionJ2000 }];
-      }))
+      complete: !partial,
+      partial,
+      warnings: failures,
+      moon,
+      chiron,
+      lunarNodes,
+      planets
     });
   } catch (error) {
     return res.status(502).json({

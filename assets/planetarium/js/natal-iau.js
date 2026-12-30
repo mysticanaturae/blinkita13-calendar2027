@@ -7,7 +7,7 @@
 const CONSTELLATION_NAMES = [
     ['And', 'Andromeda'] //  0
     ,
-    ['Ant', 'Antila'] //  1
+    ['Ant', 'Antlia'] //  1
     ,
     ['Aps', 'Apus'] //  2
     ,
@@ -21,11 +21,11 @@ const CONSTELLATION_NAMES = [
     ,
     ['Aur', 'Auriga'] //  7
     ,
-    ['Boo', 'Bootes'] //  8
+    ['Boo', 'Boötes'] //  8
     ,
     ['Cae', 'Caelum'] //  9
     ,
-    ['Cam', 'Camelopardis'] // 10
+    ['Cam', 'Camelopardalis'] // 10
     ,
     ['Cap', 'Capricornus'] // 11
     ,
@@ -901,8 +901,10 @@ const norm=x=>((x%360)+360)%360;
 const radians=x=>x*D;
 
 /** Precess J2000 mean equatorial coordinates to the B1875 mean equator/equinox. */
-function precessJ2000ToB1875(raDeg,decDeg){
-  const T=0, t=-1.25;
+export function precessJ2000ToB1875(raDeg,decDeg){
+  // B1875.0 is a Besselian epoch: JD 2405889.25855, not exactly
+  // 125 Julian years before J2000. Use the precise epoch in the IAU 1976 model.
+  const T=0, t=(2405889.25855-2451545.0)/36525;
   const zeta=((2306.2181+1.39656*T-0.000139*T*T)*t+(0.30188-0.000344*T)*t*t+0.017998*t*t*t)/3600*D;
   const z=((2306.2181+1.39656*T-0.000139*T*T)*t+(1.09468+0.000066*T)*t*t+0.018203*t*t*t)/3600*D;
   const theta=((2004.3109-0.85330*T-0.000217*T*T)*t-(0.42665+0.000217*T)*t*t-0.041833*t*t*t)/3600*D;
@@ -931,7 +933,7 @@ export function iauConstellationForEquatorial(raDeg,decDeg){
 /** Convert J2000 ecliptic longitude/latitude to IAU constellation. */
 export function iauConstellationForEcliptic(longitudeDeg,latitudeDeg=0){
   if(!Number.isFinite(longitudeDeg)||!Number.isFinite(latitudeDeg)||latitudeDeg < -90||latitudeDeg > 90) return null;
-  const lon=radians(norm(longitudeDeg)), lat=radians(latitudeDeg), eps=radians(23.439291111);
+  const lon=radians(norm(longitudeDeg)), lat=radians(latitudeDeg), eps=radians(84381.448/3600);
   const x=Math.cos(lat)*Math.cos(lon);
   const y=Math.cos(lat)*Math.sin(lon);
   const z=Math.sin(lat);
@@ -944,7 +946,7 @@ export function iauConstellationForEcliptic(longitudeDeg,latitudeDeg=0){
 
 export function iauConstellationLabel(info){
   if(!info)return "Ni določeno";
-  const sl={And:"Andromeda",Ant:"Rajska ptica",Aps:"Rajska ptica",Aql:"Orel",Aqr:"Vodnar",Ari:"Oven",Aur:"Voznik",Boo:"Pastir",Cap:"Kozorog",Cnc:"Rak",Cet:"Kit",Cyg:"Labod",Gem:"Dvojčka",Leo:"Lev",Lib:"Tehtnica",Oph:"Kačenosec",Ori:"Orion",Psc:"Ribi",Sco:"Škorpijon",Sgr:"Strelec",Tau:"Bik",Vir:"Devica",Ser:"Kača"};
+  const sl={And:"Andromeda",Ant:"Zračna črpalka",Aps:"Rajski ptič",Aql:"Orel",Aqr:"Vodnar",Ari:"Oven",Aur:"Voznik",Boo:"Pastir",Cap:"Kozorog",Cnc:"Rak",Cet:"Kit",Cyg:"Labod",Gem:"Dvojčka",Leo:"Lev",Lib:"Tehtnica",Oph:"Kačenosec",Ori:"Orion",Psc:"Ribi",Sco:"Škorpijon",Sgr:"Strelec",Tau:"Bik",Vir:"Devica",Ser:"Kača"};
   const local=sl[info.symbol];
   return local ? local+" ("+info.name+")" : info.name+" ("+info.symbol+")";
 }
