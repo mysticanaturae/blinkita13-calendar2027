@@ -1,12 +1,15 @@
-const { getPublicLights, savePublicProfile } = require("../../lib/global-lights");
+const { getPublicLights, getOwnPublicProfile, savePublicProfile } = require("../../lib/global-lights");
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=60");
+  const authToken = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  res.setHeader("Cache-Control", authToken ? "private, no-store" : "public, s-maxage=30, stale-while-revalidate=60");
   try {
     if (req.method === "GET") {
       const date = String(req.query?.date || new Date().toISOString().slice(0, 10));
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: "Invalid date." });
-      return res.status(200).json(await getPublicLights(date));
+      const result = await getPublicLights(date);
+      if (authToken) result.my_profile = await getOwnPublicProfile(authToken);
+      return res.status(200).json(result);
     }
     if (req.method === "POST") {
       const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
