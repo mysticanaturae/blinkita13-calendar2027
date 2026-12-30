@@ -42,13 +42,6 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 #celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;mix-blend-mode:screen}
 .status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
 .status strong{color:var(--aqua)}
-.ascendant-panel{margin:14px auto 0;padding:18px 20px;width:min(100%,760px);border:1px solid #b99b6066;border-radius:16px;background:linear-gradient(135deg,#102d48e8,#07182be8);box-shadow:0 12px 36px #0005}
-.ascendant-kicker{color:var(--gold);font:600 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.ascendant-main{display:flex;align-items:center;gap:14px;margin-top:9px}
-.ascendant-arrow{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid #d8b66b88;border-radius:50%;color:var(--gold);font-size:25px}
-.ascendant-name{font:400 clamp(25px,4vw,34px) Georgia,serif;color:var(--cream)}
-.ascendant-meta{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.55}
-.ascendant-panel p{margin:12px 0 0;color:#aebed0;font-size:11px;line-height:1.55}
 #ascendant-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;padding:8px 4px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:7px}
@@ -78,18 +71,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 </section>
 <div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span><span><i class="dot" style="background:#d8b66b"></i>Uradne meje ozvezdij</span><span><i class="dot" style="background:#fff0bd;border:1px solid #d8b66b"></i>Ascendent · vzhod</span></div>
 <section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
-<section class="ascendant-panel" id="ascendant-panel" aria-live="polite" aria-label="Trenutni ascendent">
-  <div class="ascendant-kicker">BLINKITA 13 · vzhodno obzorje</div>
-  <div class="ascendant-main">
-    <div class="ascendant-arrow" aria-hidden="true">↗</div>
-    <div>
-      <div class="ascendant-name" id="ascendant-name">Izračunavam Ascendent …</div>
-      <div class="ascendant-meta" id="ascendant-iau">Določam uradno ozvezdje IAU …</div>
-    </div>
-  </div>
-  <div class="ascendant-meta" id="ascendant-coordinates"></div>
-  <p>Ascendent je točka, kjer ekliptika preseka vzhodno obzorje. Izračun se posodobi za izbrani trenutek in koordinate. Ura je razumljena kot lokalni čas naprave.</p>
-</section>
+
 <div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
 
 <section class="ecliptic-section" aria-labelledby="eclipticTitle"><div class="ecliptic-heading"><div><h2 id="eclipticTitle">13 ozvezdij ekliptike</h2><p>Izberi ozvezdje za približanje, raziskovanje zvezd in odpiranje njegove astronomske zgodbe.</p></div><div class="brand">BLINKITA 13</div></div><div class="ecliptic-grid" id="eclipticGrid"></div></section>
@@ -580,19 +562,10 @@ import { calculateLiveAscendant } from "../assets/planetarium/js/live-ascendant.
       const longitude = Number($("lon").value);
       current = calculateLiveAscendant(instant, latitude, longitude);
 
-      $("ascendant-name").textContent = current.constellation13;
-      $("ascendant-iau").textContent = current.iauConstellation
-        ? "Uradno ozvezdje IAU: " + current.iauConstellation + " (" + current.iauSymbol + ")"
-        : "Uradna oznaka IAU trenutno ni na voljo.";
-      $("ascendant-coordinates").textContent =
-        "Ekliptična dolžina: " + current.eclipticLongitudeJ2000.toFixed(3) +
-        "° · RA " + current.rightAscensionDeg.toFixed(3) +
-        "° · Dec " + current.declinationDeg.toFixed(3) + "°";
+
     } catch (error) {
       current = null;
-      $("ascendant-name").textContent = "Ascendenta ni mogoče določiti";
-      $("ascendant-iau").textContent = error.message;
-      $("ascendant-coordinates").textContent = "";
+
     }
   }
 
@@ -654,10 +627,9 @@ import { calculateLiveAscendant } from "../assets/planetarium/js/live-ascendant.
       declinationDeg: current.declinationDeg
     } : null;
   };
-  window.addEventListener("blinkita:sky-updated", updateAscendant);
-  ["date", "time", "lat", "lon"].forEach(id => $(id).addEventListener("change", updateAscendant));
-  window.addEventListener("load", updateAscendant, { once: true });
-  updateAscendant();
+  // Ascendent se izračuna na zahtevo, ko ga uporabnik poišče v iskalniku.
+  window.addEventListener("blinkita:sky-updated", () => { if (current) updateAscendant(); });
+  ["date", "time", "lat", "lon"].forEach(id => $(id).addEventListener("change", () => { if (current) updateAscendant(); }));
   requestAnimationFrame(drawMarker);
 })();
 </script>
