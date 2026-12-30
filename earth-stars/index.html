@@ -151,6 +151,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
  };
  const setText=(id,value)=>{$(id).textContent=value==null?"":String(value);};
  function showLocationPopup(place){
+  const modal=$("worldLightModal");
   const popup=$("worldLightPopup");popup.replaceChildren();
   const heading=document.createElement("div");heading.className="popup-heading";
   const title=document.createElement("strong");title.id="earthStarPopupTitle";title.textContent=place.location||"Kraj ni naveden";
@@ -163,7 +164,11 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
   const people=Array.isArray(place.people)?place.people:[];
   if(!people.length){
    const empty=document.createElement("div");empty.className="light-empty";empty.textContent="V tem kraju še ni javno prikazanih Earth Stars.";
-   popup.append(empty);modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");return;
+   popup.append(empty);
+   modal.classList.add("is-open");
+   modal.setAttribute("aria-hidden","false");
+   document.body.classList.add("modal-open");
+   return;
   }
   const list=document.createElement("div");list.className="popup-people";
   for(const person of people){
@@ -175,6 +180,15 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
    list.append(item);
   }
   popup.append(list);
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.classList.add("modal-open");
+ }
+ function closeLocationPopup(){
+  const modal=$("worldLightModal");
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.classList.remove("modal-open");
  }
  async function renderWorldMap(data){
   const root=$("worldLightMap");
