@@ -1,7 +1,7 @@
 const { getPublicLights, getOwnPublicProfile, savePublicProfile } = require("../../lib/global-lights");
 
 module.exports = async function handler(req, res) {
-  const authToken = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const authToken = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   res.setHeader("Cache-Control", authToken ? "private, no-store" : "public, s-maxage=30, stale-while-revalidate=60");
   try {
     if (req.method === "GET") {
