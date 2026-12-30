@@ -60,7 +60,11 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
 .world-light-land{fill:#23445b;stroke:#4e6b7d;stroke-width:.55;opacity:.9}
 .world-light-dot{fill:#f7d995;stroke:#fff2cb;stroke-width:1.3;cursor:pointer;filter:drop-shadow(0 0 5px #f3c66a)}
 .world-light-dot:hover{fill:#fff4ce;stroke-width:2.5}
-.world-light-popup{width:min(680px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;padding:20px;border:1px solid #9b8050;border-radius:18px;background:linear-gradient(145deg,#102b45,#06172a);color:#e8edf2;font-size:12px;line-height:1.6;box-shadow:0 24px 90px #000b;position:relative;z-index:1}\n.world-light-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:#020914c9;backdrop-filter:blur(5px)}\n.world-light-modal.is-open{display:flex}\n.world-light-modal-close{border:1px solid #8b754a;border-radius:999px;background:#17334d;color:#f5dfae;padding:7px 12px;font-size:12px}\nbody.modal-open{overflow:hidden}
+.world-light-popup{width:min(680px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;padding:20px;border:1px solid #9b8050;border-radius:18px;background:linear-gradient(145deg,#102b45,#06172a);color:#e8edf2;font-size:12px;line-height:1.6;box-shadow:0 24px 90px #000b;position:relative;z-index:1}
+.world-light-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:#020914c9;backdrop-filter:blur(5px)}
+.world-light-modal.is-open{display:flex}
+.world-light-modal-close{border:1px solid #8b754a;border-radius:999px;background:#17334d;color:#f5dfae;padding:7px 12px;font-size:12px}
+body.modal-open{overflow:hidden}
 .world-light-popup strong{color:#f5dfae}
 .world-light-popup .popup-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .world-light-popup .popup-count{color:#f2d28a;font-size:10px;letter-spacing:.06em}
@@ -301,7 +305,9 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
    await loadLights();
   }catch(error){status.textContent=error.message;}
  });
- $("worldLightModal").addEventListener("click",event=>{if(event.target===$("worldLightModal"))closeLocationPopup();});\n document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLocationPopup();});\n db.auth.getSession().then(({data})=>loadOwnProfile(data.session));
+ $("worldLightModal").addEventListener("click",event=>{if(event.target===$("worldLightModal"))closeLocationPopup();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLocationPopup();});
+ db.auth.getSession().then(({data})=>loadOwnProfile(data.session));
  db.auth.onAuthStateChange((_event,session)=>{currentSession=session;setTimeout(()=>loadOwnProfile(session),0);});
  loadLights();
 })();
