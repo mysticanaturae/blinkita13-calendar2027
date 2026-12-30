@@ -612,8 +612,8 @@ if(queryParams.get("flow")==="confirm"&&selectedPlanCode){
  $("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;
 }
 const planDetails={
- monthly:{label:"Mesečno članstvo",price:"13 €",period:"na mesec",planId:"P-7SP07439DW046843BNMXOH7Y"},
- yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:"P-5EG4918705918200GNMXOIOA"}
+ monthly:{label:"Mesečno članstvo",price:"13 €",period:"na mesec",planId:null},
+ yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:null}
 };
 function chooseMembershipPlan(code){
  if(!planDetails[code])return;
@@ -643,8 +643,14 @@ async function renderSelectedPayPalButton(session){
  const status=$("paypalStatus");
  status.textContent="Povezujem varno PayPal plačilo …";
  const sdkReady=await window.paypalSdkReady;
- if(!sdkReady||!window.paypal){
-  status.textContent="PayPal trenutno ni dosegljiv. Osveži stran in poskusi znova.";
+ if(!sdkReady||!window.paypal||!window.paypalConfig?.planIds){
+  status.textContent="PayPal trenutno ni pravilno nastavljen. Plačilo ni bilo odprto.";
+  return;
+ }
+ planDetails.monthly.planId=window.paypalConfig.planIds.monthly;
+ planDetails.yearly.planId=window.paypalConfig.planIds.yearly;
+ if(!window.paypalConfig.planIds[selectedPlanCode]){
+  status.textContent="PayPal trenutno ni pravilno nastavljen. Plačilo ni bilo odprto.";
   return;
  }
  if(!session||!selectedPlanCode)return;
