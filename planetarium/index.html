@@ -60,6 +60,39 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 @media(max-width:700px){.premium-link{font-size:9px;padding:11px 14px;letter-spacing:.1em}}
 
 @media(max-width:700px){header{align-items:flex-start;flex-direction:column}#sky-shell{width:min(100%,76vh)}.ecliptic-section{padding:14px}.ecliptic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ecliptic-chip{gap:6px;padding:8px;min-height:60px}.ecliptic-chip .glyph{flex-basis:26px;font-size:21px}}
+
+/* GLOBAL LIGHT NETWORK */
+.lights-section{margin:26px 0;padding:clamp(18px,3vw,28px);border:1px solid #8b754a88;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#173b56 0,#091d32 68%);box-shadow:0 20px 55px #0005}
+.lights-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lights-heading h2{font:400 clamp(25px,3vw,34px) Georgia,serif;color:#f5dfae;margin:8px 0}
+.lights-heading p{max-width:650px;color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.lights-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.lights-stat{padding:14px;border:1px solid #34516e;border-radius:13px;background:#06172a}
+.lights-stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.lights-stat strong{display:block;margin-top:6px;color:var(--gold);font:400 26px Georgia,serif}
+.lights-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.lights-card{padding:18px;border:1px solid #34516e;border-radius:15px;background:#06172ac9;min-width:0}
+.lights-card h3{font:400 22px Georgia,serif;color:#f5dfae;margin:0 0 12px}
+.lights-form{display:grid;gap:11px}
+.lights-form label{display:grid;gap:6px;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.lights-form input{width:100%;min-width:0}
+.lights-check{display:flex!important;align-items:flex-start;gap:9px!important;line-height:1.5;text-transform:none!important;letter-spacing:0!important;font-size:12px!important}
+.lights-check input{width:auto;margin-top:2px}
+.lights-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}
+.lights-primary{background:linear-gradient(135deg,#e7cb8e,#b98d45);color:#10243a;border-color:#e7cb8e;font-weight:700}
+.lights-status{min-height:18px;color:#8acbd0;font-size:12px;line-height:1.5;margin-top:8px}
+.lights-list{display:grid;gap:9px}
+.light-location{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #34516e;border-radius:12px;background:#0a2038}
+.light-location strong{display:block;color:#fff1ca;font-size:14px}
+.light-location small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.light-counts{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.light-pill{padding:5px 8px;border:1px solid #6b5a3c;border-radius:999px;color:#f2d28a;font-size:10px;white-space:nowrap}
+.light-people{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.light-person{padding:6px 9px;border-radius:999px;background:#183b55;color:#dbe8f0;font-size:11px}
+.light-empty{color:var(--muted);font-size:12px;line-height:1.6;padding:12px 0}
+.lights-footnote{color:#91a7bb;font-size:11px;line-height:1.6;margin:14px 0 0}
+@media(max-width:760px){.lights-columns{grid-template-columns:1fr}.lights-heading{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -90,11 +123,147 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
   <p>Ascendent je točka, kjer ekliptika preseka vzhodno obzorje. Izračun se posodobi za izbrani trenutek in koordinate. Ura je razumljena kot lokalni čas naprave.</p>
 </section>
 <div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
+
+<section class="lights-section" id="global-lights" aria-labelledby="lightsTitle">
+ <div class="lights-heading">
+  <div><div class="brand">BLINKITA · GLOBAL BEACON NETWORK</div><h2 id="lightsTitle">Naše lučke po svetu</h2><p>Vsaka javna lučka predstavlja človeka, ki se je odločil biti viden. Dnevna lučka pa zasveti ob branju današnjega horoskopa. Kraj je vedno prikazan samo približno.</p></div>
+ </div>
+ <div class="lights-stats" aria-live="polite">
+  <div class="lights-stat"><small>Javne lučke</small><strong id="lightsTotalPeople">…</strong></div>
+  <div class="lights-stat"><small>Današnje branje</small><strong id="lightsTotalDaily">…</strong></div>
+ </div>
+ <div class="lights-columns">
+  <section class="lights-card" aria-labelledby="profileTitle">
+   <h3 id="profileTitle">Moja javna lučka</h3>
+   <div id="lightsSignIn" class="light-empty">Za nastavitev osebne lučke se prijavi v svoj BLINKITA račun. <a href="../premium/" style="color:#f2d28a">Prijava / moj račun</a></div>
+   <form id="lightsProfileForm" class="lights-form" hidden>
+    <label>Prikazno ime · samo za aktivne člane<input id="lightDisplayName" maxlength="60" autocomplete="nickname" placeholder="Kako želiš biti prikazan/a?"></label>
+    <label>Kraj in država<input id="lightLocation" maxlength="100" autocomplete="address-level2" placeholder="npr. Hopkins, Belize"></label>
+    <label>Tvoja Tzolk'in energija<input id="lightTzolkin" maxlength="100" placeholder="npr. 12 Jaguar · 13 Orel"></label>
+    <label>Kratek opis<input id="lightBio" maxlength="500" placeholder="Nekaj besed o tebi (neobvezno)"></label>
+    <label>Spletna stran<input id="lightWebsite" maxlength="300" type="url" placeholder="https://…"></label>
+    <label class="lights-check"><input id="lightPublic" type="checkbox"> Dovoljujem, da je moja lučka in izbrani podatki javno vidna v globalnem Planetariumu.</label>
+    <div class="lights-actions"><button class="lights-primary" type="submit">Shrani mojo lučko</button><button type="button" id="lightsRefresh">Osveži prikaz</button></div>
+   </form>
+   <div class="lights-status" id="lightsProfileStatus" role="status" aria-live="polite"></div>
+  </section>
+  <section class="lights-card" aria-labelledby="dailyLightTitle">
+   <h3 id="dailyLightTitle">Današnja lučka</h3>
+   <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px">Ko prebereš dnevni horoskop, lahko prižgeš svojo lučko za današnji dan. Deluje tudi brez prijave. Isti brskalnik se na dan šteje samo enkrat.</p>
+   <div class="lights-form">
+    <label>Kraj in država · neobvezno<input id="dailyLightLocation" maxlength="100" placeholder="npr. Hopkins, Belize"></label>
+    <div class="lights-actions"><button class="lights-primary" type="button" id="dailyLightButton">Prižgi današnjo lučko ✦</button></div>
+   </div>
+   <div class="lights-status" id="dailyLightStatus" role="status" aria-live="polite"></div>
+   <p class="lights-footnote">Za anonimno dnevno lučko se v tvojem brskalniku shrani naključni žeton. Ne zbiramo tvojega naslova ali GPS-koordinat.</p>
+  </section>
+ </div>
+ <section class="lights-card" style="margin-top:14px" aria-labelledby="locationsTitle">
+  <h3 id="locationsTitle">Kraji, kjer svetimo</h3>
+  <div id="lightsLocations" class="lights-list"><div class="light-empty">Povezujem lučke po svetu …</div></div>
+  <p class="lights-footnote">Javne lučke prikazujejo samo ljudi, ki so izrecno dovolili javni prikaz. Nečlani so označeni kot »Nečlan«, člani pa lahko izberejo prikazno ime. Dnevne lučke so prikazane ločeno.</p>
+ </section>
+</section>
+
 <section class="ecliptic-section" aria-labelledby="eclipticTitle"><div class="ecliptic-heading"><div><h2 id="eclipticTitle">13 ozvezdij ekliptike</h2><p>Izberi ozvezdje za približanje, raziskovanje zvezd in odpiranje njegove astronomske zgodbe.</p></div><div class="brand">BLINKITA 13</div></div><div class="ecliptic-grid" id="eclipticGrid"></div></section>
 <div class="modal-backdrop constellation-modal" id="constellationModal" role="dialog" aria-modal="true" aria-labelledby="constellationTitle"><article class="planet-card"><button class="modal-close" id="closeConstellation" type="button" aria-label="Zapri">×</button><div class="modal-kicker">BLINKITA · ASTRONOMSKI ATLAS</div><h2 id="constellationTitle">Ozvezdje</h2><img id="constellationArtwork" alt="Umetniška upodobitev ozvezdja" /><p id="constellationDescription"></p><div class="planet-facts" id="constellationFacts"></div></article></div>
 <div class="modal-backdrop" id="planetModal" role="dialog" aria-modal="true" aria-labelledby="planetTitle"><article class="planet-card"><button class="modal-close" id="closePlanet" type="button" aria-label="Zapri">×</button><div class="modal-kicker" id="planetModalKicker">BLINKITA · RAZISKOVALNIK OSONČJA</div><h2 id="planetTitle">Planet</h2><p id="planetDescription"></p><div class="planet-facts" id="planetFacts"></div></article></div>
 <div class="note">Nova razvojna različica · Uporablja astronomske kataloge in odprtokodno knjižnico D3-Celestial. Produkcijska različica ostaja nespremenjena.</div>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const supabaseUrl = "https://cwwunvwrtyxaemsywava.supabase.co";
+ const supabasePublicKey = "sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
+ const db = window.supabase.createClient(supabaseUrl, supabasePublicKey);
+ let currentSession = null;
+ const localDate = () => { const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"); };
+ const visitorToken = () => {
+  const key="blinkita13_daily_light_visitor_v1";
+  let value=localStorage.getItem(key);
+  if(!value){value=crypto.randomUUID();localStorage.setItem(key,value);}
+  return value;
+ };
+ const setText=(id,value)=>{$(id).textContent=value==null?"":String(value);};
+ function renderLights(data){
+  setText("lightsTotalPeople",data.total_people||0);
+  setText("lightsTotalDaily",data.total_daily_lights||0);
+  const root=$("lightsLocations");root.replaceChildren();
+  const locations=Array.isArray(data.locations)?data.locations:[];
+  if(!locations.length){const empty=document.createElement("div");empty.className="light-empty";empty.textContent="Prve lučke še čakajo, da jih prižgemo.";root.append(empty);return;}
+  locations.sort((a,b)=>(b.people_count+b.daily_lights)-(a.people_count+a.daily_lights)||a.location.localeCompare(b.location));
+  for(const place of locations){
+   const card=document.createElement("article");card.className="light-location";
+   const left=document.createElement("div");
+   const name=document.createElement("strong");name.textContent=place.location||"Kraj ni naveden";
+   const sub=document.createElement("small");sub.textContent=(place.people_count||0)+" javnih lučk · "+(place.daily_lights||0)+" današnjih branj";
+   left.append(name,sub);
+   const counts=document.createElement("div");counts.className="light-counts";
+   const people=document.createElement("span");people.className="light-pill";people.textContent="✦ "+(place.people_count||0);
+   const daily=document.createElement("span");daily.className="light-pill";daily.textContent="☼ "+(place.daily_lights||0);
+   counts.append(people,daily);card.append(left,counts);
+   if(Array.isArray(place.people)&&place.people.length){
+    const names=document.createElement("div");names.className="light-people";
+    for(const person of place.people){const chip=document.createElement("span");chip.className="light-person";chip.textContent=person.name+(person.tzolkin_energy?" · "+person.tzolkin_energy:"");names.append(chip);}
+    card.style.display="block";card.append(names);
+   }
+   root.append(card);
+  }
+ }
+ async function loadLights(){
+  try{const response=await fetch("/api/lights?date="+encodeURIComponent(localDate()));if(!response.ok)throw new Error("Lučk trenutno ni mogoče naložiti.");renderLights(await response.json());}
+  catch(error){$("lightsLocations").textContent=error.message;}
+ }
+ async function loadOwnProfile(session){
+  currentSession=session||null;
+  $("lightsSignIn").hidden=!!session;
+  $("lightsProfileForm").hidden=!session;
+  if(!session)return;
+  try{
+   const response=await fetch("/api/lights",{headers:{Authorization:"Bearer "+session.access_token}});
+   if(!response.ok)throw new Error("Profila ni bilo mogoče naložiti.");
+   const data=await response.json();const p=data.my_profile||{};
+   $("lightDisplayName").value=p.display_name||"";
+   $("lightLocation").value=p.location_label||"";
+   $("lightTzolkin").value=p.tzolkin_energy||"";
+   $("lightBio").value=p.bio||"";
+   $("lightWebsite").value=p.website_url||"";
+   $("lightPublic").checked=p.is_public===true;
+   $("lightsProfileStatus").textContent="Profil je povezan z računom.";
+  }catch(error){$("lightsProfileStatus").textContent=error.message;}
+ }
+ $("lightsProfileForm").addEventListener("submit",async event=>{
+  event.preventDefault();if(!currentSession)return;
+  const status=$("lightsProfileStatus");status.textContent="Shranjujem tvojo lučko …";
+  try{
+   const response=await fetch("/api/lights",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+currentSession.access_token},body:JSON.stringify({
+    is_public:$("lightPublic").checked,display_name:$("lightDisplayName").value,location_label:$("lightLocation").value,
+    tzolkin_energy:$("lightTzolkin").value,bio:$("lightBio").value,website_url:$("lightWebsite").value
+   })});
+   const result=await response.json();if(!response.ok)throw new Error(result.error||"Shranjevanje ni uspelo.");
+   status.textContent=result.is_public?"Tvoja javna lučka je shranjena. ✦":"Nastavitve so shranjene. Tvoja lučka trenutno ni javno prikazana.";
+   await loadLights();
+  }catch(error){status.textContent=error.message;}
+ });
+ $("lightsRefresh").addEventListener("click",loadLights);
+ $("dailyLightButton").addEventListener("click",async()=>{
+  const status=$("dailyLightStatus");status.textContent="Prižigam tvojo dnevno lučko …";
+  try{
+   const headers={"Content-Type":"application/json"};
+   if(currentSession?.access_token)headers.Authorization="Bearer "+currentSession.access_token;
+   const response=await fetch("/api/lights/daily",{method:"POST",headers,body:JSON.stringify({reading_date:localDate(),visitor_token:visitorToken(),location_label:$("dailyLightLocation").value})});
+   const result=await response.json();if(!response.ok)throw new Error(result.error||"Dnevne lučke ni bilo mogoče prižgati.");
+   status.textContent="Tvoja lučka za danes sveti. Hvala, ker si del našega skupnega neba. ✦";
+   await loadLights();
+  }catch(error){status.textContent=error.message;}
+ });
+ db.auth.getSession().then(({data})=>loadOwnProfile(data.session));
+ db.auth.onAuthStateChange((_event,session)=>{currentSession=session;setTimeout(()=>loadOwnProfile(session),0);});
+ loadLights();
+})();
+</script>
 <script src="../assets/planetarium/vendor/d3.min.js"></script>
 <script src="../assets/planetarium/vendor/d3.geo.projection.min.js"></script>
 <script src="../assets/planetarium/vendor/celestial.min.js"></script>
