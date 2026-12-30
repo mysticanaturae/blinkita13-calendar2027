@@ -349,10 +349,12 @@ function closeModals(){selectedConstellation=null;["planetModal","constellationM
 const constellationEnglishNames={And:"Andromeda",Ant:"Antlia",Aps:"Apus",Aqr:"Aquarius",Aql:"Aquila",Ara:"Ara",Ari:"Aries",Aur:"Auriga",Boo:"Boötes",Cae:"Caelum",Cam:"Camelopardalis",Cnc:"Cancer",CVn:"Canes Venatici",CMa:"Canis Major",CMi:"Canis Minor",Cap:"Capricornus",Car:"Carina",Cas:"Cassiopeia",Cen:"Centaurus",Cep:"Cepheus",Cet:"Cetus",Cha:"Chamaeleon",Cir:"Circinus",Col:"Columba",Com:"Coma Berenices",CrA:"Corona Australis",CrB:"Corona Borealis",Crv:"Corvus",Crt:"Crater",Cru:"Crux",Cyg:"Cygnus",Del:"Delphinus",Dor:"Dorado",Dra:"Draco",Equ:"Equuleus",Eri:"Eridanus",For:"Fornax",Gem:"Gemini",Gru:"Grus",Her:"Hercules",Hor:"Horologium",Hya:"Hydra",Hyi:"Hydrus",Ind:"Indus",Lac:"Lacerta",Leo:"Leo",Lep:"Lepus",Lib:"Libra",Lup:"Lupus",Lyn:"Lynx",Lyr:"Lyra",Men:"Mensa",Mic:"Microscopium",Mon:"Monoceros",Mus:"Musca",Nor:"Norma",Oct:"Octans",Oph:"Ophiuchus",Ori:"Orion",Pav:"Pavo",Peg:"Pegasus",Per:"Perseus",Phe:"Phoenix",Pic:"Pictor",Psc:"Pisces",PsA:"Piscis Austrinus",Pup:"Puppis",Pyx:"Pyxis",Ret:"Reticulum",Sge:"Sagitta",Sgr:"Sagittarius",Sco:"Scorpius",Scl:"Sculptor",Sct:"Scutum",Ser:"Serpens",Sex:"Sextans",Tau:"Taurus",Tel:"Telescopium",Tri:"Triangulum",TrA:"Triangulum Australe",Tuc:"Tucana",UMa:"Ursa Major",UMi:"Ursa Minor",Vel:"Vela",Vir:"Virgo",Vol:"Volans",Vul:"Vulpecula"};
 const planetAliases={sol:["Sun","Sonce"],lun:["Moon","Luna"],mer:["Mercury"],ven:["Venus"],ter:["Earth","Zemlja"],mar:["Mars"],jup:["Jupiter"],sat:["Saturn"],ura:["Uranus"],nep:["Neptune"],plu:["Pluto"]};
 let searchMatches=[],searchActiveIndex=0;
+const ascendantSearchItem={id:"ascendant",name:"Ascendent · vzhajajoča točka",kind:"ascendant",aliases:["Ascendent","Ascendant","ASC","vzhodna točka","vzhajajoča točka","rising sign","rising point"]};
 const normalizeSearch=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
 const searchCatalog=[
  ...Object.entries(planetNames).map(([id,name])=>({id,name,kind:"planet",aliases:planetAliases[id]||[]})),
  ...Object.entries(constellationEnglishNames).map(([id,englishName])=>({id,name:constellationNames[id]||englishName,kind:"constellation",aliases:[englishName,id]})),
+ ascendantSearchItem,
  {id:"pleiades",name:"Plejade",kind:"deepSky",aliases:["Pleiades","M45","Messier 45","Sedem sester","Seven Sisters"]},
  {"id":"orionNebula","name":"Orionova meglica","kind":"deepSky","aliases":["Orion Nebula","M42","Messier 42","NGC 1976"]},
  {"id":"andromeda","name":"Andromedina galaksija","kind":"deepSky","aliases":["Andromeda Galaxy","Andromeda","M31","Messier 31","NGC 224"]},
@@ -398,6 +400,15 @@ function renderEclipticGrid(){
 function focusSkyObject(item){
  closeModals();$("skySearch").value=item.kind==="planet"||item.kind==="deepSky"?item.name:item.name+" · "+(constellationEnglishNames[item.id]||item.id);$("skySearchResults").hidden=true;
  Celestial.stop(true);
+ if(item.kind==="ascendant"){
+  if(typeof window.focusBlinkitaAscendant!=="function"){status.textContent="Ascendent se še nalaga. Poskusi znova čez trenutek.";return}
+  const point=window.focusBlinkitaAscendant();
+  if(!point){status.textContent="Ascendenta za izbrani čas in kraj ni mogoče določiti.";return}
+  const zoom=Celestial.zoomBy()||1;
+  Celestial.animate([{param:"zoom",value:1/zoom,duration:0},{param:"center",value:[point.rightAscensionDeg,point.declinationDeg,0],duration:900},{param:"zoom",value:4,duration:600}],false);
+  status.innerHTML="<strong>Našla sem Ascendent.</strong> Zlati označevalec ASC prikazuje vzhajajočo točko na živem nebu.";
+  return;
+ }
  if(item.kind==="deepSky"){
   const object=deepSkyObjects[item.id];if(!object){status.textContent="Podatki o objektu še niso na voljo.";return}
   const zoom=Celestial.zoomBy()||1;
@@ -632,6 +643,13 @@ import { calculateLiveAscendant } from "../assets/planetarium/js/live-ascendant.
     ctx.restore();
   }
 
+  window.focusBlinkitaAscendant = () => {
+    updateAscendant();
+    return current ? {
+      rightAscensionDeg: current.rightAscensionDeg,
+      declinationDeg: current.declinationDeg
+    } : null;
+  };
   window.addEventListener("blinkita:sky-updated", updateAscendant);
   ["date", "time", "lat", "lon"].forEach(id => $(id).addEventListener("change", updateAscendant));
   window.addEventListener("load", updateAscendant, { once: true });
