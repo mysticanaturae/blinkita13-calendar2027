@@ -7,11 +7,11 @@ module.exports = async function handler(req, res) {
   }
   try {
     const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-    if (!token) return res.status(401).json({ error: "Sign in is required." });
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     const date = String(body.reading_date || "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: "A valid reading date is required." });
-    return res.status(200).json(await recordDailyLight(token, date));
+    const visitorToken = String(body.visitor_token || "");
+    return res.status(200).json(await recordDailyLight(token || null, date, visitorToken));
   } catch (error) {
     console.error("Daily light request failed:", error);
     return res.status(error.status || 500).json({ error: error.status ? error.message : "Daily light could not be recorded." });
