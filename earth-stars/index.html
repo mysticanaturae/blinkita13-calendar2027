@@ -98,19 +98,19 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
     <label>Kratek opis<input id="lightBio" maxlength="500" placeholder="Nekaj besed o tebi (neobvezno)"></label>
     <label>Spletna stran<input id="lightWebsite" maxlength="300" type="url" placeholder="https://…"></label>
     <label class="lights-check"><input id="lightPublic" type="checkbox"> Dovoljujem, da je moja Earth Star in izbrani podatki javno vidna v skupnem zemljevidu Earth Stars.</label>
-    <div class="lights-actions"><button class="lights-primary" type="submit">Shrani mojo Earth Starso</button><button type="button" id="lightsRefresh">Osveži prikaz</button></div>
+    <div class="lights-actions"><button class="lights-primary" type="submit">Shrani mojo Earth Star</button><button type="button" id="lightsRefresh">Osveži prikaz</button></div>
    </form>
    <div class="lights-status" id="lightsProfileStatus" role="status" aria-live="polite"></div>
   </section>
   <section class="lights-card" aria-labelledby="dailyLightTitle">
    <h3 id="dailyLightTitle">Današnja Earth Star</h3>
-   <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px">Ko prebereš dnevni horoskop, lahko prižgeš svojo Earth Starso za današnji dan. Deluje tudi brez prijave. Isti brskalnik se na dan šteje samo enkrat.</p>
+   <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px">Ko prebereš dnevni horoskop, lahko zabeležiš svojo današnjo prisotnost. Deluje tudi brez prijave. Isti brskalnik se na dan šteje samo enkrat.</p>
    <div class="lights-form">
     <label>Kraj in država · neobvezno<input id="dailyLightLocation" maxlength="100" placeholder="npr. Hopkins, Belize"></label><p class="lights-footnote">Če navedeš kraj, se javno prikaže samo skupno število dnevnih prisotnosti v tem kraju, nikoli tvoje ime.</p>
-    <div class="lights-actions"><button class="lights-primary" type="button" id="dailyLightButton">Zabeleži današnjo prisotnostso ✦</button></div>
+    <div class="lights-actions"><button class="lights-primary" type="button" id="dailyLightButton">Zabeleži današnjo prisotnost ✦</button></div>
    </div>
    <div class="lights-status" id="dailyLightStatus" role="status" aria-live="polite"></div>
-   <p class="lights-footnote">Za anonimno dnevno Earth Starso se v tvojem brskalniku shrani naključni žeton. Ne zbiramo tvojega naslova ali GPS-koordinat.</p>
+   <p class="lights-footnote">Za anonimno dnevno prisotnost se v tvojem brskalniku shrani naključni žeton. Ne zbiramo tvojega naslova ali GPS-koordinat.</p>
   </section>
  </div>
  <section class="lights-card" style="margin-top:14px" aria-labelledby="locationsTitle">
@@ -237,7 +237,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
  });
  $("lightsRefresh").addEventListener("click",loadLights);
  $("dailyLightButton").addEventListener("click",async()=>{
-  const status=$("dailyLightStatus");status.textContent="Prižigam tvojo dnevno Earth Star …";
+  const status=$("dailyLightStatus");status.textContent="Zapisujem tvojo današnjo prisotnost …";
   try{
    const headers={"Content-Type":"application/json"};
    if(currentSession?.access_token)headers.Authorization="Bearer "+currentSession.access_token;
