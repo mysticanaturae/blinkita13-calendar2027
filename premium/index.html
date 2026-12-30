@@ -608,6 +608,7 @@ function explainAuthError(error){
 let selectedPlanCode=null,paypalButtonsRenderedForKey=null,authFlow="entry";
 const queryParams=new URLSearchParams(window.location.search);
 if(["monthly","yearly"].includes(queryParams.get("plan"))){selectedPlanCode=queryParams.get("plan");authFlow="signup";}
+else if(queryParams.get("flow")==="login"){authFlow="login";}
 if(queryParams.get("flow")==="confirm"&&selectedPlanCode){
  $("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;
 }
@@ -739,6 +740,10 @@ async function refreshPremiumAccess(){
    $("entryChoice").hidden=!!selectedPlanCode||authFlow!=="entry";
    if(selectedPlanCode)authMessage("Izbrala si "+planDetails[selectedPlanCode].label+". Zdaj ustvari račun ali se prijavi.");
    else if(authFlow==="login")authMessage("Vnesi podatke za prijavo v svoj BLINKITA račun.");
+   return;
+  }
+  if(queryParams.get("return")==="earth-stars"){
+   window.location.replace("../earth-stars/");
    return;
   }
   const isOwner=String(session.user.email||"").trim().toLowerCase()==="blanka.thomas11@gmail.com";
