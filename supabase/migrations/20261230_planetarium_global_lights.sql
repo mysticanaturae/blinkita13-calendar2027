@@ -1,6 +1,6 @@
 -- BLINKITA 13 · Global light network
--- Public data is opt-in. Exact coordinates, email addresses and auth IDs are never exposed.
-
+-- Public profile data is opt-in. Exact coordinates, email addresses and auth IDs are never exposed.
+-- Daily reading lights support both signed-in members and anonymous visitors.
 create table if not exists public.planetarium_public_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   public_id uuid not null default gen_random_uuid() unique,
@@ -20,20 +20,19 @@ create table if not exists public.planetarium_public_profiles (
   constraint planetarium_public_profiles_bio_length check (bio is null or char_length(bio) <= 500),
   constraint planetarium_public_profiles_website_length check (website_url is null or char_length(website_url) <= 300)
 );
-
 create index if not exists planetarium_public_profiles_location_idx
-  on public.planetarium_public_profiles (location_label)
-  where is_public = true;
+  on public.planetarium_public_profiles (location_label) where is_public = true;
 
 create table if not exists public.planetarium_daily_lights (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
+  visitor_key_hash text not null,
   reading_date date not null,
   location_label text,
   created_at timestamptz not null default now(),
-  unique (user_id, reading_date)
+  constraint planetarium_daily_lights_visitor_hash_length check (char_length(visitor_key_hash) = 64),
+  unique (reading_date, visitor_key_hash)
 );
-
 create index if not exists planetarium_daily_lights_date_location_idx
   on public.planetarium_daily_lights (reading_date, location_label);
 
@@ -42,28 +41,19 @@ alter table public.planetarium_daily_lights enable row level security;
 
 drop policy if exists "Users can read own public profile settings" on public.planetarium_public_profiles;
 create policy "Users can read own public profile settings"
-  on public.planetarium_public_profiles for select to authenticated
-  using (auth.uid() = user_id);
-
+  on public.planetarium_public_profiles for select to authenticated using (auth.uid() = user_id);
 drop policy if exists "Users can create own public profile settings" on public.planetarium_public_profiles;
 create policy "Users can create own public profile settings"
-  on public.planetarium_public_profiles for insert to authenticated
-  with check (auth.uid() = user_id);
-
+  on public.planetarium_public_profiles for insert to authenticated with check (auth.uid() = user_id);
 drop policy if exists "Users can update own public profile settings" on public.planetarium_public_profiles;
 create policy "Users can update own public profile settings"
-  on public.planetarium_public_profiles for update to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-
+  on public.planetarium_public_profiles for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 drop policy if exists "Users can read own daily light records" on public.planetarium_daily_lights;
 create policy "Users can read own daily light records"
-  on public.planetarium_daily_lights for select to authenticated
-  using (auth.uid() = user_id);
+  on public.planetarium_daily_lights for select to authenticated using (auth.uid() = user_id);
 
--- Daily light writes and public aggregation are performed by server endpoints
--- using the service role. No public client write/read policy is granted.
-
+-- Public aggregation and writes run server-side with the service role.
+-- Anonymous visitors cannot read or write the table directly.
 create or replace function public.set_planetarium_public_profiles_updated_at()
 returns trigger language plpgsql as $$
 begin
@@ -71,7 +61,6 @@ begin
   return new;
 end;
 $$;
-
 drop trigger if exists set_planetarium_public_profiles_updated_at on public.planetarium_public_profiles;
 create trigger set_planetarium_public_profiles_updated_at
   before update on public.planetarium_public_profiles
