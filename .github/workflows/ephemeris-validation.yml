@@ -1,0 +1,68 @@
+name: BLINKITA 13 · Ephemeris validation
+# Time-scale coverage includes UTC/UT1/TT/TDB conversions and historical Delta-T.
+
+on:
+  push:
+    branches:
+      - premium-planetarium
+      - planetarium-before-paypal-rebuild
+    paths:
+      - "assets/planetarium/js/natal-core.js"
+      - "assets/planetarium/js/natal-timescales.js"
+      - "assets/planetarium/js/natal-timezone.js"
+      - "assets/planetarium/js/natal-iau.js"
+      - "assets/planetarium/js/natal-transits.js"
+      - "tools/validate-horizons.mjs"
+      - "api/natal-ephemeris.js"
+      - "premium/index.html"
+      - "tests/natal-core.test.mjs"
+      - "tests/natal-iau.test.mjs"
+      - ".github/workflows/ephemeris-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  compare-with-jpl-horizons:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - date: "1985-06-15"
+            time: "00:00"
+          - date: "2000-01-01"
+            time: "00:00"
+          - date: "2026-12-22"
+            time: "00:00"
+          # Sample the 2027 retrograde/direct stations in UTC.
+          - date: "2027-01-10"
+            time: "12:59"
+          - date: "2027-02-09"
+            time: "17:36"
+          - date: "2027-04-13"
+            time: "02:11"
+          - date: "2027-06-10"
+            time: "18:15"
+          - date: "2027-08-09"
+            time: "18:06"
+          - date: "2027-09-15"
+            time: "09:09"
+          - date: "2027-10-07"
+            time: "14:37"
+          - date: "2027-12-24"
+            time: "02:47"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check JPL API route syntax
+        run: |
+          node --input-type=module --check < api/natal-ephemeris.js
+          node --input-type=module --check < assets/planetarium/js/natal-transits.js
+          sed -n '/<script type="module">/,/<\/script>/p' premium/index.html | sed '1d;$d' | node --input-type=module --check
+      - name: Run natal core tests
+        run: node --test tests/*.test.mjs
+      - name: Compare natal longitudes with JPL Horizons
+        run: node tools/validate-horizons.mjs ${{ matrix.date }} ${{ matrix.time }}

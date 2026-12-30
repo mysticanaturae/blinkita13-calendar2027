@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07172b">
+<title>BLINKITA 13 · Moj rojstni zemljevid</title>
+<style>
+:root{color-scheme:dark;--night:#061326;--deep:#0b2340;--panel:#102b49;--gold:#d9b66d;--cream:#fff6e5;--muted:#aebed0;--line:#34516e;--aqua:#8acbd0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#1b4262 0,#091d34 45%,#030a15 100%);font-family:Arial,sans-serif}
+header{padding:22px clamp(18px,4vw,58px);border-bottom:1px solid #34516e88;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font:600 12px Georgia,serif;letter-spacing:.23em;color:var(--gold)}
+.header-note{font-size:11px;letter-spacing:.12em;color:var(--muted);text-align:right}
+main{max-width:1120px;margin:auto;padding:28px clamp(14px,3vw,34px) 70px}
+h1{font:400 clamp(34px,5vw,58px) Georgia,serif;margin:10px 0 8px}
+.lead{max-width:760px;color:#c1d0de;line-height:1.7;font:15px/1.7 Georgia,serif;margin:0 0 26px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#112d4bdf,#07182beF);padding:clamp(17px,3vw,28px);box-shadow:0 20px 55px #0005;margin:18px 0}
+.panel h2{font:400 27px Georgia,serif;margin:7px 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+input,button{font:inherit;color:var(--cream);background:#0a2038;border:1px solid #47627c;border-radius:10px;padding:12px 13px;min-width:0}
+input:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
+button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
+.full{grid-column:1/-1}
+.place-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary{background:linear-gradient(130deg,#f4dfaa,#c79d4d);color:#102641;border-color:#f4dfaa;font-weight:700;padding:13px 20px}
+.primary:hover{color:#102641;filter:brightness(1.08)}
+.secondary{background:transparent}
+.hint{font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+.place-results{display:grid;gap:6px;margin-top:8px}
+.place-results button{text-align:left;font-size:12px;line-height:1.5}
+.place-results[hidden]{display:none}
+.confirm{font-size:12px;color:var(--aqua);line-height:1.6;margin-top:10px;min-height:18px}
+.result{display:none}.result.visible{display:block}.panel[hidden],.result[hidden]{display:none!important}
+.chart-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.chart-sign{border:1px solid #6e5b39;border-radius:15px;padding:22px;background:radial-gradient(circle at 80% 0,#284b61,#0a1c30 70%)}
+.chart-sign h2{font:400 clamp(30px,4vw,42px) Georgia,serif;margin:10px 0}
+.chart-sign p{color:#c7d5e0;line-height:1.6;margin:7px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:15px;border:1px solid var(--line);border-radius:12px;background:#06182a}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.stat strong{font:400 20px Georgia,serif;color:var(--gold)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid #34516e}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+td{font-size:13px;line-height:1.55;color:#d9e3eb}
+td strong{color:var(--cream)}
+.house-list{display:grid;gap:10px}
+.house{border:1px solid var(--line);border-radius:13px;background:#071a2d;overflow:hidden}
+.house summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px}.house summary>span:nth-child(2){min-width:0}.house-title,.house-sub{display:block;line-height:1.35}.house-title{overflow-wrap:anywhere}.house-sub{margin-top:5px;white-space:normal;overflow-wrap:anywhere}
+.house summary::-webkit-details-marker{display:none}
+.house-num{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#183653;color:var(--gold);font:16px Georgia,serif}
+.house-title{font:18px Georgia,serif}
+.house-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.house-body{padding:0 16px 17px 64px;color:#c8d6e2;font:13px/1.65 Georgia,serif}
+.house-body p{margin:7px 0}
+.house-body b{color:var(--gold)}
+.tag{display:inline-block;border:1px solid #56708a;border-radius:30px;padding:4px 8px;color:var(--aqua);font-size:10px;white-space:nowrap}
+
+
+.wheel-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.wheel-note{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.wheel-aspects{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.wheel-aspects h4{font:17px Georgia,serif;color:var(--gold);margin:0 0 8px}
+.wheel-aspects ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.wheel-aspects li{font-size:11px;color:#dce6ef;line-height:1.5}.wheel-aspect{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:8px 10px;border:1px solid #52677b55;border-radius:9px;background:#ffffff05;color:#dce6ef;cursor:pointer;font:inherit}.wheel-aspect span{font-size:10px;color:var(--muted)}.wheel-aspect:hover,.wheel-aspect.active{border-color:var(--gold);background:#d9b66d12}.wheel-aspect-line{cursor:pointer;pointer-events:stroke}.wheel-aspect-line:focus,.wheel-aspect-line.selected{stroke:#fff6e5;stroke-opacity:1;stroke-width:3}.aspect-detail{font-size:12px;line-height:1.65}.aspect-detail>strong{display:block;color:var(--gold);font:18px Georgia,serif;margin:5px 0 9px}.aspect-detail p{margin:8px 0}.aspect-detail b{color:var(--gold)}.aspect-detail small{color:var(--muted)}
+.aspect-matrix-scroll{overflow-x:auto;margin:12px 0}.aspect-matrix-table{border-collapse:separate;border-spacing:3px;width:100%;min-width:620px;font-size:11px}.aspect-matrix-table th{color:var(--gold);font-weight:600;padding:6px 4px;text-align:center;white-space:nowrap}.aspect-matrix-table th[scope="row"]{text-align:left;position:sticky;left:0;background:#0b2035;z-index:1}.aspect-matrix-table td{min-width:42px;text-align:center;padding:2px;background:#ffffff08;border:1px solid #52677b55;border-radius:5px}.aspect-matrix-table .aspect-diagonal,.aspect-matrix-table .aspect-empty{color:var(--muted);font-size:13px}.aspect-cell{width:100%;min-width:38px;border:0;background:transparent;color:#f4e5c5;padding:5px 2px;cursor:pointer;font:600 10px Arial,sans-serif}.aspect-cell small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.aspect-cell:hover,.aspect-cell:focus-visible{outline:1px solid var(--gold);border-radius:4px}.aspect-matrix-note{font-size:11px;line-height:1.6;color:var(--muted);margin:10px 0}.aspect-matrix-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin:12px 0}.aspect-matrix-results h3{grid-column:1/-1;color:var(--gold);font:18px Georgia,serif;margin:4px 0}.aspect-result{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:9px 11px;border:1px solid #52677b55;border-radius:8px;background:#ffffff05;color:#e4edf4;cursor:pointer}.aspect-result strong{color:var(--gold);font-size:12px}.aspect-result span{font-size:10px;color:var(--muted)}.chart-synthesis{margin:18px 0 22px;padding:17px 18px;border:1px solid #d9b66d66;border-radius:12px;background:linear-gradient(145deg,#d9b66d0d,#8acbd008);color:#dce6ef;font-size:12px;line-height:1.7}.chart-synthesis>h3{color:var(--gold);font:21px Georgia,serif;margin:0 0 7px}.chart-synthesis>p{margin:7px 0;color:var(--muted)}.chart-synthesis-block{margin:13px 0 0;padding-top:10px;border-top:1px solid #52677b55}.chart-synthesis-block h4{color:var(--aqua);font:15px Georgia,serif;margin:0 0 5px}.chart-synthesis-block p{margin:5px 0}.chart-synthesis-block strong{color:var(--gold)}.chart-synthesis-block ul{margin:5px 0;padding-left:19px}.chart-synthesis-block li{margin:5px 0}.chart-synthesis-note{font-size:10px!important}.aspect-network{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin:14px 0}.aspect-network h3,.aspect-network>p{grid-column:1/-1}.aspect-network h3{color:var(--gold);font:18px Georgia,serif;margin:4px 0}.aspect-network>p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 5px}.aspect-network-result{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:10px 12px;border:1px solid #8acbd055;border-radius:8px;background:#8acbd00a;color:#e4edf4;cursor:pointer}.aspect-network-result:hover,.aspect-network-result:focus-visible{outline:1px solid var(--gold)}.aspect-network-result strong{color:var(--aqua);font-size:12px}.aspect-network-result span{font-size:10px;color:var(--muted)}.aspect-matrix-detail{padding:14px;border:1px solid #9b825255;border-radius:9px;background:#ffffff05;color:#dce6ef;font-size:12px;line-height:1.65}.aspect-matrix-detail h3{color:var(--gold);font:19px Georgia,serif;margin:0 0 8px}.aspect-matrix-detail p{margin:7px 0}.aspect-matrix-detail strong{color:var(--gold)}.aspect-matrix-detail small{color:var(--muted)}.aspect-motion{color:var(--aqua)}.aspect-matrix-warning{color:#f0b5a8}.wheel-aspects small{color:var(--muted)}.classical-placement-list{list-style:none!important;padding:0!important;display:grid;gap:6px!important}.classical-placement{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 9px;border:1px solid #52677b55;border-radius:8px;background:#ffffff05}.classical-placement strong{color:var(--gold)}.classical-placement span{text-align:right}.classical-placement small{grid-column:1/-1;color:var(--muted);font-size:10px}.classical-method{margin-top:8px}
+.placement-interpretation{margin-top:14px;padding:15px 16px;border:1px solid #8acbd055;border-radius:12px;background:linear-gradient(145deg,#8acbd00d,#ffffff03);color:#dce6ef;font:13px/1.7 Georgia,serif}.placement-interpretation h4{margin:0 0 10px;color:#8acbd0;font:18px Georgia,serif}.placement-interpretation p{margin:8px 0}.placement-interpretation b{color:#d9b66d}
+.body-interpretation{margin-top:14px;padding:15px 16px;border:1px solid #b89b6555;border-radius:12px;background:linear-gradient(145deg,#d6b9790c,#ffffff03);color:#dce6ef;font:13px/1.7 Georgia,serif}.body-interpretation h4{margin:0 0 10px;color:var(--gold);font:20px Georgia,serif}.body-interpretation p{margin:8px 0}.body-interpretation b{color:var(--gold)}
+@media print{
+ body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,#authGate,#natalWorkspace,.archive-panel,.disclaimer,.wheel-toolbar button{display:none!important}
+ main{max-width:none;padding:0;margin:0}
+ .result,.result.visible{display:block!important}.result[hidden]{display:block!important}
+ .panel{break-inside:avoid;box-shadow:none;margin:8px 0;border-color:#999}
+ .wheel-layout{grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:12px}
+ .wheel-svg-wrap{max-width:600px}
+ .wheel-legend{max-height:none}
+ .wheel-side,.wheel-help,.wheel-note,.wheel-planet small,.wheel-aspects li{color:#222!important}
+ .wheel-detail{color:#111!important}
+ .wheel-aspects{break-inside:avoid}
+ button{display:none!important}
+ details{break-inside:avoid}
+}
+
+.wheel-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:22px;align-items:start}
+.wheel-svg-wrap{width:100%;max-width:760px;margin:auto}
+.natal-wheel{display:block;width:100%;height:auto;overflow:visible}
+.wheel-body{cursor:pointer;outline:none}
+.wheel-body circle{transition:stroke-width .15s,fill .15s}
+.wheel-body:hover circle,.wheel-body:focus circle{stroke:#fff6e5;stroke-width:3;fill:#244766}
+.wheel-side{min-width:0;max-height:min(760px,calc(100vh - 150px));overflow-y:auto;overscroll-behavior:contain;position:sticky;top:16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#9c8150 #102840}.wheel-side::-webkit-scrollbar{width:7px}.wheel-side::-webkit-scrollbar-track{background:#102840;border-radius:8px}.wheel-side::-webkit-scrollbar-thumb{background:#9c8150;border-radius:8px}.wheel-side::-webkit-scrollbar-thumb:hover{background:#d8bb7a}
+.wheel-side h3{font:400 23px Georgia,serif;margin:8px 0}
+.wheel-help{color:var(--muted);font-size:12px;line-height:1.5}
+.wheel-legend{display:grid;gap:5px;max-height:470px;overflow:auto}
+.wheel-planet{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;text-align:left;padding:7px 9px;border-radius:9px;background:#081b2e;border:1px solid #34516e}
+.wheel-planet.active{border-color:var(--gold);background:#18334b}
+.wheel-symbol{font:20px Georgia,serif;color:var(--gold);text-align:center}
+.wheel-planet strong{display:block;font-size:12px}
+.wheel-planet small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.wheel-degree{font-size:10px;color:#b9cbd8;font-variant-numeric:tabular-nums}
+.wheel-detail{margin-top:12px;padding:12px;border:1px solid #8c754a;border-radius:10px;background:#0a2035;color:#dce6ef;font-size:12px;line-height:1.7;min-height:78px}
+@media(max-width:760px){.wheel-layout{grid-template-columns:1fr}.wheel-side{position:static;top:auto;max-height:62vh;padding-right:6px}.wheel-legend{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.wheel-planet{grid-template-columns:24px 1fr}.wheel-degree{grid-column:2}}
+
+.disclaimer{font-size:11px;color:#91a7bb;line-height:1.6;border-top:1px solid var(--line);padding-top:15px;margin-top:24px}
+.empty{color:var(--muted);font-size:13px}
+.archive-panel{margin:22px 0 26px;padding:20px;background:linear-gradient(135deg,#102b3d 0%,#0b2032 100%);border:1px solid #a88b55;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}.archive-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}.archive-heading .eyebrow{margin:0;color:#d6b875}.archive-panel h3{margin:0;font:22px Georgia,serif;color:var(--cream)}.archive-intro{margin:7px 0 0;color:#b9cbd8;font-size:12px;line-height:1.55}.archive-panel .profile-list{margin-top:15px}.archive-panel .profile-item{background:#142f42;border-color:#49647a}.archive-panel .empty{padding:12px 0}.archive-panel .confirm{margin-bottom:0}.profile-list{display:grid;gap:8px;margin-top:12px}.profile-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#071a2d}.profile-item strong{display:block;font:16px Georgia,serif;color:var(--cream)}.profile-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.profile-actions{display:flex;gap:6px;flex-wrap:wrap}.profile-actions button{padding:8px 10px;font-size:11px}
+@media(max-width:700px){.form-grid,.chart-hero{grid-template-columns:1fr}.header-note{display:none}.house summary{grid-template-columns:34px 1fr}.house summary .tag{grid-column:2;justify-self:start}.house-body{padding-left:16px}.place-row{grid-template-columns:1fr}}
+
+/* Personal transit panel */
+.transit-intro{padding:13px 16px;margin:0 0 14px;border:1px solid #b89b654d;border-radius:12px;background:#d6b9790b;color:#d8e1e9;font-size:12px;line-height:1.65}
+.transit-intro p{margin:4px 0}
+.transit-intro strong{color:var(--gold);font:18px Georgia,serif}
+.transit-table{min-width:650px}
+.transit-aspects{margin-top:22px}
+.transit-aspects h3{font:23px Georgia,serif;color:var(--cream);margin:0 0 8px}
+.transit-aspect{margin:8px 0;border:1px solid #52677b66;border-radius:11px;background:#091b2c;overflow:hidden}
+.transit-aspect summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;padding:12px 14px}
+.transit-aspect summary::-webkit-details-marker{display:none}
+.transit-aspect summary strong{color:#f6eddd;font-size:13px}
+.transit-aspect summary span{color:var(--aqua);font-size:11px;text-align:right}
+.transit-aspect-copy{padding:0 14px 13px;color:#c8d6e2;font:13px/1.65 Georgia,serif}
+.transit-aspect-copy p{margin:7px 0}
+.transit-aspect-copy b{color:var(--gold)}
+.transit-aspect-copy small{color:var(--muted)}
+.transit-caveat{margin:18px 0 0;padding:12px 14px;border-left:2px solid #b89b65;color:#9eacba;background:#ffffff05;font-size:11px;line-height:1.65}
+@media print{
+ .transit-intro,.transit-aspect,.transit-caveat{background:#fff!important;color:#222!important;border-color:#aaa!important}
+ .transit-intro strong,.transit-aspect summary strong,.transit-aspect-copy b,.transit-aspects h3{color:#111!important}
+ .transit-aspect-copy,.transit-aspect summary span{color:#222!important}
+ .transit-aspect{break-inside:avoid!important}
+}
+
+.membership-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.membership-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:270px;padding:26px;border:1px solid #647a8d77;border-radius:19px;background:linear-gradient(145deg,#122f48,#091a2c);box-shadow:0 18px 44px #0004}
+.membership-card-featured{border-color:#c9a96d;background:radial-gradient(ellipse at 90% 0,#b9974c22,transparent 48%),linear-gradient(145deg,#18364d,#0b1d2e)}
+.membership-card h3{font:400 25px Georgia,serif;color:#f7edda;margin:12px 0}
+.membership-price{font:400 38px Georgia,serif;color:#e2c78b;margin:4px 0 10px}
+.membership-price span{font:13px Arial,sans-serif;color:#b7c5d1}
+.membership-card p{font:13px/1.7 Georgia,serif;color:#c0ced9;max-width:380px;flex:1}
+.membership-card .primary{margin-top:18px}
+.membership-ribbon{position:absolute;top:16px;right:17px;color:#e6d09c;font-size:9px;letter-spacing:.16em}
+.membership-footnote{font-size:11px;color:#9eafbe;margin-top:18px}
+.selected-plan-summary{padding:18px 20px;margin:14px 0;border:1px solid #b89b6577;border-radius:14px;background:linear-gradient(135deg,#17364b,#0b1d2e);font:20px Georgia,serif;color:#f1dfb6}
+.selected-plan-summary small{display:block;margin-top:6px;font:11px/1.5 Arial,sans-serif;color:#b9c8d4}
+#paypal-selected-button{max-width:440px;margin:18px 0}
+@media(max-width:680px){.membership-cards{grid-template-columns:1fr}}
+
+/* BLINKITA 13 · unified high-end personal chart experience */
+:root{--night:#050d19;--deep:#0a1b2e;--panel:#102840;--gold:#d8bb7a;--cream:#f8f0df;--muted:#b6c2ce;--line:#52647a;--aqua:#9bcfd0}
+body{background:radial-gradient(ellipse at 50% -12%,#25445b 0,#0a1b2d 42%,#030811 100%);font-family:Inter,"Avenir Next",Avenir,Arial,sans-serif;letter-spacing:.005em}
+header{max-width:1480px;margin:0 auto;padding:25px clamp(18px,4vw,54px) 18px;border:0}
+.brand{font-size:11px;letter-spacing:.32em;color:#e1c98f}
+.header-note{font-size:9px;letter-spacing:.2em;color:#aab8c8}
+main{position:relative;isolation:isolate;max-width:1400px;margin:18px auto 64px;padding:clamp(22px,4vw,58px);border:1px solid #b99b624d;border-radius:28px;background:linear-gradient(145deg,rgba(16,38,60,.97),rgba(5,16,29,.985) 62%,rgba(9,27,43,.97));box-shadow:0 35px 100px #0009,inset 0 1px 0 #ffffff12;overflow:hidden}
+main:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(ellipse at 86% 4%,#d4b16b12,transparent 34%),radial-gradient(ellipse at 8% 42%,#73b9c015,transparent 30%)}
+main>.eyebrow{font-size:9px;letter-spacing:.32em;color:#dfc58c}
+h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.035em;line-height:1.04;margin:13px 0 12px;color:#fff7e9}
+.lead{max-width:820px;font:15px/1.8 Georgia,serif;color:#c4d0dc;margin-bottom:34px}
+.panel{margin:0;padding:clamp(16px,2.6vw,34px) 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.panel+.panel,.result>.panel+.panel{border-top:1px solid #a88e5a45}
+.panel h2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;color:#f6eddd;margin:8px 0 22px}
+#authGate,#natalWorkspace{padding:28px 0}
+#authGate .lead{font-size:14px}
+#natalWorkspace>.eyebrow,#result .panel>.eyebrow{font-size:9px;letter-spacing:.24em}
+#privateArchive{padding:20px 22px;border:1px solid #b79a624a;border-radius:18px;background:linear-gradient(135deg,#142f43,#0b1c2e);box-shadow:inset 0 1px 0 #ffffff0b}
+.archive-panel h3{font-size:23px}
+.form-grid{gap:18px 20px}
+label{font-size:9px;letter-spacing:.14em;color:#c0cbd5}
+input,button{border-radius:12px;border-color:#60758a88;background:#07192a;padding:13px 15px}
+input{min-height:48px}
+input:focus,button:focus{outline:2px solid #d9bd80;outline-offset:3px}
+.primary{background:linear-gradient(125deg,#f1dfb6,#c4a061 60%,#a9854c);border:1px solid #f0dcae;color:#14243a;box-shadow:0 8px 24px #b38d4b2b;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.secondary{border-color:#667c91;background:#ffffff05;color:#e8e2d5}
+.actions{gap:10px}
+.confirm{color:#a9d3d0}
+.hint{color:#aebdca}
+.chart-hero{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}
+.chart-sign{position:relative;overflow:hidden;border:1px solid #c5a76c88;border-radius:22px;padding:clamp(24px,4vw,42px);background:radial-gradient(circle at 88% 8%,#9d805342,transparent 34%),linear-gradient(145deg,#183951,#091a2c 75%);box-shadow:inset 0 1px 0 #ffffff16}
+.chart-sign:after{content:"✧";position:absolute;right:22px;top:12px;color:#d9bd80;font:54px Georgia,serif;opacity:.5}
+.chart-sign h2{font-size:clamp(27px,3.2vw,38px);line-height:1.08;color:#f7e8c9}
+.chart-sign{padding:clamp(18px,2.4vw,28px)}
+.chart-sign p{font-size:13px;line-height:1.6;margin:5px 0}
+.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.stat{padding:13px 14px}
+.stat strong{font-size:18px}
+.ephemeris-note{grid-column:1/-1;margin-top:12px;padding:10px 13px;border:1px solid #647a8d55;border-radius:12px;background:#ffffff04;color:#aebdca;font-size:10px;line-height:1.6}
+.ephemeris-note strong{color:#dfc58c;font-weight:600}
+.ephemeris-sources{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px}
+.ephemeris-warning{margin:5px 0 0;color:#e4bb83}
+.time-scale-note{grid-column:1/-1;margin-top:10px;padding:14px 16px;border:1px solid #b89b6555;border-radius:13px;background:linear-gradient(145deg,#d6b9790c,#ffffff03);color:#dce6ef;font-size:12px;line-height:1.7}
+.time-scale-note h3{margin:0 0 7px;color:var(--gold);font:19px Georgia,serif}
+.time-scale-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.time-scale-item{padding:9px 11px;border:1px solid #647a8d55;border-radius:9px;background:#071a2d}
+.time-scale-item small{display:block;color:#aebdca;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.time-scale-item strong{display:block;margin-top:3px;color:#f0d69b;font-size:13px;overflow-wrap:anywhere}
+.time-scale-source{margin:7px 0 0;color:#c1ced8;font-size:11px}
+.time-scale-caveat{margin:8px 0 0;padding-top:8px;border-top:1px solid #b89b6544;color:#e4bb83;font-size:11px}
+@media(max-width:620px){.time-scale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chart-sign p{font:14px/1.8 Georgia,serif;color:#c9d5df;max-width:620px}
+.stat-grid{gap:10px}
+.stat{border-radius:15px;padding:17px;border-color:#647a8d66;background:linear-gradient(145deg,#102a40,#091a2b)}
+.stat small{letter-spacing:.14em}
+.stat strong{font-size:22px;color:#e1c486}
+#natalWheel{padding:12px;border:1px solid #b89b654d;border-radius:22px;background:radial-gradient(ellipse at center,#18354b 0,#0a1c2d 65%,#071422 100%);box-shadow:inset 0 1px 0 #ffffff10}
+.wheel-layout{grid-template-columns:minmax(0,1.5fr) minmax(250px,.75fr);gap:26px;align-items:center}
+.wheel-svg-wrap{max-width:820px}
+.wheel-side{padding:12px 4px}
+.wheel-side h3{font-size:25px;color:#f5ead5}
+.wheel-legend{max-height:560px;gap:6px}
+.wheel-planet{border-radius:10px;background:#ffffff06;border-color:#62758a55;padding:9px 10px}
+.wheel-planet:hover,.wheel-planet.active{background:#d6b97912;border-color:#c6a66c}
+.wheel-detail{border-radius:12px;border-color:#c4a56a66;background:#d6b9790b}
+.wheel-aspects{border-color:#a88e5a44}
+.wheel-toolbar{margin:0 0 14px}
+.wheel-note{letter-spacing:.14em;text-transform:uppercase}
+.table-wrap{border:1px solid #52677b66;border-radius:15px}
+table{min-width:600px}
+th,td{border-bottom-color:#52677b55;padding:14px}
+.house-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.house{border-radius:13px;border-color:#52677b66;background:#091b2c}
+.house summary{padding:13px}
+.house-title{font-size:17px}
+.disclaimer{border-color:#a88e5a44;color:#8799aa}
+.result{margin-top:8px}
+#result>.panel:first-child{padding-top:30px}
+@media(max-width:850px){main{margin:12px 12px 40px;border-radius:21px}.wheel-layout{grid-template-columns:1fr}.wheel-side{padding:10px 2px}.wheel-legend{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
+@media(max-width:620px){main{padding:20px 17px;margin:8px 8px 28px}.house-list{grid-template-columns:1fr}.chart-hero{grid-template-columns:1fr}.wheel-legend{grid-template-columns:1fr}.wheel-planet{grid-template-columns:28px 1fr auto}.wheel-degree{grid-column:auto}.panel h2{margin-bottom:15px}}
+@media print{
+ main{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0;background:#fff!important}
+ main:before{display:none}
+ .panel{padding:10px 0}
+ #natalWheel{background:#fff!important}
+ .chart-sign,.stat{background:#fff!important}
+ .chart-sign h2,.chart-sign p,.stat strong,.stat small{color:#111!important}
+}
+
+
+
+@media print{
+ html,body{width:100%!important;min-width:0!important;background:#fff!important;color:#111!important;font-size:10pt}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,#entryChoice,#membershipChooser,#membershipOffer,#authGate,#natalWorkspace,.archive-panel,.disclaimer,.actions,.wheel-toolbar button,.confirm{display:none!important}
+ main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+ main:before{display:none!important}
+ .eyebrow{color:#725a2d!important}
+ h1,h2,h3,h4,p,span,strong,small{overflow-wrap:anywhere}
+ h1{font-size:25pt!important;color:#111!important;margin:0 0 5mm!important}
+ .lead,.hint{color:#333!important}
+ .result,.result.visible,#result{display:block!important;visibility:visible!important}
+ #result[hidden]{display:block!important}
+ .result>.panel{display:block!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important;margin:0!important;padding:7mm 0!important;border:0!important;border-bottom:1px solid #bbb!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}
+ .result>.panel:first-child{padding-top:0!important}
+ .result>.panel:nth-child(2){break-before:page!important;page-break-before:always!important}
+ .result>.panel:nth-child(3){break-before:page!important;page-break-before:always!important}
+ .result>.panel:nth-child(4){break-before:page!important;page-break-before:always!important}
+ .chart-hero{grid-template-columns:1fr 1fr!important;gap:5mm!important}
+ .chart-sign,.stat,#natalWheel,.wheel-detail{background:#fff!important;color:#111!important;box-shadow:none!important}
+ .chart-sign{padding:5mm!important;border:1px solid #bbb!important}
+ .chart-sign h2,.chart-sign p,.stat strong,.stat small{color:#111!important}
+ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3mm!important}
+ .stat{padding:3mm!important;border:1px solid #ccc!important;break-inside:avoid!important}
+ #natalWheel{padding:0!important;border:0!important;border-radius:0!important}
+ .wheel-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5mm!important;align-items:start!important}
+ .wheel-svg-wrap{width:100%!important;max-width:155mm!important;margin:0 auto!important}
+ .natal-wheel{width:100%!important;height:auto!important;max-height:none!important}
+ .wheel-side{padding:0!important;color:#111!important}
+ .wheel-side h3{color:#111!important}
+ .wheel-legend{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:none!important;overflow:visible!important;gap:2mm!important}
+ .wheel-planet{display:grid!important;grid-template-columns:8mm minmax(0,1fr) auto!important;padding:2mm!important;background:#fff!important;border:1px solid #ccc!important;color:#111!important;break-inside:avoid!important}
+ .wheel-planet strong,.wheel-planet small,.wheel-degree,.wheel-help,.wheel-note,.wheel-side,.wheel-detail{color:#222!important}
+ .wheel-detail{border:1px solid #bbb!important}
+ .wheel-aspects{break-inside:auto!important;border-color:#bbb!important}
+ .wheel-aspects ul{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3mm!important}
+ .wheel-aspects li,.wheel-aspect-item,.wheel-aspect-native{break-inside:avoid!important;page-break-inside:avoid!important;color:#111!important}
+ .wheel-aspect-native>summary,.wheel-aspect{display:block!important;background:#fff!important;color:#111!important;border:1px solid #bbb!important}
+ .wheel-aspect span{color:#444!important}
+ .wheel-aspect-detail,.wheel-aspect-detail[hidden],.wheel-aspect-native:not([open])>.wheel-aspect-detail{display:block!important;visibility:visible!important;background:#fff!important;color:#222!important;border-left:2px solid #9b7c42!important}
+ .aspect-detail,.aspect-detail p,.aspect-detail small,.aspect-detail b{color:#222!important}
+ .aspect-detail b{font-weight:700!important}
+ .table-wrap{overflow:visible!important;border:0!important}
+ table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+ th,td{width:auto!important;padding:2.5mm 1.5mm!important;font-size:8pt!important;color:#111!important;border-bottom:1px solid #bbb!important;overflow-wrap:anywhere!important}
+ th{color:#59451f!important}
+ .house-list{grid-template-columns:1fr 1fr!important;gap:3mm!important}
+ .house{overflow:visible!important;background:#fff!important;border:1px solid #bbb!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .house summary{display:grid!important;grid-template-columns:9mm minmax(0,1fr) auto!important;padding:3mm!important;color:#111!important}
+ .house-title,.house-sub,.house-num,.tag{color:#111!important}
+ .house-num{background:#eee!important}
+ .house-body,.house:not([open])>.house-body{display:block!important;padding:0 3mm 3mm 12mm!important;color:#222!important}
+ .house-body b{color:#59451f!important}
+ details{break-inside:avoid!important;page-break-inside:avoid!important}
+ button{display:none!important}
+ a{color:#111!important;text-decoration:none!important}
+}
+
+.wheel-aspects ul{list-style:none;padding:0;gap:7px}.wheel-aspect-item{min-width:0}.wheel-aspect-native>summary{list-style:none}.wheel-aspect-native>summary::-webkit-details-marker{display:none}.wheel-aspect-native[open]>summary{border-color:var(--gold);background:#d9b66d12}.wheel-aspect-detail{margin:5px 0 5px 10px;padding:10px 12px;border-left:2px solid var(--gold);border-radius:0 9px 9px 0;background:#d9b66d0b;color:#cbd8e4}.wheel-aspect-detail[hidden]{display:none}.wheel-aspect-detail .aspect-detail{font-size:11px;line-height:1.6}.wheel-aspect-detail .aspect-detail p{margin:6px 0}.wheel-aspect-detail .aspect-detail b{color:var(--gold)}.wheel-aspect-detail .aspect-detail small{display:block;margin-top:8px;color:var(--muted);font-size:10px}
+
+/* BLINKITA 13 · refined A4 print: light lettering inside the dark natal wheel */
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html,body{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+ body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ *,*::before,*::after{text-shadow:none!important}
+ a,a:visited{color:#111!important}
+ /* The page stays paper-white; the astronomical wheel keeps its own night sky. */
+ #natalWheel{background:#fff!important;color:#111!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ #natalWheel .wheel-svg-wrap{
+  width:100%!important;max-width:155mm!important;margin:0 auto!important;padding:3mm!important;
+  box-sizing:border-box!important;background:#07182a!important;border:.45mm solid #b89b65!important;
+  border-radius:4mm!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important
+ }
+ #natalWheel .natal-wheel{display:block!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ #natalWheel .natal-wheel text,#natalWheel .natal-wheel tspan{stroke:none!important}
+ #natalWheel .natal-wheel .wheel-zodiac-label{fill:#f6e9cc!important}
+ #natalWheel .natal-wheel .wheel-house-number{fill:#e4c47b!important}
+ #natalWheel .natal-wheel .wheel-cusp-label{fill:#c8d8e5!important}
+ #natalWheel .natal-wheel .wheel-planet-symbol{fill:#fff6e5!important}
+ #natalWheel .natal-wheel .wheel-retrograde-symbol{fill:#f0a7a7!important}
+ #natalWheel .natal-wheel .wheel-planet-degree{fill:#d8e1e9!important}
+ #natalWheel .natal-wheel .wheel-center-kicker{fill:#d9b66d!important}
+ #natalWheel .natal-wheel .wheel-center-title{fill:#fff6e5!important}
+ #natalWheel .natal-wheel .wheel-center-meta{fill:#c8d8e5!important}
+ /* Keep the information beside the wheel legible on white paper. */
+ #natalWheel .wheel-side{color:#222!important}
+ #natalWheel .wheel-side h3,#natalWheel .wheel-aspects h4{color:#59451f!important}
+ #natalWheel .wheel-planet,#natalWheel .wheel-aspect-native>summary,#natalWheel .wheel-aspect{
+  background:#fff!important;color:#222!important;border-color:#bbb!important;box-shadow:none!important
+ }
+ #natalWheel .wheel-planet strong,#natalWheel .wheel-planet small,#natalWheel .wheel-degree,
+ #natalWheel .wheel-help,#natalWheel .wheel-note,#natalWheel .wheel-detail,
+ #natalWheel .wheel-aspect span,#natalWheel .aspect-detail,#natalWheel .aspect-detail p,
+ #natalWheel .aspect-detail small{color:#222!important}
+ #natalWheel .wheel-aspect-line{stroke:#777!important}
+ /* Houses: force every detail body into the printed document, even if closed on screen. */
+ #houseList{display:block!important;overflow:visible!important}
+ #houseList details.house,#houseList details.house:not([open]){
+  display:block!important;position:relative!important;overflow:visible!important;height:auto!important;max-height:none!important;
+  margin:0 0 3mm!important;background:#fff!important;border:0!important;border-bottom:.35mm solid #d5c7a7!important;
+  border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important
+ }
+ #houseList details.house>summary{display:grid!important;grid-template-columns:9mm minmax(0,1fr) auto!important;padding:2.5mm 1mm!important;color:#222!important}
+ #houseList details.house>summary::-webkit-details-marker{display:none!important}
+ #houseList details.house>.house-body,
+ #houseList details.house:not([open])>.house-body{
+  display:block!important;visibility:visible!important;position:static!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:0 2mm 3mm 12mm!important;color:#333!important
+ }
+ #houseList .house-title{font:600 11pt Georgia,serif!important;color:#17324b!important}
+ #houseList .house-sub{font:8pt Arial,sans-serif!important;color:#667789!important}
+ #houseList .house-num{background:#f2ead8!important;color:#8a6725!important;border:1px solid #d6c49c!important}
+ #houseList .tag{background:#f7f1e4!important;border-color:#d6c49c!important;color:#795d2a!important}
+ #houseList .house-body p{font:9pt/1.45 Georgia,serif!important;margin:1.2mm 0!important;color:#333!important}
+ #houseList .house-body b{color:#795d2a!important}
+ details.house:not([open])>.house-body{display:block!important;visibility:visible!important}
+ .house-list{display:block!important;grid-template-columns:1fr!important;gap:0!important}
+ .table-wrap{overflow:visible!important;border:0!important}
+ table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+ th,td{padding:2.5mm 1.5mm!important;font-size:8pt!important;color:#111!important;border-bottom:1px solid #bbb!important;overflow-wrap:anywhere!important}
+ button{display:none!important}
+}
+
+/* BLINKITA 13 · print contrast: dark ink on paper, light lettering only inside the night-sky wheel */
+@media print{
+  .eyebrow{color:#59451f!important}
+  h1,h2,h3,h4,.chart-sign h2,.chart-sign p,.lead,.hint,
+  .stat small,.stat strong,.confirm,#saveStatus{color:#222!important}
+  #ephemerisInfo{display:none!important}
+  .time-scale-note{color:#222!important;background:#fff!important;border-color:#999!important;break-inside:avoid}
+  .time-scale-note h3,.time-scale-item strong,.time-scale-source,.time-scale-caveat,.time-scale-item small{color:#222!important}
+  .time-scale-item{background:#fff!important;border-color:#aaa!important}
+  .time-scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #natalWheel .natal-wheel .wheel-zodiac-label{fill:#f6e9cc!important}
+  #natalWheel .natal-wheel .wheel-house-number{fill:#e4c47b!important}
+  #natalWheel .natal-wheel .wheel-cusp-label{fill:#c8d8e5!important}
+  #natalWheel .natal-wheel .wheel-planet-symbol,
+  #natalWheel .natal-wheel .wheel-center-title{fill:#fff6e5!important}
+  #natalWheel .natal-wheel .wheel-planet-degree,
+  #natalWheel .natal-wheel .wheel-center-meta{fill:#d8e1e9!important}
+}
+
+/* Keep the same aspect visibly selected across the wheel and matrix. */
+.wheel-aspect-item.selected .wheel-aspect{border-color:var(--gold);background:#d9b66d18}
+.aspect-cell.selected,.aspect-result.selected{outline:1px solid var(--gold);background:#d9b66d18;border-radius:5px}
+@media print{.transit-aspects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2mm!important}.transit-aspects>h3,.transit-aspects>.hint{grid-column:1/-1!important}.transit-aspect{break-inside:avoid!important;page-break-inside:avoid!important}.house-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2mm!important}.house{break-inside:avoid!important;page-break-inside:avoid!important}}
+
+/* BLINKITA 13 · print readability: dark ink everywhere except the night-sky wheel */
+@media print{
+  #result>.panel:not(:nth-child(2)),
+  #result>.panel:not(:nth-child(2)) *{color:#171717!important}
+  #result>.panel:not(:nth-child(2)) .eyebrow,
+  #result>.panel:not(:nth-child(2)) .chart-synthesis>h3,
+  #result>.panel:not(:nth-child(2)) .chart-synthesis-block h4{color:#252525!important}
+  #result>.panel:not(:nth-child(2)) .chart-sign,
+  #result>.panel:not(:nth-child(2)) .stat,
+  #result>.panel:not(:nth-child(2)) .chart-synthesis,
+  #result>.panel:not(:nth-child(2)) .placement-interpretation,
+  #result>.panel:not(:nth-child(2)) .body-interpretation,
+  #result>.panel:not(:nth-child(2)) .transit-intro,
+  #result>.panel:not(:nth-child(2)) .transit-aspect,
+  #result>.panel:not(:nth-child(2)) .aspect-matrix-detail,
+  #result>.panel:not(:nth-child(2)) .aspect-result,
+  #result>.panel:not(:nth-child(2)) .aspect-network-result,
+  #result>.panel:not(:nth-child(2)) .house,
+  #result>.panel:not(:nth-child(2)) .classical-placement,
+  #result>.panel:not(:nth-child(2)) .aspect-matrix-table td{
+    background:#fff!important;border-color:#c8c8c8!important;box-shadow:none!important
+  }
+  #result>.panel:not(:nth-child(2)) th,
+  #result>.panel:not(:nth-child(2)) td{color:#171717!important;border-color:#c8c8c8!important}
+  /* The complete astronomical wheel panel retains its dark, luminous identity. */
+  #result>.panel:nth-child(2){
+    background:#07182a!important;color:#f6eddd!important;border-color:#b89b65!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important
+  }
+  #result>.panel:nth-child(2)>.eyebrow,
+  #result>.panel:nth-child(2)>h2,
+  #result>.panel:nth-child(2)>.hint{color:#f6eddd!important}
+  #natalWheel{background:#07182a!important;color:#f6eddd!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #natalWheel .wheel-side,#natalWheel .wheel-detail,
+  #natalWheel .wheel-planet,#natalWheel .wheel-aspect-native>summary,
+  #natalWheel .wheel-aspect{background:#0a2035!important;color:#f6eddd!important;border-color:#52647a!important}
+  #natalWheel .wheel-side *,
+  #natalWheel .wheel-detail *,
+  #natalWheel .wheel-planet *,
+  #natalWheel .wheel-aspect-native>summary *,
+  #natalWheel .wheel-aspect *,
+  #natalWheel .aspect-detail,
+  #natalWheel .aspect-detail p,
+  #natalWheel .aspect-detail small{color:#f6eddd!important}
+  #natalWheel .wheel-aspects h4,
+  #natalWheel .wheel-side h3,
+  #natalWheel .wheel-aspect-native>summary strong{color:#e4c47b!important}
+}
+
+</style>
+</head>
+<body>
+<header><div><div class="brand">BLINKITA · LIVING SKY</div><div style="font:400 13px Georgia,serif;color:#dce6ef;margin-top:5px">OSEBNI NEBESNI ZEMLJEVID</div></div><div class="header-note">13 OZVEZDIJ · 13 NATALNIH HIŠ</div></header>
+<main>
+<div class="eyebrow">BLINKITA 13 · PREMIUM</div>
+<h1>Tvoj rojstni zemljevid</h1>
+<p class="lead">Tvoj osebni nebesni podpis. Planeti, 13 ozvezdij in 13 hiš, povezani v en sam zemljevid, ki ga lahko raziskuješ, razumeš in shraniš.</p>
+
+<section class="panel" id="entryChoice" aria-labelledby="entryTitle">
+<div class="eyebrow">BLINKITA 13 · OSEBNI NEBESNI ARHIV</div>
+<h2 id="entryTitle">Dobrodošla nazaj</h2>
+<p class="lead">Če že imaš račun, se prijavi in nadaljuj v svojem zasebnem prostoru. Če vstopaš prvič, ustvari račun in izberi članstvo.</p>
+<div class="actions">
+<button class="primary" id="entryLogin" type="button">Prijava</button>
+<button class="secondary" id="entrySignup" type="button">Ustvari račun</button>
+</div>
+</section>
+<section class="membership-chooser" id="membershipChooser" aria-labelledby="membershipTitle" hidden>
+<div class="eyebrow">ZASEBNI PROSTOR · BLINKITA 13 PREMIUM</div>
+<h2 id="membershipTitle">Tvoj osebni nebesni arhiv</h2>
+<p class="lead">Odkleni prostor za svoje rojstne zemljevide, osebne profile in nadaljnje kozmične analize. Najprej izberi članstvo. Račun in plačilo uredimo v naslednjem koraku.</p>
+<div class="membership-cards">
+<article class="membership-card">
+<div class="eyebrow">SVOBODA PO MESECIH</div><h3>Mesečno članstvo</h3>
+<div class="membership-price">13 € <span>/ mesec</span></div>
+<p>Prilagodljiv dostop do osebnega nebesnega arhiva. Naročnina se obnavlja mesečno.</p>
+<button class="primary choose-plan" type="button" data-plan="monthly">Izberi mesečno članstvo</button>
+</article>
+<article class="membership-card membership-card-featured">
+<div class="membership-ribbon">LETNI DOSTOP</div>
+<div class="eyebrow">CELO LETO RAZISKOVANJA</div><h3>Letno članstvo</h3>
+<div class="membership-price">130 € <span>/ leto</span></div>
+<p>Eno plačilo za celo leto dostopa. Naročnina se nato obnavlja letno.</p>
+<button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
+</article>
+</div>
+<p class="membership-footnote">Plačilo poteka varno prek PayPala. Naročnino lahko kadar koli upravljaš v svojem PayPal računu.</p><p class="confirm" id="membershipChooserStatus" role="status" aria-live="polite"></p><div class="actions"><button class="secondary" id="chooserSignOut" type="button" hidden>Odjava</button></div>
+</section>
+<section class="panel" id="authGate" aria-labelledby="accessTitle" hidden>
+<div class="eyebrow">NASLEDNJI KORAK · TVOJ RAČUN</div>
+<h2 id="accessTitle">Ustvari račun ali se prijavi</h2>
+<p class="lead" id="selectedPlanLabel" style="margin-bottom:18px">Vstopi v svoj BLINKITA račun ali ustvari novega.</p>
+<div id="accountFields">
+<div class="form-grid">
+<label>E-poštni naslov<input id="authEmail" type="email" autocomplete="email" required></label>
+<label>Geslo<input id="authPassword" type="password" autocomplete="current-password" minlength="10" required></label>
+</div>
+<div class="actions"><button class="primary" id="authSignIn" type="button">Prijava</button><button class="secondary" id="authSignUp" type="button">Ustvari račun</button><button class="secondary" id="authForgot" type="button">Pozabljeno geslo?</button><button class="secondary" id="authResend" type="button" hidden>Ponovno pošlji potrditveni e-mail</button></div>
+</div>
+<div id="passwordRecovery" hidden>
+ <p class="hint">Povezava za ponastavitev je potrjena. Nastavi novo geslo za svoj BLINKITA račun.</p>
+ <div class="form-grid">
+  <label>Novo geslo<input id="newAuthPassword" type="password" autocomplete="new-password" minlength="10" required></label>
+  <label>Ponovi novo geslo<input id="confirmAuthPassword" type="password" autocomplete="new-password" minlength="10" required></label>
+ </div>
+ <div class="actions"><button class="primary" id="saveNewPassword" type="button">Shrani novo geslo</button></div>
+</div>
+<div class="actions"><button class="secondary" id="backToEntry" type="button">Nazaj na začetek</button><button class="secondary" id="authSignOut" type="button" hidden>Odjava</button><button class="secondary" id="openPrivateArchive" type="button" hidden>Moj zasebni arhiv</button></div>
+<p class="confirm" id="authStatus" role="status" aria-live="polite">Za nadaljevanje se prijavi ali ustvari svoj BLINKITA račun.</p>
+<div id="membershipOffer" hidden>
+ <div class="selected-plan-summary" id="selectedPlanSummary"></div>
+ <p class="hint">Po aktivaciji se bo naročnina samodejno obnavljala po izbranem obračunskem obdobju. Preklic bo mogoč v PayPal računu.</p>
+ <div id="paypal-selected-button"></div>
+ <p class="confirm" id="paypalStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
+<div class="eyebrow">01 · VSTOPNI PODATKI</div>
+<h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
+<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
+<form id="natalForm" novalidate>
+<div class="form-grid">
+<label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
+<label>Datum rojstva<input id="birthDate" name="birthDate" type="date" required></label>
+<label>Ura rojstva (lokalna)<input id="birthTime" name="birthTime" type="time" step="60" required></label>
+<div class="full">
+<label for="placeSearch">Rojstni kraj · mesto in država</label>
+<div class="place-row"><input id="placeSearch" type="search" placeholder="Npr. Ljubljana, Slovenija" autocomplete="off" required><button id="findPlace" type="button" class="secondary">Poišči kraj</button></div>
+<div class="place-results" id="placeResults" hidden></div>
+<div class="confirm" id="placeConfirm" aria-live="polite">Najprej poišči in izberi rojstni kraj.</div>
+</div>
+<label>Geografska širina<input id="latitude" type="number" min="-90" max="90" step="0.000001" required></label>
+<label>Geografska dolžina<input id="longitude" type="number" min="-180" max="180" step="0.000001" required></label>
+<label class="full">Časovni pas rojstnega kraja · IANA<input id="timeZone" type="text" placeholder="Npr. America/Belize ali Europe/Ljubljana" autocomplete="off" required></label>
+</div>
+<div class="actions"><button class="primary" id="calculate" type="submit">Izračunaj moj zemljevid</button><button class="secondary" id="clearForm" type="button">Počisti podatke</button></div>
+<p class="confirm" id="calculationStatus" role="status" aria-live="polite"></p>
+<p class="hint">Izberi pravi kraj s seznama, da določimo njegove koordinate in časovni pas. Lokalno rojstno uro pretvorimo v UTC po pravilih izbranega IANA časovnega pasu; dvoumne ure ob jesenskem premiku moraš potrditi. Shranjeni profili ohranijo tudi točen UTC-trenutek, zato kasnejša sprememba pravil časovnega pasu ne spremeni že shranjenega rojstnega trenutka. Za rojstva pred letom 1970 so zgodovinski časovni zapisi lahko nepopolni ali krajevno nenatančni, zato jih po možnosti preveri z zgodovinskim rojstnim zapisom.</p>
+</form>
+</section>
+
+<section class="result" id="result" aria-live="polite" hidden>
+<div class="panel">
+<div class="eyebrow">02 · TVOJ NEBESNI PODPIS</div>
+<div class="chart-hero">
+<div class="chart-sign"><div class="eyebrow" id="profileLabel">OSEBNI ZEMLJEVID</div><h2 id="ascTitle">Ascendent</h2><p id="birthSummary"></p><p id="ascMeaning"></p></div>
+<div class="stat-grid" id="chartStats"></div>
+<div class="ephemeris-note" id="ephemerisInfo" aria-live="polite"></div>
+<div class="time-scale-note" id="timeScaleInfo" aria-live="polite"></div>
+</div>
+<div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
+</div>
+<div class="panel"><div class="eyebrow">03 · TVOJE ASTROLOŠKO KOLO</div><h2>13 ozvezdij · 13 hiš</h2><p class="hint">Kolo poteka v nasprotni smeri urinega kazalca. Prikazuje položaje planetov, aspekte, retrogradno gibanje in meje 13 ozvezdij.</p><div id="natalWheel"></div></div>
+<div class="panel"><div class="eyebrow">04 · ASPEKTNA MATRICA</div><h2>11 nebesnih teles · njihove povezave</h2><p class="hint">Pregled konjunkcij, sekstilov, kvadratov, trigonov in opozicij. Vsaka povezava se izračuna iz dejanskega kotnega razmika med telesoma.</p><div id="natalAspectMatrix"></div></div>
+ <div class="panel"><div class="eyebrow">05 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><p class="hint">Astronomsko ozvezdje uporablja uradne meje 88 ozvezdij IAU v koordinatnem sistemu B1875 in dejanske J2000 koordinate telesa. Znamenje BLINKITA 13 se izračuna ločeno po lastnih neenakih mejah sistema.</p><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Astronomsko ozvezdje</th><th>Znamenje BLINKITA 13</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
+<div class="panel" id="transitPanelSection"><div class="eyebrow">06 · TVOJE NEBO ZDAJ</div><h2>Tranziti na tvoj rojstni zemljevid</h2><p class="hint">Kje so planeti danes in katera področja tvojega osebnega zemljevida trenutno aktivirajo.</p><div id="transitPanel"></div></div>
+<div class="panel"><div class="eyebrow">07 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
+</section>
+
+</main>
+<script>
+window.paypalSdkReady=(async()=>{
+ const response=await fetch("/api/paypal/config",{headers:{Accept:"application/json"},cache:"no-store"});
+ const config=await response.json().catch(()=>({}));
+ if(!response.ok||!config.clientId)throw new Error(config.error||"PayPal configuration is unavailable.");
+ const params=new URLSearchParams({ "client-id":config.clientId, vault:"true", intent:"subscription" });
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  const sdkHost=config.environment==="sandbox"?"https://www.sandbox.paypal.com":"https://www.paypal.com";
+  script.src=sdkHost+"/sdk/js?"+params.toString();
+  script.onload=resolve;
+  script.onerror=()=>reject(new Error("PayPal SDK could not be loaded."));
+  document.head.appendChild(script);
+ });
+ return true;
+})().catch(error=>{
+ console.error("PayPal SDK initialization failed:",error);
+ return false;
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import { calculateNatalChart, constellationForLongitude, NATAL_MODEL_VERSION, applyJplChironLongitude, applyJplLunarNodes, applyJplMoonLongitude, applyJplPlanetPositions } from "../assets/planetarium/js/natal-core.js";
+import { iauConstellationLabel } from "../assets/planetarium/js/natal-iau.js";
+import { renderNatalWheel } from "../assets/planetarium/js/natal-wheel.js";
+import { renderNatalAspectMatrix } from "../assets/planetarium/js/natal-aspects.js";
+import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
+import { resolveBirthLocalTime, resolveSavedBirthInstant } from "../assets/planetarium/js/natal-timezone.js";
+import { houseMeanings, planetThemes, zodiacMeanings } from "../assets/planetarium/js/natal-interpretations.js";
+const $=id=>document.getElementById(id);
+const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
+const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
+const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
+const gateStatus=$("authStatus");
+let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0,profileOpenSequence=0,openingProfileId=null,profileSaveInProgress=false,premiumAccessSequence=0;let premiumFormStateReady=false;
+function authMessage(message){gateStatus.textContent=message}
+function emailRedirectUrl(){
+ const target=new URL("/premium/",window.location.origin);
+ target.searchParams.set("flow","confirm");
+ if(selectedPlanCode)target.searchParams.set("plan",selectedPlanCode);
+ return target.toString();
+}
+function setAuthBusy(button,busy){button.disabled=busy}
+function explainAuthError(error){
+ const message=String(error?.message||error||"Neznana napaka");
+ if(error instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(message))
+  return "Povezava s prijavno storitvijo trenutno ni uspela. Preveri internetno povezavo in poskusi znova. Podrobnost: "+message;
+ if(/invalid login credentials/i.test(message))
+  return "E-poštni naslov ali geslo nista pravilna. Preveri vnos ali izberi »Pozabljeno geslo?«.";
+ if(/email not confirmed/i.test(message))
+  return "E-poštni naslov še ni potrjen. Uporabi možnost za ponovno pošiljanje potrditvenega e-maila.";
+ if(/already registered|user already exists/i.test(message))
+  return "Ta naslov je lahko že povezan z računom. Poskusi s prijavo ali ponastavitvijo gesla.";
+ return message;
+}
+let selectedPlanCode=null,paypalButtonsRenderedForKey=null,authFlow="entry";
+const queryParams=new URLSearchParams(window.location.search);
+if(["monthly","yearly"].includes(queryParams.get("plan"))){selectedPlanCode=queryParams.get("plan");authFlow="signup";}
+if(queryParams.get("flow")==="confirm"&&selectedPlanCode){
+ $("entryChoice").hidden=true;$("membershipChooser").hidden=true;$("authGate").hidden=false;
+}
+const planDetails={
+ monthly:{label:"Mesečno članstvo",price:"13 €",period:"na mesec",planId:null},
+ yearly:{label:"Letno članstvo",price:"130 €",period:"na leto",planId:null}
+};
+function chooseMembershipPlan(code){
+ if(!planDetails[code])return;
+ selectedPlanCode=code;authFlow="signup";paypalButtonsRenderedForKey=null;
+ $("membershipChooser").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;
+ $("accountFields").hidden=false;$("membershipOffer").hidden=true;
+ $("authSignIn").hidden=false;$("authSignUp").hidden=false;
+ $("authSignIn").classList.remove("primary");$("authSignIn").classList.add("secondary");
+ $("authSignUp").classList.add("primary");$("authSignUp").classList.remove("secondary");
+ $("selectedPlanLabel").textContent=planDetails[code].label+" · "+planDetails[code].price+" / "+(code==="monthly"?"mesec":"leto");
+ $("selectedPlanSummary").innerHTML=planDetails[code].label+" · "+planDetails[code].price+" <small>"+(code==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
+ $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
+ authMessage("Izbrala si "+planDetails[code].label+". Zdaj ustvari račun ali se prijavi.");
+ refreshPremiumAccess();
+}
+document.querySelectorAll(".choose-plan").forEach(button=>button.addEventListener("click",()=>chooseMembershipPlan(button.dataset.plan)));
+$("chooserSignOut").addEventListener("click",async()=>{
+ const {error}=await db.auth.signOut();if(error){authMessage(explainAuthError(error));return}
+ selectedPlanCode=null;await refreshPremiumAccess();
+});
+// The membership chooser is the entry point; no separate changeMembership control is rendered.
+function returnToChooserAfterLogin(){
+ $("authGate").hidden=true;$("membershipChooser").hidden=false;$("entryChoice").hidden=true;
+}
+async function renderSelectedPayPalButton(session){
+ if(!selectedPlanCode||!session)return;
+ const status=$("paypalStatus");
+ status.textContent="Povezujem varno PayPal plačilo …";
+ const sdkReady=await window.paypalSdkReady;
+ if(!sdkReady||!window.paypal||!window.paypalConfig?.planIds){
+  status.textContent="PayPal trenutno ni pravilno nastavljen. Plačilo ni bilo odprto.";
+  return;
+ }
+ planDetails.monthly.planId=window.paypalConfig.planIds.monthly;
+ planDetails.yearly.planId=window.paypalConfig.planIds.yearly;
+ if(!window.paypalConfig.planIds[selectedPlanCode]){
+  status.textContent="PayPal trenutno ni pravilno nastavljen. Plačilo ni bilo odprto.";
+  return;
+ }
+ if(!session||!selectedPlanCode)return;
+ const key=session.user.id+":"+selectedPlanCode;
+ if(paypalButtonsRenderedForKey===key)return;
+ paypalButtonsRenderedForKey=key;
+ const item=planDetails[selectedPlanCode],container=$("paypal-selected-button");
+ container.replaceChildren();
+ window.paypal.Buttons({
+  style:{shape:"rect",color:"gold",layout:"vertical",label:"subscribe"},
+  createSubscription:function(data,actions){
+   return actions.subscription.create({plan_id:item.planId,custom_id:session.user.id});
+  },
+  onApprove:async function(data){
+   status.textContent="PayPal je sprejel naročilo. Preverjam aktivacijo članstva …";
+   try{
+    const response=await fetch("/api/paypal/confirm",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+     body:JSON.stringify({subscriptionID:data.subscriptionID,planCode:selectedPlanCode})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"Potrditve plačila trenutno ni mogoče preveriti.");
+    status.textContent="Članstvo je aktivirano. Odpiram tvoj osebni nebesni arhiv …";
+    await refreshPremiumAccess();
+   }catch(error){
+    status.textContent=(error?.message||"Preverjanje plačila ni uspelo.")+" Če je PayPal naročilo že potrjeno, počakaj na strežniško potrditev in osveži stran.";
+   }
+  },
+  onError:function(error){
+   console.error("PayPal subscription button error:",error);
+   status.textContent="PayPal trenutno ne more dokončati naročila. Poskusi znova ali uporabi drug način plačila.";
+   paypalButtonsRenderedForKey=null;
+  }
+ }).render("#paypal-selected-button");
+}
+function showLogin(){
+ authFlow="login";$("entryChoice").hidden=true;$("authGate").hidden=false;$("membershipOffer").hidden=true;$("accountFields").hidden=false;
+ $("authSignIn").hidden=false;$("authSignUp").hidden=true;$("authSignIn").classList.add("primary");$("authSignIn").classList.remove("secondary");
+ authMessage("Prijavi se in preverili bomo tvoje članstvo. Če je aktivno, se odpre tvoj osebni nebesni arhiv.");
+ $("authGate").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showSignup(){
+ authFlow="signup";selectedPlanCode=null;paypalButtonsRenderedForKey=null;
+ $("entryChoice").hidden=true;$("authGate").hidden=true;$("membershipChooser").hidden=false;
+ $("membershipChooser").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("entryLogin").addEventListener("click",showLogin);
+$("entrySignup").addEventListener("click",showSignup);
+$("backToEntry").addEventListener("click",()=>{
+ authFlow="entry";selectedPlanCode=null;paypalButtonsRenderedForKey=null;$("paypal-selected-button").replaceChildren();$("authGate").hidden=true;$("membershipOffer").hidden=true;$("membershipChooser").hidden=true;$("entryChoice").hidden=false;
+ $("entryChoice").scrollIntoView({behavior:"smooth",block:"start"});
+});
+async function refreshPremiumAccess(){
+ const requestId=++premiumAccessSequence;
+ profileOpenSequence++;
+ if(openingProfileId&&!profileSaveInProgress){
+  $("saveProfile").disabled=false;
+  $("saveProfile").textContent=currentProfileId?"Posodobi shranjeni profil":"Shrani rojstni profil";
+  $("saveStatus").textContent="Odpiranje profila je bilo prekinjeno med preverjanjem dostopa. Izberi profil znova.";
+ }
+ openingProfileId=null;
+ profileLoadSequence++;
+ $("natalWorkspace").hidden=true;$("result").hidden=true;$("membershipOffer").hidden=true;
+ try{
+  const {data:{session},error}=await db.auth.getSession();
+  if(requestId!==premiumAccessSequence)return;
+  if(error)throw error;
+  const nextUserId=session?.user?.id||null;
+  if(nextUserId!==currentSessionUserId){
+   currentSessionUserId=nextUserId;
+   currentProfileId=null;lastChart=null;
+   $("saveProfile").textContent="Shrani rojstni profil";
+   $("saveStatus").textContent="";
+   $("profileList").replaceChildren();
+   $("profileStatus").textContent="";
+   clearPrivateChartView();
+  }
+  $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
+  if(!session){
+   currentSessionUserId=null;currentProfileId=null;lastChart=null;
+   clearPrivateChartView();
+   $("accountFields").hidden=false;
+   $("membershipChooser").hidden=!!selectedPlanCode||authFlow!=="signup";
+   $("authGate").hidden=!(selectedPlanCode||authFlow==="login");
+   $("entryChoice").hidden=!!selectedPlanCode||authFlow!=="entry";
+   if(selectedPlanCode)authMessage("Izbrala si "+planDetails[selectedPlanCode].label+". Zdaj ustvari račun ali se prijavi.");
+   else if(authFlow==="login")authMessage("Vnesi podatke za prijavo v svoj BLINKITA račun.");
+   return;
+  }
+  const isOwner=String(session.user.email||"").trim().toLowerCase()==="blanka.thomas11@gmail.com";
+  if(isOwner){
+   $("membershipOffer").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
+   $("authSignOut").hidden=false;$("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
+   authMessage("Lastniški dostop BLINKITA 13 je aktiven. Dobrodošla v svojem osebnem nebesnem arhivu.");
+   await loadProfiles();return;
+  }
+  const {data:membership,error:membershipError}=await db.from("planetarium_memberships").select("id,plan_code,status,current_period_end").eq("user_id",session.user.id).eq("status","active").gt("current_period_end",new Date().toISOString()).order("current_period_end",{ascending:false}).limit(1);
+  if(requestId!==premiumAccessSequence)return;
+  if(membershipError)throw membershipError;
+  if(!membership?.length){
+   currentProfileId=null;lastChart=null;
+   clearPrivateChartView();
+   $("entryChoice").hidden=true;$("accountFields").hidden=true;$("natalWorkspace").hidden=true;
+   if(!selectedPlanCode){
+    $("authGate").hidden=true;$("membershipChooser").hidden=false;
+    $("membershipChooserStatus").textContent="Račun je prijavljen, vendar z njim trenutno ni povezano aktivno članstvo. Izberi paket za nadaljevanje.";
+    return;
+   }
+   $("membershipChooser").hidden=true;$("authGate").hidden=false;$("membershipOffer").hidden=false;
+   $("selectedPlanSummary").innerHTML=planDetails[selectedPlanCode].label+" · "+planDetails[selectedPlanCode].price+" <small>"+(selectedPlanCode==="monthly"?"Samodejna mesečna obnova.":"Samodejna letna obnova.")+"</small>";
+   authMessage("Račun je prijavljen. Izbrani paket je pripravljen za plačilo.");
+   renderSelectedPayPalButton(session);
+   return;
+  }
+  $("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
+  authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+  $("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
+  await loadProfiles();
+ }catch(error){
+  if(requestId!==premiumAccessSequence)return;
+  currentSessionUserId=null;currentProfileId=null;lastChart=null;openingProfileId=null;
+  profileOpenSequence++;profileLoadSequence++;
+  clearPrivateChartView();
+  $("natalWorkspace").hidden=true;$("result").hidden=true;$("openPrivateArchive").hidden=true;$("authSignOut").hidden=true;
+  $("authGate").hidden=false;$("accountFields").hidden=false;$("entryChoice").hidden=true;
+  $("profileList").replaceChildren();
+  $("profileStatus").textContent="Zasebni arhiv je začasno zaprt, ker dostopa ni bilo mogoče preveriti.";
+  $("saveProfile").textContent="Shrani rojstni profil";
+  authMessage(explainAuthError(error));
+ }
+}
+$("authSignIn").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!password){authMessage("Za prijavo vnesi e-poštni naslov in geslo.");return}
+ setAuthBusy($("authSignIn"),true);
+ try{
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  $("authResend").hidden=true;
+  await refreshPremiumAccess();
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("authSignIn"),false)}
+});
+$("authSignUp").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||password.length<10){authMessage("Za nov račun vnesi veljaven e-poštni naslov in geslo z najmanj 10 znaki.");return}
+ setAuthBusy($("authSignUp"),true);
+ $("authResend").hidden=true;
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:emailRedirectUrl()}});
+  if(error)throw error;
+  if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+   authMessage("Videti je, da je ta e-poštni naslov že povezan z računom. Če si se že registrirala, izberi »Prijava«. Če gesla ne poznaš, uporabi »Pozabljeno geslo?«.");
+   return;
+  }
+  if(data.session){
+   authMessage("Račun je ustvarjen in prijavljen. Preverjam članstvo …");
+   await refreshPremiumAccess();
+  }else{
+   authMessage("Zahteva za registracijo je sprejeta. Če je naslov nov, preveri e-pošto in potrdi račun. Če si se že registrirala, ne ustvarjaj novega računa: izberi »Prijava« ali »Pozabljeno geslo?«.");
+   $("authResend").hidden=false;
+  }
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("authSignUp"),false)}
+});
+$("authForgot").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim();
+ if(!email){authMessage("Najprej vnesi e-poštni naslov, na katerega naj pošljemo povezavo za ponastavitev gesla.");$("authEmail").focus();return}
+ const button=$("authForgot");
+ setAuthBusy(button,true);
+ authMessage("Pošiljam zahtevo za ponastavitev gesla …");
+ try{
+  const request=db.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectUrl()});
+  const timeout=new Promise((_,reject)=>window.setTimeout(()=>reject(new Error("Supabase se ni odzval v 15 sekundah. Preveriva povezavo ali nastavitev e-poštne storitve.")),15000));
+  const {error}=await Promise.race([request,timeout]);
+  if(error)throw error;
+  authMessage("Zahteva je sprejeta. Preveri e-pošto in mapo z neželeno pošto. Če sporočila ne prejmeš, bova preverili dostavo.");
+ }catch(error){authMessage("Ponastavitev ni uspela: "+explainAuthError(error))}
+ finally{setAuthBusy(button,false)}
+});
+$("saveNewPassword").addEventListener("click",async()=>{
+ const password=$("newAuthPassword").value,confirm=$("confirmAuthPassword").value;
+ if(password.length<10){authMessage("Novo geslo mora vsebovati najmanj 10 znakov.");return}
+ if(password!==confirm){authMessage("Vneseni gesli se ne ujemata. Preveri ju in poskusi znova.");return}
+ setAuthBusy($("saveNewPassword"),true);
+ try{
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  $("passwordRecovery").hidden=true;
+  $("newAuthPassword").value="";$("confirmAuthPassword").value="";
+  authMessage("Geslo je uspešno posodobljeno. Odpiram tvoj BLINKITA račun …");
+  await refreshPremiumAccess();
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("saveNewPassword"),false)}
+});
+$("authResend").addEventListener("click",async()=>{
+ const email=$("authEmail").value.trim();
+ if(!email){authMessage("Vnesi e-poštni naslov, za katerega želiš ponovno potrditveno sporočilo.");return}
+ setAuthBusy($("authResend"),true);
+ try{
+  const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:emailRedirectUrl()}});
+  if(error)throw error;
+  authMessage("Če račun čaka na potrditev, smo ponovno poslali potrditveno e-pošto. Preveri tudi mapo z neželeno pošto.");
+ }catch(error){authMessage(explainAuthError(error))}
+ finally{setAuthBusy($("authResend"),false)}
+});
+$("openPrivateArchive").addEventListener("click",()=>{$("profileList").scrollIntoView({behavior:"smooth",block:"start"});$("profileList").setAttribute("tabindex","-1");$("profileList").focus({preventScroll:true});});
+$("authSignOut").addEventListener("click",async()=>{
+ try{const {error}=await db.auth.signOut();if(error)throw error;authFlow="entry";await refreshPremiumAccess()}
+ catch(error){authMessage(explainAuthError(error))}
+});
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
+   $("entryChoice").hidden=true;$("authGate").hidden=false;
+   $("accountFields").hidden=true;$("passwordRecovery").hidden=false;
+   authMessage("Povezava za ponastavitev je potrjena. Zdaj nastavi novo geslo.");
+   $("passwordRecovery").scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+  }
+ // Do not call Supabase auth methods inside its own auth callback.
+ // Defer the access refresh until Supabase has released its internal lock.
+ window.setTimeout(()=>refreshPremiumAccess(),0);
+});
+await refreshPremiumAccess();
+
+const form=$("natalForm"),results=$("placeResults");
+let selectedPlace=null,selectedBirthUtcOffsetMinutes=null,selectedBirthUtcOffsetSeconds=null;
+function clearPrivateChartView(){
+ if(!premiumFormStateReady)return;
+ form.reset();selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
+ results.hidden=true;results.replaceChildren();
+ $("placeConfirm").textContent="Najprej poišči in izberi rojstni kraj.";
+ $("calculationStatus").textContent="";
+ $("profileName").value="";
+ $("saveStatus").textContent="";
+ $("saveProfile").textContent="Shrani rojstni profil";
+ if(!profileSaveInProgress)$("saveProfile").disabled=false;
+ $("result").hidden=true;$("result").classList.remove("visible");
+ $("profileLabel").textContent="OSEBNI ZEMLJEVID";
+ $("ascTitle").textContent="Ascendent";
+ $("birthSummary").textContent="";$("ascMeaning").textContent="";
+ $("chartStats").replaceChildren();$("ephemerisInfo").textContent="";$("timeScaleInfo").replaceChildren();
+ ["natalWheel","natalAspectMatrix","planetRows","transitPanel","houseList"].forEach(id=>$(id)?.replaceChildren());
+}
+premiumFormStateReady=true;
+const normalize=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function showMessage(message){$("placeConfirm").textContent=message}
+function escapeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let placeLookupSequence=0;
+async function findPlaces(){
+ const q=$("placeSearch").value.trim();
+ if(q.length<2){showMessage("Vnesi mesto in državo.");return}
+ const requestId=++placeLookupSequence;
+ const btn=$("findPlace");btn.disabled=true;
+ selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
+ $("latitude").value="";$("longitude").value="";$("timeZone").value="";
+ currentProfileId=null;lastChart=null;
+ $("result").hidden=true;$("result").classList.remove("visible");
+ showMessage("Iščem po OpenStreetMapu …");results.hidden=true;results.replaceChildren();
+ try{
+  // Iskanje se sproži samo na uporabnikov klik; ni samodejnega autocomplete klicanja.
+  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=sl,en&q="+encodeURIComponent(q);
+  const response=await fetch(url,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("Iskanje krajev trenutno ni na voljo. Poskusi znova čez nekaj trenutkov.");
+  const data=await response.json();
+  if(requestId!==placeLookupSequence||$("placeSearch").value.trim()!==q)return;
+  const places=(Array.isArray(data)?data:[]).filter(p=>p.lat&&p.lon&&p.display_name);
+  if(!places.length)throw new Error("Kraja nisem našel. Poskusi z bližnjim večjim mestom ali dodaj državo.");
+  places.forEach(place=>{
+   const button=document.createElement("button");button.type="button";button.textContent=place.display_name;
+   button.addEventListener("click",()=>choosePlace({lat:Number(place.lat),lon:Number(place.lon),label:place.display_name}));
+   results.append(button);
+  });
+  results.hidden=false;showMessage(places.length===1?"Našel sem en kraj. Izberi ga s seznama.":"Izberi pravi kraj s seznama.");
+ }catch(error){
+  if(requestId===placeLookupSequence)showMessage(error.message||"Iskanje kraja trenutno ni na voljo.");
+ }finally{if(requestId===placeLookupSequence)btn.disabled=false}
+}
+async function choosePlace(place){
+ const requestId=++placeLookupSequence;
+ selectedPlace=place;$("latitude").value=Number(place.lat).toFixed(6);$("longitude").value=Number(place.lon).toFixed(6);$("placeSearch").value=place.label;results.hidden=true;
+ selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;currentProfileId=null;lastChart=null;
+ $("result").hidden=true;$("result").classList.remove("visible");
+ $("timeZone").value="";
+ showMessage(place.label+" · določam časovni pas …");
+ try{
+  const url="https://timeapi.io/api/TimeZone/coordinate?latitude="+encodeURIComponent(place.lat)+"&longitude="+encodeURIComponent(place.lon);
+  const response=await fetch(url);if(!response.ok)throw new Error("Časovnega pasu ni bilo mogoče samodejno določiti.");
+  const zone=await response.json();const timeZone=zone.timeZone||zone.timezone||zone.ianaTimeId||zone.ianaTimeZone;
+  if(!timeZone)throw new Error("Storitev ni vrnila imena IANA časovnega pasu.");
+  if(requestId!==placeLookupSequence||selectedPlace!==place||$("placeSearch").value!==place.label||$("latitude").value!==Number(place.lat).toFixed(6)||$("longitude").value!==Number(place.lon).toFixed(6))return;
+  selectedPlace.timeZone=timeZone;$("timeZone").value=timeZone;
+  showMessage(place.label+" · "+timeZone+" · koordinate potrjene");
+ }catch(error){
+  if(requestId===placeLookupSequence&&selectedPlace===place&&$("placeSearch").value===place.label&&$("latitude").value===Number(place.lat).toFixed(6)&&$("longitude").value===Number(place.lon).toFixed(6)){selectedPlace.timeZone=null;$("timeZone").value="";showMessage(place.label+" · "+error.message+" Vnesi IANA časovni pas ročno.")}
+ }
+}
+function invalidateNatalChartAfterEdit(field){
+ profileOpenSequence++;
+ openingProfileId=null;
+ currentProfileId=null;lastChart=null;
+ selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
+ if(field==="placeSearch"||field==="latitude"||field==="longitude"){
+  placeLookupSequence++;
+  selectedPlace=null;
+  $("findPlace").disabled=false;
+  results.hidden=true;results.replaceChildren();
+  $("placeConfirm").textContent="Kraj je treba znova poiskati in izbrati s seznama.";
+ }else if(field==="timeZone"&&selectedPlace){
+  selectedPlace.timeZone=$("timeZone").value.trim()||null;
+ }
+ $("result").hidden=true;$("result").classList.remove("visible");
+ $("saveStatus").textContent="Rojstni podatki so se spremenili. Za shranjevanje pravilnega zemljevida ga ponovno izračunaj.";
+ $("calculationStatus").textContent="Podatki so spremenjeni. Zemljevid je treba ponovno izračunati.";
+ $("saveProfile").textContent="Shrani rojstni profil";
+ if(!profileSaveInProgress)$("saveProfile").disabled=false;
+}
+["birthDate","birthTime","placeSearch","latitude","longitude","timeZone"].forEach(id=>{
+ $(id).addEventListener("input",()=>invalidateNatalChartAfterEdit(id));
+ $(id).addEventListener("change",()=>invalidateNatalChartAfterEdit(id));
+});
+$("findPlace").addEventListener("click",findPlaces);
+$("placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlaces()}});
+$("clearForm").addEventListener("click",()=>{
+ placeLookupSequence++;
+ profileOpenSequence++;
+ openingProfileId=null;
+ currentProfileId=null;lastChart=null;
+ $("findPlace").disabled=false;
+ clearPrivateChartView();
+ $("profileName").focus();
+});
+async function loadProfiles(){
+ const requestId=++profileLoadSequence;
+ const userId=currentSessionUserId;
+ const list=$("profileList");
+ $("profileStatus").textContent="Nalagam shranjene profile …";
+ const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,birth_utc_offset_seconds,birth_utc_datetime,natal_model_version,boundary_data_version,time_scale_metadata,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false});
+ if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
+ if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
+ if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
+ const fragment=document.createDocumentFragment();
+ data.forEach(profile=>{
+  const item=document.createElement("div");item.className="profile-item";
+  const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
+  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place;
+  info.append(title,detail);
+  const actions=document.createElement("div");actions.className="profile-actions";
+  const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
+  const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));
+  const del=document.createElement("button");del.type="button";del.textContent="Izbriši";del.addEventListener("click",()=>deleteSavedProfile(profile));
+  actions.append(open,rename,del);item.append(info,actions);fragment.append(item);
+ });
+ if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
+ list.replaceChildren(fragment);
+ $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
+}
+async function renameSavedProfile(profile){
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
+ if(!userId)return;
+ const next=prompt("Novo ime rojstnega profila:",profile.profile_name);
+ if(next===null)return;
+ const name=next.trim();
+ if(!name||name.length>70){
+  if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 70 znakov.";
+  return;
+ }
+ if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+ const {data,error}=await db.from("natal_profiles").update({profile_name:name,updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
+ if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+ if(error){
+  $("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;
+  return;
+ }
+ if(!data){
+  $("profileStatus").textContent="Profila ni bilo mogoče najti v trenutnem zasebnem arhivu. Osvežujem seznam …";
+  await loadProfiles();
+  return;
+ }
+ if(currentProfileId===profile.id)$("profileName").value=name;
+ await loadProfiles();
+}
+async function deleteSavedProfile(profile){
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
+ if(!userId)return;
+ if(!confirm("Izbrišem rojstni profil »"+profile.profile_name+"«? Tega dejanja ni mogoče razveljaviti."))return;
+ if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+ const {data,error}=await db.from("natal_profiles").delete().eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
+ if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+ if(error){$("profileStatus").textContent="Profila ni bilo mogoče izbrisati: "+error.message;return}
+ if(!data){
+  $("profileStatus").textContent="Profila ni bilo mogoče najti v trenutnem zasebnem arhivu. Osvežujem seznam …";
+  await loadProfiles();
+  return;
+ }
+ const wasOpen=currentProfileId===profile.id;
+ const wasOpening=openingProfileId===profile.id;
+ if(wasOpen||wasOpening){
+  profileOpenSequence++;
+  openingProfileId=null;
+  currentProfileId=null;
+  $("saveProfile").textContent="Shrani rojstni profil";
+  if(!profileSaveInProgress)$("saveProfile").disabled=false;
+  if(wasOpen){
+   $("saveStatus").textContent="Profil je izbrisan iz arhiva. Trenutni zemljevid ostaja prikazan kot neshranjena kopija; če ga želiš obdržati, ga lahko shraniš znova.";
+  }else{
+   lastChart=null;
+   selectedPlace=null;
+   selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
+   form.reset();
+   results.hidden=true;
+   $("result").classList.remove("visible");
+   $("saveStatus").textContent="Profil je bil izbrisan, preden se je odprl. Izberi drug profil ali ustvari novega.";
+  }
+ }
+ await loadProfiles();
+}
+async function openSavedProfile(profile){
+ const requestId=++profileOpenSequence;
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
+ if(!userId)return;
+ openingProfileId=profile.id;
+ currentProfileId=null;lastChart=null;
+ $("saveProfile").disabled=true;
+ $("saveProfile").textContent="Odpiram profil …";
+ $("saveStatus").textContent="Nalagam izbrani rojstni profil …";
+ $("result").hidden=true;$("result").classList.remove("visible");
+ $("profileName").value=profile.profile_name;$("birthDate").value=profile.birth_date;
+ $("birthTime").value=String(profile.birth_local_time).slice(0,5);
+ $("placeSearch").value=profile.birth_place;$("latitude").value=profile.latitude;$("longitude").value=profile.longitude;
+ $("timeZone").value=profile.time_zone;selectedPlace={label:profile.birth_place,lat:Number(profile.latitude),lon:Number(profile.longitude),timeZone:profile.time_zone};
+ const formSnapshot={profileName:$("profileName").value,birthDate:$("birthDate").value,birthTime:$("birthTime").value,placeSearch:$("placeSearch").value,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value,place:{...selectedPlace}};
+ try{
+  const hasSavedUtcInstant=typeof profile.birth_utc_datetime==="string"&&profile.birth_utc_datetime.length>0;
+  const resolved=hasSavedUtcInstant?{timeZone:profile.time_zone}:resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
+  const savedInstant=hasSavedUtcInstant?resolveSavedBirthInstant(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.birth_utc_datetime):null;
+  const hasSavedOffsetSeconds=Number.isFinite(profile.birth_utc_offset_seconds);
+  const hasSavedOffsetMinutes=Number.isFinite(profile.birth_utc_offset_minutes);
+  const savedCandidate=hasSavedUtcInstant
+   ?savedInstant
+   :hasSavedOffsetSeconds
+    ?resolved.candidates.find(candidate=>candidate.utcOffsetSeconds===profile.birth_utc_offset_seconds)
+    :hasSavedOffsetMinutes
+     ?resolved.candidates.find(candidate=>candidate.utcOffsetMinutes===profile.birth_utc_offset_minutes)
+     :null;
+  if(!hasSavedUtcInstant&&(hasSavedOffsetSeconds||hasSavedOffsetMinutes)&&!savedCandidate)throw new Error("Shranjeni UTC odmik se ne ujema več z zgodovinskimi pravili izbranega časovnega pasu. Zemljevida nisem tiho preračunala z drugim trenutkom. Preveri rojstni zapis in ponovno izračunaj profil.");
+  if(!hasSavedUtcInstant&&resolved.ambiguous&&!savedCandidate)throw new Error("Ta shranjeni profil nima podatka, katera od dveh ponovljenih lokalnih ur je bila izbrana. Ponovno izračunaj profil in izberi pravilno pojavitev.");
+  const selectedCandidate=savedCandidate||resolved.selected;
+  selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;selectedBirthUtcOffsetSeconds=selectedCandidate.utcOffsetSeconds;
+  formSnapshot.utcOffset=selectedBirthUtcOffsetMinutes;formSnapshot.utcOffsetSeconds=selectedBirthUtcOffsetSeconds;
+  const chart=calculateNatalChart({date:profile.birth_date,time:String(profile.birth_local_time).slice(0,5),latitude:Number(profile.latitude),longitude:Number(profile.longitude),utcOffsetHours:selectedCandidate.utcOffsetHours});
+  chart.savedTimeScaleMetadata=profile.time_scale_metadata&&typeof profile.time_scale_metadata==="object"?profile.time_scale_metadata:null;
+  if(hasSavedUtcInstant&&chart.utc!==savedInstant.utc)throw new Error("Izračunani UTC-trenutek se ne ujema s shranjenim rojstnim trenutkom. Profil sem ustavila zaradi varnosti.");
+  try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=ephemerisError.message}
+  const requestIsCurrent=()=>requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence;
+  if(!requestIsCurrent())return;
+  const formIsUnchanged=$("profileName").value===formSnapshot.profileName&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.placeSearch&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value===formSnapshot.timeZone&&selectedPlace?.label===formSnapshot.place.label&&selectedPlace?.lat===formSnapshot.place.lat&&selectedPlace?.lon===formSnapshot.place.lon&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset&&selectedBirthUtcOffsetSeconds===formSnapshot.utcOffsetSeconds;
+  openingProfileId=null;
+  if(!formIsUnchanged){
+   $("saveProfile").textContent="Shrani rojstni profil";
+   $("saveStatus").textContent="Podatki obrazca so se med odpiranjem spremenili. Izračun starega profila ni bil prikazan. Ko končaš urejanje, izračunaj nov zemljevid.";
+   return;
+  }
+  currentProfileId=profile.id;lastChart=chart;
+  renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
+  $("saveProfile").textContent="Posodobi shranjeni profil";
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
+ }catch(error){
+  if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
+   openingProfileId=null;currentProfileId=null;lastChart=null;
+   $("saveProfile").textContent="Shrani rojstni profil";
+   $("result").hidden=true;$("result").classList.remove("visible");
+   $("profileStatus").textContent="Profila ni bilo mogoče ponovno izračunati: "+error.message;
+  }
+ }finally{
+  if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
+   $("saveProfile").disabled=false;
+  }
+ }
+}
+async function saveCurrentProfile(){
+ if(profileSaveInProgress)return;
+ if(!currentSessionUserId||!lastChart){$("saveStatus").textContent="Najprej izračunaj rojstni zemljevid.";return}
+ const name=$("profileName").value.trim();
+ if(!name||name.length>70){$("saveStatus").textContent="Vnesi ime profila (največ 70 znakov).";$("profileName").focus();return}
+ if(!selectedPlace){$("saveStatus").textContent="Najprej izberi rojstni kraj.";return}
+ const userId=currentSessionUserId;
+ const targetProfileId=currentProfileId;
+ const viewSequence=profileOpenSequence;
+ const chartSnapshot=lastChart;
+ const placeSnapshot={...selectedPlace};
+ const formSnapshot={name,birthDate:$("birthDate").value,birthTime:$("birthTime").value,birthPlace:placeSnapshot.label,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value.trim(),utcOffset:selectedBirthUtcOffsetMinutes,utcOffsetSeconds:selectedBirthUtcOffsetSeconds};
+ const payload={user_id:userId,profile_name:formSnapshot.name,birth_date:formSnapshot.birthDate,birth_local_time:formSnapshot.birthTime,birth_place:formSnapshot.birthPlace,latitude:Number(formSnapshot.latitude),longitude:Number(formSnapshot.longitude),time_zone:formSnapshot.timeZone,birth_utc_offset_minutes:Math.round(formSnapshot.utcOffset),birth_utc_offset_seconds:formSnapshot.utcOffsetSeconds,birth_utc_datetime:chartSnapshot.utc,natal_model_version:chartSnapshot.modelVersion,boundary_data_version:chartSnapshot.boundaryDataVersion,time_scale_metadata:{schemaVersion:1,capturedAt:new Date().toISOString(),utc:chartSnapshot.utc,modelVersion:chartSnapshot.modelVersion,boundaryDataVersion:chartSnapshot.boundaryDataVersion,timeScales:chartSnapshot.timeScales||null},updated_at:new Date().toISOString()};
+ const viewIsUnchanged=()=>userId===currentSessionUserId&&targetProfileId===currentProfileId&&viewSequence===profileOpenSequence&&chartSnapshot===lastChart&&selectedPlace?.label===placeSnapshot.label&&selectedPlace?.lat===placeSnapshot.lat&&selectedPlace?.lon===placeSnapshot.lon&&$("profileName").value.trim()===formSnapshot.name&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.birthPlace&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value.trim()===formSnapshot.timeZone&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset&&selectedBirthUtcOffsetSeconds===formSnapshot.utcOffsetSeconds;
+ profileSaveInProgress=true;
+ $("saveProfile").disabled=true;
+ $("saveStatus").textContent="Shranjujem rojstni profil …";
+ try{
+  let result;
+  if(targetProfileId)result=await db.from("natal_profiles").update(payload).eq("id",targetProfileId).eq("user_id",userId).select("id").single();
+  else result=await db.from("natal_profiles").insert(payload).select("id").single();
+  if(result.error){
+   if(viewIsUnchanged())$("saveStatus").textContent="Shranjevanje ni uspelo. Preveri, ali je migracija natal_profiles nameščena in ali ima račun aktivno Premium članstvo. Podrobnost: "+result.error.message;
+   return;
+  }
+  if(userId!==currentSessionUserId)return;
+  if(viewIsUnchanged()){
+   currentProfileId=result.data.id;
+   $("saveProfile").textContent="Posodobi shranjeni profil";
+   $("saveStatus").textContent="Rojstni profil je varno shranjen v tvojem zasebnem arhivu.";
+  }else{
+   $("profileStatus").textContent="Shranjeni profil je posodobljen v arhivu. Trenutni prikaz se je med shranjevanjem spremenil.";
+  }
+  await loadProfiles();
+ }catch(error){
+  if(viewIsUnchanged())$("saveStatus").textContent="Shranjevanje ni uspelo: "+error.message;
+ }finally{
+  profileSaveInProgress=false;
+  $("saveProfile").disabled=false;
+ }
+}
+$("saveProfile").addEventListener("click",saveCurrentProfile);
+$("newProfile").addEventListener("click",()=>{
+ profileOpenSequence++;
+ openingProfileId=null;
+ currentProfileId=null;lastChart=null;form.reset();selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;results.hidden=true;
+ if(!profileSaveInProgress)$("saveProfile").disabled=false;
+ $("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Vnesi podatke za nov rojstni profil.";
+ $("result").hidden=true;$("result").classList.remove("visible");$("profileName").focus();
+});
+function degrees(value){return Number(value).toFixed(2)+"°"}
+function recordEphemerisDiagnostics(chart){
+ const sourceFor=(body,fallback="BLINKITA 13 analitični model")=>chart.positions.find(position=>position.body===body)?.ephemerisSource||fallback;
+ const sources=[
+  {body:"Sonce, Merkur, Venera, Mars",source:"BLINKITA 13 analitični model"},
+  {body:"Luna",source:sourceFor("Luna")},
+  {body:"Kiron",source:sourceFor("Kiron","začasni Keplerjev približek")},
+  {body:"Lunina vozla",source:sourceFor("Severni lunin vozel","BLINKITA 13 srednja vozla")},
+  ...["Jupiter","Saturn","Uran","Neptun","Pluton"].map(body=>({body,source:sourceFor(body)})),
+  {body:"Lunina osvetljenost in faza",source:chart.moonIllumination?"NASA/JPL Horizons":"BLINKITA 13 približek · ekliptična razlika dolžin"},
+  {body:"Planetarni položaji",source:"geometrijski geocentrični položaji glede na središče Zemlje"},
+  {body:"Topocentrična paralaksa Lune",source:"ni uporabljena v osnovnem natalnem izračunu"},
+  {body:"Ascendent, Descendent, MC, IC",source:"lokalni geometrijski horizont in meridian iz UTC časa ter koordinat kraja"}
+ ];
+ chart.ephemerisDiagnostics={
+  capturedAt:new Date().toISOString(),
+  status:chart.ephemerisStatus||"local-fallback",
+  sources,
+  warnings:chart.ephemerisWarnings||[],
+  warning:chart.ephemerisWarning||null
+ };
+ console.debug("[BLINKITA 13 internal ephemeris diagnostics]",chart.ephemerisDiagnostics);
+}
+async function enrichChartWithJplEphemerides(chart){
+ const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
+ const payload=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(payload.detail||payload.error||"JPL Horizons trenutno ni dosegljiv.");
+ const validChiron=Number.isFinite(payload.chiron?.longitudeJ2000)&&Number.isFinite(payload.chiron?.latitudeJ2000)&&Number.isFinite(payload.chiron?.dailyMotionJ2000);
+ const validMoon=Number.isFinite(payload.moon?.longitudeJ2000)&&Number.isFinite(payload.moon?.latitudeJ2000)&&Number.isFinite(payload.moon?.dailyMotionJ2000);
+ const validNodes=Number.isFinite(payload.lunarNodes?.northLongitudeJ2000)&&Number.isFinite(payload.lunarNodes?.dailyMotionJ2000);
+ const validPlanets=payload.planets&&Object.entries(payload.planets).some(([body,item])=>
+  ["Jupiter","Saturn","Uran","Neptun","Pluton"].includes(body)&&
+  Number.isFinite(item?.longitudeJ2000)&&Number.isFinite(item?.latitudeJ2000)&&Number.isFinite(item?.dailyMotionJ2000)
+ );
+ if(!validChiron&&!validMoon&&!validNodes&&!validPlanets)throw new Error(payload.detail||"JPL Horizons ni vrnil uporabnih položajev.");
+ chart.ephemerisStatus=payload.partial?"partial":"complete";
+ chart.ephemerisWarnings=Array.isArray(payload.warnings)?payload.warnings:[];
+ chart.moonIllumination=Number.isFinite(payload.moon?.illuminationFraction)?{
+  fraction:payload.moon.illuminationFraction,
+  phase:payload.moon.phase,
+  waxing:typeof payload.moon.waxing==="boolean"?payload.moon.waxing:null
+ }:null;
+ const source=payload.source||"NASA/JPL Horizons";
+ if(validChiron)applyJplChironLongitude(chart,payload.chiron.longitudeJ2000,source,payload.chiron.dailyMotionJ2000,payload.chiron.latitudeJ2000);
+ if(validMoon)applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,source,payload.moon.latitudeJ2000);
+ if(validNodes)applyJplLunarNodes(chart,payload.lunarNodes.northLongitudeJ2000,source,payload.lunarNodes.dailyMotionJ2000);
+ if(validPlanets)applyJplPlanetPositions(chart,payload.planets,source);
+}
+
+function formatUtcOffset(offsetHours){const total=Math.round(offsetHours*3600),sign=total>=0?"+":"-",absolute=Math.abs(total),hours=String(Math.floor(absolute/3600)).padStart(2,"0"),minutes=String(Math.floor(absolute%3600/60)).padStart(2,"0"),seconds=absolute%60;return "UTC"+sign+hours+":"+minutes+(seconds?":"+String(seconds).padStart(2,"0"):"")}
+function formatTimeScaleSeconds(value,digits=3){
+ if(!Number.isFinite(value))return "ni na voljo";
+ return (value>0?"+":"")+value.toFixed(digits)+" s";
+}
+function renderTimeScaleInfo(chart){
+ const scale=chart.timeScales||{};
+ const regimes={
+  "pre-utc-civil-label":"Pred UTC · zgodovinski civilni zapis",
+  "historical-utc":"Zgodovinski UTC · 1961–1971",
+  "modern-utc":"Sodobni UTC · od 1972"
+ };
+ const dut1=Number.isFinite(scale.dut1Seconds)?formatTimeScaleSeconds(scale.dut1Seconds,6):"ni definiran v tem obdobju";
+ const ut1Tai=Number.isFinite(scale.ut1MinusTaiSeconds)?formatTimeScaleSeconds(scale.ut1MinusTaiSeconds,6):"ni na voljo";
+ const deltaT=formatTimeScaleSeconds(scale.deltaTSeconds,3);
+ const ttUtc=Number.isFinite(scale.ttMinusUtcSeconds)?formatTimeScaleSeconds(scale.ttMinusUtcSeconds,3):"ni definiran";
+ const uncertainty=Number.isFinite(scale.uncertaintySeconds)?"±"+scale.uncertaintySeconds.toFixed(4)+" s":"ni določena";
+ const methodLabels={
+  "iers-c04":"IERS C04 · izmerjeni UT1−UTC",
+  "iers-c01-derived":"IERS C01 · UT1−TAI pretvorjen z zgodovinskim TAI−UTC",
+  "assumed-zero-outside-frozen-IERS-coverage":"DUT1=0 · izrecna predpostavka zunaj zamrznjenega nabora IERS",
+  "not-defined-for-this-regime":"DUT1 se za ta časovni režim ne uporablja",
+  "not-applicable":"ni uporabljivo",
+  "supplied":"DUT1 podan kot vhodni podatek"
+ };
+ const method=methodLabels[scale.dut1Method]||scale.dut1Method||"ni podatka";
+ const source=scale.source||"Vir časovne skale ni naveden.";
+ let caveat="";
+ if(scale.utcRegime==="pre-utc-civil-label"){
+  caveat="Pred uvedbo UTC ta zapis ni UTC v današnjem pomenu. Lokalni zgodovinski čas je rekonstruiran s časovnim pasom IANA; zgodovinska pravila so lahko nepopolna ali krajevno nenatančna. Če je na voljo, je uporabljena meritev IERS C01 UT1−TAI, sicer zgodovinska ocena ΔT.";
+ }else if(scale.dut1Method==="assumed-zero-outside-frozen-IERS-coverage"){
+  caveat="Za ta datum zamrznjeni podatkovni nabor IERS nima ustrezne meritve. DUT1=0 je računska predpostavka, ne izmerjena vrednost; negotovost zato ni navedena.";
+ }else if(scale.utcRegime==="historical-utc"){
+  caveat="Med letoma 1961 in 1971 je UTC uporabljal zgodovinske frekvenčne odmike in skoke. Pretvorba upošteva takratno definicijo TAI−UTC.";
+ }
+ const items=[
+  ["Časovni režim",regimes[scale.utcRegime]||scale.utcRegime||"ni naveden"],
+  ["DUT1 · UT1−UTC",dut1],
+  ["UT1−TAI",ut1Tai],
+  ["ΔT · TT−UT1",deltaT],
+  ["TT−UTC",ttUtc],
+  ["Negotovost EOP",uncertainty]
+ ];
+ const saved=chart.savedTimeScaleMetadata;
+ const savedNote=saved&&saved.timeScales?'<p class="time-scale-source"><b>Arhivirana časovna diagnostika:</b> shranjena '+escapeText(saved.capturedAt||"brez časovnega žiga")+' · model '+escapeText(saved.modelVersion||"ni naveden")+' · meje '+escapeText(saved.boundaryDataVersion||"niso navedene")+' · UTC '+escapeText(saved.utc||"ni naveden")+'<br><b>Prvotni časovni režim:</b> '+escapeText(saved.timeScales.utcRegime||"ni naveden")+' · <b>Prvotni vir:</b> '+escapeText(saved.timeScales.source||"ni naveden")+' · <b>Prvotna metoda DUT1:</b> '+escapeText(saved.timeScales.dut1Method||"ni navedena")+'</p>':"";
+ $("timeScaleInfo").innerHTML='<h3>Časovna rekonstrukcija rojstva</h3><div class="time-scale-grid">'+items.map(([label,value])=>'<div class="time-scale-item"><small>'+escapeText(label)+'</small><strong>'+escapeText(value)+'</strong></div>').join("")+'</div><p class="time-scale-source"><b>Metoda:</b> '+escapeText(method)+'<br><b>Vir:</b> '+escapeText(source)+(scale.eopSeries?'<br><b>Serija:</b> '+escapeText(scale.eopSeries):"")+'</p>'+(caveat?'<p class="time-scale-caveat">'+escapeText(caveat)+'</p>':"")+savedNote;
+}
+function renderChart(chart,profileName,timeZone,offset){
+ const asc=chart.positions.find(p=>p.body==="Ascendent");
+ const ascMeaning=zodiacMeanings[asc.constellation]||{};
+ $("profileLabel").textContent=(profileName||"OSEBNI ZEMLJEVID").toLocaleUpperCase("sl");
+ $("ascTitle").textContent="Ascendent v "+asc.constellation;
+ $("birthSummary").textContent=chart.date+" · "+chart.localTime+" · "+timeZone+" · "+formatUtcOffset(offset);
+ $("ascMeaning").textContent=ascMeaning.theme||"Tvoj Ascendent določa začetek osebnega zaporedja 13 hiš.";
+ const ascHouse=chart.houses[0],origin=houseMeanings[ascHouse.originIndex];
+ const sun=chart.positions.find(p=>p.body==="Sonce"),moon=chart.positions.find(p=>p.body==="Luna");
+ const elongation=((moon.eclipticLongitude-sun.eclipticLongitude)%360+360)%360;
+ const fallbackIllumination=(1-Math.cos(elongation*Math.PI/180))/2;
+ const illumination=Number.isFinite(chart.moonIllumination?.fraction)?chart.moonIllumination.fraction:fallbackIllumination;
+ const moonPhase=chart.moonIllumination?.phase||(["Mlaj","Rastoči srp","Prvi krajec","Rastoča luna","Polna luna","Padajoča luna","Zadnji krajec","Padajoči srp"][Math.floor(((elongation+22.5)%360)/45)]);
+ const waxing=typeof chart.moonIllumination?.waxing==="boolean"?chart.moonIllumination.waxing:elongation<180;
+ const stats=[
+  ["Sonce",sun?.constellation],
+  ["Luna",moon?.constellation],
+  ["Lunina osvetljenost",Math.round(illumination*100)+"% · "+moonPhase+" · "+(waxing?"narašča":"upada")],
+  ["Ascendent",asc.constellation],
+  ["MC",chart.positions.find(p=>p.body==="Sredina neba")?.constellation||"—"],
+  ["Kiron",chart.positions.find(p=>p.body==="Kiron")?.constellation||"—"]
+ ];
+ $("chartStats").innerHTML=stats.map(([label,value])=>'<div class="stat"><small>'+escapeText(label)+'</small><strong>'+escapeText(value||"—")+'</strong></div>').join("");
+ recordEphemerisDiagnostics(chart);
+ $("ephemerisInfo").hidden=true;
+ $("ephemerisInfo").textContent="";
+ renderTimeScaleInfo(chart);
+
+ const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
+ renderNatalWheel(chart,$("natalWheel"),$("wheelDetail"));
+ renderNatalAspectMatrix(chart,$("natalAspectMatrix"));
+ renderCurrentTransits(chart,$("transitPanel"));
+ $("planetRows").innerHTML=chart.positions.map(p=>'<tr><td><strong>'+escapeText(p.body)+'</strong><br><span class="house-sub">'+degrees(p.eclipticLongitude)+'</span></td><td>'+escapeText(iauConstellationLabel(p.astronomicalConstellation))+'</td><td>'+escapeText(p.constellation)+'</td><td>'+((houseByBody[p.body]||"—")+". hiša")+'</td><td>'+escapeText(planetThemes[p.body]||"")+'</td></tr>').join("");
+ $("houseList").innerHTML=chart.houses.map((house,index)=>{
+  const fixed=houseMeanings[house.originIndex]||{},meaning=zodiacMeanings[house.name]||{};
+  const planets=house.planets.map(p=>p.body+" ("+degrees(p.value)+")").join(", ")||"V tej hiši ni planetov iz prikazanega nabora.";
+  return '<details class="house" '+(index===0?'open':'')+'><summary><span class="house-num">'+(index+1)+'</span><span><span class="house-title">'+escapeText(house.name)+'</span><span class="house-sub">'+escapeText(fixed.title||"Natalna hiša")+' · izvorno zaporedje '+(house.originIndex+1)+'</span></span><span class="tag">'+degrees(house.width)+' široko</span></summary><div class="house-body"><p><b>Področje:</b> '+escapeText(fixed.domain||"")+'</p><p><b>Tematika ozvezdja:</b> '+escapeText(meaning.theme||"")+'</p><p><b>Dar:</b> '+escapeText(fixed.gift||meaning.gift||"")+'</p><p><b>Izziv:</b> '+escapeText(fixed.tension||meaning.challenge||"")+'</p><p><b>Vprašanje hiše:</b> '+escapeText(fixed.question||meaning.question||"")+'</p><p><b>Planeti:</b> '+escapeText(planets)+'</p></div></details>';
+ }).join("");
+ $("result").hidden=false;$("result").classList.add("visible");
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("calculate").addEventListener("click",()=>{$("calculationStatus").textContent="Zahteva za izračun je sprožena …";});
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const requestId=++profileOpenSequence,userId=currentSessionUserId,accessSequence=premiumAccessSequence;
+ if(openingProfileId){
+  openingProfileId=null;
+  if(!profileSaveInProgress)$("saveProfile").disabled=false;
+  $("saveProfile").textContent="Shrani rojstni profil";
+  $("saveStatus").textContent="Odprtje shranjenega profila je bilo prekinjeno zaradi novega izračuna.";
+  currentProfileId=null;lastChart=null;
+ }
+ const requestIsCurrent=()=>requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence;
+ const status=$("calculationStatus");
+ currentProfileId=null;lastChart=null;
+ $("saveProfile").disabled=true;
+ $("saveProfile").textContent="Računam zemljevid …";
+ $("result").hidden=true;$("result").classList.remove("visible");
+ status.textContent="Preverjam rojstne podatke in računam zemljevid …";
+ try{
+  const date=$("birthDate").value,time=$("birthTime").value,timeZone=$("timeZone").value.trim(),profileName=$("profileName").value.trim();
+  if(!date||!time||!$("placeSearch").value.trim()||!$("latitude").value||!$("longitude").value||!timeZone)throw new Error("Izpolni datum, uro, kraj, geografske koordinate in časovni pas.");
+  if(!selectedPlace)throw new Error("Rojstni kraj izberi s seznama rezultatov iskanja, tudi če so koordinate že izpolnjene.");
+  const latitude=Number($("latitude").value),longitude=Number($("longitude").value);
+  const inputSnapshot={date,time,timeZone,profileName,placeSearch:$("placeSearch").value,latitude:$("latitude").value,longitude:$("longitude").value,place:{label:selectedPlace.label,lat:selectedPlace.lat,lon:selectedPlace.lon,timeZone:selectedPlace.timeZone||null}};
+  const inputsAreUnchanged=()=>$("birthDate").value===inputSnapshot.date&&$("birthTime").value===inputSnapshot.time&&$("timeZone").value.trim()===inputSnapshot.timeZone&&$("profileName").value.trim()===inputSnapshot.profileName&&$("placeSearch").value===inputSnapshot.placeSearch&&$("latitude").value===inputSnapshot.latitude&&$("longitude").value===inputSnapshot.longitude&&selectedPlace?.label===inputSnapshot.place.label&&selectedPlace?.lat===inputSnapshot.place.lat&&selectedPlace?.lon===inputSnapshot.place.lon&&(selectedPlace?.timeZone||null)===inputSnapshot.place.timeZone;
+  const resolved=resolveBirthLocalTime(date,time,timeZone);
+  let selectedCandidate=resolved.selected;
+  if(resolved.ambiguous){
+   const options=resolved.candidates.map((candidate,index)=>(index+1)+". "+candidate.utc+" · UTC"+(candidate.utcOffsetHours>=0?"+":"")+candidate.utcOffsetHours).join("\n");
+   const choice=prompt("Ta lokalna ura se je pojavila dvakrat zaradi premika ure. Katera pojavitev je prava?\n"+options+"\n\nVnesi 1 ali 2. Če ne veš, preveri rojstni zapis.");
+   if(choice===null){
+    status.textContent="Izračun je preklican.";
+    if(requestIsCurrent()){$("saveProfile").disabled=false;$("saveProfile").textContent="Shrani rojstni profil";}
+    return;
+   }
+   if(!["1","2"].includes(choice.trim()))throw new Error("Za dvoumno uro izberi 1 ali 2.");
+   selectedCandidate=resolved.candidates[Number(choice.trim())-1];
+  }
+  const chart=calculateNatalChart({date,time,latitude,longitude,utcOffsetHours:selectedCandidate.utcOffsetHours});
+  status.textContent="Pripravljam tvoj nebesni zemljevid ...";
+  try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=ephemerisError.message}
+  if(!requestIsCurrent())return;
+  if(!inputsAreUnchanged()){
+   $("saveProfile").disabled=false;$("saveProfile").textContent="Shrani rojstni profil";
+   currentProfileId=null;lastChart=null;
+   status.textContent="Rojstni podatki so se med izračunom spremenili. Za pravilen zemljevid zaženi nov izračun.";
+   $("saveStatus").textContent="Zemljevid ni bil prikazan, ker so se vhodni podatki med izračunom spremenili.";
+   return;
+  }
+  selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;selectedBirthUtcOffsetSeconds=selectedCandidate.utcOffsetSeconds;
+  lastChart=chart;currentProfileId=null;$("saveProfile").disabled=false;$("saveProfile").textContent="Shrani rojstni profil";$("saveStatus").textContent="Zemljevid je izračunan. Shrani ga v svoj zasebni arhiv, če želiš.";
+  renderChart(chart,profileName,resolved.timeZone,selectedCandidate.utcOffsetHours);
+  status.textContent="Izračun uspešen. Tvoj nebesni zemljevid je pripravljen."+(resolved.historicalTimeWarning?" "+resolved.historicalTimeWarning:"");
+ }catch(error){
+  console.error("BLINKITA Premium natal calculation failed:",error);
+  if(requestIsCurrent()){
+   $("saveProfile").disabled=false;$("saveProfile").textContent="Shrani rojstni profil";
+   status.textContent="Izračun ni uspel: "+(error?.message||String(error));
+  }
+ }
+});
+let printDetailStates=[];
+window.addEventListener("beforeprint",()=>{
+ const details=[...document.querySelectorAll("#houseList details.house, #natalWheel details.wheel-aspect-native, #transitPanel details.transit-aspect")];
+ printDetailStates=details.map(detail=>({detail,wasOpen:detail.open}));
+ details.forEach(detail=>{detail.open=true;});
+});
+window.addEventListener("afterprint",()=>{
+ printDetailStates.forEach(({detail,wasOpen})=>{detail.open=wasOpen;});
+ printDetailStates=[];
+});
+const now=new Date();
+$("birthDate").max=now.toISOString().slice(0,10);
+</script>
+</body>
+</html>
