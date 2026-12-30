@@ -200,9 +200,13 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
    root.append(card);
   }
  }
- async function loadLights(){
-  try{const response=await fetch("/api/lights?date="+encodeURIComponent(localDate()));if(!response.ok)throw new Error("Earth Stars trenutno ni mogoče naložiti.");renderLights(await response.json());}
-  catch(error){$("lightsLocations").textContent=error.message;}
+ async function loadLights(forceFresh=false){
+  try{
+   const cacheBust=forceFresh?"&refresh="+Date.now():"";
+   const response=await fetch("/api/lights?date="+encodeURIComponent(localDate())+cacheBust,forceFresh?{cache:"no-store"}:undefined);
+   if(!response.ok)throw new Error("Earth Stars trenutno ni mogoče naložiti.");
+   renderLights(await response.json());
+  }catch(error){$("lightsLocations").textContent=error.message;}
  }
  async function loadOwnProfile(session){
   currentSession=session||null;
@@ -237,7 +241,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
    })});
    const result=await response.json();if(!response.ok)throw new Error(result.error||"Shranjevanje ni uspelo.");
    status.textContent=result.is_public?"Tvoja Earth Star je shranjena. ✦":"Nastavitve so shranjene. Tvoja Earth Star trenutno ni javno prikazana.";
-   await loadLights();
+   await loadLights(true);
   }catch(error){status.textContent=error.message;}
   finally{submitButton.disabled=false;submitButton.textContent=originalLabel;}
  });
