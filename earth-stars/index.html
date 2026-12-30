@@ -223,8 +223,13 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
   }catch(error){$("lightsProfileStatus").textContent=error.message;}
  }
  $("lightsProfileForm").addEventListener("submit",async event=>{
-  event.preventDefault();if(!currentSession)return;
-  const status=$("lightsProfileStatus");status.textContent="Shranjujem tvojo Earth Star …";
+  event.preventDefault();const status=$("lightsProfileStatus");
+  if(!currentSession?.access_token){status.textContent="Za shranjevanje Earth Star se prijavi v svoj BLINKITA račun.";return;}
+  const submitButton=$("lightsProfileForm").querySelector('button[type="submit"]');
+  submitButton.disabled=true;
+  const originalLabel=submitButton.textContent;
+  submitButton.textContent="Shranjujem …";
+  status.textContent="Shranjujem tvojo Earth Star …";
   try{
    const response=await fetch("/api/lights",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+currentSession.access_token},body:JSON.stringify({
     is_public:$("lightPublic").checked,display_name:$("lightDisplayName").value,location_label:$("lightLocation").value,
@@ -234,6 +239,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
    status.textContent=result.is_public?"Tvoja Earth Star je shranjena. ✦":"Nastavitve so shranjene. Tvoja Earth Star trenutno ni javno prikazana.";
    await loadLights();
   }catch(error){status.textContent=error.message;}
+  finally{submitButton.disabled=false;submitButton.textContent=originalLabel;}
  });
  $("lightsRefresh").addEventListener("click",loadLights);
  $("dailyLightButton").addEventListener("click",async()=>{
@@ -242,7 +248,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
    const headers={"Content-Type":"application/json"};
    if(currentSession?.access_token)headers.Authorization="Bearer "+currentSession.access_token;
    const response=await fetch("/api/lights/daily",{method:"POST",headers,body:JSON.stringify({reading_date:localDate(),visitor_token:visitorToken(),location_label:$("dailyLightLocation").value})});
-   const result=await response.json();if(!response.ok)throw new Error(result.error||"Dnevne Earth Stars ni bilo mogoče prižgati.");
+   const result=await response.json();if(!response.ok)throw new Error(result.error||"Današnje prisotnosti ni bilo mogoče zabeležiti.");
    status.textContent="Tvoja današnja prisotnost je zabeležena. Hvala, ker si del naše skupne Zemlje. ✦";
    await loadLights();
   }catch(error){status.textContent=error.message;}
