@@ -62,6 +62,16 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
 .world-light-dot:hover{fill:#fff4ce;stroke-width:2.5}
 .world-light-popup{margin-top:10px;padding:12px 14px;border:1px solid #6b5a3c;border-radius:12px;background:#0a2038;color:#e8edf2;font-size:12px;line-height:1.6;min-height:42px}
 .world-light-popup strong{color:#f5dfae}
+.world-light-popup .popup-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.world-light-popup .popup-count{color:#f2d28a;font-size:10px;letter-spacing:.06em}
+.world-light-popup .popup-people{display:grid;gap:8px;max-height:280px;overflow:auto;padding-right:3px}
+.world-light-popup .popup-person{padding:10px 11px;border:1px solid #34516e;border-radius:10px;background:#071a2d}
+.world-light-popup .popup-person strong{display:block;font-size:13px}
+.world-light-popup .popup-energy{color:#e6c77f;font-size:11px;margin-top:3px}
+.world-light-popup .popup-bio{color:#c1cfdb;font-size:12px;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.world-light-popup .popup-person a{display:inline-block;color:#8fd3d7;font-size:11px;margin-top:6px;overflow-wrap:anywhere}
+.light-location{cursor:pointer}
+.light-location:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 
 </style>
@@ -140,6 +150,32 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
   return value;
  };
  const setText=(id,value)=>{$(id).textContent=value==null?"":String(value);};
+ function showLocationPopup(place){
+  const popup=$("worldLightPopup");popup.replaceChildren();
+  const heading=document.createElement("div");heading.className="popup-heading";
+  const title=document.createElement("strong");title.textContent=place.location||"Kraj ni naveden";
+  const count=document.createElement("span");count.className="popup-count";count.textContent=(place.people_count||0)+" JAVNIH EARTH STARS";
+  heading.append(title,count);popup.append(heading);
+  const summary=document.createElement("div");
+  summary.textContent=(place.daily_lights||0)+" današnjih prisotnosti";
+  summary.style.cssText="color:#aebed0;font-size:11px;margin-bottom:10px";
+  popup.append(summary);
+  const people=Array.isArray(place.people)?place.people:[];
+  if(!people.length){
+   const empty=document.createElement("div");empty.className="light-empty";empty.textContent="V tem kraju še ni javno prikazanih Earth Stars.";
+   popup.append(empty);return;
+  }
+  const list=document.createElement("div");list.className="popup-people";
+  for(const person of people){
+   const item=document.createElement("article");item.className="popup-person";
+   const name=document.createElement("strong");name.textContent=person.name||"Nečlan";item.append(name);
+   if(person.tzolkin_energy){const energy=document.createElement("div");energy.className="popup-energy";energy.textContent=person.tzolkin_energy;item.append(energy);}
+   if(person.bio){const bio=document.createElement("div");bio.className="popup-bio";bio.textContent=person.bio;item.append(bio);}
+   if(person.website_url){const link=document.createElement("a");link.href=person.website_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Spletna stran ↗";item.append(link);}
+   list.append(item);
+  }
+  popup.append(list);
+ }
  async function renderWorldMap(data){
   const root=$("worldLightMap");
   root.replaceChildren();
@@ -162,15 +198,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
     .attr("cy",p=>projection([Number(p.map_lon),Number(p.map_lat)])[1])
     .attr("r",p=>Math.min(13,5+Math.sqrt((p.people_count||0)+(p.daily_lights||0))*1.8))
     .append("title").text(p=>p.location+": "+(p.people_count||0)+" javnih Earth Stars, "+(p.daily_lights||0)+" dnevnih prisotnosti");
-   group.selectAll("circle").on("click",(event,p)=>{
-    const popup=$("worldLightPopup");popup.replaceChildren();
-    const title=document.createElement("strong");title.textContent=p.location;
-    const detail=document.createElement("div");detail.textContent=(p.people_count||0)+" javnih Earth Stars · "+(p.daily_lights||0)+" današnjih prisotnosti";
-    popup.append(title,detail);
-    if(Array.isArray(p.people)&&p.people.length){
-     const names=document.createElement("div");names.textContent=p.people.map(person=>person.name+(person.tzolkin_energy?" · "+person.tzolkin_energy:"")).join("  ·  ");popup.append(names);
-    }
-   });
+   group.selectAll("circle").on("click",(event,p)=>showLocationPopup(p));
    if(!points.length){const note=document.createElement("div");note.className="light-empty";note.style.padding="12px";note.textContent="Earth Starse bodo na zemljevidu zasvetile, ko bodo uporabniki dodali kraj in državo.";root.append(note);}
   }catch(error){root.textContent="Zemljevida trenutno ni mogoče naložiti. Seznam krajev ostaja na voljo spodaj.";}
  }
@@ -183,7 +211,9 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}
   if(!locations.length){const empty=document.createElement("div");empty.className="light-empty";empty.textContent="Prve Earth Stars čakajo, da se jim pridružimo.";root.append(empty);return;}
   locations.sort((a,b)=>(b.people_count+b.daily_lights)-(a.people_count+a.daily_lights)||a.location.localeCompare(b.location));
   for(const place of locations){
-   const card=document.createElement("article");card.className="light-location";
+   const card=document.createElement("article");card.className="light-location";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Prikaži Earth Stars za "+place.location);
+   card.addEventListener("click",()=>showLocationPopup(place));
+   card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();showLocationPopup(place);}});
    const left=document.createElement("div");
    const name=document.createElement("strong");name.textContent=place.location||"Kraj ni naveden";
    const sub=document.createElement("small");sub.textContent=(place.people_count||0)+" javnih Earth Stars · "+(place.daily_lights||0)+" današnjih prisotnosti";
