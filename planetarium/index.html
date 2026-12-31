@@ -484,6 +484,10 @@ async function startSkyCultureLayer(){
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hokule%27a_2013.jpg?width=1800",label:"Hōkūleʻa · sodobni tradicionalni oceanski kanu · preveri fotografsko atribucijo v evidenci"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hawaiian_Star_Compass.jpg?width=1800",label:"Havajski zvezdni kompas · sodobna navigacijska sinteza · atribucija v evidenci"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Polynesian_double_hulled_canoe.jpg?width=1800",label:"Dvojni polinezijski kanu · tradicionalna pomorska tehnologija · atribucija v evidenci"}
+  ],macedonian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_Ploughs_-_Macedonian_traditional_agriculture.jpg?width=1800",label:"Trije tradicionalni leseni plugi iz regij Veles in Polog · Orce Wiki · Muzej Republike Severne Makedonije · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plough_-_Macedonian_traditional_agriculture.jpg?width=1800",label:"Leseni plug iz vasi Pobožje, skopska regija · Orce Wiki · Muzej Republike Severne Makedonije · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_horse_plough_-_kuka_01_-_Macedonian_traditional_agriculture.jpg?width=1800",label:"Leseni konjski plug kuka iz vasi Oraovica, radoviška regija · Orce Wiki · Muzej Republike Severne Makedonije · CC BY-SA 4.0"}
   ],mandar:[
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Sandeq_boats_in_Majene,_West_Sulawesi,_Indonesia.jpg?width=1800",label:"Sandeq na obali Majene, Zahodni Sulavezi · fotografija Lfvalle1 · 20. 9. 2010 · CC BY-SA 3.0"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Perahu_Sandeq.jpg?width=1800",label:"Sandeq iz Parepareja · zbirka Muzeja Bahari, Džakarta · fotografija Rahmaziz · 21. 8. 2024 · CC BY-SA 4.0"}
@@ -523,7 +527,7 @@ async function startSkyCultureLayer(){
   function loadCultureGallery(id){const files=cultureGalleryFiles[id]||[];cultureGalleryItems=files.map(file=>typeof file==="string"?({src:DATA+"sky-cultures/cultures/"+encodeURIComponent(id)+"/illustrations/"+encodeURIComponent(file),label:file.replace(/\.webp$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase())}):file);cultureGalleryIndex=0;cultureGalleryFailed=new Set();gallery.hidden=!cultureGalleryItems.length;showCultureGalleryItem()}
   async function loadCulture(id){
    if(!id){culture=null;$("skyCultureStories").hidden=true;return}
-   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian","mandar","anutan","blackfoot","bugis","korean","navajo","pawnee","tongan"];
+   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian","mandar","macedonian","anutan","blackfoot","bugis","korean","navajo","pawnee","tongan"];
    if(storyCultures.includes(id)){
     try{
      const folder=id==="maya"?"maya":"cultures/"+encodeURIComponent(id);

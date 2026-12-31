@@ -419,3 +419,19 @@ Viri:
 - Pomorska navigacija je vključevala sezonske vetrove/mon sune in širše izkušnje morja; ne zmanjšuj je na zvezdni kompas. Raziskava poroča, da so mlajši ribiči ob času študije manj uporabljali stare zvezdne vzorce.
 - Galerija: “Sandeq boats in Majene, West Sulawesi, Indonesia.jpg”, Lfvalle1, 20. 9. 2010, CC BY-SA 3.0; “Perahu Sandeq.jpg”, Rahmaziz, 21. 8. 2024, CC BY-SA 4.0. Prva prikazuje plovila v Majene; druga je muzejski primerek sandeq iz Parepareja.
 - Viri: Rasyid, Hidayat & Orchiston (2020); indonezijski *Katalog Warisan Budaya Takbenda Indonesia* (2018), zapis Sandeq.
+
+
+## Makedonsko nebo (macedonian)
+- Osrednja vira: Gjore Cenev, “Macedonian Folk Constellations”, Publications of the Astronomical Observatory of Belgrade 85 (2008), str. 97–109; ter “The Ancient Sky Map of the Macedonian People”, Cosmos 30 (2014), str. 167–192.
+- Terensko raziskovanje se je začelo leta 1982. Cenev 2008 poroča o več kot 140 vaseh in več kot 1.500 starejših sogovornikih; spletna predstavitev Macedonian Research Society navaja več kot 140 naselij in več kot tisoč, večinoma starejših ljudi. Natančne številke navajaj z navedbo vira.
+- Kvačka / Kvachka: Plejade, pogosto mati-kokoš s šestimi ali sedmimi piščanci. V nekaterih jugovzhodnih krajih je bil njen jutranji pojav povezan s koncem žetvenih opravil; ne posplošuj.
+- Denica: Venera kot jutranja zvezda. Orač: Betelgeza v Orionu; v treh jutranjih znamenjih je skupaj s Kvačko in Denico.
+- Ralo so Volovi: Orion in bližnje zvezde kot plug z dvema vpreženima voloma. Volci: Sirius in Prokion. Zgodba pripoveduje o oraču, ki se vrne po pozabljeno opremo, vola pa ostaneta na polju; volkova se približujeta. Predmeta ne poimenuj natančneje, ker se sekundarni povzetki razlikujejo.
+- Kvačkino dvorišče: Petel (zvezda v Aurigi, Cenevov zapis Nat), Jastreb (Kapela), Lisica (Aldebaran), Svinji (Hyade), Jarem (skupina v Perzeju). Identifikacije ohrani kot dokumentirane interpretacije.
+- Uši: Kasiopeja kot del pluga. Sofra: Severna krona kot tradicionalna miza, v nekaterih virih tudi ovčja ograda.
+- Popova Slama / botrova slama: Mlečna cesta; pripoved o duhovniku, ki ukrade slamo krščencu/botru, ta se razsuje po nebu, v nekaterih različicah pade tudi križ z ogrlice.
+- Gumno: galaksija Andromeda (M31), po videzu mlatilnica; “Malo Gumno” je previdno povezano s Praesepe. Ohraniti negotovost pri identifikaciji.
+- Cenev 2008 opisuje delitev na zimsko in poletno nebo ter ločeno severno območje okoli Severnice. V njegovem zapisu je zima od Mitrovdena (8. november) do Gjurgjovdena (6. maj), poletje obratno. To je raziskovalni zapis o pripovedih sogovornikov, ne univerzalna makedonska delitev leta.
+- V uradni spletni predstavitvi Macedonian Research Society so zabeležena tudi ljudska verovanja o mladi luni (Novena), upadajočih menah, zvezdi ob rojstvu in ugašanju zvezde ob smrti. Predstavi kot verovanja, ne dejstva ali enotno versko doktrino.
+- Ne kopiraj Stellariumovih kart ali ilustracij; besedila so neodvisna slovenska raziskovalna sinteza.
+- Galerija: tri fotografije tradicionalnih lesenih plugov iz različnih makedonskih regij, avtor Orce Wiki, 1. 12. 2025, v sodelovanju z Muzejem Republike Severne Makedonije; CC BY-SA 4.0. Gre za kontekstualne fotografije kmetijskega orodja, ne za dokaze o nebesnih podobah.

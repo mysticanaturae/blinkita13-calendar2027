@@ -194,10 +194,13 @@
     },
     {
       "id": "macedonian",
-      "name": "Macedonian",
-      "license": "GNU GPL v2.0",
-      "status": "candidate",
-      "note": "Preserve license and attribution."
+      "name": "Makedonsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijske fotografije tradicionalnih plugov CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Poglavje temelji na etnoastronomskih raziskavah, ki so se začele leta 1982, ter zlasti na Gjore Cenev (2008, 2014) in Macedonian Research Society. Zabeležene podobe so krajevne in generacijske; ne predstavljajo enotnega izročila vseh Makedoncev. Zvezdne identifikacije so predstavljene kot dokumentirane različice, ne kot ena dokončna karta. Galerijske fotografije plugov so kontekstualne podobe tradicionalnega kmetijstva, ne astronomske ilustracije.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijske fotografije Orce Wiki · CC BY-SA 4.0.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: tradicionalni leseni plugovi iz različnih makedonskih regij, fotografije Orce Wiki v sodelovanju z Muzejem Republike Severne Makedonije, CC BY-SA 4.0."
     },
     {
       "id": "mandar",

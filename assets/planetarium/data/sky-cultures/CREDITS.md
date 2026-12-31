@@ -249,3 +249,14 @@ Viri besedil:
 ## Mandarsko nebo · viri besedil
 - Adli A. Rasyid, Taufiq Hidayat & Wayne Orchiston, “Star Patterns in Mandar Navigation” (2020), poglavje 18. https://www.researchgate.net/publication/352870180_Star_Patterns_in_Mandar_Navigation
 - *Katalog Warisan Budaya Takbenda Indonesia 2018 · Buku Dua*, zapis “Sandeq”, str. 197. https://upload.wikimedia.org/wikipedia/commons/f/f2/Katalog_Warisan_Budaya_Takbenda_Indonesia_2018_%28Buku_2%29.pdf
+
+
+## Makedonsko nebo · galerijski krediti
+- “Wooden Ploughs - Macedonian traditional agriculture.jpg”, Orce Wiki, 1 December 2025; trije leseni plugi iz regij Veles in Polog; nastalo v sodelovanju z Museum of the Republic of North Macedonia; CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wooden_Ploughs_-_Macedonian_traditional_agriculture.jpg
+- “Plough - Macedonian traditional agriculture.jpg”, Orce Wiki, 1 December 2025; leseni plug iz vasi Pobožje, Skopska Crna Gora, skopska regija; sodelovanje z Museum of the Republic of North Macedonia; CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Plough_-_Macedonian_traditional_agriculture.jpg
+- “Wooden horse plough - kuka 01 - Macedonian traditional agriculture.jpg”, Orce Wiki, 1 December 2025; leseni konjski plug kuka iz vasi Oraovica, radoviška regija; sodelovanje z Museum of the Republic of North Macedonia; CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wooden_horse_plough_-_kuka_01_-_Macedonian_traditional_agriculture.jpg
+
+## Makedonsko nebo · viri besedil
+- Gjore Cenev, “Macedonian Folk Constellations”, Publications of the Astronomical Observatory of Belgrade 85 (2008), str. 97–109. https://makedonskalozha.wordpress.com/wp-content/uploads/2012/10/macedonian-folk-constellations.pdf
+- Gjore Cenev, “The Ancient Sky Map of the Macedonian People”, Cosmos 30 (2014), str. 167–192. https://thisisthetcson.wordpress.com/wp-content/uploads/2020/07/cosmosvol30e5.pdf
+- Macedonian Research Society, “Ethnoastronomy: Traditional Macedonian Celestial Beliefs”. https://ethnoastronomy.mid.org.mk/en/home/
