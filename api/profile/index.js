@@ -1,6 +1,6 @@
 const {getSharedProfile}=require("../../lib/shared-profile");
 module.exports=async function handler(req,res){
-  const allowedOrigins=new Set(["https://www.blinkita.si","https://blinkita.si"]);
+  const allowedOrigins=new Set(["https://www.blinkita.si","https://blinkita.si","https://multiverse.blinkita.com"]);
   const origin=String(req.headers.origin||"");
   if(allowedOrigins.has(origin)){
     res.setHeader("Access-Control-Allow-Origin",origin);
