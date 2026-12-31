@@ -1,0 +1,95 @@
+{
+  "title": "Belorusko nebo · zgodbe",
+  "eyebrow": "BELO RUSKO · LJUDSKA ASTRONOMIJA IN ZVEZDNI JEZIK",
+  "intro": "Belorusko ljudsko nebo ni bilo ena sama uradna karta. Imena zvezdnih skupin so se spreminjala od vasi do vasi, od zapisovalca do zapisovalca in skozi čas. Raziskave Tsimafeija Avilina združujejo starejše etnografske zapise in novejše terensko gradivo. Zato bomo tu gledali predvsem, kako so ljudje zvezde povezovali z delom, letnimi časi, pripovedmi in vsakdanjim življenjem, pri tem pa pustili prostor različicam.",
+  "stories": [
+    {
+      "title": "Siamizviozdačka · Sedem zvezdic v kupčku",
+      "text": "Plejade so v beloruskih zapisih dobile več imen. Med njimi so poimenovanja, ki poudarjajo število sedem, na primer Siamizviozdačka oziroma »sedem zvezdic«, pa tudi imena, ki opisujejo tesno zbrano skupino. V ljudskem pogledu je bilo pomembno, koliko zvezdic je človek razločil in kakšen vzorec je videl na temnem nebu. V starejših zapisih se število vidnih zvezd razlikuje, zato sedem ni matematična obveznost, ki bi jo moralo nebo podpisati pri notarju.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · The Pleiades in the Belarusian Tradition (2018)",
+          "url": "https://doi.org/10.7592/FEJF2018.72.avilin"
+        },
+        {
+          "label": "Jonas Vaiškūnas · ljudska astronomija belorusko-litovskega obmejnega prostora",
+          "url": "https://www.lituanistika.lt/content/37819"
+        }
+      ]
+    },
+    {
+      "title": "Sito · Nebeško orodje za žito",
+      "text": "V nekaterih beloruskih zapisih so Plejade ali bližnje zvezdne skupine poimenovane Sito. Druga raziskava navaja tudi ime Sito za območje Berenikinih kodrov, skupaj s pripovedjo, da Bog skozi sito preseje žito. Takšne razlike so pomembne: ljudska imena niso vedno prilepljena na eno samo sodobno ozvezdje. Podobna oblika ali bližina zvezd je lahko povzročila, da je zapisovalec isto ime povezal z drugim delom neba.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · Astronyms in Belarussian Folk Beliefs (2009)",
+          "url": "https://e-journals.ku.lt/journal/AB/article/1245/file/pdf"
+        },
+        {
+          "label": "Tsimafei Avilin · The Pleiades in the Belarusian Tradition (2018)",
+          "url": "https://doi.org/10.7592/FEJF2018.72.avilin"
+        }
+      ]
+    },
+    {
+      "title": "Kastsy · Kosci na nebu",
+      "text": "Za del zvezd v Kasiopeji je Avilin zapisal ime Kastsy, torej kosci oziroma žanjci. V ljudski razlagi so bili postavljeni na stražo in so lahko rezali s koso. Podoba dela na polju se je tako preselila na nebo. Ime pa ni nujno pripadalo vsem zvezdam Kasiopeje ali vsem beloruskim krajem; raziskava ga veže na določen niz zvezd in starejše lokalne zapise.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · Astronyms in Belarussian Folk Beliefs (2009)",
+          "url": "https://e-journals.ku.lt/journal/AB/article/1245/file/pdf"
+        }
+      ]
+    },
+    {
+      "title": "Petrova palica · Križ čez poletno nebo",
+      "text": "V območju Laboda so bili zapisani izrazi Petrova palica, Petrov križ in tudi Cesarski križ. Zvezde so povezovali v obliko pokončnega in prečnega kraka. Imena nosijo krščansko plast ljudskega izročila, vendar se med seboj razlikujejo po izvoru in času. Avilin opozarja, da so nekatera starejša poimenovanja morda pripisana napačnemu ozvezdju, ker so jih zbiralci včasih zamenjali z Orionovim pasom ali mečem. Tudi etnografski zapis ima svoj človeški faktor.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · Astronyms in Belarussian Folk Beliefs (2009)",
+          "url": "https://e-journals.ku.lt/journal/AB/article/1245/file/pdf"
+        }
+      ]
+    },
+    {
+      "title": "Grabli in Try Karali · Orionova orodja in kralji",
+      "text": "Orion se v beloruskih virih pojavlja pod več imeni: Grabli, grablje; Kosy, kose; Try Karali, trije kralji; pa tudi Tri Siostry, tri sestre. Imena se lahko nanašajo na različne dele ozvezdja, ne nujno na vseh sedem glavnih zvezd v isti risbi. Try Karali je bilo v nekaterih krajih povezano s svetimi tremi kralji in z obdobjem praznovanja Bogojavljenja. Zvezde so tako lahko služile kot nebesni koledar, obenem pa kot pripovedna podoba.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · Astronyms in Belarussian Folk Beliefs (2009)",
+          "url": "https://e-journals.ku.lt/journal/AB/article/1245/file/pdf"
+        }
+      ]
+    },
+    {
+      "title": "Gusina daroga · Pot gosi",
+      "text": "Mlečna cesta je v beloruskem ljudskem poimenovanju zapisana tudi kot Pot ptic ali Pot gosi. To je podoba, ki jo je lahko razumeti ob pogledu na svetel pas, ki prečka nočno nebo. Ime je v raziskovalnih virih opisano kot redkejše v novejših zapisih. Ne gre za uradno astronomsko oznako, temveč za ljudski način, kako si razložiti svetlobno sled čez nebo in jo povezati z letom ptic.",
+      "sources": [
+        {
+          "label": "Dzmitry Kanaplianikau · Traditional astronomical knowledge in the traditional world-view of Belarusians (1994–2005)",
+          "url": "https://www.academia.edu/5300610/Traditional_astronomical_knowledge_in_the_traditional_world_view_of_Belarusians_in_1994_2005_Text_in_English"
+        }
+      ]
+    },
+    {
+      "title": "Zvezda človeka · Luč, ki pripada življenju",
+      "text": "V beloruskih ljudskih verovanjih so bile zvezde včasih povezane s človeškimi dušami. Ena pripoved pravi, da se ob rojstvu prižge človekova zvezda, ob smrti pa ugasne ali pade. Drug zapis zvezde razume kot duše umrlih. Pojavljajo se tudi podobe zvezd kot hiš angelov ali sveč, ki jih angeli prižigajo ponoči. To niso ene same usklajene dogme, ampak različna verovanja, zbrana v folklornih in etnografskih virih.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · Astronyms in Belarussian Folk Beliefs (2009)",
+          "url": "https://e-journals.ku.lt/journal/AB/article/1245/file/pdf"
+        }
+      ]
+    },
+    {
+      "title": "Kaza · Koza in zimski praznični čas",
+      "text": "V nekaterih zapisih je svetla zvezda Kapela v Vozniku poimenovana Kaza, koza. Avilin navaja, da je njen pojav v času praznovanja Koliad označeval trenutek za začetek prazničnega obeda kutia; v vrhuncu praznovanja so ljudje lahko odšli ven z zvezdo na drogu. To je konkreten zapis iz določene tradicije, ne splošno pravilo za vse Beloruse. Lep primer, kako se je opazovanje neba povezovalo z zimskim prazničnim ritmom.",
+      "sources": [
+        {
+          "label": "Tsimafei Avilin · Astronyms in Belarussian Folk Beliefs (2009)",
+          "url": "https://e-journals.ku.lt/journal/AB/article/1245/file/pdf"
+        }
+      ]
+    }
+  ]
+}

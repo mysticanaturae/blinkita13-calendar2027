@@ -468,6 +468,9 @@ async function startSkyCultureLayer(){
   ],bugis:[
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Bengkel_Pinisi.jpg?width=1800",label:"Gradnja ladje pinisi v Tanaberuju, Bulukumba · Muhammad Imam Adly, 2017 · CC BY-SA 4.0"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kapal_Pinisi_yang_berlabuh.jpg?width=1800",label:"Pinisi v pristanišču Makassar · Volstand, 2026 · CC BY-SA 4.0"}
+  ],belarusian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D1%88%D0%B8%D1%82%D1%8B%D0%B5_%D1%80%D1%83%D1%88%D0%BD%D0%B8%D0%BA%D0%B8.jpg?width=1800",label:"Vezeni rushniki iz Polesja · Inna Sahanchuk, 2013 · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/2024.11.03_Belarusian_Rushnik_Towel_from_Niegliubka_Vietka_District_Gomel_Region_Kalyadniki_(Christmas_Carol_People)_1970s_Straw_Wickerwork.jpg?width=1800",label:"Rushnik iz Niegliubke in Kalyadniki · Tess Mattew, 2024 · CC BY-SA 4.0"}
   ],blackfoot:[
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Blackfoot_tipis.jpg?width=1800",label:"Blackfoot tipis · Arthur Rafton-Canning, okoli 1910 · javna domena"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleiades_large.jpg?width=1800",label:"Plejade · NASA, ESA, AURA/Caltech, 2004 · javna domena"}
@@ -510,7 +513,7 @@ async function startSkyCultureLayer(){
   function loadCultureGallery(id){const files=cultureGalleryFiles[id]||[];cultureGalleryItems=files.map(file=>typeof file==="string"?({src:DATA+"sky-cultures/cultures/"+encodeURIComponent(id)+"/illustrations/"+encodeURIComponent(file),label:file.replace(/\.webp$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase())}):file);cultureGalleryIndex=0;gallery.hidden=!cultureGalleryItems.length;showCultureGalleryItem()}
   async function loadCulture(id){
    if(!id){culture=null;$("skyCultureStories").hidden=true;return}
-   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian"];
+   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian"];
    if(storyCultures.includes(id)){
     try{
      const folder=id==="maya"?"maya":"cultures/"+encodeURIComponent(id);

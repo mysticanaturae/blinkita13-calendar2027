@@ -391,3 +391,15 @@ Viri:
 - Pinisi: UNESCO inscription 2017 concerns art of boatbuilding in South Sulawesi; avoid portraying it as an exclusively Bugis practice or conflating the rig/sail type with every wooden vessel. Respect that some ritual knowledge is secret; do not publish mantras or esoteric construction rituals.
 - Gallery: Bengkel Pinisi.jpg, Muhammad Imam Adly, CC BY-SA 4.0; Kapal Pinisi yang berlabuh.jpg, Volstand, CC BY-SA 4.0.
 - Sources: Ammarell 2008; Ammarell, Bugis Navigation (Yale SEAS); Hasanah & Suriamihardja 2016; UNESCO Pinisi.
+
+
+## Belorusko nebo
+- Osrednja etnoastronomska opora je Tsimafei Avilin (2009), “Astronyms in Belarussian Folk Beliefs”, Archaeologia Baltica 10, str. 29–31; raziskava združuje zapise iz 19. in 20. stoletja ter terensko gradivo iz 2004–2007.
+- Avilin (2018), “The Pleiades in the Belarusian Tradition”, Folklore 72, str. 141–158, analizira jezikovne in arealne različice imen Plejad. Število vidnih zvezd v zapisih ni enotno (6, 7, 10 ali 12); ne predstavljaj sedmih kot univerzalnega dejstva.
+- Avilin 2009: Sito je v enem zapisu pripisano Berenikinim kodrom; drugod se podobna imena lahko nanašajo na Plejade. Starejši zbiralci so včasih zamenjali Plejade in Malo medvedko. Ohrani opozorila o napačnih identifikacijah.
+- Imena za Kasiopejo, Laboda, Orion, Mlečno cesto in Kapelo so vezana na konkretne objavljene zapise. Ne razglašaj jih za enotna beloruska poimenovanja.
+- “Pot ptic” / “Pot gosi” za Mlečno cesto povzeto iz gradiva Dzmitryja Kanaplianikaua o tradicionalnem astronomskem znanju 1994–2005; podaj kot redkejše zabeleženo ime.
+- Zvezde kot duše, hiše angelov ali sveče so ločena ljudska verovanja, ki jih je Avilin zabeležil iz starejših virov; ne mešaj jih v eno koherentno teologijo.
+- Kaza / Kapela in Koliad: Avilin navaja lokalno časovno povezavo s prazničnim obedom kutia in zvezdo na drogu. Ne posplošuj na celotno Belorusijo.
+- Raziskava Avilina 2018 je v reviji Folklore označena s CC BY-NC-ND 4.0; ne kopiraj ali predeluj besedila/slik iz članka. Uporabi zgolj neodvisno ubesedena dejstva in citiraj raziskavo. Stellarium Belarusian source has its own CC BY-SA data; this project uses original prose and no imported Stellarium illustrations or line data.
+- Galerijske fotografije rushnikov so kulturno-zgodovinski kontekst. Ne trdi, da vzorci na teh dveh fotografijah prikazujejo astronomske znake.

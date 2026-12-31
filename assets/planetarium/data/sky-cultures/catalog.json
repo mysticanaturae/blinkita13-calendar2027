@@ -63,10 +63,13 @@
     },
     {
       "id": "belarusian",
-      "name": "Belarusian",
-      "license": "Text and data CC BY-SA; illustrations Free Art License",
-      "status": "candidate",
-      "note": "Retain separate attribution and license for illustrations."
+      "name": "Belorusko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijski fotografiji CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Poglavje temelji na objavljenih etnoastronomskih raziskavah Tsimafeija Avilina in Jonasa Vaiškūnasa. Poimenovanja so krajevna in zgodovinsko raznolika; posebej pri Plejadah, Orionu in Mali medvedki je treba ohraniti negotovost ter opozorila o možnih napačnih pripisih v starejših zapisih. Rushniki v galeriji so kontekstualni prikaz beloruske tekstilne dediščine, ne dokaz, da sta prikazana vzorca astronomska simbola.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; fotografiji Inna Sahanchuk in Tess Mattew · CC BY-SA 4.0.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: vezeni rushniki iz Polesja (Inna Sahanchuk, CC BY-SA 4.0) in rushnik iz Niegliubke z motivom Kalyadniki (Tess Mattew, CC BY-SA 4.0)."
     },
     {
       "id": "blackfoot",

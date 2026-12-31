@@ -225,3 +225,18 @@ Galerijski predlogi (pred javno objavo potrditi konkretne datoteke, avtorje in l
 ## Bugis · galerijski krediti
 - “Bengkel Pinisi.jpg”, Muhammad Imam Adly, 7 August 2017, Tanaberu, Bulukumba, South Sulawesi; CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Bengkel_Pinisi.jpg
 - “Kapal Pinisi yang berlabuh.jpg”, Volstand, 12 April 2026, Makassar; CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Kapal_Pinisi_yang_berlabuh.jpg
+
+
+## Belorusko nebo · raziskovalno poglavje
+
+Izvirna slovenska raziskovalna sinteza BLINKITA na podlagi etnoastronomskih raziskav Tsimafeija Avilina in Jonasa Vaiškūnasa. Krajevna imena in verovanja so predstavljena kot dokumentirane različice, ne kot enotna karta vseh Belorusov.
+
+Galerija:
+- “Вишитые рушники.jpg”, vezeni rushniki iz muzeja “Bezdežski fartushok”, Bezdež, Brestska oblast; fotografija Inna Sahanchuk, 12. 1. 2013; CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Вишитые_рушники.jpg
+- “2024.11.03 Belarusian Rushnik Towel from Niegliubka Vietka District Gomel Region Kalyadniki (Christmas Carol People) 1970s Straw Wickerwork.jpg”, rushnik iz Niegliubke, Vietka, Gomelska oblast; fotografija Tess Mattew, 3. 11. 2024; CC BY-SA 4.0. Fotografija prikazuje tekstilni in praznični kontekst, ne potrjuje sama po sebi astronomskih motivov. https://commons.wikimedia.org/wiki/File:2024.11.03_Belarusian_Rushnik_Towel_from_Niegliubka_Vietka_District_Gomel_Region_Kalyadniki_(Christmas_Carol_People)_1970s_Straw_Wickerwork.jpg
+
+Viri besedil:
+- Tsimafei Avilin, “Astronyms in Belarussian Folk Beliefs”, Archaeologia Baltica 10 (2009), str. 29–31. https://e-journals.ku.lt/journal/AB/article/1245/file/pdf
+- Tsimafei Avilin, “The Pleiades in the Belarusian Tradition: Folklore Texts and Linguistic Areal Studies”, Folklore: Electronic Journal of Folklore 72 (2018), str. 141–158. https://doi.org/10.7592/FEJF2018.72.avilin
+- Jonas Vaiškūnas, “Народная астрономия белорусско-литовского пограничья”, Baltoslavjanskie issledovanija 16 (2004), str. 168–179. https://www.lituanistika.lt/content/37819
+- Dzmitry Kanaplianikau, “Traditional astronomical knowledge in the traditional world-view of Belarusians in 1994–2005”.
