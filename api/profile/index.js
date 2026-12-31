@@ -1,5 +1,18 @@
 const {getSharedProfile}=require("../../lib/shared-profile");
 module.exports=async function handler(req,res){
+  const allowedOrigins=new Set(["https://www.blinkita.si","https://blinkita.si"]);
+  const origin=String(req.headers.origin||"");
+  if(allowedOrigins.has(origin)){
+    res.setHeader("Access-Control-Allow-Origin",origin);
+    res.setHeader("Vary","Origin");
+    res.setHeader("Access-Control-Allow-Methods","GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers","Authorization, Accept");
+    res.setHeader("Access-Control-Max-Age","86400");
+  }
+  if(req.method==="OPTIONS"){
+    if(!allowedOrigins.has(origin))return res.status(403).end();
+    return res.status(204).end();
+  }
   if(req.method!=="GET"){
     res.setHeader("Allow","GET");
     return res.status(405).json({error:"Method not allowed."});
