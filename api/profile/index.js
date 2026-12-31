@@ -1,0 +1,16 @@
+const {getSharedProfile}=require("../../lib/shared-profile");
+module.exports=async function handler(req,res){
+  if(req.method!=="GET"){
+    res.setHeader("Allow","GET");
+    return res.status(405).json({error:"Method not allowed."});
+  }
+  const token=String(req.headers.authorization||"").replace(/^Bearer\\s+/i,"");
+  if(!token)return res.status(401).json({error:"Za ogled osebnega profila se prijavi v BLINKITA račun."});
+  try{
+    const result=await getSharedProfile(token);
+    return res.status(200).json({profile:result.profile});
+  }catch(error){
+    console.error("BLINKITA shared profile request failed:",error);
+    return res.status(error.status||500).json({error:error.status?error.message:"Osebnega profila trenutno ni mogoče naložiti."});
+  }
+};
