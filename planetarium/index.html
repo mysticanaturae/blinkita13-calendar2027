@@ -484,6 +484,9 @@ async function startSkyCultureLayer(){
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hokule%27a_2013.jpg?width=1800",label:"Hōkūleʻa · sodobni tradicionalni oceanski kanu · preveri fotografsko atribucijo v evidenci"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hawaiian_Star_Compass.jpg?width=1800",label:"Havajski zvezdni kompas · sodobna navigacijska sinteza · atribucija v evidenci"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Polynesian_double_hulled_canoe.jpg?width=1800",label:"Dvojni polinezijski kanu · tradicionalna pomorska tehnologija · atribucija v evidenci"}
+  ],mandar:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Sandeq_boats_in_Majene,_West_Sulawesi,_Indonesia.jpg?width=1800",label:"Sandeq na obali Majene, Zahodni Sulavezi · fotografija Lfvalle1 · 20. 9. 2010 · CC BY-SA 3.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Perahu_Sandeq.jpg?width=1800",label:"Sandeq iz Parepareja · zbirka Muzeja Bahari, Džakarta · fotografija Rahmaziz · 21. 8. 2024 · CC BY-SA 4.0"}
   ],persian:[
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Z%C4%81y%C4%8D_%C4%AB_g%C4%93h%C4%81n.png?width=1800",label:"Zāyč ī gēhān · horoskop stvarjenja po srednjeperzijskem Bundahišnu · CC0 1.0"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Folio_165_from_manuscript_of_as-Sufi_treatese_on_the_fixed_stars._1009-10._Bodleian_Library,_Oxford..jpg?width=1800",label:"Andromeda v rokopisu al-Sufijeve Knjige nepremičnih zvezd · Iran, 1009–1010 · Bodleian Library · javna domena"},
@@ -520,7 +523,7 @@ async function startSkyCultureLayer(){
   function loadCultureGallery(id){const files=cultureGalleryFiles[id]||[];cultureGalleryItems=files.map(file=>typeof file==="string"?({src:DATA+"sky-cultures/cultures/"+encodeURIComponent(id)+"/illustrations/"+encodeURIComponent(file),label:file.replace(/\.webp$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase())}):file);cultureGalleryIndex=0;cultureGalleryFailed=new Set();gallery.hidden=!cultureGalleryItems.length;showCultureGalleryItem()}
   async function loadCulture(id){
    if(!id){culture=null;$("skyCultureStories").hidden=true;return}
-   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian","anutan","blackfoot","bugis","korean","navajo","pawnee","tongan"];
+   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian","mandar","anutan","blackfoot","bugis","korean","navajo","pawnee","tongan"];
    if(storyCultures.includes(id)){
     try{
      const folder=id==="maya"?"maya":"cultures/"+encodeURIComponent(id);

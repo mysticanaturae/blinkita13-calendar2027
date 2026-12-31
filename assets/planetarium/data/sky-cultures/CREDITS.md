@@ -240,3 +240,12 @@ Viri besedil:
 - Tsimafei Avilin, “The Pleiades in the Belarusian Tradition: Folklore Texts and Linguistic Areal Studies”, Folklore: Electronic Journal of Folklore 72 (2018), str. 141–158. https://doi.org/10.7592/FEJF2018.72.avilin
 - Jonas Vaiškūnas, “Народная астрономия белорусско-литовского пограничья”, Baltoslavjanskie issledovanija 16 (2004), str. 168–179. https://www.lituanistika.lt/content/37819
 - Dzmitry Kanaplianikau, “Traditional astronomical knowledge in the traditional world-view of Belarusians in 1994–2005”.
+
+
+## Mandarsko nebo · galerijski krediti
+- “Sandeq boats in Majene, West Sulawesi, Indonesia.jpg”, Lfvalle1, 20 September 2010; CC BY-SA 3.0. Fotografija plovil sandeq v Majene, Zahodni Sulavezi. https://commons.wikimedia.org/wiki/File:Sandeq_boats_in_Majene,_West_Sulawesi,_Indonesia.jpg
+- “Perahu Sandeq.jpg”, Rahmaziz, 21 August 2024; CC BY-SA 4.0. Muzejski primerek sandeq iz Parepareja v zbirki Muzeja Bahari, Džakarta. https://commons.wikimedia.org/wiki/File:Perahu_Sandeq.jpg
+
+## Mandarsko nebo · viri besedil
+- Adli A. Rasyid, Taufiq Hidayat & Wayne Orchiston, “Star Patterns in Mandar Navigation” (2020), poglavje 18. https://www.researchgate.net/publication/352870180_Star_Patterns_in_Mandar_Navigation
+- *Katalog Warisan Budaya Takbenda Indonesia 2018 · Buku Dua*, zapis “Sandeq”, str. 197. https://upload.wikimedia.org/wikipedia/commons/f/f2/Katalog_Warisan_Budaya_Takbenda_Indonesia_2018_%28Buku_2%29.pdf

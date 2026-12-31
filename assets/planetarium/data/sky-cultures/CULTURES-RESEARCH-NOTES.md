@@ -403,3 +403,19 @@ Viri:
 - Kaza / Kapela in Koliad: Avilin navaja lokalno časovno povezavo s prazničnim obedom kutia in zvezdo na drogu. Ne posplošuj na celotno Belorusijo.
 - Raziskava Avilina 2018 je v reviji Folklore označena s CC BY-NC-ND 4.0; ne kopiraj ali predeluj besedila/slik iz članka. Uporabi zgolj neodvisno ubesedena dejstva in citiraj raziskavo. Stellarium Belarusian source has its own CC BY-SA data; this project uses original prose and no imported Stellarium illustrations or line data.
 - Galerijske fotografije rushnikov so kulturno-zgodovinski kontekst. Ne trdi, da vzorci na teh dveh fotografijah prikazujejo astronomske znake.
+
+
+## Mandarsko nebo (Mandar)
+- Osrednji vir: Adli A. Rasyid, Taufiq Hidayat in Wayne Orchiston, “Star Patterns in Mandar Navigation”, poglavje 18 v *Exploring the History of Southeast Asian Astronomy* (2020). Raziskava temelji na intervjujih z upokojenimi ribiči, večinoma starejšimi od 70 let, terenskih opazovanjih in astronomskih simulacijah za Majene okoli leta 1900.
+- Avtorji v povzetku naštejejo deset imen, v zaključku pa govorijo o enajstih nebesnih vzorcih; drugje v poglavju so tudi manjše razlike v poimenovanju. Ne navajaj enega dokončnega števila.
+- Bittoéng Sapo Kepang: »poševna hiša«, zvezdni vzorec iz območja Crux in Delta Centauri, južni orientacijski znak.
+- Bittoéng Tuwallu: Alfa in Beta Kentavra, »zvezda vdove«, v isti raziskavi uporabljena kot južni znak.
+- Bittoéng Mangiwang: »morski pes«; Bittoéng Lambaru: »skat«. V raziskavi povezani z zgodnjimi znaki zahodnega monsuna.
+- Bittoéng Malunus: Plejade; pomen imena ni pojasnjen. Zabeležena je lokalna povezava z večjo prisotnostjo letečih rib ob jutranjem vzhodu konec junija.
+- Bittoéng Panjala: »zvezde ribiške mreže«, podoba čolna in ribičev; povezana z ribami bambang in hladnejšim obdobjem. Ne predstavljaj kot univerzalno sezonsko pravilo.
+- Bittoéng Tallu-tallu: dve skupini po tri zvezde v Orionu, povezani z vzhodno smerjo ob svitu.
+- Bittoéng Naga: Mlečna cesta, lokalno povezana z ribolovnimi območji in opazovanjem močnega vetra.
+- Bittoéng Bawi: Venera kot večerna »prašičja zvezda«; Bittoéng Pambawa Allo: Venera kot jutranja »zvezda, ki nosi sonce«. Ne mešaj obeh imen ali vlog.
+- Pomorska navigacija je vključevala sezonske vetrove/mon sune in širše izkušnje morja; ne zmanjšuj je na zvezdni kompas. Raziskava poroča, da so mlajši ribiči ob času študije manj uporabljali stare zvezdne vzorce.
+- Galerija: “Sandeq boats in Majene, West Sulawesi, Indonesia.jpg”, Lfvalle1, 20. 9. 2010, CC BY-SA 3.0; “Perahu Sandeq.jpg”, Rahmaziz, 21. 8. 2024, CC BY-SA 4.0. Prva prikazuje plovila v Majene; druga je muzejski primerek sandeq iz Parepareja.
+- Viri: Rasyid, Hidayat & Orchiston (2020); indonezijski *Katalog Warisan Budaya Takbenda Indonesia* (2018), zapis Sandeq.

@@ -201,10 +201,13 @@
     },
     {
       "id": "mandar",
-      "name": "Mandar",
-      "license": "CC BY-SA",
-      "status": "candidate",
-      "note": "Attribution and share-alike."
+      "name": "Mandarsko nebo · zvezde pomorščakov",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijski fotografiji CC BY-SA 3.0 in CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Poglavje temelji predvsem na Rasyid, Hidayat & Orchiston (2020), ki so z intervjuji starejših ribičev in terenskim preverjanjem dokumentirali nebesna znamenja v okolici Majene. Raziskava uporablja Stellarium za identifikacijo zvezd, vendar BLINKITA ne prevzema njihovih ilustracij ali zvezdnih linij. Avtorji v povzetku naštejejo deset znamenj, v zaključku enajst, zato poglavje ne navaja skupnega števila kot dokončnega. Imena in sezonske povezave so lokalno dokumentirane, ne univerzalne za vse Mandare. Razlikuj Bittoéng Bawi in Pambawa Allo kot dve lokalni poimenovanji Venere.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; fotografiji sandeq Rahmaziz · CC BY-SA 4.0 in Lfvalle1 · CC BY-SA 3.0.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Sandeq na obali Majene (Lfvalle1, CC BY-SA 3.0) in muzejski primerek sandeq iz Parepareja (Rahmaziz, CC BY-SA 4.0)."
     },
     {
       "id": "maori",
