@@ -273,9 +273,9 @@ body.modal-open{overflow:hidden}
    const data=await response.json();const p=data.my_profile||{};
    let birthPlace="";
    try{
-    const natalResponse=await fetch("/api/horoscope",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+    const natalResponse=await fetch("/api/profile",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
     const natalData=await natalResponse.json().catch(()=>({}));
-    if(natalResponse.ok)birthPlace=natalData.natal_profile?.birth_place||"";
+    if(natalResponse.ok)birthPlace=natalData.profile?.birth_place||"";
    }catch(_error){}
    const savedLocation=p.location_label||"";
    $("lightDisplayName").value=p.display_name||"";
