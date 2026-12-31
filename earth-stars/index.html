@@ -273,7 +273,7 @@ body.modal-open{overflow:hidden}
    const data=await response.json();const p=data.my_profile||{};
    let birthPlace="";
    try{
-    const natalResponse=await fetch("/api/profile",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+    const natalResponse=await fetch("/api/profile",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
     const natalData=await natalResponse.json().catch(()=>({}));
     if(natalResponse.ok)birthPlace=natalData.profile?.birth_place||"";
    }catch(_error){}
