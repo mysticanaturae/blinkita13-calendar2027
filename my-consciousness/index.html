@@ -55,7 +55,8 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
 </main>
 <footer><strong>BLINKITA® · MY CONSCIOUSNESS</strong><p>Tvoje nebo. Tvoja zgodba. · © BLINKITA 2026–2027</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+<script type="module">
+import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
 (function(){
  const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
  const status=document.getElementById("sharedProfileStatus");
@@ -100,6 +101,8 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
    addDetail("Ura rojstva",String(profile.birth_local_time||"").slice(0,5));
    addDetail("Rojstni kraj",profile.birth_place);
    addDetail("Časovni pas",profile.time_zone);
+   const birthEnergy=calculateTzolkin(profile.birth_date);
+   addDetail("Rojstna energija Tzolk'in",birthEnergy.combination+" · Ton "+birthEnergy.tone);
    content=previous;
    edit.href="../premium/";edit.textContent="UREDI V MY STAR ORIGIN ↗";
   }catch(error){
@@ -109,7 +112,7 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
    const note=document.createElement("p");note.textContent=error.message||"Povezava trenutno ni na voljo.";content.append(note);
   }
  }
- db.auth.onAuthStateChange(function(){loadSharedProfile();});
+ db.auth.onAuthStateChange(function(){Promise.resolve().then(loadSharedProfile);});
  loadSharedProfile();
 })();
 </script>
