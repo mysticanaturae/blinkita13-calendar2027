@@ -623,6 +623,15 @@ async function loadAccount(){const result=await db.auth.getSession();session=res
  if(profile){if(profile.sun_constellation)$("sun").value=profile.sun_constellation;if(profile.moon_constellation)$("moon").value=profile.moon_constellation;if(profile.ascendant_constellation)$("ascendant").value=profile.ascendant_constellation;if(profile.birth_date)$("birthDate").value=profile.birth_date;}
  natalProfile=data.natal_profile||null;
  $("birthDate").disabled=!!natalProfile;
+ try{
+  const lightsResponse=await fetch("/api/lights",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+  if(lightsResponse.ok){
+   const lightsData=await lightsResponse.json();
+   const savedEarthLocation=lightsData.my_profile?.location_label||"";
+   const localEarthLocation=localStorage.getItem("blinkita_horoscope_earth_location_v1")||"";
+   $("earthLocation").value=savedEarthLocation||localEarthLocation||natalProfile?.birth_place||"";
+  }
+ }catch(_error){}
  if(natalProfile){
   $("sharedNatalProfile").hidden=false;
   $("sharedNatalProfileName").textContent=natalProfile.profile_name||"Moj rojstni profil";
