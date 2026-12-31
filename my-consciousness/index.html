@@ -82,7 +82,7 @@ import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
     const note=document.createElement("p");note.textContent="Ko se prijaviš v svoj BLINKITA račun, se tukaj prikaže tvoj shranjeni rojstni profil. Isti profil uporabljajo MY STAR ORIGIN, MY CONSCIOUSNESS, BLINKITA HOROSCOPE in EARTH STARS.";
     content.append(note);edit.href="../premium/?flow=login";edit.textContent="PRIJAVA IN MOJ PROFIL ↗";return;
    }
-   const response=await fetch("../api/profile",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+   const response=await fetch("../api/profile",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
    const data=await response.json().catch(()=>({}));
    if(request!==sequence)return;
    if(!response.ok)throw new Error(data.error||"Osebnega profila trenutno ni mogoče naložiti.");
@@ -90,7 +90,7 @@ import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
    content.replaceChildren();
    if(!profile){
     setMessage("Račun je povezan · rojstni profil še ni shranjen.");
-    const note=document.createElement("p");note.textContent="V MY STAR ORIGIN ustvari in shrani svoj rojstni profil. Ko je shranjen, ga lahko MY CONSCIOUSNESS in BLINKITA HOROSCOPE uporabljajo brez ponovnega vnosa rojstnih podatkov.";
+    const note=document.createElement("p");note.textContent="V MY STAR ORIGIN ustvari in shrani svoj rojstni profil. Ko je shranjen, ga MY CONSCIOUSNESS, BLINKITA HOROSCOPE in EARTH STARS uporabljajo brez ponovnega vnosa rojstnih podatkov.";
     content.append(note);edit.href="../premium/";edit.textContent="USTVARI ROJSTNI PROFIL ↗";return;
    }
    setMessage("Profil je povezan z vsemi štirimi svetovi.");
