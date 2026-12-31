@@ -123,6 +123,11 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}bu
 <section class="panel">
  <div class="eyebrow" id="todayLabel">DANAŠNJI DAN</div><h2>Tvoje tri nebesne točke</h2>
  <p class="muted">Izberi svoja tri ozvezdja po BLINKITA 13. Če imaš shranjen rojstni profil, se rojstni datum in tvoje izbire naložijo samodejno. Sicer jih lahko vneseš ročno.</p>
+  <div id="sharedNatalProfile" class="muted" hidden style="margin:14px 0;padding:12px 14px;border:1px solid #b99b6077;border-radius:11px;background:#d8b66b0c">
+   <strong id="sharedNatalProfileName" style="color:#f4dfaa;font:16px Georgia,serif"></strong>
+   <span id="sharedNatalProfileDetails"></span>
+   <a href="../premium/" style="display:inline-block;margin-left:8px;color:#d8b66b;text-decoration:none">Uredi v MY STAR ORIGIN ↗</a>
+  </div>
  <div class="grid" style="margin-top:16px">
   <label>Sonce<select id="sun"></select></label><label>Luna<select id="moon"></select></label><label>Ascendent<select id="ascendant"></select></label>
   <label>Datum rojstva<input id="birthDate" type="date" autocomplete="bday"></label>
@@ -617,6 +622,13 @@ async function loadAccount(){const result=await db.auth.getSession();session=res
  if(profile?.birth_date)$("birthDate").value=profile.birth_date;safeText("readCount",data.monthly_reads||0);safeText("totalReadCount",data.total_participation||0);safeText("journalCount",data.monthly_journals||0);safeText("totalJournalCount",data.total_journals||0);
  if(profile){if(profile.sun_constellation)$("sun").value=profile.sun_constellation;if(profile.moon_constellation)$("moon").value=profile.moon_constellation;if(profile.ascendant_constellation)$("ascendant").value=profile.ascendant_constellation;if(profile.birth_date)$("birthDate").value=profile.birth_date;}
  natalProfile=data.natal_profile||null;
+ if(natalProfile){
+  $("sharedNatalProfile").hidden=false;
+  $("sharedNatalProfileName").textContent=natalProfile.profile_name||"Moj rojstni profil";
+  $("sharedNatalProfileDetails").textContent=" · "+natalProfile.birth_date+" · "+String(natalProfile.birth_local_time||"").slice(0,5)+" · "+(natalProfile.birth_place||"");
+ }else{
+  $("sharedNatalProfile").hidden=true;
+ }
  if(data.natal_profile){
   try{const natalTriplet=await deriveNatalTriplet(data.natal_profile);if(natalTriplet){natalChart=natalTriplet.chart;if(!profile?.sun_constellation)$("sun").value=natalTriplet.sun;if(!profile?.moon_constellation)$("moon").value=natalTriplet.moon;if(!profile?.ascendant_constellation)$("ascendant").value=natalTriplet.ascendant;profile={...(profile||{}),birth_date:natalTriplet.birth_date,sun_constellation:profile?.sun_constellation||natalTriplet.sun,moon_constellation:profile?.moon_constellation||natalTriplet.moon,ascendant_constellation:profile?.ascendant_constellation||natalTriplet.ascendant};}}
   catch(error){$("profileStatus").textContent="Rojstni profil je najden, vendar razširjene nebesne slike ni bilo mogoče izračunati: "+error.message;}
