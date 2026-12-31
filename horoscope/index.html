@@ -371,7 +371,7 @@ function renderTzolkinPanel(){
   addBridgeItem("Tvoja osebna BLINKITA kombinacija",personal.personal.combination,"Interpretativna povezava rojstne in kolektivne energije · "+personal.personal.cycleDay+"/260");
   bridge.append(grid);
   const question=document.createElement("p");question.textContent="Vprašanje za osebni dnevnik: Kateri del pomena tvoje rojstne energije danes prepoznaš v temi kolektivnega dne in kaj želiš s tem uvidom narediti?";bridge.append(question);
-  const link=document.createElement("a");link.href="https://www.blinkita.si/sl/koda-casa.html";link.target="_blank";link.rel="noopener noreferrer";link.textContent="ODPRI CELOTNO OSEBNO KODO ČASA ↗";bridge.append(link);
+  const link=document.createElement("a");link.href="../my-consciousness/";link.textContent="NADALJUJ V MY CONSCIOUSNESS ↗";bridge.append(link);
   panel.append(bridge);
  }
  let journeySnapshot=null;
@@ -424,7 +424,7 @@ function renderTzolkinPanel(){
    textarea.focus();
   });
   journalActions.append(journalButton);journey.append(journalActions);
-  const link=document.createElement("a");link.href="https://www.blinkita.si/sl/potovanje-zivosti.html";link.target="_blank";link.rel="noopener noreferrer";link.textContent="NADALJUJ V 260-DNEVNO POTOVANJE ŽIVOSTI ↗";journey.append(link);
+  const link=document.createElement("a");link.href="../my-consciousness/";link.textContent="RAZIŠČI ORODJA MY CONSCIOUSNESS ↗";journey.append(link);
   panel.append(journey);
  }
  if(personal){
