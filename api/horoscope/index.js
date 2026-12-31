@@ -1,5 +1,5 @@
 const {getAuthenticatedUser}=require("../../lib/supabase");
-const {load,saveProfile,saveJournal,getState,access,dateValue}=require("../../lib/horoscope");
+const {load,saveProfile,saveJournal,saveJourneyClosure,getState,access,dateValue}=require("../../lib/horoscope");
 module.exports=async function handler(req,res){
  const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
  const date=String(req.query?.date||new Date().toISOString().slice(0,10));
@@ -14,6 +14,7 @@ module.exports=async function handler(req,res){
    const user=await getAuthenticatedUser(token);const body=typeof req.body==="string"?JSON.parse(req.body):(req.body||{});const action=String(body.action||"");
    if(action==="profile"){const profile=await saveProfile(user.id,body);return res.status(200).json({ok:true,profile});}
    if(action==="journal"){const tier=await access(user.id);if(!tier.isPremium)return res.status(403).json({error:"Shranjevanje osebnega dnevnika je vključeno v Premium dostop."});const date=String(body.reading_date||"");await saveJournal(user.id,body);const state=await getState(user.id,date);return res.status(200).json({ok:true,monthly_journals:state.monthly_journals});}
+   if(action==="journey_closure"){const tier=await access(user.id);if(!tier.isPremium)return res.status(403).json({error:"Zaključni pregled je vključen v Premium dostop."});const journey_closure=await saveJourneyClosure(user.id,body);return res.status(200).json({ok:true,journey_closure});}
    return res.status(400).json({error:"Neznana zahteva."});
   }
   res.setHeader("Allow","GET, POST");return res.status(405).json({error:"Method not allowed."});
