@@ -1102,10 +1102,10 @@ async function loadProfiles(){
  if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
  if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
  const fragment=document.createDocumentFragment();
- data.forEach(profile=>{
+ data.forEach((profile,index)=>{
   const item=document.createElement("div");item.className="profile-item";
   const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
-  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place;
+  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place+(index===0?" · trenutno uporabljen v Multiverse":"");
   info.append(title,detail);
   const actions=document.createElement("div");actions.className="profile-actions";
   const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
