@@ -7,6 +7,8 @@ module.exports=async function handler(req,res){
   const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
   if(!token)return res.status(401).json({error:"Za ogled osebnega profila se prijavi v BLINKITA račun."});
   try{
+    res.setHeader("Cache-Control","private, no-store, max-age=0, must-revalidate");
+    res.setHeader("Pragma","no-cache");
     const result=await getSharedProfile(token);
     return res.status(200).json({profile:result.profile});
   }catch(error){
