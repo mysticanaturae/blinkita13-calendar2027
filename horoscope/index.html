@@ -116,7 +116,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}bu
 </style>
 </head>
 <body>
-<div class="mv-global-nav"><a class="mv-home" href="../">✦ BLINKITA MULTIVERSE</a><nav aria-label="Prehodi med svetovi"><a href="../koledar-2027.html">KOLEDAR 2027</a><a href="../planetarium/">PLANETARIUM</a><a href="../earth-stars/">EARTH STARS</a><a href="../premium/">MY STAR ORIGIN</a><a href="https://www.blinkita.si/sl/time.html">MY CONSCIOUSNESS</a><a href="../horoscope/">HOROSKOP</a></nav></div>
+<div class="mv-global-nav"><a class="mv-home" href="../">✦ BLINKITA MULTIVERSE</a><nav aria-label="Prehodi med svetovi"><a href="../koledar-2027.html">KOLEDAR 2027</a><a href="../planetarium/">PLANETARIUM</a><a href="../earth-stars/">EARTH STARS</a><a href="../premium/">MY STAR ORIGIN</a><a href="../my-consciousness/">MY CONSCIOUSNESS</a><a href="../horoscope/">HOROSKOP</a></nav></div>
 <header><div><div class="brand">BLINKITA · LIVING SKY</div><h1>BLINKITA HOROSKOP</h1><p class="lead">Tvoj osebni dnevni utrip skozi Sonce, Luno in ascendent. Vsak dan novo poglavje, brez dolgega uvoda in brez kopiranja horoskopa za sosedovo teto.</p></div>
 </header>
 <main>
@@ -174,18 +174,10 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}bu
  <div id="journalEditor" hidden><label for="journalText">Moj zapis · <span id="journalDate"></span></label><textarea id="journalText" maxlength="12000" placeholder="Danes sem opazil/a …"></textarea><div class="actions"><button class="primary" id="saveJournal">Shrani moj dnevni zapis</button><button id="loadJournal">Naloži zapis za današnji dan</button></div><div class="status" id="journalStatus" role="status"></div><div id="journalHistory" class="muted"></div></div>
 </section>
 <section class="panel" id="timePaths">
- <div class="eyebrow">BLINKITA TIME · NADALJUJ RAZISKOVANJE</div><h2 id="timePathTitle">Tvoj naslednji korak v živem času</h2>
- <p class="muted" id="timePathIntro">Dnevni horoskop je vstopna točka. Izberi portal, ki tvojo današnjo temo razširi v osebno, razvojno ali skupno raziskovanje.</p>
- <div class="time-path-grid">
-  <article class="time-path-card" data-min-tier="PREMIUM"><span class="time-path-tag"></span><h3>Osebna Koda Časa™</h3><p>Rojstna koda, trecena in pet položajev majevske križne postavitve. Razišči osebno izhodišče tradicionalnega 260-dnevnega cikla.</p><a href="https://www.blinkita.si/sl/koda-casa.html">ODPRI KODO ČASA ↗</a></article>
-  <article class="time-path-card" data-min-tier="BASIC"><span class="time-path-tag"></span><h3>Živi koledar Časa</h3><p>Spremljaj 260-dnevni cikel, 13 uredniških poglavij in sedem področij življenja. Dnevni simbol poveži z opazovanjem in izbiro.</p><a href="https://www.blinkita.si/sl/zivi-koledar-casa.html">ODPRI ŽIVI KOLEDAR ↗</a></article>
-  <article class="time-path-card" data-min-tier="PREMIUM"><span class="time-path-tag"></span><h3>260 dni Potovanja živosti</h3><p>Štiri povezane razsežnosti: živost, pomlajevanje, evolucija zavesti in metamorfoza človeka. Od dnevnega uvida do konkretne prakse.</p><a href="https://www.blinkita.si/sl/potovanje-zivosti.html">VSTOPI V POTOVANJE ↗</a></article>
-  <article class="time-path-card" data-min-tier="VIP"><span class="time-path-tag"></span><h3>Sveto partnerstvo</h3><p>Raziskuj dve osebni kodi, skupno partnersko kodo in dnevno dinamiko kot izhodišče za pogovor in refleksijo.</p><a href="https://www.blinkita.si/sl/sveto-partnerstvo.html">RAZIŠČI PARTNERSTVO ↗</a></article>
-  <article class="time-path-card" data-min-tier="VIP"><span class="time-path-tag"></span><h3>Tzolk'in Kolektiv</h3><p>Poveži osebne rojstne kode družine, ekipe ali skupnosti v skupno simbolno polje in dnevno refleksijo.</p><a href="https://www.blinkita.si/sl/tzolkin-kolektiv.html">RAZIŠČI KOLEKTIV ↗</a></article>
- </div>
- <p class="time-path-note">Ti portali so trenutno samostojna orodja BLINKITA TIME. Njihovi profili in zapisi se še ne sinhronizirajo samodejno z dnevnikom Horoskopa, članstvo v Horoskopu pa samo po sebi ne zaklepa ali odklepa funkcij znotraj teh ločenih strani. Oznake priporočene ravni kažejo vsebinsko povezavo, ne tehnične omejitve dostopa.</p>
- <div class="actions"><a href="https://www.blinkita.si/sl/time.html" style="color:#f4dfaa;font-size:11px;align-self:center">PREGLEJ VSE POTI BLINKITA TIME ↗</a></div>
-</section>
+  <div class="eyebrow">BLINKITA MULTIVERSE · MY CONSCIOUSNESS</div><h2 id="timePathTitle">Raziskovanje energije in časa</h2>
+  <p class="muted" id="timePathIntro">Osebna in kolektivna energija tradicionalnega Tzolk'ina ter razvojna orodja imajo zdaj svoj prostor v MY CONSCIOUSNESS.</p>
+  <div class="actions"><a href="../my-consciousness/" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #d8b66b;border-radius:999px;color:#f4dfaa;text-decoration:none;font-size:11px;letter-spacing:.12em">VSTOPI V MY CONSCIOUSNESS ↗</a></div>
+ </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
@@ -638,8 +630,8 @@ async function loadAccount(){const result=await db.auth.getSession();session=res
 function renderTimePaths(){
  const level={GUEST:0,FREE:0,BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4}[currentTier]||0;
  const labels={BASIC:"BASIC",PREMIUM:"PREMIUM",VIP:"VIP"};
- const names={BASIC:"Osnovna povezava s 260-dnevnim ritmom.",ADVANCED:"Poveži dnevni ritem z osebnim raziskovanjem in prakso.",PREMIUM:"Tvoj naslednji korak je osebni čas: rojstna koda, 260-dnevna pot in dnevnik.",VIP:"Odpri širšo raziskavo osebnega, partnerskega in kolektivnega časa."};
- safeText("timePathIntro",names[currentTier]||"Dnevni horoskop je vstopna točka. Izberi portal, ki tvojo današnjo temo razširi v osebno, razvojno ali skupno raziskovanje.");
+ const names={BASIC:"V MY CONSCIOUSNESS najdeš orodja za raziskovanje tradicionalnega Tzolk'ina in 260-dnevnega ritma.",ADVANCED:"V MY CONSCIOUSNESS nadaljuj osebno raziskovanje časa, energije in zavestne prakse.",PREMIUM:"Osebna Koda Časa in 260-dnevna pot sta zbrani v MY CONSCIOUSNESS.",VIP:"V MY CONSCIOUSNESS so zbrana tudi partnerska in kolektivna orodja Tzolk'ina."};
+ safeText("timePathIntro",names[currentTier]||"Orodja tradicionalnega Tzolk'ina in raziskovanja zavesti najdeš v MY CONSCIOUSNESS.");
  document.querySelectorAll(".time-path-card").forEach(card=>{
   const required=card.dataset.minTier;
   const threshold={BASIC:1,PREMIUM:3,VIP:4}[required]||0;
