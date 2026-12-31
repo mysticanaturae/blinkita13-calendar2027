@@ -32,7 +32,7 @@ main{max-width:1160px;margin:0 auto;padding:48px 22px 72px}
 footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;padding:28px 18px 35px;color:#9eabb5}
 footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}footer p{font-size:10px;margin:10px 0 0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-global-nav{justify-content:center}.mv-global-nav nav{justify-content:center}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.card{min-height:180px}.hero{padding:52px 18px 42px}main{padding:36px 15px 54px}.mv-global-nav a{font-size:9px;padding:6px 7px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{min-height:180px}.hero{padding:52px 18px 42px}main{padding:36px 15px 54px}.mv-global-nav a{font-size:9px;padding:6px 7px}.profile-details{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -59,7 +59,7 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
 (function(){
  const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
  const status=document.getElementById("sharedProfileStatus");
- const content=document.getElementById("sharedProfileContent");
+ let content=document.getElementById("sharedProfileContent");
  const edit=document.getElementById("sharedProfileEdit");
  let sequence=0;
  function setMessage(message){status.textContent=message;}
