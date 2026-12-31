@@ -505,15 +505,22 @@ async function startSkyCultureLayer(){
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Dresden_Codex_-_eclypses_pages_51_-_58.jpg?width=1800",label:"Strani z mrkovnimi tabelami v Dresdenskem kodeksu"},
    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Madrid_Codex_astronomer.png",label:"Podoba opazovalca neba iz Madridskega kodeksa"}
   ]};
-  let cultureGalleryIndex=0,cultureGalleryItems=[];
+  let cultureGalleryIndex=0,cultureGalleryItems=[],cultureGalleryFailed=new Set();
   const gallery=$("cultureGallery"),galleryImage=$("cultureGalleryImage"),galleryCaption=$("cultureGalleryCaption"),galleryCount=$("cultureGalleryCount");
-  function showCultureGalleryItem(){if(!cultureGalleryItems.length){gallery.hidden=true;return}const item=cultureGalleryItems[cultureGalleryIndex];galleryImage.src=item.src;galleryImage.alt=item.label;galleryCaption.textContent=item.label;galleryCount.textContent=(cultureGalleryIndex+1)+" / "+cultureGalleryItems.length}
+  function showCultureGalleryItem(){
+   if(!cultureGalleryItems.length||cultureGalleryFailed.size>=cultureGalleryItems.length){gallery.hidden=true;return}
+   let attempts=0;while(cultureGalleryFailed.has(cultureGalleryIndex)&&attempts<cultureGalleryItems.length){cultureGalleryIndex=(cultureGalleryIndex+1)%cultureGalleryItems.length;attempts++}
+   if(cultureGalleryFailed.has(cultureGalleryIndex)){gallery.hidden=true;return}
+   const index=cultureGalleryIndex,item=cultureGalleryItems[index];
+   galleryImage.onerror=()=>{if(cultureGalleryIndex!==index)return;cultureGalleryFailed.add(index);if(cultureGalleryFailed.size>=cultureGalleryItems.length){gallery.hidden=true;return}cultureGalleryIndex=(index+1)%cultureGalleryItems.length;showCultureGalleryItem()};
+   galleryImage.onload=()=>{galleryImage.hidden=false};galleryImage.hidden=false;gallery.hidden=false;galleryImage.src=item.src;galleryImage.alt=item.label;galleryCaption.textContent=item.label;galleryCount.textContent=(index+1)+" / "+cultureGalleryItems.length;
+  }
   $("cultureGalleryPrev").addEventListener("click",()=>{if(!cultureGalleryItems.length)return;cultureGalleryIndex=(cultureGalleryIndex-1+cultureGalleryItems.length)%cultureGalleryItems.length;showCultureGalleryItem()});
   $("cultureGalleryNext").addEventListener("click",()=>{if(!cultureGalleryItems.length)return;cultureGalleryIndex=(cultureGalleryIndex+1)%cultureGalleryItems.length;showCultureGalleryItem()});
-  function loadCultureGallery(id){const files=cultureGalleryFiles[id]||[];cultureGalleryItems=files.map(file=>typeof file==="string"?({src:DATA+"sky-cultures/cultures/"+encodeURIComponent(id)+"/illustrations/"+encodeURIComponent(file),label:file.replace(/\.webp$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase())}):file);cultureGalleryIndex=0;gallery.hidden=!cultureGalleryItems.length;showCultureGalleryItem()}
+  function loadCultureGallery(id){const files=cultureGalleryFiles[id]||[];cultureGalleryItems=files.map(file=>typeof file==="string"?({src:DATA+"sky-cultures/cultures/"+encodeURIComponent(id)+"/illustrations/"+encodeURIComponent(file),label:file.replace(/\.webp$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase())}):file);cultureGalleryIndex=0;cultureGalleryFailed=new Set();gallery.hidden=!cultureGalleryItems.length;showCultureGalleryItem()}
   async function loadCulture(id){
    if(!id){culture=null;$("skyCultureStories").hidden=true;return}
-   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian"];
+   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian","belarusian","anutan","blackfoot","bugis","korean","navajo","pawnee","tongan"];
    if(storyCultures.includes(id)){
     try{
      const folder=id==="maya"?"maya":"cultures/"+encodeURIComponent(id);
