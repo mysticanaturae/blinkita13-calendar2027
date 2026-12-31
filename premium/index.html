@@ -1223,11 +1223,13 @@ async function openSavedProfile(profile){
    $("saveStatus").textContent="Podatki obrazca so se med odpiranjem spremenili. Izračun starega profila ni bil prikazan. Ko končaš urejanje, izračunaj nov zemljevid.";
    return;
   }
+  const {data:selection,error:selectionError}=await db.from("natal_profiles").update({updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
+  if(selectionError)throw selectionError;
+  if(!selection)throw new Error("Izbranega profila ni bilo mogoče potrditi v zasebnem arhivu. Drugi svetovi zato ohranijo dosedanji aktivni profil.");
   currentProfileId=profile.id;lastChart=chart;
-  const {error:selectionError}=await db.from("natal_profiles").update({updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId);
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
-  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"")+(selectionError?" Profil je odprt, vendar izbire ni bilo mogoče sinhronizirati z drugimi svetovi: "+selectionError.message:"");
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
  }catch(error){
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
    openingProfileId=null;currentProfileId=null;lastChart=null;
