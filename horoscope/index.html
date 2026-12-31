@@ -411,7 +411,7 @@ function renderTzolkinPanel(){
   }
   journey.append(dimensions);
   const reflection=document.createElement("p");reflection.textContent="Skupno vprašanje dneva: "+(daily.question||"Kaj od današnjega uvida lahko preneseš v eno konkretno dejanje?");journey.append(reflection);
-  const note=document.createElement("p");note.className="muted";note.textContent="Štiri razsežnosti so tukaj uporabljene kot dnevni refleksijski okvir BLINKITA Horoskopa. Ne nadomeščajo izvirnih dnevnih vaj Potovanja živosti. Sinhronizacija osebnih dnevnikov med portaloma še ni vključena.";journey.append(note);
+  const note=document.createElement("p");note.className="muted";note.textContent="Štiri razsežnosti ponujajo dnevni refleksijski okvir, s katerim lahko današnje uvide povežeš s svojim vsakdanjim življenjem.";journey.append(note);
   const journalActions=document.createElement("div");journalActions.className="actions";
   const journalButton=document.createElement("button");journalButton.type="button";journalButton.className="primary";journalButton.textContent="PRENESI ŠTIRI VPRAŠANJA V MOJ DNEVNIK";
   journalButton.addEventListener("click",()=>{
