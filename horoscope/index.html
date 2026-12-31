@@ -122,7 +122,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}bu
 <main>
 <section class="panel">
  <div class="eyebrow" id="todayLabel">DANAŠNJI DAN</div><h2>Tvoje tri nebesne točke</h2>
- <p class="muted">Izberi svoja tri ozvezdja po BLINKITA 13. Če imaš shranjen rojstni profil, se rojstni datum in tvoje izbire naložijo samodejno. Sicer jih lahko vneseš ročno.</p>
+ <p class="muted">Tvoje tri nebesne točke se izračunajo iz skupnega rojstnega profila. Če je profil shranjen v MY STAR ORIGIN, se rojstni datum zaklene za urejanje tukaj. Spremeniš ga v MY STAR ORIGIN, nato se posodobitev prenese tudi v ta svet. Tri nebesne točke lahko še vedno prilagodiš.</p>
   <div id="sharedNatalProfile" class="muted" hidden style="margin:14px 0;padding:12px 14px;border:1px solid #b99b6077;border-radius:11px;background:#d8b66b0c">
    <strong id="sharedNatalProfileName" style="color:#f4dfaa;font:16px Georgia,serif"></strong>
    <span id="sharedNatalProfileDetails"></span>
@@ -614,7 +614,7 @@ async function deriveNatalTriplet(natal){
  const find=body=>chart.positions.find(item=>item.body===body)?.constellation||null;
  return{sun:find("Sonce"),moon:find("Luna"),ascendant:find("Ascendent"),birth_date:natal.birth_date,chart};
 }
-async function loadAccount(){const result=await db.auth.getSession();session=result.data.session;
+async function loadAccount(){const result=await db.auth.getSession();session=result.data.session;$("birthDate").disabled=false;
  if(!session){$("loginLink").hidden=false;$("saveProfile").hidden=true;currentTier="GUEST";safeText("currentTier","OBISKOVALEC");renderTimePaths();$("journalLocked").hidden=false;$("journalEditor").hidden=true;renderGuestStats();syncReadButton();return}
  $("loginLink").hidden=true;$("saveProfile").hidden=false;
  try{const data=await api();profile=data.profile||null;isPremium=data.is_premium===true;currentTier=data.tier||"BASIC";safeText("currentTier",currentTier);renderTimePaths();
@@ -622,6 +622,7 @@ async function loadAccount(){const result=await db.auth.getSession();session=res
  if(profile?.birth_date)$("birthDate").value=profile.birth_date;safeText("readCount",data.monthly_reads||0);safeText("totalReadCount",data.total_participation||0);safeText("journalCount",data.monthly_journals||0);safeText("totalJournalCount",data.total_journals||0);
  if(profile){if(profile.sun_constellation)$("sun").value=profile.sun_constellation;if(profile.moon_constellation)$("moon").value=profile.moon_constellation;if(profile.ascendant_constellation)$("ascendant").value=profile.ascendant_constellation;if(profile.birth_date)$("birthDate").value=profile.birth_date;}
  natalProfile=data.natal_profile||null;
+ $("birthDate").disabled=!!natalProfile;
  if(natalProfile){
   $("sharedNatalProfile").hidden=false;
   $("sharedNatalProfileName").textContent=natalProfile.profile_name||"Moj rojstni profil";
