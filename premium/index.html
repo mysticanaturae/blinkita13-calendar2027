@@ -1230,6 +1230,7 @@ async function openSavedProfile(profile){
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
   $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
+  await loadProfiles();
  }catch(error){
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
    openingProfileId=null;currentProfileId=null;lastChart=null;
