@@ -113,7 +113,7 @@ body.modal-open{overflow:hidden}
    <div id="lightsSignIn" class="light-empty"><p style="margin:0 0 14px">Za shranjevanje in urejanje svoje Earth Star potrebuješ brezplačen BLINKITA račun. Članstvo oziroma plačljivi paket ni pogoj.</p><a class="lights-primary" href="../premium/?flow=login&amp;return=earth-stars" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 20px;border-radius:999px">Prijava v BLINKITA račun</a><p style="font-size:12px;margin:12px 0 0;color:var(--muted)">Po prijavi te samodejno vrnemo sem, kjer lahko shraniš svojo Earth Star.</p></div>
    <form id="lightsProfileForm" class="lights-form" hidden>
     <label>Prikazno ime · samo za aktivne člane<input id="lightDisplayName" maxlength="60" autocomplete="nickname" placeholder="Kako želiš biti prikazan/a?"></label>
-    <label>Kraj in država<input id="lightLocation" maxlength="100" autocomplete="address-level2" placeholder="npr. Hopkins, Belize"></label>
+    <label>Kraj, kjer trenutno zasidraš svojo Earth Star<input id="lightLocation" maxlength="100" autocomplete="address-level2" placeholder="npr. Hopkins, Belize"></label><p class="lights-footnote" id="earthStarLocationHint">Če imaš shranjen rojstni profil, se njegov kraj predlaga samodejno. Lokacijo lahko spremeniš, kadar potuješ.</p>
     <label>Tvoja Tzolk'in energija<input id="lightTzolkin" maxlength="100" placeholder="npr. 12 Jaguar · 13 Orel"></label>
     <label>Kratek opis<input id="lightBio" maxlength="500" placeholder="Nekaj besed o tebi (neobvezno)"></label>
     <label>Spletna stran<input id="lightWebsite" maxlength="300" type="url" placeholder="https://…"></label>
@@ -271,13 +271,26 @@ body.modal-open{overflow:hidden}
    const response=await fetch("/api/lights",{headers:{Authorization:"Bearer "+session.access_token}});
    if(!response.ok)throw new Error("Profila ni bilo mogoče naložiti.");
    const data=await response.json();const p=data.my_profile||{};
+   let birthPlace="";
+   try{
+    const natalResponse=await fetch("/api/horoscope",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+    const natalData=await natalResponse.json().catch(()=>({}));
+    if(natalResponse.ok)birthPlace=natalData.natal_profile?.birth_place||"";
+   }catch(_error){}
+   const savedLocation=p.location_label||"";
    $("lightDisplayName").value=p.display_name||"";
-   $("lightLocation").value=p.location_label||"";
+   $("lightLocation").value=savedLocation||birthPlace;
+   $("dailyLightLocation").value=savedLocation||birthPlace;
+   $("earthStarLocationHint").textContent=savedLocation
+    ?"Uporabljaš svojo zadnjo shranjeno lokacijo Earth Star. Spremeni jo lahko kadarkoli, tudi med potovanjem."
+    :birthPlace
+     ?"Predlagan je tvoj rojstni kraj iz MY STAR ORIGIN. Če si trenutno drugje, preprosto vpiši kraj, kjer želiš zasidrati svojo Earth Star."
+     :"V MY STAR ORIGIN še nimaš shranjenega rojstnega kraja. Kraj lahko vneseš tukaj in ga pozneje spremeniš.";
    $("lightTzolkin").value=p.tzolkin_energy||"";
    $("lightBio").value=p.bio||"";
    $("lightWebsite").value=p.website_url||"";
    $("lightPublic").checked=p.is_public===true;
-   $("lightsProfileStatus").textContent="Profil je povezan z računom.";
+   $("lightsProfileStatus").textContent="Račun in osebni profil sta povezana.";
   }catch(error){$("lightsProfileStatus").textContent=error.message;}
  }
  $("lightsProfileForm").addEventListener("submit",async event=>{
