@@ -1235,7 +1235,7 @@ async function openSavedProfile(profile){
    openingProfileId=null;currentProfileId=null;lastChart=null;
    $("saveProfile").textContent="Shrani rojstni profil";
    $("result").hidden=true;$("result").classList.remove("visible");
-   $("profileStatus").textContent="Profila ni bilo mogoče ponovno izračunati: "+error.message;
+   $("profileStatus").textContent="Profila ni bilo mogoče odpreti ali sinhronizirati: "+error.message;
   }
  }finally{
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
