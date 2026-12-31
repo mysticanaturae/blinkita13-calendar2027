@@ -1,0 +1,103 @@
+{
+  "title": "Bugis · nebo pomorščakov",
+  "eyebrow": "BUGIS · ZVEZDE, MORJE IN POMORSKO ZNANJE",
+  "intro": "Bugisi iz južnega Sulavezija imajo dolgo pomorsko zgodovino. Njihovo navigacijsko znanje je povezovalo zvezde, veter, tokove, valove, plimovanje, obrise kopnega in izkušnje posameznih pomorščakov. Zgodbe v tem poglavju se opirajo predvsem na etnografsko raziskavo Genea Ammarella med pomorščaki z otoka Balobaloang v Floreskem morju. To je natančen lokalni primer, ne popoln zemljevid vseh Bugisov ali vseh pomorskih skupnosti Sulavezija.",
+  "stories": [
+    {
+      "title": "Bintoéng balué · Zvezdi, ki kažejo proti jugu",
+      "text": "V etnografski raziskavi Genea Ammarella med pomorščaki z otoka Balobaloang sta zvezdi Alfa in Beta Kentavra zapisani kot bintoéng balué. Njuna večerna lega je v določenem delu vzhodnega monsuna kazala smer proti Bimi, gledano z Balobaloanga. Pomorščaki niso zgolj prepoznali dveh svetlih točk. Poznali so njihove vzhode, zahode in položaj nad obzorjem v različnih delih noči. Ime balué je Ammarell razložil kot »vdova pred poroko«. To je konkreten zapis lokalne skupnosti in ne univerzalno ime vseh Bugisov.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        },
+        {
+          "label": "Gene Ammarell · Bugis Navigation · Yale Southeast Asia Studies",
+          "url": "https://macmillan.yale.edu/southeast-asia/bugis-navigation"
+        }
+      ]
+    },
+    {
+      "title": "Bintoéng bola képpang · Hiša z eno krajšo oporo",
+      "text": "Južni križ, Crux, je bil v istem zapisu opisan kot bintoéng bola képpang, nepopolna hiša, pri kateri je ena opora krajša in zato deluje, kot da šepa. Pomorščaki so ga uporabljali skupaj z Alfa in Beta Kentavra za orientacijo na južnih poteh. V bližini je temna lisa meglice Ogljenega vreča, ki jo je pripovedna podoba povezala s kozo, bembé'. Koza, ki je bila vidna ali zakrita, je v opazovanem lokalnem izročilu pomagala razmišljati tudi o vremenu. Nebo je bilo torej hkrati kompas in pripovedni zemljevid.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        }
+      ]
+    },
+    {
+      "title": "Bintoéng kappala'é · Ladja na severnem nebu",
+      "text": "Na severnem nebu so pomorščaki iz Balobaloanga prepoznavali bintoéng kappala'é, »zvezde ladje«, v območju Velikega medveda. Skupina je pomagala določati severne smeri in poti proti Kalimantanu. Ammarell je zapisal, da sta bila znana dva nekoliko različna načina povezovanja zvezd v ladijsko podobo. To je lep opomnik, da ozvezdje ni nujno ena sama risba, ki jo vsi vidijo enako. Pomembno je bilo, kako se je njegova lega povezovala z obalo, pristaniščem in ciljem plovbe.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        },
+        {
+          "label": "Gene Ammarell · Bugis Navigation · Yale Southeast Asia Studies",
+          "url": "https://macmillan.yale.edu/southeast-asia/bugis-navigation"
+        }
+      ]
+    },
+    {
+      "title": "Bintoéng nagaé · Zmaj, ki se vije čez nebo",
+      "text": "Mlečna cesta je v zapisu iz Balobaloanga poimenovana bintoéng nagaé, zvezde zmaja. Njegova glava je bila na jugu, rep pa se je ovijal okoli neba. V območju Južnega križa je svetla meglica obkrožala »hišo«, temna lisa Ogljenega vreča pa je postala koza, ki išče zavetje pred dežjem. Takšna podoba povezuje svetle in temne dele neba v celoto, ki si jo je mogoče zapomniti. To je lokalno dokumentirana različica, ne splošna kozmologija vseh skupnosti na Sulaveziju.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        }
+      ]
+    },
+    {
+      "title": "Tanra tellué · Tri znamenja na Orionovem pasu",
+      "text": "Tri zvezde Orionovega pasu so v zapisu navedene kot tanra tellué, »znamenje treh«. Povezane so tudi z večjo skupino pajjékoé oziroma bintoéng rakkalaé, zvezdami pluga, ki zajemajo del Oriona. Te podobe povezujejo pomorsko in poljedelsko življenje: zvezde so bile uporabne pri orientaciji, hkrati pa so v širšem kulturnem okolju govorile o obdelovanju zemlje. Ammarell posebej opozarja, da se nekatera imena in poimenovanja prepletajo z makasarskimi izrazi. Zato jih ne predstavljamo kot čisto ločen, nespremenljiv slovar.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        }
+      ]
+    },
+    {
+      "title": "Worong-porongngé · Sedem zvezd Plejad",
+      "text": "Plejade so v Ammarellovi tabeli zapisane kot worong-porongngé oziroma bintoéng pitu, skupina sedmih zvezd. Njihovo pojavljanje in položaj na nebu sta bila v širšem otoškem jugovzhodnoazijskem prostoru povezana tudi z opazovanjem letnih časov. Pri Bugisih je treba razlikovati med konkretnimi navigacijskimi podatki, zabeleženimi med pomorščaki Balobaloanga, in širšimi regionalnimi praksami. Plejade so bile prepoznaven nebesni znak, vendar njihov pomen ni bil povsod enak.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        },
+        {
+          "label": "Hasanah & Suriamihardja · Astronomy in Buginese-Makassarese culture (2016)",
+          "url": "https://iopscience.iop.org/article/10.1088/1742-6596/771/1/012018"
+        }
+      ]
+    },
+    {
+      "title": "Bare' in timo' · Nebo, ki napoveduje veter",
+      "text": "V okolici južnega Sulavezija sta bila vzhodni in zahodni monsun osrednjega pomena za plovbo. Ammarell zapisuje izraza bare' za zahodno in timo' za vzhodno smer oziroma prevladujoči veter. Vzhodni monsun je v opisanem območju praviloma prinašal ugodnejše razmere, zahodni pa obdobja mirnejšega zraka, dežja in sunkov. Pomorščaki so zato zvezde brali skupaj z vetrom, valovi, tokovi, plimovanjem in oblikami obale. Nobena zvezda sama po sebi ni bila čarobni GPS. Znanje je nastajalo iz opazovanja celotnega morja.",
+      "sources": [
+        {
+          "label": "Gene Ammarell · Astronomy in the Indo-Malay Archipelago (2008)",
+          "url": "https://www.researchgate.net/publication/288985717_Astronomy_in_the_Indo-Malay_Archipelago"
+        },
+        {
+          "label": "Gene Ammarell · Bugis Navigation · Yale Southeast Asia Studies",
+          "url": "https://macmillan.yale.edu/southeast-asia/bugis-navigation"
+        }
+      ]
+    },
+    {
+      "title": "Pananrang · Luna, vreme in čas",
+      "text": "Raziskava Hasanah in Suriamihardja opisuje uporabo lunarnega obdobja v tradicionalnih zapisih Lontaraq, kjer so lunine mene povezovali z lokalnimi vremenskimi vzorci, imenovanimi Pananrang. Astronomsko znanje je bilo vključeno tudi v kmetijstvo, plovbo in določanje časa verskih praks. Avtorja opozarjata, da je znanje o teh rokopisih danes ranljivo, saj je strokovnjakov, ki jih znajo brati in razlagati, vse manj. Zato tega poglavja ne zapiramo v dokončen koledar. Odpiramo vrata k znanju, ki zahteva nadaljnje delo z jeziki, rokopisi in skupnostmi.",
+      "sources": [
+        {
+          "label": "Hasanah & Suriamihardja · Astronomy in Buginese-Makassarese culture (2016)",
+          "url": "https://iopscience.iop.org/article/10.1088/1742-6596/771/1/012018"
+        }
+      ]
+    }
+  ]
+}

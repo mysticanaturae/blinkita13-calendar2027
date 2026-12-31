@@ -1,0 +1,61 @@
+{
+  "title": "Azteško nebo",
+  "eyebrow": "NEBESKO ZNANJE · SREDNJA MEHIKA",
+  "intro": "Za Mexice oziroma Azteke je bilo nebo povezano s štetjem časa, obredi, kmetijskimi cikli in redom sveta. Ohranjenih zapisov je manj, kot bi si želeli, zato zgodovinarji združujejo kodekse, zgodnje kolonialne zapise in arheološke raziskave.",
+  "stories": [
+    {
+      "title": "Mamalhuaztli · ognjeni sveder",
+      "text": "Ime Mamalhuaztli je povezano z lesenim pripomočkom za prižiganje ognja. V raziskavah ga pogosto povezujejo z Orionovim pasom in mečem. Podoba zvezdnega ognjenega svedra se navezuje na obred Novega ognja, s katerim so ob koncu 52-letnega cikla obnavljali kozmični čas.",
+      "sources": [
+        {
+          "label": "Uta Berger · Aztec star constellations and Aztec cosmology",
+          "url": "https://web.cultural-astronomy.com/storage/app/media/Ocarina-Books/SEAC98-LOWRES.pdf#page=126"
+        },
+        {
+          "label": "Elson in Smith · Aztec New Fire Ceremony",
+          "url": "https://www.public.asu.edu/~mesmith9/1-CompleteSet/CE-MES-01-NewFire.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Tianquiztli · nebesna tržnica",
+      "text": "Plejade so v nekaterih zapisih povezane z imenom Tianquiztli, tržnica. Podoba množice na nebu spominja na živahen trg. Plejade so imele pomembno mesto tudi pri spremljanju 52-letnega koledarskega cikla in obredu Novega ognja.",
+      "sources": [
+        {
+          "label": "Uta Berger · Aztec star constellations and Aztec cosmology",
+          "url": "https://web.cultural-astronomy.com/storage/app/media/Ocarina-Books/SEAC98-LOWRES.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "title": "Citlaltlachtli · igra zvezdne žoge",
+      "text": "Ime Citlaltlachtli pomeni zvezdno igro z žogo. V razlagah je povezano z območjem, ki ga danes prepoznamo kot Dvojčka. Igra z žogo je imela v mezoameriških družbah obredni in kozmološki pomen, zato je bila tudi podoba na nebu več kot zgolj skupina svetlih točk.",
+      "sources": [
+        {
+          "label": "Uta Berger · Aztec star constellations and Aztec cosmology",
+          "url": "https://web.cultural-astronomy.com/storage/app/media/Ocarina-Books/SEAC98-LOWRES.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "title": "Xonecuilli · zavita oblika",
+      "text": "V kolonialnih virih se ime Xonecuilli pojavlja ob opisu zavite oziroma ukrivljene oblike na nebu. Raziskovalci so jo povezovali z različnimi zvezdnimi območji. V pripovednem izročilu se ime povezuje tudi z Nanahuatzinom in zgodbo o nastanku Sonca.",
+      "sources": [
+        {
+          "label": "Uta Berger · Aztec star constellations and Aztec cosmology",
+          "url": "https://web.cultural-astronomy.com/storage/app/media/Ocarina-Books/SEAC98-LOWRES.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "title": "Nebo in obnova časa",
+      "text": "Obred Novega ognja je zaznamoval zaključek 52-letnega cikla. Po izročilu so ugasnili ognjišča, nato pa ponovno prižgali ogenj kot znamenje, da se svet nadaljuje v novem časovnem obdobju. Opazovanje Plejad in drugih zvezdnih pojavov je bilo vpeto v širše razumevanje koledarja in kozmičnega reda.",
+      "sources": [
+        {
+          "label": "Elson in Smith · Aztec New Fire Ceremony",
+          "url": "https://www.public.asu.edu/~mesmith9/1-CompleteSet/CE-MES-01-NewFire.pdf"
+        }
+      ]
+    }
+  ]
+}

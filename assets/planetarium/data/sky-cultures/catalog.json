@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "title": "BLINKITA Planetarium · Sky Cultures",
+  "source": {
+    "repository": "https://github.com/Stellarium/stellarium-skycultures",
+    "format": "Stellarium Web Engine sky-culture format",
+    "reviewedAt": "2026-12-30",
+    "note": "Phase 1: all available illustrations for the four selected cultures are bundled locally. One Boorong illustration reference was omitted because the upstream image file is absent. Every remaining illustration has star anchors in the source data."
+  },
+  "integrationPolicy": {
+    "commercialProduct": true,
+    "rule": "Only integrate content whose stated license permits commercial use. Preserve attribution and share-alike obligations. Exclude non-commercial or no-derivatives material unless explicit permission is obtained. Check each image or map asset separately.",
+    "rendering": "Cultural line definitions use Hipparcos identifiers and render on the existing astronomical star field. Selected artwork is locally bundled and anchored to matching stars."
+  },
+  "cultures": [
+    {
+      "id": "anutan",
+      "name": "Anutansko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijska satelitska podoba NASA, javna domena.",
+      "status": "stories_ready",
+      "note": "Anuta je geografsko v Melaneziji, njeno prebivalstvo in jezikovna tradicija pa sta polinezijska. Zvezdne podobe so povzete iz etnografskih in jezikovnih zapisov; sodobne IAU oznake so samo orientacijske. Različice rekonstrukcij so izrecno označene.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; satelitska podoba NASA, javna domena.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: satelitska podoba otoka Anuta, NASA World Wind / GeoCover 2000, javna domena."
+    },
+    {
+      "id": "arabic_al-sufi",
+      "name": "Arabic · al-Sufi",
+      "license": "Text and data CC BY-ND 4.0; illustrations public domain",
+      "status": "exclude_pending_permission",
+      "note": "No-derivatives material; Stellarium-specific permission does not automatically extend to BLINKITA."
+    },
+    {
+      "id": "arabic_ancient",
+      "name": "Ancient Arabic",
+      "license": "CC BY-ND 4.0",
+      "status": "exclude_pending_permission",
+      "note": "No-derivatives; obtain direct permission before reuse."
+    },
+    {
+      "id": "arabic_arabian_peninsula",
+      "name": "Arabian Peninsula",
+      "license": "CC BY-ND 4.0",
+      "status": "exclude_pending_permission",
+      "note": "No-derivatives; obtain direct permission before reuse."
+    },
+    {
+      "id": "arabic_lunar_stations",
+      "name": "Arabic Lunar Stations",
+      "license": "CC BY-ND 4.0",
+      "status": "exclude_pending_permission",
+      "note": "No-derivatives; obtain direct permission before reuse."
+    },
+    {
+      "id": "aztec",
+      "name": "Azteško nebo · zgodbe",
+      "license": "GNU GPL v2.0",
+      "status": "stories_ready",
+      "note": "Izvirna raziskovalna sinteza BLINKITA.",
+      "attribution": "Raziskovalna sinteza BLINKITA na podlagi navedenih virov.",
+      "authors": "Enrique Gómez Candelario; prevod Rafael Rojas Segoviano; predelava Stellarium team",
+      "assets": "Javni prikaz zgodb brez Stellariumovih ilustracij ali zvezdnih povezav."
+    },
+    {
+      "id": "belarusian",
+      "name": "Belarusian",
+      "license": "Text and data CC BY-SA; illustrations Free Art License",
+      "status": "candidate",
+      "note": "Retain separate attribution and license for illustrations."
+    },
+    {
+      "id": "blackfoot",
+      "name": "Niitsitapi · nebo ljudstva",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijski fotografiji javna domena.",
+      "status": "stories_ready",
+      "note": "Niitsitapi/Blackfoot obsega sorodne skupnosti in različne krajevne ter družinske pripovedi. Poglavje ločuje sodobne skupnostne vire od zgodovinskega etnografskega zapisa Wisslerja in Duvalla (1908); ne združuje različic v eno samo kanonično zgodbo in ne reproducira obrednih motivov.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; zgodovinska fotografija Arthur Rafton-Canning, javna domena; zvezdna fotografija NASA/ESA/AURA, javna domena.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Blackfoot tipis, Arthur Rafton-Canning, okoli 1910 (javna domena); Plejade, NASA/ESA/AURA/Caltech (javna domena)."
+    },
+    {
+      "id": "boorong",
+      "name": "Boorong nebo · zgodbe",
+      "license": "Data and illustrations CC BY-SA",
+      "status": "stories_ready",
+      "note": "Izvirna raziskovalna sinteza BLINKITA.",
+      "attribution": "Raziskovalna sinteza BLINKITA na podlagi navedenih virov.",
+      "authors": "John Morieson in Alex Cherney; tehnična predelava Susanne M. Hoffmann",
+      "assets": "Javni prikaz zgodb brez Stellariumovih ilustracij ali zvezdnih povezav."
+    },
+    {
+      "id": "bugis",
+      "name": "Bugis · nebo pomorščakov",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijski fotografiji CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Poglavje se opira predvsem na Genea Ammarella in etnografsko raziskavo pomorščakov Balobaloanga; ne posplošuj vseh zabeleženih zvezdnih imen na vse Bugise. Nekateri izrazi v Ammarellovi tabeli so označeni kot makasarski ali regionalno prepleteni. Loči astronomsko navigacijo od širšega znanja o vetrovih, valovih, tokovih, plimovanju in kopnem. Pananrang je v članku Hasanah & Suriamihardja povezan z lunarnimi obdobji in lokalnim vremenom; podrobnejših pravil ne izmišljaj. Pinisi je tradicija gradnje ladij v Južnem Sulaveziju, ki jo je treba povezovati s širšimi skupnostmi in ne predstavljati kot izključno bugiško.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; fotografiji pinisi z licenco CC BY-SA 4.0.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Bengkel Pinisi (Muhammad Imam Adly, CC BY-SA 4.0) in Kapal Pinisi yang berlabuh (Volstand, CC BY-SA 4.0)."
+    },
+    {
+      "id": "chinese",
+      "name": "Kitajsko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; tri galerijske reprodukcije zgodovinskih zvezdnih kart so označene kot javna domena.",
+      "status": "stories_ready",
+      "note": "Izvirna slovenska raziskovalna sinteza na podlagi akademskih in muzejskih virov. Brez Stellariumovih opisov ali zvezdnih povezav.",
+      "attribution": "BLINKITA · raziskovalna sinteza; fotografski krediti in statusi so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Dunhuang Star Atlas, Suzhou star cartography in Su Song Star Map; reprodukcije javnodomenskih zgodovinskih del."
+    },
+    {
+      "id": "chinese_contemporary",
+      "name": "Chinese · contemporary",
+      "license": "Text and data CC BY-SA; illustrations Free Art License",
+      "status": "candidate",
+      "note": "Retain separate illustration license."
+    },
+    {
+      "id": "egyptian",
+      "name": "Egipčansko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; galerijske fotografije imajo ločene licence CC0 1.0 in CC BY-SA 3.0.",
+      "status": "stories_ready",
+      "note": "Izvirna raziskovalna sinteza BLINKITA na podlagi muzejskih in akademskih virov. Brez Stellariumovih opisov ali zvezdnih povezav.",
+      "attribution": "BLINKITA · raziskovalna sinteza; fotografski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: fotografija krste Iqer (CC0 1.0) in fotografija diagonalnih zvezdnih tabel (CC BY-SA 3.0)."
+    },
+    {
+      "id": "hawaiian_starlines",
+      "name": "Havajske zvezdne poti · zgodbe",
+      "license": "CC BY-SA",
+      "status": "stories_ready",
+      "note": "Izvirna raziskovalna sinteza BLINKITA.",
+      "attribution": "Raziskovalna sinteza BLINKITA na podlagi navedenih virov.",
+      "authors": "Darren Kamalu, Christopher Blake in učenci Celestial Navigation class; umetniško delo Kealoha Kaneakua; predelava Susanne M. Hoffmann",
+      "assets": "Javni prikaz zgodb brez Stellariumovih ilustracij ali zvezdnih povezav."
+    },
+    {
+      "id": "indian",
+      "name": "Indijsko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; tri galerijske fotografije so CC BY-SA 3.0 oziroma 4.0.",
+      "status": "stories_ready",
+      "note": "Izvirna slovenska raziskovalna sinteza na podlagi akademskih in uradnih virov. Brez Stellariumovih opisov ali zvezdnih povezav.",
+      "attribution": "BLINKITA · raziskovalna sinteza; fotografski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Samrat Yantra, Narivalaya Yantra in Jaipur Jantar Mantar 2011; fotografije CC BY-SA."
+    },
+    {
+      "id": "inuit",
+      "name": "Inuitsko nebo · zgodbe",
+      "license": "Text and data GNU GPL v2.0; illustrations Free Art License",
+      "status": "stories_ready",
+      "note": "Izvirna raziskovalna sinteza BLINKITA.",
+      "attribution": "Raziskovalna sinteza BLINKITA na podlagi navedenih virov.",
+      "authors": "Karrie Berglund; ilustracije Johan Meuris; uredili Susanne M. Hoffmann in Stellarium team",
+      "assets": "Javni prikaz zgodb brez Stellariumovih ilustracij ali zvezdnih povezav."
+    },
+    {
+      "id": "japanese_moon_stations",
+      "name": "Japonsko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; tri reprodukcije zgodovinskih del so označene kot javna domena.",
+      "status": "stories_ready",
+      "note": "Izvirna slovenska raziskovalna sinteza na podlagi akademskih, muzejskih in uradnih japonskih virov. Brez Stellariumovih opisov ali zvezdnih povezav.",
+      "attribution": "BLINKITA · raziskovalna sinteza; galerijski krediti in statusi so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Kitora Tumulus star chart, Tenmon Bun’ya no Zu (1677) in Tanabata (The Star Festival), ca. 1840; javna domena."
+    },
+    {
+      "id": "kamilaroi",
+      "name": "Kamilaroi",
+      "license": "CC BY-NC-ND 4.0",
+      "status": "exclude_pending_permission",
+      "note": "Non-commercial and no-derivatives; obtain direct permission before reuse."
+    },
+    {
+      "id": "korean",
+      "name": "Korejsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijski fotografiji CC0 1.0.",
+      "status": "stories_ready",
+      "note": "Loči korejske zgodovinske tradicije od širšega vzhodnoazijskega sistema 28 lunarnih postaj. Cheonsang-yeolcha-bunyajido je iz leta 1395 in temelji po napisu na starejši karti Goguryeo; izvirnik se ni ohranil. Cheomseongdae je tradicionalno opisan kot observatorij, vendar natančna funkcija ostaja predmet razprav. Izogibaj se trditvi, da je korejska astronomija zgolj kopija kitajske ali povsem ločena od nje.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijski fotografiji CC0 1.0.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Cheonsang Yeolcha Bunyajido (Motoko C. K., CC0 1.0) in Cheomseongdae Observatory in Gyeongju (ProjectManhattan, CC0 1.0)."
+    },
+    {
+      "id": "lokono",
+      "name": "Lokono",
+      "license": "CC BY-NC",
+      "status": "exclude_pending_permission",
+      "note": "Non-commercial; obtain direct permission before reuse."
+    },
+    {
+      "id": "macedonian",
+      "name": "Macedonian",
+      "license": "GNU GPL v2.0",
+      "status": "candidate",
+      "note": "Preserve license and attribution."
+    },
+    {
+      "id": "mandar",
+      "name": "Mandar",
+      "license": "CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "maori",
+      "name": "Māori in nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; galerijske fotografije CC BY-SA 3.0, javna domena in CC0 1.0.",
+      "status": "stories_ready",
+      "note": "Izvirna slovenska raziskovalna sinteza na podlagi Māori raziskovalcev, muzejev in znanstvenih ustanov. Lokalna izročila iwi in hapū ostajajo jasno ločena.",
+      "attribution": "BLINKITA · raziskovalna sinteza; galerijski krediti in licence so navedeni ob slikah in v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Matariki star cluster (CC BY-SA 3.0), Ātea a Rangi star compass (javna domena), waka Ngātokimatawhāorua (CC0 1.0)."
+    },
+    {
+      "id": "mongolian",
+      "name": "Mongolian",
+      "license": "CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "navajo",
+      "name": "Diné · Navajo",
+      "license": "Izvirna slovenska uredniška sinteza BLINKITA; galerijska fotografija javna domena ZDA.",
+      "status": "stories_ready",
+      "note": "Uporabljaj ime Diné skupaj z Navajo zaradi prepoznavnosti. Poglavje temelji na javno dostopnih razlagah, vključno z gradivi Diné raziskovalcev in pedagogov. Upoštevaj sezonski protokol pripovedovanja zgodb; ne reproduciraj svetih podob, ne objavljaj občutljivih lokacij in ne rekonstruiraj varovanih nebesnih identifikacij.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; zgodovinska fotografija U.S. Bureau of Indian Affairs / National Archives, javna domena.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: The evolution of the Navajo Hogan, Southern Navajo Agency, 1933; U.S. National Archives, public domain."
+    },
+    {
+      "id": "norse",
+      "name": "Nordijsko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; galerija uporablja javnodomensko gradivo in fotografije CC BY-SA.",
+      "status": "stories_ready",
+      "note": "Zgodovinski viri, mitološke pripovedi in sodobne rekonstrukcije so jasno ločeni. Brez Stellariumovih opisov ali zvezdnih povezav.",
+      "attribution": "BLINKITA · raziskovalna sinteza; fotografski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: rokopis Edda, Codex Regius in tapiserija iz najdbe Oseberg."
+    },
+    {
+      "id": "northern_andes",
+      "name": "Northern Andes",
+      "license": "GNU GPL v2.0",
+      "status": "candidate",
+      "note": "Preserve license and attribution."
+    },
+    {
+      "id": "romanian",
+      "name": "Romanian",
+      "license": "Text, lines and illustrations CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "ruelle",
+      "name": "Ruelle",
+      "license": "CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "sami",
+      "name": "Sámi in nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; galerijske fotografije CC BY 4.0, CC0 1.0 in CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Izvirna slovenska raziskovalna sinteza; ustna in regionalna izročila predstavljena z navedbo omejitev virov in razlik med območji.",
+      "attribution": "BLINKITA · raziskovalna sinteza; galerijski krediti in licence navedeni ob slikah in v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Sámski obredni boben iz Karasjoka (CC BY 4.0), boben v Nordiska museet (CC0 1.0), Bindalski boben (CC BY-SA 4.0)."
+    },
+    {
+      "id": "sardinian",
+      "name": "Sardinian",
+      "license": "GNU GPL v2.0",
+      "status": "candidate",
+      "note": "Preserve license and attribution."
+    },
+    {
+      "id": "siberian",
+      "name": "Siberian",
+      "license": "CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "tongan",
+      "name": "Tongansko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerija: Public Domain Mark 1.0 in CC BY-SA 3.0/4.0.",
+      "status": "stories_ready",
+      "note": "Ločujemo med zapisanimi navigacijskimi smernicami, poznejšimi rekonstrukcijami zvezdnih podob in regionalnimi različicami. Imena in povezave z zvezdami niso enotna za vse otoške skupine.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; fotografski in zgodovinski krediti so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: zgodovinska upodobitev tonganskih kanujev (PDM 1.0), sodobna upodobitev kalia (CC BY-SA 4.0) in fotografija Haʻamonga ʻa Maui (CC BY-SA 3.0)."
+    },
+    {
+      "id": "tukano",
+      "name": "Tukano",
+      "license": "Text, lines and illustrations CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike; handle cultural context respectfully."
+    },
+    {
+      "id": "tupi",
+      "name": "Tupi",
+      "license": "GNU GPL v2.0",
+      "status": "candidate",
+      "note": "Preserve license and attribution."
+    },
+    {
+      "id": "western",
+      "name": "Western",
+      "license": "Text and data CC BY-SA; illustrations Free Art License",
+      "status": "candidate",
+      "note": "Retain separate illustration license."
+    },
+    {
+      "id": "western_SnT",
+      "name": "Western · Sky & Telescope",
+      "license": "CC BY-SA 2.0",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "western_hlad",
+      "name": "Western · Hlad",
+      "license": "GNU GPL v2.0",
+      "status": "candidate",
+      "note": "Preserve license and attribution."
+    },
+    {
+      "id": "western_rey",
+      "name": "Western · Rey",
+      "license": "CC BY-SA",
+      "status": "candidate",
+      "note": "Attribution and share-alike."
+    },
+    {
+      "id": "maya",
+      "name": "Majevsko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; posamezni zunanji viri so navedeni ob vsebinah.",
+      "status": "stories_ready",
+      "note": "Raziskovalni prikaz zgodb in virov. Brez prevzemanja Stellariumovih podatkov, ilustracij ali zvezdnih povezav. Kulturne identifikacije so označene glede na stopnjo dokazov.",
+      "attribution": "Raziskovalna sinteza BLINKITA na podlagi navedenih akademskih in primarnih virov.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Izvirna slovenska besedila; brez Stellariumovih ilustracij ali zvezdnih podatkov."
+    },
+    {
+      "id": "greek",
+      "name": "Grško nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; galerijske fotografije imajo ločene statuse javne domene in CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Izvirna raziskovalna sinteza BLINKITA na podlagi akademskih in muzejskih virov. Brez Stellariumovih opisov ali zvezdnih povezav.",
+      "attribution": "BLINKITA · raziskovalna sinteza; fotografski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Farnesejev Atlas (Public Domain Mark), rokopis Aratea (Public Domain Mark) in mehanizem iz Antikitere (CC BY-SA 4.0)."
+    },
+    {
+      "id": "babylonian",
+      "name": "Babilonsko nebo · zgodbe",
+      "license": "Izvirno raziskovalno besedilo BLINKITA; tri galerijske fotografije CC BY-SA 4.0.",
+      "status": "stories_ready",
+      "note": "Izvirna slovenska raziskovalna sinteza. Ločujemo med astronomskimi opazovanji, matematičnimi shemami in nebesnimi znamenji.",
+      "attribution": "BLINKITA · raziskovalna sinteza; fotografski krediti in licence so navedeni v galerijskih napisih in interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: MUL.APIN BM 86378, astronomska tablica BM 32234 in fragment MUL.APIN AO 7540."
+    },
+    {
+      "id": "mongolian",
+      "name": "Mongolsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijske podobe CC0 1.0 in javna domena.",
+      "status": "stories_ready",
+      "note": "Poglavje ločuje lokalna zvezdna poimenovanja od poznejših tibetanskih, indijskih in kitajskih astronomskih vplivov. Tradicije in različice niso predstavljene kot en sam nespremenljiv sistem.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijski krediti so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: mongolska zvezdna karta Wuta Si (CC0 1.0), Sanjufini Zij (javna domena) in mongolski rokopis astrologije iz 19. stoletja (NLM, javna domena)."
+    },
+    {
+      "id": "persian",
+      "name": "Perzijsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijske podobe CC0 1.0 in Public Domain Mark 1.0.",
+      "status": "stories_ready",
+      "note": "Ločujemo staroiransko zoroastrsko nebesno izročilo od srednjeveške perzijske učenosti in širše islamske astronomije. Kulturni vplivi in časovne plasti so označeni.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Zāyč ī gēhān (CC0 1.0), folio 165 al-Sufijevega rokopisa iz Bodleian Library (Public Domain Mark 1.0) in rokopis al-Sufija iz zbirke The Met (CC0 1.0)."
+    },
+    {
+      "id": "arabic",
+      "name": "Arabsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijske podobe javna domena, CC0 1.0 in CC BY-SA 3.0 IGO.",
+      "status": "stories_ready",
+      "note": "Ločujemo lokalno beduinsko ljudsko astronomijo Arabskega polotoka od učenih astronomskih tradicij širšega islamskega sveta. Poimenovanja in navade so regionalno raznoliki.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Labod iz al-Ṣūfījevega rokopisa Bodleian Libraries (CC BY 4.0), safavidski astrolab (CC0 1.0) in nebesni globus Khalili Collections (CC BY-SA 3.0 IGO)."
+    },
+    {
+      "id": "celtic",
+      "name": "Keltsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerija vključuje javnodomensko reprodukcijo koledarja iz Colignyja ter fotografiji CC BY-SA 3.0.",
+      "status": "stories_ready",
+      "note": "Ločujemo galski koledarski artefakt od poznejših irskih in valižanskih literarnih virov. Ne predpostavljamo enotne keltske nebesne karte ali skupne astronomske prakse vseh keltsko govorečih skupnosti.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijski krediti in licence so navedeni v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: koledar iz Colignyja (javna domena), detajl koledarja (CC BY-SA 3.0) in kotel iz Gundestrupa (CC BY-SA 3.0)."
+    },
+    {
+      "id": "polynesian",
+      "name": "Polinezijsko nebo · zgodbe",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijske datoteke zahtevajo preverbo posamičnih metapodatkov pred javno objavo.",
+      "status": "stories_ready",
+      "note": "Različne polinezijske, mikronezijske in druge pacifiške navigacijske tradicije so ločene. Havajski zvezdni kompas je sodobna sinteza; Mau Piailug je iz Satawala v Mikroneziji.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; galerijski krediti v interni evidenci.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Hōkūleʻa, havajski zvezdni kompas, dvojni kanu."
+    },
+    {
+      "id": "pawnee",
+      "name": "Pawnee · nebo Skidi",
+      "license": "Izvirna slovenska raziskovalna sinteza BLINKITA; galerijski fotografiji javna domena.",
+      "status": "stories_ready",
+      "note": "Poglavje se osredotoča na Skidi Pawnee, ne na vse štiri skupine Pawnee. Nebesna karta na živalski koži je svet predmet, zato je ne reproduciramo; razprava o njeni funkciji ostaja odprta. Zgodovinski etnografski zapisi so označeni kot taki.",
+      "attribution": "BLINKITA · uredniška raziskovalna sinteza; zgodovinski fotografiji William H. Jackson, javna domena ZDA.",
+      "authors": "BLINKITA · uredniška raziskovalna sinteza",
+      "assets": "Galerija: Pawnee lodges at Loup, Nebraska, William H. Jackson, 1873 (javna domena)."
+    }
+  ]
+}

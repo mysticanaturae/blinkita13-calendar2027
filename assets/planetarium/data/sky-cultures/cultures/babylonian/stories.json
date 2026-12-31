@@ -1,0 +1,117 @@
+{
+  "title": "Babilonsko nebo",
+  "eyebrow": "NEBESKO ZNANJE · MEZOPOTAMSKA ASTRONOMIJA",
+  "intro": "V Babiloniji je opazovanje neba postalo dolgotrajno pisno delo. Učenjaki so na glinene tablice zapisovali vzhajanje zvezd, gibanje Lune in planetov, mrke ter nenavadne pojave. Iz teh zapisov so nastajali katalogi, koledarske sheme in matematične metode za napovedovanje nebesnih pojavov. Babilonsko izročilo je pomembno tudi za poznejšo zgodovino zodiaka, astronomije in merjenja časa.",
+  "stories": [
+    {
+      "title": "MUL.APIN · zvezdni katalog na glini",
+      "text": "MUL.APIN, poimenovan po ozvezdju Pluga, je eden najpomembnejših ohranjenih astronomskih zbornikov Mezopotamije. Njegovi seznami razvrščajo zvezde in ozvezdja, opisujejo njihove sezonske vzhode, poti planetov, dolžino dneva in noči ter usklajevanje luninega in sončnega koledarja. Besedilo je nastalo pred 8. stoletjem pr. n. št., ohranjene kopije pa kažejo, kako so učenjaki znanje prepisovali, dopolnjevali in prenašali skozi generacije. Na glini je tako nastal priročnik za branje neba.",
+      "sources": [
+        {
+          "label": "Hunger in Steele · The Babylonian Astronomical Compendium MUL.APIN",
+          "url": "https://www.routledge.com/The-Babylonian-Astronomical-%20Compendium-MULAPIN/Hunger-Steele/p/book/9781138050471"
+        },
+        {
+          "label": "Cuneiform Digital Library Initiative · MUL.APIN tablet",
+          "url": "https://cdli.earth/artifacts/467634"
+        },
+        {
+          "label": "University of Michigan · Early Astronomy",
+          "url": "https://www.early-astronomy-um.org/ancient_intro.php"
+        }
+      ]
+    },
+    {
+      "title": "Tri poti neba · Anu, Enlil in Ea",
+      "text": "V mezopotamskih astronomskih seznamih je nebo razdeljeno na tri simbolne poti, povezane z božanstvi Anujem, Enlilom in Eo. Zvezde so bile razvrščene glede na območja, v katerih so vzhajale in se gibale nad obzorjem. Ta razdelitev ni enaka današnji razdelitvi neba na nebesni ekvator in ekliptiko. Šlo je za starodaven opazovalni in simbolni sistem, ki je povezoval geografsko smer, sezonsko pojavljanje zvezd in božanski red.",
+      "sources": [
+        {
+          "label": "Cambridge University Press · The Heavenly Writing",
+          "url": "https://assets.cambridge.org/97805217/16611/excerpt/9780521716611_excerpt.pdf"
+        },
+        {
+          "label": "M. J. Geller · Astronomy and authorship",
+          "url": "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/astronomy-and-authorship/B0A0EED0F3C0727A78903774AFCAB6A3"
+        }
+      ]
+    },
+    {
+      "title": "Enūma Anu Enlil · ko pojavi postanejo znamenja",
+      "text": "Enūma Anu Enlil je obsežna zbirka nebesnih znamenj, povezanih z usodo kralja, države in skupnosti. Obravnava Sonce, Luno, planete, mrke in vremenske pojave ter razlaga, kakšen pomen naj bi imeli za zemeljske dogodke. V mezopotamskem svetu astronomija in vedeževanje nista bila ločena na način, kot ju ločujemo danes. Pomembno pa je razlikovati: zbirka znamenj ni isto kot sistematičen zapis dejanskega opazovanja. Obe vrsti besedil sta obstajali vzporedno in sta se medsebojno dopolnjevali.",
+      "sources": [
+        {
+          "label": "Francesca Rochberg · The Heavenly Writing",
+          "url": "https://www.cambridge.org/core/books/heavenly-writing/"
+        },
+        {
+          "label": "Cambridge History of Science · Science and Ancient Mesopotamia",
+          "url": "https://www.cambridge.org/core/books/cambridge-history-of-science/science-and-ancient-mesopotamia/C48D6E70188ED938863F479B692D465B"
+        }
+      ]
+    },
+    {
+      "title": "Dvanajst znamenj · rojstvo matematičnega zodiaka",
+      "text": "Babilonski učenjaki so v 5. stoletju pr. n. št. razvili matematični zodiak, razdeljen na dvanajst enakih delov po 30 stopinj. Ta sistem je omogočil natančno zapisovanje položajev Sonca, Lune in planetov vzdolž zodiakalnega pasu. Vendar starejši mezopotamski seznami poznajo tudi širši sistem z več ozvezdji, zato zgodovine ne smemo skrčiti na preprosto zgodbo o dvanajstih znamenjih, ki naj bi obstajala od nekdaj. Enakomerno razdeljeni zodiak je bil matematični pripomoček, ki se je razvijal skozi čas.",
+      "sources": [
+        {
+          "label": "Gennady E. Kurtik · On the origin of the 12 zodiac constellation system in ancient Mesopotamia",
+          "url": "https://journals.sagepub.com/doi/10.1177/0021828620980544"
+        },
+        {
+          "label": "University of Michigan · Babylonian and Greek Astronomy",
+          "url": "https://www.early-astronomy-um.org/ancient_intro.php"
+        }
+      ]
+    },
+    {
+      "title": "Astronomski dnevniki · nebo, noč za nočjo",
+      "text": "Od približno 7. stoletja pr. n. št. so babilonski učenjaki sistematično zapisovali astronomske dnevnike. Beležili so položaje Lune in planetov, mrke, prve in zadnje vidnosti planetov, vreme, cene osnovnih dobrin in včasih tudi politične dogodke. Ti zapisi so izjemen zgodovinski arhiv, saj združujejo nebo in vsakdanje življenje. Z dolgotrajnim primerjanjem opazovanj so astronomi razvili matematične postopke, s katerimi so lahko napovedovali prihodnje pojave.",
+      "sources": [
+        {
+          "label": "Early Astronomy in the University of Michigan Collections",
+          "url": "https://www.early-astronomy-um.org/ancient_intro.php"
+        },
+        {
+          "label": "Springer · Astronomical diaries from Babylonia",
+          "url": "https://link.springer.com/article/10.1186/s40623-016-0571-5"
+        },
+        {
+          "label": "Cambridge University Press · The Heavenly Writing",
+          "url": "https://assets.cambridge.org/97805217/16611/excerpt/9780521716611_excerpt.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Šestdesetiški sistem · čas, ki ga še vedno uporabljamo",
+      "text": "Mezopotamska matematika je uporabljala šestdesetiški številski sistem. Njegova dediščina je še danes vidna v načinu, kako merimo kote in čas: krog razdelimo na 360 stopinj, uro na 60 minut, minuto na 60 sekund. Ta sistem je bil izredno uporaben pri astronomskih izračunih, saj omogoča deljenje količin na številne enostavne ulomke. Ko danes pogledamo na uro ali izmerimo kot na nebu, uporabljamo del matematičnega jezika, ki ima globoke korenine v starodavni Mezopotamiji.",
+      "sources": [
+        {
+          "label": "David Brown · The Cuneiform Conception of Celestial Space and Time",
+          "url": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/abs/cuneiform-conception-of-celestial-space-and-time/364A6AE1D75ADFC7E6512C6E731B24DD"
+        },
+        {
+          "label": "University of Michigan · Early Astronomy",
+          "url": "https://www.early-astronomy-um.org/ancient_intro.php"
+        }
+      ]
+    },
+    {
+      "title": "Lunin mrk · zapis, ki je preživel tisočletja",
+      "text": "Babilonski učenjaki so skrbno spremljali Lunine in Sončeve mrke. Ohranile so se tablice, ki vsebujejo tako znamenja, povezana z mrki, kot tudi matematične tabele za izračun njihovih ponavljanj. Razlika med napovedjo in opazovanjem je ključna: ko so se zapisi kopičili, so lahko učenjaki prepoznali pravilnosti in napovedovali prihodnje mrke. Njihovo delo je eden najstarejših znanih primerov sistematične matematične astronomije.",
+      "sources": [
+        {
+          "label": "Cambridge History of Science · Science and Ancient Mesopotamia",
+          "url": "https://www.cambridge.org/core/books/cambridge-history-of-science/science-and-ancient-mesopotamia/C48D6E70188ED938863F479B692D465B"
+        },
+        {
+          "label": "Astronomical tablet BM 32234",
+          "url": "https://commons.wikimedia.org/wiki/File:Astronomical_tablet_BM_32234.jpg"
+        },
+        {
+          "label": "Lunar eclipse omens BM 16775",
+          "url": "https://commons.wikimedia.org/wiki/File:Lunar_eclipse_omens_BM_16775.jpg"
+        }
+      ]
+    }
+  ]
+}

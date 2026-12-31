@@ -1,0 +1,71 @@
+{
+  "title": "Havajske zvezdne poti",
+  "eyebrow": "NEBESKO ZNANJE · HAVAJI IN POLINEZIJA",
+  "intro": "Za polinezijske pomorščake je bilo nebo zemljevid, ki se je premikal nad oceanom. Zvezde so kazale smer, ko so vzhajale in zahajale na določenih delih obzorja. Havajske zvezdne poti povezujejo opazovanje neba, pomorsko znanje, spomin in pripoved.",
+  "stories": [
+    {
+      "title": "Nebo kot kompas",
+      "text": "Navigator si je zapomnil, kje posamezne zvezde vzhajajo in zahajajo. Njihove poti čez nebo so pomagale ohranjati smer kanuja na odprtem morju. Pri tem niso opazovali le zvezd, temveč tudi Sonce, Luno, valovanje, vetrove, ptice in znake bližine kopnega.",
+      "sources": [
+        {
+          "label": "Polynesian Voyaging Society · Holding a Course",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/holding-a-course/"
+        }
+      ]
+    },
+    {
+      "title": "Ke Kā o Makali‘i · zajemalka zvezd",
+      "text": "Prva zvezdna pot spominja na zajemalko oziroma pripomoček za zajemanje vode iz kanuja. Njena ukrivljena oblika povezuje več svetlih zvezd in v pripovedni podobi zajema Orion ter Bika. Ko se pot pomika proti zahodu, je videti, kot da se vsebina zajemalke izliva proti obzorju.",
+      "sources": [
+        {
+          "label": "Polynesian Voyaging Society · Hawaiian Star Lines",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/hawaiian-star-lines/"
+        }
+      ]
+    },
+    {
+      "title": "Iwikuamo‘o · hrbtenica neba",
+      "text": "Iwikuamo‘o pomeni hrbtenico oziroma hrbtno os. Zvezdna pot povezuje Severnico, Veliki voz in druge pomembne zvezde ter navigatorju pomaga ohranjati predstavo o severno-južni smeri. Podoba hrbtenice nosi tudi pomen povezanosti in zaporedja generacij.",
+      "sources": [
+        {
+          "label": "Polynesian Voyaging Society · Hawaiian Star Lines",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/hawaiian-star-lines/"
+        }
+      ]
+    },
+    {
+      "title": "Manaiakalani · Māuijev trnek",
+      "text": "Manaiakalani je ime čarobnega trnka polboga Māuija. Zvezdna pot povezuje trikotnik svetlih zvezd z območjem Škorpijona, ki spominja na trnek. V pripovedi Māui s svojim trnkom dviguje otoke iz morja, zato se na nebu srečata navigacijska orientacija in zgodba o otoškem svetu.",
+      "sources": [
+        {
+          "label": "Polynesian Voyaging Society · Hawaiian Star Lines",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/hawaiian-star-lines/"
+        }
+      ]
+    },
+    {
+      "title": "Ka Lupe o Kawelo · zmaj na nebu",
+      "text": "Četrta zvezdna pot pomeni Kawelovega zmaja. Njena podoba združuje zvezde Kasiopeje in Velikega kvadrata Pegaza. Ime ohranja pripoved o poglavarju Kawelu in zmaju, ki je postal nebesna orientacijska podoba.",
+      "sources": [
+        {
+          "label": "Polynesian Voyaging Society · Hawaiian Star Lines",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/hawaiian-star-lines/"
+        }
+      ]
+    },
+    {
+      "title": "Hōkūle‘a · zvezda, ki vodi domov",
+      "text": "Hōkūle‘a je havajsko ime zvezde Arktur. Njena lega na nebu je pomembna za navigatorje, saj je blizu zenita nad Havaji. Ime nosi tudi znameniti potovalni kanu, simbol obnove tradicionalne polinezijske navigacije.",
+      "sources": [
+        {
+          "label": "Polynesian Voyaging Society · Hawaiian Star Lines",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/hawaiian-star-lines/"
+        },
+        {
+          "label": "U.S. National Library of Medicine · Hawaiian Star Compass",
+          "url": "https://www.nlm.nih.gov/exhibition/avoyagetohealth/education/online-star-house-english.html"
+        }
+      ]
+    }
+  ]
+}

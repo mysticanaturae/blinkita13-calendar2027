@@ -1,0 +1,119 @@
+{
+  "title": "Keltsko nebo",
+  "eyebrow": "KELTSKA IZROČILA · LUNA, SONCE IN NEBESNA ZNAMENJA",
+  "intro": "Keltski svet ni bil ena sama kultura z enotno nebesno karto. Od galskih skupnosti na celini do srednjeveških irskih in valižanskih piscev so se spreminjali jeziki, običaji in načini razumevanja neba. Najtrdnejši materialni dokaz za keltsko koledarsko računanje je galski koledar iz Colignyja. O nebesnih pripovedih pa pogosto izvemo iz precej poznejših rokopisov, ki jih je treba brati v njihovem krščanskem in literarnem okolju.",
+  "stories": [
+    {
+      "title": "Coligny · Bronasti koledar petih let",
+      "text": "Leta 1897 so v Colignyju v francoskem departmaju Ain našli razlomljeno bronasto ploščo z galskim koledarjem. Napis, datiran v rimsko obdobje, zapisuje petletni razpored mesecev in dni. Meseci so označeni kot ugodni ali neugodni, koledar pa kaže, da so njegovi sestavljavci skrbno urejali čas. To je redek neposreden vpogled v galsko računanje koledarja, ne pa zemljevid ozvezdij.",
+      "sources": [
+        {
+          "label": "Musée Lugdunum · Calendar of Coligny",
+          "url": "https://collections-lugdunum.grandlyon.com/flora_portail/ark:/53354/0022381"
+        },
+        {
+          "label": "Stephen C. McCluskey · The solar year in the Calendar of Coligny",
+          "url": "https://www.persee.fr/doc/ecelt_0373-1928_1990_num_27_1_1925"
+        }
+      ]
+    },
+    {
+      "title": "Luna in Sonce · Usklajevanje dveh ritmov",
+      "text": "Colignyjev koledar je lunisolarni: meseci sledijo Luninemu ciklu, vendar je treba njihov niz občasno uskladiti s sončnim letom. V petletnem zapisu se pojavljajo dodatni meseci, katerih razlaga je predmet znanstvenih razprav. Raziskovalci se ne strinjajo v vseh podrobnostih o tem, kako natančno je sistem deloval. Toda že sama struktura pokaže, da je bilo opazovanje Luninih men in letnega Sončevega cikla pomembno za merjenje časa.",
+      "sources": [
+        {
+          "label": "Helen T. McKay · The Coligny calendar as a Metonic lunar calendar",
+          "url": "https://www.persee.fr/doc/ecelt_0373-1928_2016_num_42_1_2471"
+        },
+        {
+          "label": "Stephen C. McCluskey · The solar year in the Calendar of Coligny",
+          "url": "https://www.persee.fr/doc/ecelt_0373-1928_1990_num_27_1_1925"
+        }
+      ]
+    },
+    {
+      "title": "Samonios · Ime meseca, ki odpira vprašanja",
+      "text": "Ime Samonios je zapisano v Colignyjevem koledarju in je jezikovno povezano z galskim oziroma otoškim poimenovanjem prazničnega obdobja, iz katerega izhajajo poznejše oblike Samhain. Pogosto se trdi, da je Samonios zagotovo pomenil začetek keltskega leta. To je verjetna razlaga, vendar ni povsem nesporna. Koledar nam ponudi napis; natančen obredni pomen posameznih datumov pa moramo sestavljati iz drugih, pogosto poznejših virov.",
+      "sources": [
+        {
+          "label": "Musée Lugdunum · Calendar of Coligny",
+          "url": "https://collections-lugdunum.grandlyon.com/flora_portail/ark:/53354/0022381"
+        },
+        {
+          "label": "Mark Williams · Fiery Shapes: Celestial Portents and Astrology in Ireland and Wales",
+          "url": "https://academic.oup.com/book/2801"
+        }
+      ]
+    },
+    {
+      "title": "Samhain, Imbolc in sezonski pragovi",
+      "text": "V srednjeveških irskih virih so opisani praznični mejniki, kot so Samhain, Imbolc, Beltane in Lughnasadh. Ti datumi so povezani s sezonskimi prehodi, skupnostnim življenjem in pripovedmi o svetu ljudi ter nadnaravnih bitij. Njihov pomen se je skozi stoletja spreminjal. Ni dokazov, da bi vsi prazniki povsod delovali kot natančen astronomski sistem štirih enakih delov leta, zato jih ne bomo na silo spreminjali v starodavni observatorijski urnik.",
+      "sources": [
+        {
+          "label": "Ronald Hicks · Astronomy and the Sacred Landscape in Irish Myth",
+          "url": "https://doi.org/10.46472/CC.01208.0223"
+        },
+        {
+          "label": "Mark Williams · Fiery Shapes",
+          "url": "https://academic.oup.com/book/2801"
+        }
+      ]
+    },
+    {
+      "title": "Mrki in kometi · Ko je nebo postalo znamenje",
+      "text": "Irski srednjeveški letopisi beležijo mrke, komete in nenavadne pojave na nebu. Pisci so jih pogosto razumeli skozi krščanski jezik znamenj, svaril in prerokb. Tako lahko v istem zapisu srečamo opazovanje resničnega astronomskega dogodka in njegovo teološko razlago. To je dragoceno pričevanje o tem, kako so ljudje nebo spremljali, hkrati pa nas opozarja, da zapisovalec ni bil nevtralen sodobni astronom.",
+      "sources": [
+        {
+          "label": "Mark Williams · Celestial portents and apocalypticism in medieval Ireland",
+          "url": "https://academic.oup.com/book/2801/chapter/143319188"
+        },
+        {
+          "label": "Mark Williams · Fiery Shapes",
+          "url": "https://academic.oup.com/book/2801"
+        }
+      ]
+    },
+    {
+      "title": "Druidi in vedeževanje iz neba",
+      "text": "Antični avtorji so druide opisovali kot učenjake, verske strokovnjake in razlagalce narave. V poznejših irskih in valižanskih literarnih delih se pojavljajo tudi liki, ki razbirajo znamenja v oblakih ali drugih nebesnih pojavih. Toda večina podrobnih opisov je zapisana stoletja po obdobju železnodobnih druidov. Zato ne moremo vsake srednjeveške pripovedi razglasiti za neposredno poročilo o starodavni keltski praksi.",
+      "sources": [
+        {
+          "label": "Mark Williams · Druids, cloud-divination, and the portents of Antichrist",
+          "url": "https://academic.oup.com/book/2801"
+        },
+        {
+          "label": "Jessica Hemming · Mythology, Celtic",
+          "url": "https://doi.org/10.1002/9781118396957.wbemlb499"
+        }
+      ]
+    },
+    {
+      "title": "Irska pokrajina kot nebesni zemljevid",
+      "text": "V irskih mitoloških pripovedih so kraji, gomile, griči, vodna telesa in poti pogosto del širšega svetega prostora. Nekateri raziskovalci so preučevali, ali prostorski odnosi v pripovedih odsevajo tudi opazovanje Sonca, Lune in letnih prehodov. Takšne razlage so zanimive, vendar so interpretacije posameznih besedil in krajin, ne dokaz ene same uradne keltske nebesne karte. Pokrajina je lahko nosilka spomina, obreda in orientacije hkrati.",
+      "sources": [
+        {
+          "label": "Ronald Hicks · Astronomy and the Sacred Landscape in Irish Myth",
+          "url": "https://doi.org/10.46472/CC.01208.0223"
+        },
+        {
+          "label": "William Sayers · Mesocosms and the Organization of Interior Space in Early Ireland",
+          "url": "https://www.cambridge.org/core/journals/traditio/article/abs/mesocosms-and-the-organization-of-interior-space-in-early-ireland/D376C84564B351E6BEEF5EDA0F796E07"
+        }
+      ]
+    },
+    {
+      "title": "Taliesin in Merlin · Nebeška znamenja v valižanskih zgodbah",
+      "text": "V valižanski literaturi se pojavljajo pesniški in preroški liki, povezani z znanjem, spominom in razlago nenavadnih pojavov. Taliesin in Merlin sta skozi različna besedila dobivala nove pomene, tudi kot razlagalca nebesnih znamenj. Te pripovedi so pomemben del srednjeveške kulturne zgodovine, vendar niso neposreden zemljevid železnodobnega neba. Njuna moč je v literarni domišljiji in načinu, kako so poznejše skupnosti razumele odnos med človekom in kozmosom.",
+      "sources": [
+        {
+          "label": "Mark Williams · Fiery Shapes: Taliesin and Geoffrey of Monmouth's astrological portents",
+          "url": "https://academic.oup.com/book/2801"
+        },
+        {
+          "label": "Patrick Sims-Williams · Irish Influence on Medieval Welsh Literature",
+          "url": "https://academic.oup.com/book/26821"
+        }
+      ]
+    }
+  ]
+}

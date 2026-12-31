@@ -1,0 +1,119 @@
+{
+  "title": "Polinezijsko nebo",
+  "eyebrow": "PACIFIK · ZVEZDE, OCEAN IN POTOVANJE",
+  "intro": "Polinezija obsega številna otočja in skupnosti, katerih pomorska znanja so se razvijala v različnih okoljih. Zvezde so bile pomembni smerokazi, vendar navigatorji niso brali samo neba: spremljali so tudi oceanske valove, vetrove, oblake, ptice in druge znake bližine kopnega. Ohranjenih opisov tradicionalnih sistemov je neenakomerno veliko, zato ne smemo vseh otoških praks združiti v en sam kompas.",
+  "stories": [
+    {
+      "title": "Nebo kot ocean poti",
+      "text": "Za navigatorje Tihega oceana je bilo nočno nebo del širšega zemljevida. Zvezde, ki vzhajajo ali zahajajo na določenih delih obzorja, so pomagale ohranjati smer proti oddaljenim otokom. Znanje je bilo praktično, natančno in pogosto ustno preneseno skozi dolga leta učenja. Potovanje je zahtevalo skupno branje neba, morja in vremena.",
+      "sources": [
+        {
+          "label": "Hōkūleʻa · Polynesian Wayfinding",
+          "url": "https://hokulea.com/polynesian-wayfinding/"
+        },
+        {
+          "label": "Smithsonian Ocean · Circumnavigating our Changing Oceans",
+          "url": "https://ocean.si.edu/human-connections/circumnavigating-our-changing-oceans"
+        }
+      ]
+    },
+    {
+      "title": "Vzhajanje in zahajanje · Obzorje kot kompas",
+      "text": "Zvezda je navigatorju povedala smer, ko se je pojavila nad obzorjem ali izginila za njim. Različne zvezde so bile uporabne na različnih delih poti in v različnih letnih časih. Navigator si je moral zapomniti, kje se posamezna zvezda dvigne glede na domači otok in kam vodi njena smer. To ni bil kompas s kazalcem, temveč miselni sistem, ki je živel v spominu in izkušnji.",
+      "sources": [
+        {
+          "label": "University of Hawaiʻi · Wayfinding and Navigation",
+          "url": "https://manoa.hawaii.edu/exploringourfluidearth/physical/navigation-and-transportation/wayfinding-and-navigation"
+        },
+        {
+          "label": "Te Ara · Navigating by the stars",
+          "url": "https://teara.govt.nz/en/diagram/2220/navigating-by-the-stars"
+        }
+      ]
+    },
+    {
+      "title": "Kāpehu Whetū · Hiša za vsako smer",
+      "text": "Sodobni havajski zvezdni kompas, ki ga je razvil navigator Nainoa Thompson, razdeli obzorje na 32 hiš oziroma smernih položajev. Zvezde, ki vzhajajo ali zahajajo v posameznih hišah, pomagajo določati smer plovbe. Sistem se opira na znanje navigatorja Mau Piailuga iz Satawala v Karolinah, nato pa je bil prilagojen havajskemu in širšemu polinezijskemu kontekstu. Zato ga je pravilneje razumeti kot sodobno sintezo in živo navigacijsko prakso, ne kot nespremenjen starodavni instrument vseh Polinezijcev.",
+      "sources": [
+        {
+          "label": "Science Learning Hub · The star compass – kāpehu whetū",
+          "url": "https://www.sciencelearn.org.nz/resources/622-the-star-compass-kapehu-whetu"
+        },
+        {
+          "label": "Te Ara · Navigating by the stars",
+          "url": "https://teara.govt.nz/en/diagram/2220/navigating-by-the-stars"
+        }
+      ]
+    },
+    {
+      "title": "Mau Piailug · Znanje, ki je prečkalo ocean",
+      "text": "Mau Piailug je bil mojster tradicionalne navigacije iz otoka Satawal v Mikroneziji. Njegovo znanje je bilo ključno za oživitev dolgih oceanskih plovb brez sodobnih navigacijskih instrumentov. Sodelovanje z Nainoo Thompsonom in posadka kanuja Hōkūleʻa so pokazali, da je takšna navigacija živa veščina, ki jo je mogoče poučevati, vaditi in razvijati. Pri tem moramo razlikovati mikronezijsko izročilo Satawala od polinezijskih tradicij, čeprav sta se v sodobnem obdobju srečali in učili druga od druge.",
+      "sources": [
+        {
+          "label": "Hōkūleʻa · Polynesian Wayfinding",
+          "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/polynesian-non-instrument-wayfinding/"
+        },
+        {
+          "label": "Exploratorium · Never Lost",
+          "url": "https://www.exploratorium.edu/press-office/press-releases/never-lost-exploratorium-and-imiloa-astronomy-center-hawaii"
+        }
+      ]
+    },
+    {
+      "title": "Hōkūleʻa · Potovanje brez sodobnih instrumentov",
+      "text": "Leta 1976 je tradicionalno zasnovani dvojni kanu Hōkūleʻa odplul s Havajev proti Tahitiju. Potovanje je postalo prelomni trenutek oživljanja oceanskih navigacijskih znanj. Navigatorji so se orientirali po zvezdah, Soncu, valovih, vetru in drugih naravnih znakih. Uspeh plovbe je izzval predstavo, da so bili predkolonialni prebivalci Pacifika pasivni ali naključni popotniki. Njihove poti so zahtevale načrtovanje, znanje in izjemno disciplino.",
+      "sources": [
+        {
+          "label": "Smithsonian Ocean · Circumnavigating our Changing Oceans",
+          "url": "https://ocean.si.edu/human-connections/circumnavigating-our-changing-oceans"
+        },
+        {
+          "label": "Hōkūleʻa · Polynesian Wayfinding",
+          "url": "https://hokulea.com/polynesian-wayfinding/"
+        }
+      ]
+    },
+    {
+      "title": "Valovi kot spomin oceana",
+      "text": "Navigatorji so opazovali smer, obliko in ritem oceanskih valov. Valovanje se lahko nadaljuje tudi takrat, ko lokalni veter spremeni smer, zato razkriva širše vremenske in oceanske vzorce. Na nekaterih območjih so se uporabljali različni sistemi za pomnjenje valovnih smeri in njihovega odboja od otokov. Znameniti palični zemljevidi Marshallovih otokov so mikronezijska, ne polinezijska tradicija; vključujemo jih kot soroden pacifiški primer, ne kot polinezijski artefakt.",
+      "sources": [
+        {
+          "label": "University of Chicago Press · Traditional Cartography in the Pacific Basin",
+          "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B3/HOC_VOLUME2_Book3_chapter13.pdf"
+        },
+        {
+          "label": "UNESCO · Ancestral Voyaging Knowledge in Oceania",
+          "url": "https://www.unesco.org/sites/default/files/links_avk_2021_oceania.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Ptice, oblaki in vonj po kopnem",
+      "text": "Ko se otok še ni pokazal na obzorju, so navigatorji iskali druge namige. Določene morske ptice se podnevi vračajo na kopno, oblaki se lahko zadržujejo nad otoki, barva vode in obnašanje valov pa se spreminjata v bližini plitvin ali grebenov. Noben znak sam zase ni bil nezmotljiv. Šele kombinacija opazovanj je pomagala prepoznati, da je kopno blizu.",
+      "sources": [
+        {
+          "label": "Hōkūleʻa · Polynesian Wayfinding",
+          "url": "https://hokulea.com/polynesian-wayfinding/"
+        },
+        {
+          "label": "University of Hawaiʻi · Wayfinding and Navigation",
+          "url": "https://manoa.hawaii.edu/exploringourfluidearth/physical/navigation-and-transportation/wayfinding-and-navigation"
+        }
+      ]
+    },
+    {
+      "title": "Ustno znanje · Nebo, ki se ga je treba naučiti",
+      "text": "Velik del navigacijskega znanja se je prenašal ustno, skozi opazovanje in prakso ob izkušenih navigatorjih. Učenje je vključevalo imena zvezd, smeri njihovega vzhajanja in zahajanja, sezonske spremembe, oceanske tokove in vremenske vzorce. Kolonialni pritiski in spremembe načina življenja so v številnih krajih prekinili prenos znanja. Današnje oživljanje navigacije zato pomeni tudi obnovo jezikov, odnosov, skupnostnega spomina in odgovornosti do oceana.",
+      "sources": [
+        {
+          "label": "Exploratorium · Never Lost",
+          "url": "https://www.exploratorium.edu/press-office/press-releases/never-lost-exploratorium-and-imiloa-astronomy-center-hawaii"
+        },
+        {
+          "label": "UNESCO · Ancestral Voyaging Knowledge in Oceania",
+          "url": "https://www.unesco.org/sites/default/files/links_avk_2021_oceania.pdf"
+        }
+      ]
+    }
+  ]
+}

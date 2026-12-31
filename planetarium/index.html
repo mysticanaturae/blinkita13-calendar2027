@@ -40,6 +40,32 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 #celestial-map canvas{max-width:100%}
 #celestial-map canvas{position:relative;z-index:0}
 #celestial-map canvas#constellation-art-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;mix-blend-mode:screen}
+#celestial-map canvas#sky-culture-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;display:block}
+.sky-cultures-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0 8px;padding:14px 18px;border:1px solid #b99b604d;border-radius:14px;background:linear-gradient(110deg,#102b40aa,#07182b66)}.sky-cultures-entry p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.45}.sky-cultures-entry button{border:1px solid #b99b60;border-radius:999px;padding:11px 18px;background:#173b50;color:#f4dfaa;font:inherit;cursor:pointer}.sky-cultures-entry button:hover{background:#24536a}
+.sky-cultures-panel{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:14px 0;padding:22px;border:1px solid #b99b60;border-radius:18px;background:linear-gradient(135deg,#183a55dd,#07182bee);box-shadow:0 16px 48px #0005}
+.sky-cultures-panel[hidden]{display:none}
+.sky-cultures-panel>div{flex:1 1 280px}.sky-cultures-panel h2{font:400 clamp(25px,3vw,34px) Georgia,serif;color:var(--gold);margin:8px 0}.sky-cultures-panel p{max-width:620px;color:var(--muted);line-height:1.55;margin:0;font-size:13px}
+.sky-cultures-panel label{min-width:min(100%,260px);flex:0 1 300px}
+#skyCultureStories{margin:0 0 18px;padding:24px;border:1px solid #b99b6070;border-radius:18px;background:linear-gradient(145deg,#102d43f2,#07182bf5);box-shadow:0 18px 48px #0005}
+#skyCultureStories[hidden]{display:none}
+.culture-story-head{max-width:900px;margin:0 auto 22px;text-align:center}
+.culture-story-head .brand{color:var(--gold)}
+.culture-story-head h3{font:400 clamp(28px,4vw,42px) Georgia,serif;color:var(--cream);margin:10px 0}
+.culture-story-head p{color:var(--muted);line-height:1.7;margin:0 auto;max-width:820px}
+.culture-story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.culture-story-card{padding:18px;border:1px solid #34516e;border-radius:14px;background:linear-gradient(145deg,#12314a,#091b2d)}
+.culture-story-card h4{font:400 23px Georgia,serif;color:#fff1d1;margin:0 0 9px}
+.culture-story-card p{font-size:13px;line-height:1.7;color:#c6d4e1;margin:0 0 14px}
+.culture-story-sources{display:flex;flex-wrap:wrap;gap:8px}
+.culture-story-sources a{font-size:11px;color:#9ed4db;text-decoration:underline;text-underline-offset:3px}
+.culture-gallery{margin-top:24px;padding:20px;border:1px solid #b99b6070;border-radius:16px;background:linear-gradient(145deg,#0b2238,#061525)}.culture-gallery[hidden]{display:none}.culture-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.culture-gallery-head h4{font:400 25px Georgia,serif;color:#fff1d1;margin:7px 0 0}.culture-gallery-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.culture-gallery-stage{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:12px}.culture-gallery-stage figure{margin:0;min-width:0;text-align:center}.culture-gallery-stage img{display:block;width:100%;height:clamp(220px,42vw,440px);object-fit:contain;border-radius:12px;background:radial-gradient(ellipse,#18364b,#061525 72%);border:1px solid #34516e}.culture-gallery-stage figcaption{margin-top:10px;color:#d4c39c;font-size:13px;line-height:1.5}.culture-gallery-arrow{width:40px;height:44px;padding:0;border:1px solid #b99b60;border-radius:50%;background:#102c43;color:#f5dfac;font:32px Georgia,serif}.culture-gallery-arrow:hover{background:#234b62}@media(max-width:520px){.culture-gallery{padding:12px}.culture-gallery-stage{grid-template-columns:32px minmax(0,1fr) 32px;gap:5px}.culture-gallery-arrow{width:30px;height:36px;font-size:25px}.culture-gallery-stage img{height:250px}}
+@media(max-width:700px){#skyCultureStories{padding:16px}.culture-story-grid{grid-template-columns:1fr}}
+
+body.sky-culture-mode #celestial-map .constname,body.sky-culture-mode #celestial-map .constline,body.sky-culture-mode #celestial-map .boundaryline{display:none!important}
+body.sky-culture-mode #celestial-map #constellation-art-layer{display:none!important}
+body.sky-culture-mode .legend span:nth-child(2),body.sky-culture-mode .legend span:nth-child(3){display:none}
+body.sky-culture-mode .legend:after{content:"Kulturne povezave in upodobitve zvezd";color:var(--gold)}
+
 .status{padding:12px 4px;color:var(--muted);font-size:13px;line-height:1.5}
 .status strong{color:var(--aqua)}
 #ascendant-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:block}
@@ -61,6 +87,7 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 <main>
 <section class="toolbar" aria-label="Nastavitve neba">
 <label>Datum<input id="date" type="date"></label>
+
 <label>Ura · čas naprave<input id="time" type="time" step="60"></label>
 <label>Širina<input id="lat" type="number" min="-90" max="90" step="0.0001" value="16.8661"></label>
 <label>Dolžina<input id="lon" type="number" min="-180" max="180" step="0.0001" value="-88.2833"></label>
@@ -71,7 +98,17 @@ button{cursor:pointer}button:hover,button.active{border-color:var(--gold);color:
 </section>
 <div class="legend"><span><i class="dot"></i>Planeti in zvezde</span><span><i class="dot aqua"></i>Črte ozvezdij</span><span><i class="dot" style="background:#d8b66b"></i>Uradne meje ozvezdij</span><span><i class="dot" style="background:#fff0bd;border:1px solid #d8b66b"></i>Ascendent · vzhod</span></div>
 <section id="sky-shell"><div id="celestial-map" aria-label="Interaktivni prikaz nočnega neba"></div></section>
+<section class="sky-cultures-entry" aria-label="Raziskovalni načini neba"><div><span class="brand">RAZISKOVALNI NAČINI</span><p>Želiš pogledati, kako so isto nebo razumele različne kulture?</p></div><button id="openSkyCultures" type="button" aria-expanded="false" aria-controls="skyCulturesPanel">✦ Razišči nebesne kulture</button></section>
 
+<section id="skyCulturesPanel" class="sky-cultures-panel" hidden aria-label="Nebesne kulture"><div><div class="brand">DRUGI POGLEDI NA ISTO NEBO</div><h2>Nebesne kulture</h2><p>Izberi izročilo in odkrij zgodbe, s katerimi so ljudje razumeli isto zvezdno nebo.</p></div><label>Izberi nebesno kulturo<select id="skyCulture"><option value="">Izberi kulturo …</option></select></label><button id="closeSkyCultures" type="button">Nazaj na sodobno nebo</button></section>
+<section id="skyCultureStories" hidden aria-live="polite" aria-label="Nebesne kulture">
+ <div class="culture-story-head"><div class="brand" id="cultureStoryEyebrow"></div><h3 id="cultureStoryTitle"></h3><p id="cultureStoryIntro"></p></div>
+ <div class="culture-story-grid" id="cultureStoryGrid"></div>
+ <section class="culture-gallery" id="cultureGallery" hidden aria-label="Galerija nebesnih podob">
+  <div class="culture-gallery-head"><div><div class="brand">PODOBE NEBA</div><h4>Oglej si podobe izročila</h4></div><div class="culture-gallery-count" id="cultureGalleryCount"></div></div>
+  <div class="culture-gallery-stage"><button class="culture-gallery-arrow" id="cultureGalleryPrev" type="button" aria-label="Prejšnja podoba">‹</button><figure><img id="cultureGalleryImage" alt=""><figcaption id="cultureGalleryCaption"></figcaption></figure><button class="culture-gallery-arrow" id="cultureGalleryNext" type="button" aria-label="Naslednja podoba">›</button></div>
+ </section>
+</section>
 <div class="status" id="status" role="status" aria-live="polite"><strong>Pripravljam astronomske podatke …</strong></div>
 
 <section class="ecliptic-section" aria-labelledby="eclipticTitle"><div class="ecliptic-heading"><div><h2 id="eclipticTitle">13 ozvezdij ekliptike</h2><p>Izberi ozvezdje za približanje, raziskovanje zvezd in odpiranje njegove astronomske zgodbe.</p></div><div class="brand">BLINKITA 13</div></div><div class="ecliptic-grid" id="eclipticGrid"></div></section>
@@ -112,6 +149,36 @@ const planetNames={sol:"Sonce",lun:"Luna",mer:"Merkur",ven:"Venera",ter:"Zemlja"
 const eclipticConstellations=[
  {id:"Sgr",name:"Strelec",latin:"Sagittarius",glyph:"♐"},{id:"Cap",name:"Kozorog",latin:"Capricornus",glyph:"♑"},{id:"Aqr",name:"Vodnar",latin:"Aquarius",glyph:"♒"},{id:"Psc",name:"Ribi",latin:"Pisces",glyph:"♓"},{id:"Ari",name:"Oven",latin:"Aries",glyph:"♈"},{id:"Tau",name:"Bik",latin:"Taurus",glyph:"♉"},{id:"Gem",name:"Dvojčka",latin:"Gemini",glyph:"♊"},{id:"Cnc",name:"Rak",latin:"Cancer",glyph:"♋"},{id:"Leo",name:"Lev",latin:"Leo",glyph:"♌"},{id:"Vir",name:"Devica",latin:"Virgo",glyph:"♍"},{id:"Lib",name:"Tehtnica",latin:"Libra",glyph:"♎"},{id:"Sco",name:"Škorpijon",latin:"Scorpius",glyph:"♏"},{id:"Oph",name:"Kačenosec",latin:"Ophiuchus",glyph:"⛎"}
 ];
+function getLunarCycleInfo(){
+ const selected=new Date($("date").value+"T"+($("time").value||"12:00"));
+ const instant=Number.isNaN(selected.getTime())?new Date():selected;
+ const synodic=29.530588853,reference=Date.UTC(2000,0,6,18,14);
+ const age=((instant.getTime()-reference)/86400000%synodic+synodic)%synodic;
+ const fraction=age/synodic;
+ const illumination=(1-Math.cos(2*Math.PI*fraction))*50;
+ const phases=[
+  [0,"Mlaj","Nova luna"],
+  [.25,"Prvi krajec","Rastoča Luna"],
+  [.5,"Ščip","Polna luna"],
+  [.75,"Zadnji krajec","Pojemajoča Luna"]
+ ];
+ let nearest=phases[0],distance=1;
+ for(const phase of phases){const d=Math.abs(fraction-phase[0]);if(d<distance){distance=d;nearest=phase}}
+ let phaseName;
+ if(fraction<.035||fraction>.965)phaseName="Mlaj";
+ else if(fraction<.215)phaseName="Rastoči srp";
+ else if(fraction<.285)phaseName="Prvi krajec";
+ else if(fraction<.465)phaseName="Rastoča izbočena Luna";
+ else if(fraction<.535)phaseName="Ščip";
+ else if(fraction<.715)phaseName="Pojemajoča izbočena Luna";
+ else if(fraction<.785)phaseName="Zadnji krajec";
+ else phaseName="Pojemajoči srp";
+ const next=phases.find(p=>p[0]>fraction+0.00001)||phases[0];
+ const daysUntil=((next[0]-fraction+1)%1)*synodic;
+ const nextDate=new Date(instant.getTime()+daysUntil*86400000);
+ const dateLabel=new Intl.DateTimeFormat("sl-SI",{dateStyle:"medium",timeStyle:"short"}).format(nextDate);
+ return [["Osvetljenost",illumination.toFixed(1).replace(".",",")+" %"],["Lunina faza",phaseName],["Starost trenutnega cikla",age.toFixed(1).replace(".",",")+" dneva od mlaja"],["Naslednja glavna mena",next[1]+" · "+dateLabel],["Opomba","Osvetljenost in čas mene sta približna izračuna za izbrani datum in uro."]];
+}
 function showPlanet(id){
  $("planetModalKicker").textContent="BLINKITA · RAZISKOVALNIK OSONČJA";
  selectedConstellation=null;
@@ -143,7 +210,7 @@ function showPlanet(id){
   nep:[["Povprečna oddaljenost od Sonca","30,1 AU"],["Obhodni čas","164,8 leta"],["Premer","49.244 km"]],
   plu:[["Povprečna oddaljenost od Sonca","39,5 AU"],["Obhodni čas","248 let"],["Premer","2.377 km"]]
  };
- const facts=[["Trenutno ozvezdje",constellation],["Diagnostika RA/Dec",diagnosticPosition||"ni podatka"],["Ujemanja meja IAU",diagnosticMatches.join(", ")||"brez ujemanja"],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
+ const facts=id==="lun"?[...getLunarCycleInfo(),...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value]]:[["Trenutno ozvezdje",constellation],["Diagnostika RA/Dec",diagnosticPosition||"ni podatka"],["Ujemanja meja IAU",diagnosticMatches.join(", ")||"brez ujemanja"],...(characteristics[id]||[]),["Datum",$("date").value],["Ura",$("time").value],["Oznaka telesa",String(id).toUpperCase()]];
  $("planetFacts").replaceChildren(...facts.map(([a,b])=>{const d=document.createElement("div");d.className="planet-fact";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);return d}));
  $("planetModal").classList.add("open");
 }
@@ -331,6 +398,203 @@ async function startConstellationArt(){
  requestAnimationFrame(draw);
 }
 
+async function startSkyCultureLayer(){
+ const select=$("skyCulture"),panel=$("skyCulturesPanel"),openButton=$("openSkyCultures");
+ const layer=document.createElement("canvas");layer.id="sky-culture-layer";$("celestial-map").appendChild(layer);
+ const ctx=layer.getContext("2d"),source=DATA+"sky-cultures/cultures/";
+ let stars={},culture=null,lastDraw=0,mode=false;
+ try{
+  const [catalogResponse,starsResponse]=await Promise.all([fetch(DATA+"sky-cultures/catalog.json"),fetch(DATA+"stars.6.json")]);
+  if(!catalogResponse.ok||!starsResponse.ok)throw new Error("Kataloga kultur ali zvezd ni mogoče naložiti.");
+  const catalog=await catalogResponse.json(),starData=await starsResponse.json();
+  for(const f of starData.features||[])stars[String(f.id)]=f.geometry.coordinates;
+  const available=catalog.cultures.filter(item=>item.status==="ready"||item.status==="stories_ready");
+  for(const item of available){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;select.appendChild(option)}
+  const closeMode=()=>{
+   mode=false;culture=null;document.body.classList.remove("sky-culture-mode");panel.hidden=true;$("skyCultureStories").hidden=true;gallery.hidden=true;cultureGalleryItems=[];
+   openButton.hidden=false;openButton.setAttribute("aria-expanded","false");select.value="";
+   status.innerHTML="<strong>Sodobni astronomski prikaz je pripravljen.</strong>";
+   ctx.clearRect(0,0,layer.width,layer.height);
+  };
+  const openMode=()=>{
+   mode=true;document.body.classList.add("sky-culture-mode");panel.hidden=false;$("skyCultureStories").hidden=true;
+   openButton.hidden=true;openButton.setAttribute("aria-expanded","true");
+   status.innerHTML="<strong>Izberi kulturno izročilo.</strong> Odprle se bodo zgodbe in nebesna znanja iz izbranega izročila.";
+  };
+  openButton.addEventListener("click",openMode);$("closeSkyCultures").addEventListener("click",closeMode);
+  const cultureGalleryFiles={aztec:["citlaltlachtli.webp","colotlixayac.webp","mamalhuaztli.webp","tianquiztli.webp","xonecuilli_crop.webp"],boorong:["berm.webp","bunya.webp","collenbit.webp","cwar.webp","cwarepil.webp","djuit.webp","gellarlec.webp","karik.webp","kourtchinl.webp","kourtchins.webp","kulkunbulla.webp","marpeank.webp","mindi.webp","neilloan.webp","otchocut.webp","purra.webp","tchingal.webp","totyarguil.webp","tourtbg.webp","unurgun.webp","wanjel.webp","war.webp","warepil.webp","weetkurrk.webp","won.webp","yerredkr.webp","yurree.webp"],hawaiian_starlines:["kekaa1d.webp","kuamoobig.webp","lu1d.webp","lu2c.webp","manaia.webp","waa2.webp"],egyptian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Inner_facing_of_the_coffin_of_Iqer,_wood_-_Museo_Egizio,_Turin_S_15744_01_p02.jpg?width=1800",label:"Notranjost krste Iqer z diagonalno zvezdno tabelo · Srednje kraljestvo"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/RPM_%C3%84gypten_159.jpg?width=1800",label:"Diagonalne zvezdne tabele na lesenih pokrovih krst · 11. dinastija"}
+  ],greek:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Farnese_Atlas.jpg?width=1800",label:"Farnesejev Atlas · rimska kopija helenističnega nebesnega globusa"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Basel,_Universit%C3%A4tsbibliothek,_AN_IV_18,_f._N1r_%E2%80%93_Claudii_Caesaris_Arati_Phaenomena.JPG?width=1800",label:"Rokopis Aratea iz 9. stoletja · srednjeveški prikaz, ki temelji na Aratovi pesnitvi"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Mechanism_of_Antikythera,_150-100_BC,_NAMA,_191435.jpg?width=1800",label:"Mehanizem iz Antikitere · helenistični astronomski računski instrument"}
+  ],chinese:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Dunhuang_Star_Atlas_-_complete.jpg?width=1800",label:"Dunhuanški zvezdni atlas · približno leto 700 · več kot 1.300 zvezd"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Suzhou_star_cartography.jpg?width=1800",label:"Zvezdna karta Suzhou · kamniti zemljevid neba, vklesan leta 1247"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Su_Song_Star_Map_1.JPG?width=1800",label:"Zvezdna karta iz dela Su Songa · objavljena leta 1092"}
+  ],japanese_moon_stations:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kitora_Tumulus.jpg?width=1800",label:"Kitora · astronomska poslikava stropa grobnice iz zgodnjega 8. stoletja"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Tenmon_Bunya_no_Zu_by_Shibukawa_Shunkai_in_1677.png?width=1800",label:"Tenmon Bun’ya no Zu · zvezdna karta Shibukawe Harumija iz leta 1677"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Tanabata_%E4%B8%83%E5%A4%95_(The_Star_Festival)_(BM_2005,0629,0.1).jpg?width=1800",label:"Tanabata · lesorez Utagawa Kuniyoshija, okoli leta 1840"}
+  ],indian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Jantar_Mantar,_Jaipur_-_Samrat_Yantra.jpg?width=1800",label:"Samrat Yantra · velikanski sončni kazalnik v Jantar Mantarju, Jaipur"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Jantar_Mantar,_Jaipur_-_Narivalaya_Yantra.jpg?width=1800",label:"Narivalaya Yantra · instrument za opazovanje nebesne višine in časa"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Jaipur_Jantar_Mantar_2011.jpg?width=1800",label:"Jantar Mantar · monumentalna astronomska opazovalnica v Jaipurju"}
+  ],norse:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Edda.jpg?width=1800",label:"Rokopis Edda · islandski rokopis iz 18. stoletja s prizori nordijske mitologije"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ms._GKS_2365_4%C2%BA_%28Edda_po%C3%A9tica%29.jpg?width=1800",label:"Codex Regius · rokopis Poetične Edde iz 13. stoletja"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Oseberg_offerhenging.jpg?width=1800",label:"Tapiserija iz grobne najdbe Oseberg · vikinška doba"}
+  ],babylonian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/MulApin-BritishMuseum.jpg?width=1800",label:"MUL.APIN · astronomski zbornik na glineni tablici BM 86378 · British Museum · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Astronomical_tablet_BM_32234.jpg?width=1800",label:"Astronomska tablica BM 32234 · tabela Luninih mrkov · fotografija Zunkir · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Fragment_MUL_APIN_AO_7540.jpg?width=1800",label:"Fragment zbornika MUL.APIN AO 7540 · fotografija Zunkir · CC BY-SA 4.0"}
+  ],arabic:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Book_of_the_Fixed_Stars_Auv0102_cygnus.jpg?width=1800",label:"Labod (al-Dajājah) iz al-Ṣūfījeve Knjige nepremičnih zvezd · Bodleian Libraries · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Islamic_Astrolabe_%2828084953514%29.jpg?width=1800",label:"Astrolab iz safavidskega Irana · fotografija Gary Todd · CC0 1.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Khalili_Collection_Islamic_Art_sci_0285.1.jpg?width=1800",label:"Nebesni globus z arabskimi imeni ozvezdij · prva polovica 19. stoletja · Khalili Collections"}
+  ],celtic:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Coligny.jpg?width=1800",label:"Ponovno sestavljena bronasta plošča koledarja iz Colignyja · galski napis iz rimske dobe · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Calendar_of_Coligny_-_detail_%28Lyon,_Mus_Gall-Rom_BR_1%29.jpg?width=1800",label:"Detajl galskega koledarja iz Colignyja · Musée Lugdunum · fotografija · CC BY-SA 3.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Gundestrup_cauldron.jpg?width=1800",label:"Kotel iz Gundestrupa · srebrna posoda pozne latenske dobe · fotografija Knud Winckelmann · CC BY-SA 3.0"}
+  ],pawnee:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pawnee_lodge.jpg?width=1800",label:"Pawnee lodges at Loup, Nebraska · William H. Jackson, 1873 · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Group_of_Indians_and_mud_lodge_in_Pawnee_village.png?width=1800",label:"Pawnee village and earth lodge · John Carbutt, 1866 · javna domena"}
+  ],navajo:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/The_evolution_of_the_Navajo_Hogan%2C_Left_to_right._The_very_old_hogan._A_later_style%2C_a_few_of_which_are_still_in_use...._-_NARA_-_298586.jpg?width=1800",label:"The evolution of the Navajo Hogan · Southern Navajo Agency, 1933 · U.S. National Archives · javna domena"}
+  ],korean:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Cheonsang.jpg?width=1800",label:"Cheonsang-yeolcha-bunyajido · kamnita zvezdna karta · fotografija Motoko C. K. · CC0 1.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Chomseongdae_Observatory_in_Gyeongju.png?width=1800",label:"Cheomseongdae · observatorij v Gyeongjuju · fotografija ProjectManhattan · CC0 1.0"}
+  ],bugis:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Bengkel_Pinisi.jpg?width=1800",label:"Gradnja ladje pinisi v Tanaberuju, Bulukumba · Muhammad Imam Adly, 2017 · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kapal_Pinisi_yang_berlabuh.jpg?width=1800",label:"Pinisi v pristanišču Makassar · Volstand, 2026 · CC BY-SA 4.0"}
+  ],blackfoot:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Blackfoot_tipis.jpg?width=1800",label:"Blackfoot tipis · Arthur Rafton-Canning, okoli 1910 · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleiades_large.jpg?width=1800",label:"Plejade · NASA, ESA, AURA/Caltech, 2004 · javna domena"}
+  ],anutan:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Anuta_169.85030E_11.61124S.png?width=1800",label:"Otok Anuta · satelitska podoba NASA World Wind / GeoCover 2000 · javna domena"}
+  ],tongan:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/TonganCanoes.jpg?width=1800",label:"Tonganska plovila · William Hodges, 1777 · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kalia_Tongan_sailing_craft.png?width=1800",label:"Kalia · sodobna upodobitev tonganskega jadralnega plovila · GizmoProxima · CC BY-SA 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ha%CA%BBamonga.jpg?width=1800",label:"Haʻamonga ʻa Maui · megalitski spomenik na Tongatapu · Tauʻolunga · CC BY-SA 3.0"}
+  ],polynesian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hokule%27a_2013.jpg?width=1800",label:"Hōkūleʻa · sodobni tradicionalni oceanski kanu · preveri fotografsko atribucijo v evidenci"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hawaiian_Star_Compass.jpg?width=1800",label:"Havajski zvezdni kompas · sodobna navigacijska sinteza · atribucija v evidenci"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Polynesian_double_hulled_canoe.jpg?width=1800",label:"Dvojni polinezijski kanu · tradicionalna pomorska tehnologija · atribucija v evidenci"}
+  ],persian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Z%C4%81y%C4%8D_%C4%AB_g%C4%93h%C4%81n.png?width=1800",label:"Zāyč ī gēhān · horoskop stvarjenja po srednjeperzijskem Bundahišnu · CC0 1.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Folio_165_from_manuscript_of_as-Sufi_treatese_on_the_fixed_stars._1009-10._Bodleian_Library,_Oxford..jpg?width=1800",label:"Andromeda v rokopisu al-Sufijeve Knjige nepremičnih zvezd · Iran, 1009–1010 · Bodleian Library · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kitab_suwar_al-kawakib_al-thabita_(Book_of_the_Images_of_the_Fixed_Stars)_of_al-Sufi_MET_80403.jpg?width=1800",label:"Kitāb Ṣuwar al-Kawākib al-Thābita · ilustrirani rokopis al-Sufija · konec 15. stoletja · The Met · CC0 1.0"}
+  ],mongolian:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Mongolian_Star_Chart_at_Wuta_Si_(Five_Pagoda_Temple)_(19120104924).jpg?width=1800",label:"Mongolska zvezdna karta v templju Wuta Si · Hohhot · fotografija Gary Todd · CC0 1.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/SanjufiniZij1.jpg?width=1800",label:"Sanjufini Zij · astronomski priročnik iz leta 1363 z mongolskimi glosami · javna domena"},
+   {src:"https://pdr-assets.b-cdn.net/essays/a-mongolian-manual-of-astrology-and-divination/15809576663_707abe5870_c.jpg?height=765&width=1200",label:"Mongolski rokopis o astrologiji in vedeževanju · 19. stoletje · National Library of Medicine · javna domena"}
+  ],sami:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Sami_Drum_-_Karasjok,_Norway_-_July_1989.jpg?width=1800",label:"Sámski obredni boben · Karasjok, Norveška · Giorgio Galeotti · CC BY 4.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Sami_drum,_Lapland,_undated_-_Nordiska_museet_-_Stockholm,_Sweden_-_DSC09949.JPG?width=1800",label:"Sámski boben v zbirki Nordiska museet · fotografija Daderot · CC0 1.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Bindalstromma_sami_shamanic_drum_photo.JPG?width=1800",label:"Bindalski boben · Norsk Folkemuseum · Leif Pareli · CC BY-SA 4.0"}
+  ],maori:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/TeHuihui-o-Matariki.png?width=1800",label:"Matariki · zvezdna kopica z imeni Māori · NASA, PJ_1004 · CC BY-SA 3.0"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Atea_a_Rangi_star_compass.jpg?width=1800",label:"Ātea a Rangi · zvezdni kompas v Waitangi Regional Parku · Pseudopanax · javna domena"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Maori_Waka_at_Waitangi.jpg?width=1800",label:"Waka Ngātokimatawhāorua pri Waitangiju · Dirk Pons · CC0 1.0"}
+  ],inuit:["blubber-container.webp","breastbone.webp","caribou.webp","collarbones.webp","dogs.webp","lamp-stand.webp","runners.webp","the-one-behind.webp","two-in-front.webp","two-placed-far-apart.webp","two-sunbeams.webp"],maya:[
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Codex_Dresdensis,_Venus_(Lacambalam).jpg?width=1800",label:"Venerine tabele v Dresdenskem kodeksu · upodobitev in razlaga cikla Venere"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Dresden_Codex_-_eclypses_pages_51_-_58.jpg?width=1800",label:"Strani z mrkovnimi tabelami v Dresdenskem kodeksu"},
+   {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Madrid_Codex_astronomer.png",label:"Podoba opazovalca neba iz Madridskega kodeksa"}
+  ]};
+  let cultureGalleryIndex=0,cultureGalleryItems=[];
+  const gallery=$("cultureGallery"),galleryImage=$("cultureGalleryImage"),galleryCaption=$("cultureGalleryCaption"),galleryCount=$("cultureGalleryCount");
+  function showCultureGalleryItem(){if(!cultureGalleryItems.length){gallery.hidden=true;return}const item=cultureGalleryItems[cultureGalleryIndex];galleryImage.src=item.src;galleryImage.alt=item.label;galleryCaption.textContent=item.label;galleryCount.textContent=(cultureGalleryIndex+1)+" / "+cultureGalleryItems.length}
+  $("cultureGalleryPrev").addEventListener("click",()=>{if(!cultureGalleryItems.length)return;cultureGalleryIndex=(cultureGalleryIndex-1+cultureGalleryItems.length)%cultureGalleryItems.length;showCultureGalleryItem()});
+  $("cultureGalleryNext").addEventListener("click",()=>{if(!cultureGalleryItems.length)return;cultureGalleryIndex=(cultureGalleryIndex+1)%cultureGalleryItems.length;showCultureGalleryItem()});
+  function loadCultureGallery(id){const files=cultureGalleryFiles[id]||[];cultureGalleryItems=files.map(file=>typeof file==="string"?({src:DATA+"sky-cultures/cultures/"+encodeURIComponent(id)+"/illustrations/"+encodeURIComponent(file),label:file.replace(/\.webp$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase())}):file);cultureGalleryIndex=0;gallery.hidden=!cultureGalleryItems.length;showCultureGalleryItem()}
+  async function loadCulture(id){
+   if(!id){culture=null;$("skyCultureStories").hidden=true;return}
+   const storyCultures=["maya","egyptian","greek","chinese","japanese_moon_stations","indian","norse","babylonian","aztec","inuit","hawaiian_starlines","boorong","maori","sami","mongolian","persian","arabic","celtic","polynesian"];
+   if(storyCultures.includes(id)){
+    try{
+     const folder=id==="maya"?"maya":"cultures/"+encodeURIComponent(id);
+     const response=await fetch(DATA+"sky-cultures/"+folder+"/stories.json");
+     if(!response.ok)throw new Error("HTTP "+response.status);
+     const data=await response.json();
+     culture=null;mode=false;document.body.classList.remove("sky-culture-mode");
+     ctx.clearRect(0,0,layer.width,layer.height);
+     $("skyCultureStories").hidden=false;
+     $("cultureStoryEyebrow").textContent=data.eyebrow;
+     $("cultureStoryTitle").textContent=data.title;
+     $("cultureStoryIntro").textContent=data.intro;
+     const grid=$("cultureStoryGrid");grid.replaceChildren();
+     loadCultureGallery(id);
+     for(const story of data.stories){
+      const card=document.createElement("article");card.className="culture-story-card";
+      const title=document.createElement("h4");title.textContent=story.title;
+      const body=document.createElement("p");body.textContent=story.text;
+      const links=document.createElement("div");links.className="culture-story-sources";
+      for(const item of story.sources||[]){
+       const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.label;links.appendChild(a);
+      }
+      card.append(title,body,links);grid.appendChild(card);
+     }
+     status.innerHTML="<strong>"+data.title+"</strong> · Izbrane zgodbe in nebesna znanja.";
+     return;
+    }catch(error){$("skyCultureStories").hidden=true;select.value="";status.textContent="Tega poglavja trenutno ni bilo mogoče naložiti: "+error.message;return}
+   }
+   $("skyCultureStories").hidden=true;mode=true;document.body.classList.add("sky-culture-mode");
+   status.innerHTML="<strong>Nalagam kulturni prikaz …</strong>";
+   try{
+    const response=await fetch(source+encodeURIComponent(id)+"/index.json");if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    const descriptionResponse=await fetch(source+encodeURIComponent(id)+"/description.md");
+    data.description=descriptionResponse.ok?await descriptionResponse.text():"";
+    data._images=(data.constellations||[]).map(item=>{
+     if(!item.image||!item.image.file)return null;
+     const img=new Image();img.crossOrigin="anonymous";img.src=source+encodeURIComponent(id)+"/"+item.image.file;
+     return {img,meta:item.image};
+    }).filter(Boolean);
+    culture=data;
+    const name=available.find(item=>item.id===id)?.name||id;
+    status.innerHTML="<strong>"+name+"</strong> · Kulturni prikaz je aktiven.";
+   }catch(error){culture=null;select.value="";status.textContent="Te kulture trenutno ni bilo mogoče naložiti: "+error.message}
+  }
+  select.addEventListener("change",()=>loadCulture(select.value));
+  function draw(now){
+   requestAnimationFrame(draw);if(now-lastDraw<80)return;lastDraw=now;
+   const projection=Celestial.mapProjection;if(!projection)return;
+   const metrics=Celestial.metrics(),dpr=Math.max(1,window.devicePixelRatio||1);
+   const w=Math.max(1,Math.round(metrics.width*dpr)),h=Math.max(1,Math.round(metrics.height*dpr));
+   if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h;layer.style.width="100%";layer.style.height="100%"}
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,metrics.width,metrics.height);
+   if(!mode||!culture)return;
+   for(const item of culture._images||[]){
+    const m=item.meta,img=item.img;if(!img.complete||!img.naturalWidth||!m.anchors||m.anchors.length<3)continue;
+    const p=m.anchors.map(a=>stars[String(a.hip)]&&projection(stars[String(a.hip)]));
+    if(p.some(q=>!q||!Number.isFinite(q[0])||!Number.isFinite(q[1])))continue;
+    const [p1,p2,p3]=m.anchors.map(a=>a.pos),[q1,q2,q3]=p;
+    const ux=p2[0]-p1[0],uy=p2[1]-p1[1],vx=p3[0]-p1[0],vy=p3[1]-p1[1],det=ux*vy-vx*uy;if(Math.abs(det)<.00001)continue;
+    const Ux=q2[0]-q1[0],Uy=q2[1]-q1[1],Vx=q3[0]-q1[0],Vy=q3[1]-q1[1];
+    const a=(Ux*vy-Vx*uy)/det,c=(-Ux*vx+Vx*ux)/det,b=(Uy*vy-Vy*uy)/det,d=(-Uy*vx+Vy*ux)/det;
+    const e=q1[0]-a*p1[0]-c*p1[1],f=q1[1]-b*p1[0]-d*p1[1];
+    ctx.save();ctx.globalAlpha=.82;ctx.setTransform(dpr*a,dpr*b,dpr*c,dpr*d,dpr*e,dpr*f);ctx.drawImage(img,0,0,m.size[0],m.size[1]);ctx.restore();
+   }
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.strokeStyle="#f1d28b";ctx.lineWidth=1.55;ctx.globalAlpha=.9;ctx.lineCap="round";ctx.lineJoin="round";
+   for(const constellation of culture.constellations||[]){
+    for(const line of constellation.lines||[]){
+     ctx.beginPath();let started=false;
+     for(const hip of line){
+      const coordinate=stars[String(hip)],point=coordinate&&projection(coordinate);
+      if(!point||!Number.isFinite(point[0])||!Number.isFinite(point[1])){started=false;continue}
+      if(!started){ctx.moveTo(point[0],point[1]);started=true}else ctx.lineTo(point[0],point[1]);
+     }
+     ctx.stroke();
+    }
+   }
+   ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(draw);
+  status.innerHTML="<strong>Astronomski prikaz je pripravljen.</strong>";
+ }catch(error){console.error("Sky Cultures:",error);status.textContent="Kulturnega načina neba ni bilo mogoče pripraviti: "+error.message}
+}
+
 function closeModals(){selectedConstellation=null;["planetModal","constellationModal"].forEach(id=>$(id).classList.remove("open"))}
 const constellationEnglishNames={And:"Andromeda",Ant:"Antlia",Aps:"Apus",Aqr:"Aquarius",Aql:"Aquila",Ara:"Ara",Ari:"Aries",Aur:"Auriga",Boo:"Boötes",Cae:"Caelum",Cam:"Camelopardalis",Cnc:"Cancer",CVn:"Canes Venatici",CMa:"Canis Major",CMi:"Canis Minor",Cap:"Capricornus",Car:"Carina",Cas:"Cassiopeia",Cen:"Centaurus",Cep:"Cepheus",Cet:"Cetus",Cha:"Chamaeleon",Cir:"Circinus",Col:"Columba",Com:"Coma Berenices",CrA:"Corona Australis",CrB:"Corona Borealis",Crv:"Corvus",Crt:"Crater",Cru:"Crux",Cyg:"Cygnus",Del:"Delphinus",Dor:"Dorado",Dra:"Draco",Equ:"Equuleus",Eri:"Eridanus",For:"Fornax",Gem:"Gemini",Gru:"Grus",Her:"Hercules",Hor:"Horologium",Hya:"Hydra",Hyi:"Hydrus",Ind:"Indus",Lac:"Lacerta",Leo:"Leo",Lep:"Lepus",Lib:"Libra",Lup:"Lupus",Lyn:"Lynx",Lyr:"Lyra",Men:"Mensa",Mic:"Microscopium",Mon:"Monoceros",Mus:"Musca",Nor:"Norma",Oct:"Octans",Oph:"Ophiuchus",Ori:"Orion",Pav:"Pavo",Peg:"Pegasus",Per:"Perseus",Phe:"Phoenix",Pic:"Pictor",Psc:"Pisces",PsA:"Piscis Austrinus",Pup:"Puppis",Pyx:"Pyxis",Ret:"Reticulum",Sge:"Sagitta",Sgr:"Sagittarius",Sco:"Scorpius",Scl:"Sculptor",Sct:"Scutum",Ser:"Serpens",Sex:"Sextans",Tau:"Taurus",Tel:"Telescopium",Tri:"Triangulum",TrA:"Triangulum Australe",Tuc:"Tucana",UMa:"Ursa Major",UMi:"Ursa Minor",Vel:"Vela",Vir:"Virgo",Vol:"Volans",Vul:"Vulpecula"};
 const planetAliases={sol:["Sun","Sonce"],lun:["Moon","Luna"],mer:["Mercury"],ven:["Venus"],ter:["Earth","Zemlja"],mar:["Mars"],jup:["Jupiter"],sat:["Saturn"],ura:["Uranus"],nep:["Neptune"],plu:["Pluto"]};
@@ -499,6 +763,7 @@ try{
  renderEclipticGrid();
 
  startConstellationArt();
+ startSkyCultureLayer();
  $("citySearch").addEventListener("input",()=>{
   const query=$("citySearch").value.trim();
   clearTimeout(citySearchTimer);

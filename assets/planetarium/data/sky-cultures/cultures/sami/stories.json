@@ -1,0 +1,119 @@
+{
+  "title": "Sámi in nebo",
+  "eyebrow": "SÁPMI · ZVEZDE, SEVER IN ŽIVLJENJE",
+  "intro": "V sámskih izročilih je nebo povezano z letnimi časi, severnim sijem, Soncem, Luno in življenjem v pokrajini, kjer vreme nikoli ni bilo zgolj dekoracija. Zvezdne podobe so se prenašale predvsem ustno, zato so se imena in razlage razlikovale med območji in skupnostmi. Med najbolj prepoznavnimi podobami je Sarvva, nebesni jelen oziroma los, ki ga raziskovalci povezujejo z več zvezdnimi skupinami današnjega severnega neba.",
+  "stories": [
+    {
+      "title": "Sarvva · jelen, ki hodi po nebu",
+      "text": "V več sámskih pripovednih in zvezdnih izročilih je Sarvva velika žival na nebu, pogosto razumljena kot jelen ali los. Njegovo telo je bilo povezano z zvezdami, ki jih danes razporejamo v območja ozvezdij Kočijaža, Perzeja in Kasiopeje. Natančna razporeditev in ime se lahko razlikujeta glede na vir in območje. Pomembno je tudi, da današnja risba Sarvve ni starodavna uradna karta z natančnimi mejami, temveč sodobna rekonstrukcija ustno ohranjenega nebesnega izročila.",
+      "sources": [
+        {
+          "label": "PLOS ONE · The network signature of constellation line figures",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272270"
+        },
+        {
+          "label": "Relate North · The Sámi Mythology of the Starry Sky",
+          "url": "https://www.insea.org/wp-content/uploads/2021/09/RelateNorth_2019_online-a.pdf"
+        },
+        {
+          "label": "Coppélie Cocq · Revoicing Sámi Narratives",
+          "url": "https://www.researchgate.net/publication/270451326_Revoicing_Sami_Narratives_North_Sami_storytelling_at_the_turn_of_the_20th_century"
+        }
+      ]
+    },
+    {
+      "title": "Beaivi · Sonce, ki vrača svetlobo",
+      "text": "Beaivi pomeni Sonce oziroma dan v več sámskih jezikovnih različicah. V nekaterih zahodnih sámskih izročilih je Sonce upodobljeno na obrednih bobnih, včasih kot krog, drugod kot štirikotna oblika. Povezano je bilo z življenjem, zdravjem in uspehom pri reji severnih jelenov. Zapisi o sončnih obredih so številnejši od ohranjenih pripovedi, zato moramo ločiti med dokumentiranimi praksami in zgodbami, ki jih viri ne ohranjajo dovolj jasno.",
+      "sources": [
+        {
+          "label": "Karhuntassu · The sun and the moon as the most important celestial bodies",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/the-sun-and-the-moon-as-the-most-important-celestial-bodies/"
+        },
+        {
+          "label": "The Sámi Parliament of Finland · Sámi culture and beliefs",
+          "url": "https://www.samediggi.fi/"
+        }
+      ]
+    },
+    {
+      "title": "Mánnu · Luna in dodatni mesec",
+      "text": "Mánnu pomeni Luno, pa tudi mesec. V nekaterih opisanih sámskih koledarskih tradicijah je sončno leto štelo dvanajst mesecev, lunarno pa trinajst. Dodatni lunarni mesec je bil umeščen v zimski čas, blizu prehoda v novo leto. Viri opisujejo tudi posebne navade in prepovedi, povezane z določenimi luninimi obdobji. To niso bila enotna pravila za vse Sámi, temveč pričevanja o posameznih regionalnih tradicijah, ki so čas povezovale z naravnimi in skupnostnimi ritmi.",
+      "sources": [
+        {
+          "label": "Karhuntassu · The sun and the moon as the most important celestial bodies",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/the-sun-and-the-moon-as-the-most-important-celestial-bodies/"
+        }
+      ]
+    },
+    {
+      "title": "Guovssonásti · zvezda jutra in večera",
+      "text": "Guovssonásti je sámsko ime za Venero, planet, ki ga lahko vidimo kot svetlo jutranjo ali večerno zvezdo. Ime je povezano z jutranjim oziroma večernim svitom. V nekaterih pripovednih virih je njen pojav na nebu označeval mejo med različnimi obdobji noči in varnostjo domačega prostora. Venera je bila tako več kot svetla pika: njeno vračanje in izginjanje je bilo mogoče opazovati brez zapletenih naprav, zgolj s pozornim spremljanjem obzorja.",
+      "sources": [
+        {
+          "label": "Karhuntassu · The sun and the moon as the most important celestial bodies",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/the-sun-and-the-moon-as-the-most-important-celestial-bodies/"
+        }
+      ]
+    },
+    {
+      "title": "Guovvahasat · severni sij, ki ga je treba spoštovati",
+      "text": "Severni sij, guovvahasat, je v nekaterih sámskih izročilih veljal za pojav, ki ga je treba spoštovati in se z njim ne norčevati. Opisi govorijo o svetlobi, ki se lahko premika kakor živo bitje, ter o prepričanju, da lahko njena moč napoveduje vremenske razmere. Zabeležena so tudi opozorila pred žvižganjem ali izzivanjem severnega sija. Te pripovedi niso bile povsod enake, vendar kažejo, kako tesno je bilo opazovanje neba povezano z občutljivim razumevanjem narave in nevarnosti.",
+      "sources": [
+        {
+          "label": "Karhuntassu · The sun and the moon as the most important celestial bodies",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/the-sun-and-the-moon-as-the-most-important-celestial-bodies/"
+        },
+        {
+          "label": "Sámi cultural heritage · Sámi culture and mythology",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/"
+        }
+      ]
+    },
+    {
+      "title": "Runebomme · boben kot zemljevid svetov",
+      "text": "Sámski obredni bobni, pogosto imenovani runebomme ali gievrie, so bili izdelani v različnih oblikah in z različnimi podobami. Na njih so se lahko pojavili Sonce, živali, človeške figure, bivališča in drugi elementi sveta. Njihov pomen ni bil zgolj okrasen: boben je bil povezan z obrednim znanjem in delovanjem noaidi, duhovnega strokovnjaka skupnosti. Posameznih bobnov ne smemo brati kot enotnega zemljevida sámskega vesolja. Motivi in razlage so se razlikovali, številni predmeti pa so danes ohranjeni v muzejskih zbirkah, pogosto ločeni od skupnosti, iz katerih izvirajo.",
+      "sources": [
+        {
+          "label": "Norsk Folkemuseum · Bindal drum collection image and object context",
+          "url": "https://commons.wikimedia.org/wiki/File:Bindalstromma_sami_shamanic_drum_photo.JPG"
+        },
+        {
+          "label": "Karhuntassu · Sámi culture and mythology",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/"
+        },
+        {
+          "label": "Nordiska museet · Sámi drum photograph",
+          "url": "https://commons.wikimedia.org/wiki/File:Sami_drum,_Lapland,_undated_-_Nordiska_museet_-_Stockholm,_Sweden_-_DSC09949.JPG"
+        }
+      ]
+    },
+    {
+      "title": "Severna zvezda · žebelj neba",
+      "text": "Nekateri regionalni sámski opisi predstavljajo nebo kot obok nad svetom, ki ga podpira os oziroma steber. V središču te podobe je Severnica, okoli katere se navidezno vrtijo druge zvezde. Njeno ime je bilo v različnih jezikovnih območjih povezano s stebrom sveta, nebesnim drogom ali severnim žebljem. Takšna podoba je omogočala razumeti kroženje zvezd in stalno smer severa. Tudi tukaj gre za dokumentirane različice izročila, ne za eno samo razlago, ki bi jo delili vsi Sámi.",
+      "sources": [
+        {
+          "label": "Karhuntassu · The sun and the moon as the most important celestial bodies",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/the-sun-and-the-moon-as-the-most-important-celestial-bodies/"
+        },
+        {
+          "label": "PLOS ONE · The network signature of constellation line figures",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272270"
+        }
+      ]
+    },
+    {
+      "title": "Nebo in vreme · znanje iz vsakodnevnega opazovanja",
+      "text": "Za skupnosti, katerih življenje je bilo tesno povezano s severno pokrajino in rejo severnih jelenov, je bilo vreme neposredno vprašanje preživetja. Opazovali so svetlost zvezd, Rimsko cesto, Lunine mene, Sončevo pot, veter, oblake in severni sij. Posamezni pojavi so bili povezani z napovedmi sneženja, vetra ali sprememb vremena. To znanje je nastajalo iz dolgotrajnega opazovanja kraja in letnih ciklov. Nebo je bilo obenem pripoved, koledar in praktičen vir informacij.",
+      "sources": [
+        {
+          "label": "Karhuntassu · The sun and the moon as the most important celestial bodies",
+          "url": "https://www.karhuntassu.fi/en/front-page/history/sami-culture-and-mythology/the-sun-and-the-moon-as-the-most-important-celestial-bodies/"
+        },
+        {
+          "label": "Relate North · The Sámi Mythology of the Starry Sky",
+          "url": "https://www.insea.org/wp-content/uploads/2021/09/RelateNorth_2019_online-a.pdf"
+        }
+      ]
+    }
+  ]
+}

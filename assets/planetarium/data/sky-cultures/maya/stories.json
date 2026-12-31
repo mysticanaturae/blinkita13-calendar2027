@@ -1,0 +1,83 @@
+{
+  "title": "Maji in nebo",
+  "eyebrow": "NEBESKO ZNANJE · SREDNJA AMERIKA",
+  "intro": "Maji niso imeli ene same, nespremenljive astronomije. Znanje se je razvijalo skozi različna obdobja in skupnosti, povezovalo opazovanje neba, koledarje, obrede, kmetijstvo in pripovedi o nastanku sveta. Ta izbor ločuje podatke, zapisane v kodeksih, od poznejših znanstvenih rekonstrukcij in izročil posameznih skupnosti.",
+  "stories": [
+    {
+      "title": "Venera · Chac ’Ek",
+      "text": "Dresdenski kodeks vsebuje obsežno tabelo Venerinih pojavitev. Opazovanje jutranje in večerne zvezde je bilo povezano s koledarskimi datumi in obrednimi napovedmi. Venera je bila pomemben nebesni pojav, vendar se njena vloga skozi različna majevska obdobja ni povsod izražala enako.",
+      "sources": [
+        {
+          "label": "SLUB Dresden · vsebina Dresdenskega kodeksa",
+          "url": "https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content"
+        },
+        {
+          "label": "Gabrielle Vail · Venus lore in the Postclassic Maya Codices",
+          "url": "https://www.cambridge.org/core/journals/ancient-mesoamerica/article/abs/venus-lore-in-the-postclassic-maya-codices-deity-manifestations-of-the-morning-and-evening-star/4DAD92A8172BB7039C228FEF5B8FFFB0"
+        }
+      ]
+    },
+    {
+      "title": "Luna, Sonce in mrki",
+      "text": "Dresdenski kodeks vključuje astronomske tabele, povezane z luninimi in sončnimi mrki. Te tabele kažejo, kako so opazovanje nebesnih ciklov povezovali z računanjem časa in obrednim koledarjem. Ne gre za ločeno moderno astronomijo, temveč za znanje, vtkano v širši sistem razumevanja sveta.",
+      "sources": [
+        {
+          "label": "SLUB Dresden · vsebina Dresdenskega kodeksa",
+          "url": "https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content"
+        },
+        {
+          "label": "PMC · Ancient Maya documents concerning the movements of Mars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC29390/"
+        }
+      ]
+    },
+    {
+      "title": "Živalske podobe Pariškega kodeksa",
+      "text": "Na straneh 23–24 Pariškega kodeksa so poškodovane živalske in človeške podobe, povezane z nebesnimi pasovi in znaki mrkov. Raziskovalci so jih poskušali povezati z ozvezdji ob ekliptiki, vendar njihove identifikacije niso dokončne. Zato jih predstavljamo kot predmet raziskovanja, ne kot potrjen seznam trinajstih ozvezdij.",
+      "sources": [
+        {
+          "label": "Stanisław Iwaniszewski · Ah ch’ibal canob: rethinking celestial animals in the Paris Codex 23–24",
+          "url": "https://www.researchgate.net/publication/358455496_Ah_ch%27ibal_canob_rethinking_celestial_animals_in_the_Paris_Codex_23-24"
+        },
+        {
+          "label": "Park in Chung · Identification of Postclassic Maya Constellations",
+          "url": "https://revistas-filologicas.unam.mx/estudios-cultura-maya/index.php/ecm/article/view/22"
+        }
+      ]
+    },
+    {
+      "title": "Tri ognjiščni kamni in Orion",
+      "text": "V nekaterih interpretacijah k’iche’ oziroma višavskih majevskih pripovedi so tri zvezde v Orionu povezane s tremi kamni ognjišča, meglica M42 pa z ognjem v njegovem središču. Ta povezava je pomembna pripovedna in kozmološka interpretacija, vendar je ne smemo samodejno pripisati vsem majevskim skupnostim ali vsem zgodovinskim obdobjem.",
+      "sources": [
+        {
+          "label": "Written in the Stars · celestial origin of Maya creation myth",
+          "url": "https://library.wisn.org/2016/03/15/written-in-the-stars-celestial-origin-of-maya-creation-myth/"
+        }
+      ]
+    },
+    {
+      "title": "Mlečna cesta in kozmična os",
+      "text": "V delu raziskav in etnografskih zapisov je Mlečna cesta povezana s kozmičnim drevesom, potjo ali osjo, ki povezuje različne ravni sveta. Podobe in pomeni se razlikujejo med viri in skupnostmi. Zato bomo vsako prihodnjo predstavitev vezali na konkretno raziskavo ali skupnost, ne na splošno oznako »majevsko verovanje«.",
+      "sources": [
+        {
+          "label": "Maya Exploration · The Milky Way in Maya cosmology",
+          "url": "https://www.mayaexploration.org/pdf/milkyway.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Koledarji in krožni čas",
+      "text": "Dresdenski kodeks vsebuje almanake, povezane z 260-dnevnim obrednim koledarjem Tzolk’in, ter astronomske tabele. Nebesni pojavi so bili razumljeni v razmerju do drugih ponavljajočih se ciklov. Koledar zato ni zgolj način štetja dni, temveč del širšega sistema časovnih, obrednih in družbenih povezav.",
+      "sources": [
+        {
+          "label": "SLUB Dresden · vsebina Dresdenskega kodeksa",
+          "url": "https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content"
+        },
+        {
+          "label": "Vail in Hernández · The construction of memory in the Late Postclassic Maya codices",
+          "url": "https://www.cambridge.org/core/journals/ancient-mesoamerica/article/abs/the-construction-of-memory-the-use-of-classic-period-divinatory-texts-in-the-late-postclassic-maya-codices/945571BD62C2E4DEF0602118EC688158"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "title": "Mongolsko nebo",
+  "eyebrow": "MONGOLSKO IZROČILO · ZLATI ŽEBELJ IN ŽIVALI NEBA",
+  "intro": "Na mongolskem nebu se zvezde povezujejo z živalmi, lokom in puščico, severno smerjo ter ritmom letnih časov. V različnih obdobjih so se lokalna poimenovanja prepletala s tibetanskimi, indijskimi in kitajskimi astronomskimi sistemi. Zato tukaj ne iščemo ene same nespremenljive karte, temveč več plasti znanja, ki so se srečevale na istem nebu.",
+  "stories": [
+    {
+      "title": "Altan Hadaas · Zlati žebelj neba",
+      "text": "Severnica je v mongolskem izročilu znana kot Altan Hadaas, Zlati žebelj. Ime prikliče podobo nečesa, kar je pritrjeno na nebesni svod, medtem ko se druge zvezde navidezno vrtijo okoli njega. Za ljudi, ki so potovali po odprti stepi, je bila stalna severna smer dragocena orientacija. Nebo je bilo hkrati zemljevid in spremljevalec poti, ki se ponoči ni zaprl, ko so izginile zemeljske oznake.",
+      "sources": [
+        {
+          "label": "Stellarium · Mongolian sky culture reference",
+          "url": "https://fossies.org/linux/stellarium/skycultures/mongolian/description.md"
+        },
+        {
+          "label": "Jean-Paul Roux · Les astres chez les Turcs et les Mongols",
+          "url": "https://www.persee.fr/doc/rhr_0035-1423_1979_num_195_2_6944"
+        }
+      ]
+    },
+    {
+      "title": "Doloon Burkhan · Sedem Bud",
+      "text": "Sedem zvezd Velikega voza je znanih kot Doloon Burkhan, Sedem Bud. Ime je povezano z budistično plastjo mongolske nebesne tradicije. V pripovednih različicah je sedmerica povezana tudi s Severnico in kroženjem nebesnih teles. Podrobnosti se med viri razlikujejo, zato te podobe ne bomo spreminjali v eno samo dokončno zgodbo. Zvezde so ostale iste, njihova sorodstva pa so se pripovedovala na več načinov.",
+      "sources": [
+        {
+          "label": "Johan Elverskog · The Mongolian Big Dipper Sutra",
+          "url": "https://journals.ub.uni-heidelberg.de/index.php/jiabs/article/view/8954"
+        },
+        {
+          "label": "Thomas T. Allsen · Astronomy, Culture and Conquest in Mongol Eurasia",
+          "url": "https://www.cambridge.org/core/books/culture-and-conquest-in-mongol-eurasia/astronomy/2DA649AC9AC27C4FD09C3F7B6E95C4A2"
+        }
+      ]
+    },
+    {
+      "title": "Gurvan Maral Od · Trije jeleni",
+      "text": "Tri svetle zvezde poletnega trikotnika, Vega, Deneb in Altair, so v eni od mongolskih poimenovalnih tradicij povezane s tremi jeleni. Gurvan Maral Od pomeni Trije jeleni. Takšna podoba je zrasla iz sveta, v katerem so bile živali del vsakdanjega opazovanja in pripovedovanja. Pomembno je, da gre za tradicionalno zvezdno skupino, ne za uradno sodobno ozvezdje z natančno določenimi mejami.",
+      "sources": [
+        {
+          "label": "All Skies Encyclopaedia · Mongolian asterisms",
+          "url": "https://ase.exopla.net/index.php/Mongolian_%28All_Terms%29"
+        },
+        {
+          "label": "Stellarium · Mongolian sky culture reference",
+          "url": "https://fossies.org/linux/stellarium/skycultures/mongolian/description.md"
+        }
+      ]
+    },
+    {
+      "title": "Num Sum · Lok in puščica",
+      "text": "Del neba, ki ga danes poznamo kot Laboda, je v mongolskem poimenovanju povezan z Num Sum, lokom in puščico. Ime zvezdne skupine tako spremeni način gledanja: iz abstraktnega vzorca svetlih točk nastane predmet, ki ga človek pozna iz rok, dela in pripovedi. Takšna poimenovanja niso le drugačne etikete. Pokažejo, kako se nebo bere skozi pokrajino in izkušnje skupnosti.",
+      "sources": [
+        {
+          "label": "All Skies Encyclopaedia · Mongolian asterisms",
+          "url": "https://ase.exopla.net/index.php/Mongolian_%28All_Terms%29"
+        },
+        {
+          "label": "Stellarium · Mongolian sky culture reference",
+          "url": "https://fossies.org/linux/stellarium/skycultures/mongolian/description.md"
+        }
+      ]
+    },
+    {
+      "title": "Hun Tavan Od · Pet zvezd ženske",
+      "text": "Kasiopeja je v enem od mongolskih poimenovanj Hun Tavan Od, Pet zvezd ženske. Zvezdni vzorec dobi človeško podobo, vendar podrobnejše razlage niso enako potrjene v vseh virih. Nekateri sodobni povzetki ga povezujejo z družinsko pripovedjo o petih otrocih, a to povezavo je treba obravnavati kot določeno različico, ne kot splošno sprejeto razlago za vse mongolske skupnosti.",
+      "sources": [
+        {
+          "label": "All Skies Encyclopaedia · Mongolian asterisms",
+          "url": "https://ase.exopla.net/index.php/Mongolian_%28All_Terms%29"
+        },
+        {
+          "label": "Peter S. Piispanen · Northeast Siberian astronomical terms",
+          "url": "https://aaatec.org/art/a_Piispanen1"
+        }
+      ]
+    },
+    {
+      "title": "Naγsidar · Osemindvajset lunarnih postaj",
+      "text": "Mongolska astronomska tradicija je poznala sistem lunarnih postaj, imenovan naγsidar, povezan s širšim azijskim znanjem o zvezdnih območjih ob Lunini poti. Število in razporeditev postaj se v rokopisih in obdobjih spreminjata. Nekatere različice so povezane z indijskimi nakṣatrami, druge s tibetanskimi ali kitajskimi sistemi. To je dober primer, kako se je znanje selilo, prevajalo in prilagajalo, ne da bi izgubilo lokalne posebnosti.",
+      "sources": [
+        {
+          "label": "Extrême-Orient Extrême-Occident · Mongolian naγsidar traditions",
+          "url": "https://journals.openedition.org/extremeorient/pdf/290"
+        },
+        {
+          "label": "Peter S. Piispanen · Northeast Siberian astronomical terms",
+          "url": "https://aaatec.org/art/a_Piispanen1"
+        }
+      ]
+    },
+    {
+      "title": "Koledar, planeti in dnevi",
+      "text": "Mongolsko koledarsko znanje se je razvijalo v stiku z več tradicijami. V tibetansko-mongolskem astrološkem sistemu so imeli pomembno mesto Sonce, Luna in pet planetov, vidnih s prostim očesom. Imena planetov so se povezovala tudi z dnevi v tednu, vendar se je jezikovna oblika skozi čas spreminjala in pogosto prevzemala tibetanske ali druge starejše izraze. Koledar zato ni bil samo štetje dni, temveč način usklajevanja časa, neba in obrednega življenja.",
+      "sources": [
+        {
+          "label": "Peter S. Piispanen · Northeast Siberian astronomical terms",
+          "url": "https://aaatec.org/art/a_Piispanen1"
+        },
+        {
+          "label": "Michael J. North · A Mongolian Manual of Astrology and Divination",
+          "url": "https://publicdomainreview.org/essay/a-mongolian-manual-of-astrology-and-divination/"
+        }
+      ]
+    },
+    {
+      "title": "Nebesno znanje v času imperija",
+      "text": "Mongolski vladarji so cenili astronome in ustanavljali ali obnavljali opazovalne ustanove na območjih, ki so jih nadzorovali. V 13. stoletju so mongolski vladarji podpirali astronomske dejavnosti v različnih delih Evrazije, med drugim tudi opazovalnico v Marāghi pod Hülegüjem. Sistematična matematična astronomija v Mongoliji se je pozneje močneje razvila v stiku s tibetanskimi, indijskimi in kitajskimi učenimi tradicijami. Zgodba mongolskega neba je zato tudi zgodba o potovanju znanja čez celine.",
+      "sources": [
+        {
+          "label": "Thomas T. Allsen · Astronomy, Culture and Conquest in Mongol Eurasia",
+          "url": "https://www.cambridge.org/core/books/culture-and-conquest-in-mongol-eurasia/astronomy/2DA649AC9AC27C4FD09C3F7B6E95C4A2"
+        },
+        {
+          "label": "Michael J. North · A Mongolian Manual of Astrology and Divination",
+          "url": "https://publicdomainreview.org/essay/a-mongolian-manual-of-astrology-and-divination/"
+        }
+      ]
+    }
+  ]
+}

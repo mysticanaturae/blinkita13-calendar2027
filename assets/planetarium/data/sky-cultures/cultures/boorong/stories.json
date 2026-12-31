@@ -1,0 +1,83 @@
+{
+  "title": "Boorong nebo",
+  "eyebrow": "NEBESKO ZNANJE · VIKTORIJA, AVSTRALIJA",
+  "intro": "Boorong so skupnost ljudstva Wergaia z območja jezera Tyrrell v Viktoriji. Njihovo znanje o nebu je bilo zapisano v 19. stoletju in danes predstavlja pomemben vir za raziskovanje avstralske staroselske astronomije. Zvezde, temna območja Rimske ceste, živali in letni cikli so povezani v pripovedno celoto.",
+  "stories": [
+    {
+      "title": "Boorong · nebo kot pokrajina",
+      "text": "Boorong so skupnost ljudstva Wergaia z območja jezera Tyrrell v Viktoriji. Njihovo znanje o nebu je bilo zapisano v 19. stoletju. Slana površina jezera lahko zrcali zvezde in ustvari občutek, da se nebo nadaljuje pod nogami. Nebo je bilo del domače pokrajine, časa in znanja.",
+      "sources": [
+        {
+          "label": "University of Melbourne · The Boorong and their astronomy",
+          "url": "https://pursuit.unimelb.edu.au/articles/the-boorong-pride-themselves-upon-knowing-more-of-astronomy-than-any-other"
+        }
+      ]
+    },
+    {
+      "title": "Tchingal · emu v Rimski cesti",
+      "text": "V boorongskem gradivu se pojavlja Tchingal, emu, povezan s temnimi območji v svetlem pasu Rimske ceste. Njegova podoba nas spomni, da ozvezdje ni nujno sestavljeno iz svetlih zvezd; včasih ga zariše prav tema med njimi.",
+      "sources": [
+        {
+          "label": "William E. Stanbridge · On the astronomy and mythology of the Aborigines of Victoria",
+          "url": "https://ui.adsabs.harvard.edu/abs/1857PPIVT...2..137S/abstract"
+        },
+        {
+          "label": "University of Melbourne · The Boorong and their astronomy",
+          "url": "https://pursuit.unimelb.edu.au/articles/the-boorong-pride-themselves-upon-knowing-more-of-astronomy-than-any-other"
+        }
+      ]
+    },
+    {
+      "title": "Millee in Mindi · poti Rimske ceste",
+      "text": "V zapisanem boorongskem nebesnem besednjaku se pojavljata Millee, povezan z reko Murray, in Mindi, mogočna kača. Obe imeni sta povezani z območjem Rimske ceste. Nebesni pas je tako lahko hkrati pokrajina, vodna pot in bitje iz pripovedi.",
+      "sources": [
+        {
+          "label": "John Morieson · The Night Sky of the Boorong",
+          "url": "https://www.aboriginalastronomy.com.au/"
+        }
+      ]
+    },
+    {
+      "title": "Wanjel, War in Warepil · zvezde z imeni",
+      "text": "V zgodovinskih zapisih so posamezne svetle zvezde dobile imena živali in bitij iz boorongskega sveta. Wanjel je povezan s Polluxom, War s Canopusom, Warepil pa s Siriusom. Takšna poimenovanja kažejo, kako so ljudje nebo razvrščali skozi bitja iz svojega okolja in pripovedi.",
+      "sources": [
+        {
+          "label": "William E. Stanbridge · On the astronomy and mythology of the Aborigines of Victoria",
+          "url": "https://ui.adsabs.harvard.edu/abs/1857PPIVT...2..137S/abstract"
+        },
+        {
+          "label": "John Morieson · The Night Sky of the Boorong",
+          "url": "https://www.aboriginalastronomy.com.au/"
+        }
+      ]
+    },
+    {
+      "title": "Zvezde kot koledar letnih časov",
+      "text": "Opazovanje vzhajanja in zahajanja zvezd je pomagalo povezovati nebo s spremembami v pokrajini, vedenjem živali in rastjo rastlin. Raziskave staroselske astronomije poudarjajo, da je bilo nebo zemljevid, ura, pripoved in prostor spomina.",
+      "sources": [
+        {
+          "label": "University of Melbourne · The Boorong and their astronomy",
+          "url": "https://pursuit.unimelb.edu.au/articles/the-boorong-pride-themselves-upon-knowing-more-of-astronomy-than-any-other"
+        },
+        {
+          "label": "Hamacher · Dawes Review: Australian Aboriginal Astronomy and Navigation",
+          "url": "https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/dawes-review-5-australian-aboriginal-astronomy-and-navigation/6485EEA891C19A2FC6F0C94DBC24DB75"
+        }
+      ]
+    },
+    {
+      "title": "Eta Carinae · zvezda, ki se je razvnela",
+      "text": "Raziskovalci so povezali boorongsko izročilo z nenavadnim izbruhom zvezde Eta Carinae v 19. stoletju. Zvezda je za nekaj časa močno zasijala in nato postopoma zbledela. Ta primer kaže, kako lahko ustno izročilo ohrani spomin na redek nebesni dogodek.",
+      "sources": [
+        {
+          "label": "University of Melbourne · The Boorong and their astronomy",
+          "url": "https://pursuit.unimelb.edu.au/articles/the-boorong-pride-themselves-upon-knowing-more-of-astronomy-than-any-other"
+        },
+        {
+          "label": "Hamacher & Frew · An Aboriginal Australian Record of the Great Eruption of Eta Carinae",
+          "url": "https://doi.org/10.1111/j.1745-3933.2010.00905.x"
+        }
+      ]
+    }
+  ]
+}
