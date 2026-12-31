@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLINKITA 13 · Kozmični koledar 2027</title>
+<style>
+:root{--navy:#082b50;--blue:#126a9a;--gold:#c49a43;--cream:#fffaf0;--ink:#17324b;--muted:#64788b}
+*{box-sizing:border-box}body{margin:0;background:#eaf1f5;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:radial-gradient(circle at 50% 0,#2c9acb,#092b55 72%);color:white;padding:30px 18px 24px;text-align:center;border-bottom:5px solid var(--gold)}
+header .eyebrow{letter-spacing:.22em;font:600 11px Arial,sans-serif;color:#f4d991}
+h1{font-size:clamp(34px,6vw,62px);font-weight:400;margin:8px 0 2px;letter-spacing:.04em}
+header p{margin:8px 0 0;letter-spacing:.12em;font:600 12px Arial,sans-serif}
+.sky-cta{display:inline-block;margin:20px auto 0;padding:13px 24px;border:1px solid #f3d68c;border-radius:999px;background:linear-gradient(135deg,#fff1c4,#d7ad55);color:#092b55;text-decoration:none;font:700 13px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 5px 18px #031b3670;transition:transform .2s,box-shadow .2s}
+.sky-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px #031b3690}
+@media(max-width:600px){.sky-cta{margin-top:16px;padding:12px 18px;font-size:12px}}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+button{border:1px solid var(--gold);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightness(1.12)}
+.hero{background:white;border:1px solid #d8e1e8;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #163a5518}
+.hero{position:relative}.hero img{width:100%;height:clamp(220px,42vw,420px);display:block;object-fit:cover;object-position:center}.hero .intro{background:linear-gradient(180deg,#fffdf4,#fffaf0)}
+.intro{padding:20px;text-align:center}.intro h2{margin:0 0 8px;color:var(--navy);font-size:25px;font-weight:400}
+.intro p{margin:0;color:var(--muted);font:14px/1.6 Arial,sans-serif}.intro-explainer{max-width:850px;margin:16px auto 0;padding:15px 20px;border-top:1px solid #e4d6b5;color:#405a70;text-align:left}.intro-explainer p{margin:0 0 9px;font:13px/1.65 Arial,sans-serif;color:#405a70}.intro-explainer .intro-more{text-align:center;margin:14px 0 0}.guide-cta{display:inline-block;padding:11px 20px;border:1px solid #b9954c;border-radius:999px;background:linear-gradient(120deg,#fffaf0,#eaf3f2);color:#826326;font:700 11px Arial,sans-serif;letter-spacing:.12em;cursor:pointer}.guide-cta:hover{box-shadow:0 5px 16px #163a5520}.guide-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#061a34c9;padding:4vh 16px;overflow:auto}.guide-overlay.open{display:block}.guide-dialog{position:relative;max-width:980px;margin:0 auto;background:#fffdf7;border:1px solid #c49a43;border-radius:16px;padding:clamp(20px,4vw,42px);box-shadow:0 18px 60px #061a3466;color:#344e63}.guide-dialog h2{font:400 clamp(25px,4vw,38px) Georgia,serif;color:#173a54;margin:0 0 8px}.guide-dialog h3{font:700 17px Georgia,serif;color:#997333;margin:24px 0 10px}.guide-dialog p{font:14px/1.65 Georgia,serif;margin:0 0 12px}.guide-dialog .guide-opening{font-size:16px;font-style:italic;color:#173a54;border-left:2px solid #c49a43;padding-left:14px}.guide-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}.guide-legend .legend-item{align-items:flex-start;min-height:0;font-size:12px}.guide-close{position:sticky;top:0;float:right;border:1px solid #b9954c;border-radius:999px;background:#fffaf0;color:#826326;padding:8px 14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.month{background:var(--cream);border:1px solid #ddc68f;border-radius:12px;padding:16px;text-align:left;cursor:pointer;color:var(--ink);box-shadow:0 3px 10px #193b5310}
+.month:hover,.month.active{outline:2px solid var(--gold);background:#fff}
+.month .num{font:700 11px Arial,sans-serif;color:var(--gold);letter-spacing:.16em}
+.month h3{margin:7px 0;font-size:22px;font-weight:400;color:var(--navy)}
+.month p{margin:0;font:12px Arial,sans-serif;color:var(--muted)}
+.month .count{display:inline-block;margin-top:10px;background:#e8f2f7;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}.month.locked{opacity:.62}.month.locked:after{content:"🔒 ZAKLENJENO";display:block;margin-top:8px;font:700 10px Arial,sans-serif;color:#9a742b}.month.current{border-color:#c49a43}
+.sheet{background:#fffdf7;border:1px solid #d9e1e7;border-radius:16px;padding:clamp(16px,3vw,30px);margin:22px 0;box-shadow:0 8px 28px #163a5518}.sheet-top{background:linear-gradient(180deg,#fffdf7,#fffaf0);border-radius:12px;padding:12px 10px 16px}.calendar{background:#fffdf7;border-radius:10px;padding:8px}.day{background:#fff}.day.empty{background:#f6f8fa}.month-art-strip{display:block;width:100%;height:18px;object-fit:cover;object-position:center;margin-top:auto;border-radius:4px}.month-insight{margin-top:22px;padding:16px 18px;border-left:3px solid var(--gold);background:linear-gradient(135deg,#f7f0df,#f4f8f8);border-radius:0 10px 10px 0;color:#365268;font:13px/1.6 Arial,sans-serif}.month-insight b{display:block;margin-bottom:5px;color:#9a742b;font:700 10px Arial,sans-serif;letter-spacing:.16em}.hero img{border-radius:0}
+.sheet-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}
+.sky-composite{position:relative;width:min(100%,900px);margin:14px auto 16px;border:1px solid #c7d9e5;border-radius:16px;overflow:hidden;background:#061a34;box-shadow:0 8px 24px #0b29452b}
+.constellation-map{display:block;width:100%;height:clamp(230px,36vw,390px);object-fit:contain;background:#061a34}
+.zodiac-art{position:absolute;right:16px;bottom:14px;width:min(29%,220px);height:auto;max-height:180px;object-fit:contain;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.day .tz{margin-top:5px;font:10px/1.25 Arial,sans-serif;color:#9a742b;text-align:center}
+.day .glyph{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;min-height:23px}
+.day .glyph img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+.day .glyph img.tone-glyph{width:17px;height:17px;opacity:.84}.date-right img{width:15px;height:15px;object-fit:contain}
+@media(max-width:520px){
+ .constellation-map{height:240px}
+ .zodiac-art{width:36%;right:9px;bottom:9px;max-height:118px;padding:0}
+ .day .tz{font-size:8px;line-height:1.15;letter-spacing:-.2px;overflow-wrap:anywhere}
+ .day .glyph{gap:2px;min-height:19px;margin-top:3px}
+ .day .glyph img{width:19px;height:19px}
+ .day .glyph img.tone-glyph{width:14px;height:14px}.legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legend-item{padding:5px;gap:5px}.legend-item img{width:28px;height:28px}
+}
+.sheet-top .brand{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
+.sheet h2{font-size:36px;font-weight:400;color:var(--navy);margin:7px 0}
+.sheet .period{font:13px Arial,sans-serif;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:18px}
+.weekday{text-align:center;font:700 10px Arial,sans-serif;color:var(--blue);padding:8px 0}
+.day{min-height:78px;border:1px solid #e1e8ed;border-radius:7px;padding:6px;background:#fff}
+.day.empty{background:#f6f8fa;border-style:dashed}
+.day .date{font:700 14px Arial,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:3px}.date-right{font:10px Arial,sans-serif;color:#8a6725}.moon-mark{font-size:15px}.planet-entry{font:8px/1.15 Arial,sans-serif;color:#17658d;text-align:right;margin-top:3px}.planet-entry span{display:block;white-space:nowrap;cursor:pointer;border-radius:3px;padding:1px 2px;touch-action:manipulation}.planet-entry span:hover,.planet-entry span:focus-visible{background:#e8f1f5;outline:1px solid #7da6b8}.popup-planet-event{margin:13px 0 2px;padding:12px 14px;border:1px solid #d9c18c;border-radius:13px;background:linear-gradient(135deg,#fffaf0,#f2f7f8)}.popup-planet-event .planet-glyph{font-size:28px;color:#98712f;text-align:center}.popup-planet-event .planet-route{font:20px Georgia,serif;color:#123653;text-align:center;margin:6px 0}.popup-planet-event .planet-meta{text-align:center;font:700 10px/1.6 Arial,sans-serif;letter-spacing:.08em;color:#98712f}.popup-planet-event p{font:13px/1.65 Georgia,serif;color:#405a70;margin:10px 0 0}.planet-popup-kicker{font:700 9px Arial,sans-serif;letter-spacing:.16em;color:#a17d39;text-align:center}
+.day .glyph{color:var(--blue)}
+.note{margin-top:16px;padding:12px;background:#f2f7fa;border-left:3px solid var(--gold);font:12px/1.5 Arial,sans-serif;color:#50687c}.legend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}.legend-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #e1e8ed;border-radius:8px;min-height:58px;font:11px/1.35 Arial,sans-serif}.legend-item img{width:34px;height:34px;object-fit:contain;flex:0 0 auto}.legend-item b{display:block;color:var(--navy);font-size:12px}.legend-intro{font:13px/1.6 Arial,sans-serif;color:var(--muted);max-width:780px;margin:12px auto}.reference-table{width:100%;border-collapse:collapse;margin-top:12px;font:11px/1.35 Arial,sans-serif}.reference-table td,.reference-table th{padding:5px;border-bottom:1px solid #e1e8ed;text-align:left;vertical-align:top}.reference-table th{color:var(--navy)}
+@media print{.reference-table{font-size:9px;line-height:1.2;margin-top:7px}.reference-table td,.reference-table th{padding:3px 5px}}
+footer{text-align:center;color:#d5e0e8;font:11px Arial,sans-serif;padding:26px 18px;background:linear-gradient(135deg,#082b50,#061b34);border-top:3px solid var(--gold)}.site-footer-inner{max-width:1100px;margin:0 auto}.footer-brand{font:700 11px Arial,sans-serif;letter-spacing:.18em;color:#f0d69c;margin-bottom:12px}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 auto 13px}.footer-links a{color:#e8edf1;text-decoration:none;font:11px Arial,sans-serif}.footer-links a:hover{color:#f4d991;text-decoration:underline}.footer-copy{color:#9eb2c4;font:10px/1.6 Arial,sans-serif}.offer-section{margin:22px 0;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#fffdf7,#f4f8f8);border:1px solid #ddc68f;border-radius:16px;box-shadow:0 8px 28px #163a5512}.offer-heading{text-align:center;color:var(--navy);font-size:29px;font-weight:400;margin:0 0 8px}.offer-sub{text-align:center;color:var(--muted);font:13px/1.6 Arial,sans-serif;max-width:700px;margin:0 auto 20px}.offer-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.offer-card{padding:20px;border:1px solid #e1d2b2;border-radius:12px;background:#fff}.offer-card.featured{border:2px solid var(--gold);background:linear-gradient(160deg,#fffaf0,#fff)}.offer-card h3{margin:0;color:var(--navy);font:20px Georgia,serif}.offer-price{font:36px Georgia,serif;color:#9a742b;margin:8px 0}.offer-card p,.offer-card li{font:13px/1.6 Arial,sans-serif;color:#526a7e}.offer-card ul{padding-left:19px}.offer-deadline{text-align:center;margin:18px 0;color:#9a742b;font:700 11px Arial,sans-serif;letter-spacing:.12em}.order-form{max-width:700px;margin:22px auto 0;padding:18px;background:#fff;border:1px solid #e1e8ed;border-radius:12px}.order-form h3{margin:0 0 12px;color:var(--navy);font:22px Georgia,serif}.order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.order-field{display:flex;flex-direction:column;gap:5px}.order-field.full{grid-column:1/-1}.order-field label{font:700 11px Arial,sans-serif;color:#526a7e}.order-field input,.order-field select{width:100%;padding:11px;border:1px solid #cbd7df;border-radius:7px;background:#fff;font:14px Arial,sans-serif;color:var(--ink)}.order-consent{display:flex;align-items:flex-start;gap:8px;margin:13px 0;font:11px/1.5 Arial,sans-serif;color:#526a7e}.order-consent input{margin-top:2px}.order-form button{width:100%}.order-note{font:11px/1.55 Arial,sans-serif;color:#687e8e;margin:10px 0 0}.personal-license-mark{display:none}.payment-panel{margin:16px auto 0;padding:16px;background:#f8f5ec;border:1px solid #ddc68f;border-radius:10px;max-width:700px;font:13px/1.6 Arial,sans-serif;color:#405a70}.payment-panel h4{margin:0 0 8px;color:#082b50;font:19px Georgia,serif}.payment-panel p{margin:6px 0}.payment-panel .bank-data{padding:12px;background:#fff;border-radius:8px;border:1px solid #e1e8ed}.payment-panel a.pay-link{display:inline-block;margin-top:10px;padding:11px 16px;background:#082b50;color:#fff;text-decoration:none;border-radius:7px;font-weight:700}.payment-panel a.pay-link:hover{filter:brightness(1.15)}
+@media(max-width:520px){.order-grid{grid-template-columns:1fr}.offer-heading{font-size:25px}}
+@media print{.personal-license-mark{display:block!important;position:absolute;left:10mm;right:10mm;bottom:5mm;text-align:center;color:#8a806c;font:7pt Arial,sans-serif;letter-spacing:.08em;border-top:.3pt solid #dfd2b6;padding-top:2mm}.cover-page .personal-license-mark{bottom:5mm}}
+.access-panel{max-width:850px;margin:16px auto;padding:16px 20px;text-align:center;background:#fffaf0;border:1px solid #ddc68f;border-radius:12px;color:#405a70;font:13px/1.6 Arial,sans-serif}.access-panel p{margin:6px}.info-dialog{width:min(100%,510px);max-height:88vh;overflow:auto;background:radial-gradient(circle at top right,#fff8e7 0,#fffdf7 42%,#f5f0e5 100%);border:1px solid #c7a45c;border-radius:20px;padding:28px 30px;text-align:left;box-shadow:0 24px 80px #061a3566;position:relative}.info-dialog:before{content:"✧  BLINKITA · MEDICINA ČASA  ✧";display:block;text-align:center;color:#a17d39;font:10px Arial,sans-serif;letter-spacing:.2em;margin-bottom:15px}.info-dialog h3{text-align:center;font:26px Georgia,serif;letter-spacing:.03em;color:#102e4c;margin:0 0 20px}.info-content{color:#405a70}.popup-section{padding:16px 0;border-top:1px solid #dfd2b6}.popup-kicker{font:700 9px Arial,sans-serif;letter-spacing:.2em;color:#a17d39;margin-bottom:7px}.popup-heading{font:19px Georgia,serif;color:#123653;margin-bottom:7px}.popup-section p{font:13px/1.75 Georgia,serif;color:#405a70;margin:0}
+.day-note-area{margin-top:18px;padding:16px;background:linear-gradient(145deg,#f8f3e8,#fffdf7);border:1px solid #dfd2b6;border-radius:13px}
+.day-note-area label{display:block;color:#9a7739;font:700 9px Arial,sans-serif;letter-spacing:.18em;margin-bottom:9px}
+.day-note-area textarea{display:block;width:100%;min-height:92px;box-sizing:border-box;resize:vertical;border:1px solid #d9c9a7;border-radius:9px;background:#fffefa;padding:11px;color:#29465d;font:13px/1.6 Georgia,serif}
+.day-note-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.day-note-actions button{margin:0!important}.note-status{font:11px Arial,sans-serif;color:#8a744d}
+.day-note-dot{display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:2px;background:#2b7185;border:1px solid #1d5669;vertical-align:middle;box-shadow:inset 0 0 0 1px #ffffff55}.moon-mark{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:18px;min-height:18px;border-radius:50%;color:#9a742b;touch-action:manipulation}.moon-mark:focus-visible{outline:2px solid #2b7185;outline-offset:2px}
+.day.has-note{box-shadow:inset 0 0 0 1px #b18b4670;border-radius:5px}
+.popup-moon{text-align:center;margin:13px 0 2px;padding:9px 12px;border:1px solid #e1d1a9;border-radius:20px;color:#98712f;font:700 10px Arial,sans-serif;letter-spacing:.1em}.info-dialog button{display:block;margin:20px auto 0}
+.lock-overlay,.info-overlay{display:none;position:fixed;inset:0;background:#061a34c9;z-index:1000;align-items:center;justify-content:center;padding:18px}.lock-overlay.open,.info-overlay.open{display:flex}.lock-dialog,.info-dialog{width:min(100%,440px);background:#fffdf7;border:1px solid #c49a43;border-radius:15px;padding:24px;text-align:center}.lock-dialog p,.info-dialog p{font:13px/1.6 Arial,sans-serif;color:#405a70;white-space:pre-line}.lock-dialog input{width:100%;padding:12px;border:1px solid #c8d4dd;border-radius:8px;margin:8px 0}.error{color:#a33}
+.hidden{display:none}
+@media(max-width:520px){.day{min-height:66px;padding:4px}.day .date{font-size:12px}.day .tz{font-size:9px}.calendar{gap:3px}}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ html,body{width:210mm;margin:0!important;padding:0!important;background:#fff}
+ body>header,body>footer{display:none!important}
+ main{display:block!important;width:210mm;max-width:none;margin:0!important;padding:0!important}
+ main>*{display:none!important}
+ main>#allSheets{display:block!important;visibility:visible!important;width:210mm;margin:0!important;padding:0!important}
+ #allSheets>.sheet{display:block!important;visibility:visible!important;position:relative;box-sizing:border-box;width:210mm;height:297mm;min-height:297mm;max-height:297mm;margin:0!important;padding:10mm!important;border:0;box-shadow:none;border-radius:0;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+ #allSheets>.sheet:last-child{break-after:auto;page-break-after:auto}
+ .no-print,.toolbar,.grid,footer{display:none!important}
+ .sheet.month-page{display:flex!important;flex-direction:column;gap:3mm}
+ .month-page .sheet-top{padding:0 0 2mm;background:transparent}
+ .month-page .sky-composite{margin:0 auto 2mm;width:100%;height:26mm;border-radius:7px}
+ .month-page .constellation-map{height:26mm;object-fit:contain}
+ .month-page .zodiac-art{max-height:22mm;width:20%;right:8px;bottom:3px}
+ .month-page h2{font-size:25px;margin:1mm 0}
+ .month-page .period{font-size:10px}
+ .month-page .calendar{padding:0;margin-top:2mm;gap:2px;grid-auto-rows:16mm;flex:0 0 auto}
+ .month-page .weekday{padding:3px 0;font-size:8px}
+ .month-page .day{height:16mm;min-height:0;padding:2px;border-radius:3px}
+ .month-page .day .date{font-size:10px}
+ .month-page .day .tz{font-size:7px;margin-top:2px}
+ .month-page .day .glyph{min-height:12px;margin-top:1px;gap:2px}
+ .month-page .day .glyph img{width:13px;height:13px}
+ .month-page .day .glyph img.tone-glyph{width:10px;height:10px}
+ .month-page .date-right img{width:10px;height:10px}
+ .month-page .planet-entry{font-size:7px}
+ .month-page .day.empty{visibility:hidden}
+ .month-art-strip{height:12mm;flex:0 0 12mm;margin-top:auto}.month-insight{margin-top:0;min-height:34mm;padding:4mm 5mm;font-size:9.2px;line-height:1.45;break-inside:avoid}.month-insight h4{font:700 12px Georgia,serif;color:#17324b;margin:0 0 2mm}.month-insight p{margin:1.5mm 0}.month-insight .remember{font-weight:700;color:#8a6725}
+ .cover-page{padding:0!important}
+ .cover-page img{width:100%;height:172mm;object-fit:cover;object-position:center;display:block;border-radius:0}
+ .cover-copy{padding:13mm 8mm;text-align:center}
+ .intro-page{padding:13mm 14mm!important}
+ .intro-page h2{font-size:29px}
+ .intro-page p{font:11px/1.65 Arial,sans-serif;color:#405a70}
+ .legend-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+ .legend-item{break-inside:avoid;min-height:0;padding:4px;gap:5px;font:8px/1.2 Arial,sans-serif;overflow-wrap:anywhere}
+ .legend-item img{width:21px;height:21px}
+ .legend-item b{font-size:8.5px;line-height:1.15;margin-bottom:1px}
+ .sheet:has(#toneLegend) h3{font-size:13px;margin:8px 0 3px!important}
+ .legend-item img,.day img,.sky-composite img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* Premium print refinements */
+.intro-page h3{margin:4mm 0 1.5mm;color:#997333;font:700 10pt Georgia,serif;letter-spacing:.035em}
+.intro-page p{font:10.1pt/1.48 Georgia,serif;color:#344e63;margin:0 0 2.3mm}
+.intro-page .intro-opening{font-size:11pt;line-height:1.55;color:#163b59;font-style:italic;border-left:2px solid #c49a43;padding:2mm 0 2mm 4mm;margin:2mm 0 3mm}
+.intro-page .intro-closing{font-style:italic;color:#80622e;margin-top:2mm}
+.intro-signature{margin:3mm 0 1mm;text-align:right}
+.intro-signature span{display:block;font:italic 22pt Georgia,serif;letter-spacing:.025em;background:linear-gradient(90deg,#167c91,#a77b32,#8b4f75);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-signature em{display:block;margin-top:1mm;color:#9a742b;font:italic 11pt Georgia,serif}
+.intro-page .intro-last{font:9pt/1.4 Georgia,serif;text-align:right;color:#718292;font-style:italic;margin-top:1mm}
+.month-notes{flex:1 1 auto;min-height:18mm;margin:3mm 0 2mm;padding:2mm 1mm 0;color:#9a742b}
+.month-notes b{display:block;font:700 8pt Arial,sans-serif;letter-spacing:.16em;margin-bottom:2mm}
+.writing-lines{height:100%;min-height:13mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7mm,#d9dfe2 7.1mm,#d9dfe2 7.25mm)}
+.back-page{padding:0!important;background:#fffaf0!important;display:flex;flex-direction:column}
+.back-art{display:block;width:100%;height:145mm;object-fit:cover;object-position:center}
+.back-copy{flex:1;text-align:center;padding:13mm 12mm 10mm;background:radial-gradient(ellipse at top,#fffdf6,#f4ead5)}
+.back-copy .brand{font:700 10pt Arial,sans-serif;letter-spacing:.3em;color:#a17b39}
+.back-copy h2{font:30pt Georgia,serif;letter-spacing:.035em;color:#0b3457;margin:10mm 0 4mm}
+.back-copy p{font:12pt/1.6 Georgia,serif;color:#526a7e}
+.back-copy .back-ornament{font-size:19pt;color:#b18a45;margin:6mm 0}
+.back-copy .back-quote{font:italic 15pt/1.55 Georgia,serif;color:#174b69}
+.back-signature{font:italic 12pt Georgia,serif;color:#9a742b;margin-top:9mm}
+.back-web{font:700 8pt Arial,sans-serif;letter-spacing:.24em;color:#7c8b91;margin-top:8mm}
+@media print{
+ .intro-page{padding:10mm 14mm!important;display:flex!important;flex-direction:column;gap:0}
+ .intro-page .sheet-top{padding:0 0 4mm;margin-bottom:2mm}
+ .intro-page .sheet-top h2{font-size:27pt;margin:3mm 0 1mm}
+ .intro-page .sheet-top .brand{font-size:8pt;letter-spacing:.12em}
+ .intro-page p{font-size:9.5pt;line-height:1.42;margin-bottom:1.8mm}
+ .intro-page h3{font-size:9.6pt;margin:2.5mm 0 1mm}
+ .intro-page .intro-opening{font-size:10.2pt;line-height:1.45;padding:1.5mm 0 1.5mm 3mm;margin:1mm 0 2mm}
+ .intro-signature{margin:2mm 0 0}
+ .intro-signature span{font-size:19pt}
+ .intro-page .intro-last{font-size:8.3pt;margin-top:1mm}
+ .month-page{display:flex!important;flex-direction:column;gap:2mm}
+ .month-page .month-notes{flex:1 1 auto;min-height:18mm;margin:1mm 0;padding-top:1mm}
+ .month-page .month-notes b{font-size:7pt}
+ .month-page .writing-lines{min-height:14mm}
+ .month-page .month-insight{margin-top:auto;margin-bottom:9mm;min-height:29mm;padding:3mm 4mm;font-size:8.5pt;line-height:1.35}
+ .month-page .month-insight h4{font-size:10.5pt;margin-bottom:1.5mm}
+ .month-page .month-insight p{margin:1mm 0}
+ .month-page .month-art-strip{position:absolute;left:10mm;right:10mm;bottom:0;width:190mm;height:7mm;object-fit:cover;border-radius:0}
+ .legend-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+ .legend-item{break-inside:avoid;min-height:13mm;padding:5px;gap:6px;font:9pt/1.25 Arial,sans-serif;overflow-wrap:anywhere}
+ .legend-item img{width:27px;height:27px}
+ .legend-item b{font-size:9.5pt;line-height:1.15;margin-bottom:1px}
+ .sheet:has(#toneLegend) h3{font-size:15pt;margin:10px 0 5px!important}
+ #allSheets>.sheet.back-page{display:flex!important;padding:0!important}
+ .back-art{height:145mm}
+ .back-copy{padding:10mm 12mm 8mm}
+ .back-copy h2{font-size:27pt;margin:7mm 0 3mm}
+ .back-copy .back-ornament{margin:3mm 0}
+ .back-copy .back-quote{font-size:13pt}
+ .back-signature{margin-top:6mm}
+ .back-web{margin-top:5mm}
+}
+
+/* Final A4 print layout: balanced intro, generous notes, anchored insight, readable legends */
+@media print{
+ .intro-page{padding:9mm 13mm!important;display:flex!important;flex-direction:column;justify-content:flex-start;gap:0}
+ .intro-page .sheet-top{flex:0 0 auto;padding:0 0 3mm!important;margin:0 0 2mm!important}
+ .intro-page .sheet-top h2{font-size:25pt!important;margin:2mm 0 1mm!important}
+ .intro-page p{font:9.1pt/1.36 Georgia,serif!important;margin:0 0 1.65mm!important}
+ .intro-page h3{font:700 9.2pt Georgia,serif!important;margin:2mm 0 .8mm!important}
+ .intro-page .intro-opening{font-size:9.8pt!important;line-height:1.4!important;margin:1mm 0 2mm!important;padding:1.3mm 0 1.3mm 3mm!important}
+ .intro-page .intro-closing{margin-top:1mm!important}
+ .intro-signature{margin:1.5mm 0 0!important}
+ .intro-signature span{font-size:18pt!important}
+ .intro-signature em{font-size:9pt!important}
+ .intro-page .intro-last{font-size:7.8pt!important;margin-top:1mm!important}
+ .month-page{display:flex!important;flex-direction:column!important;gap:2mm!important}
+ .month-page .month-notes{flex:1 1 auto!important;min-height:25mm!important;margin:1mm 0 2mm!important;padding:2mm 1mm 0!important}
+ .month-page .month-notes b{font-size:7.5pt!important;margin-bottom:2mm!important}
+ .month-page .writing-lines{height:100%!important;min-height:20mm!important;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7mm,#d9dfe2 7.1mm,#d9dfe2 7.25mm)!important}
+ .month-page .month-insight{flex:0 0 auto!important;margin: auto 0 10mm!important;min-height:29mm!important;padding:3mm 4mm!important;font-size:8.5pt!important;line-height:1.35!important}
+ .month-page .month-insight h4{font-size:10.5pt!important;margin-bottom:1.5mm!important}
+ .month-page .month-insight p{margin:1mm 0!important}
+ .month-page .month-art-strip{position:absolute!important;left:10mm!important;right:10mm!important;bottom:0!important;width:190mm!important;height:7mm!important;object-fit:cover!important;border-radius:0!important}
+ .sheet:has(#toneLegend) .legend-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-top:10px!important}
+ .sheet:has(#toneLegend) .legend-item{min-height:16mm!important;padding:6px!important;gap:7px!important;font:9pt/1.25 Arial,sans-serif!important}
+ .sheet:has(#toneLegend) .legend-item img{width:32px!important;height:32px!important}
+ .sheet:has(#toneLegend) .legend-item b{font-size:9.5pt!important}
+ .sheet:has(#toneLegend) h3{font-size:15pt!important;margin:12px 0 6px!important}
+}
+
+/* Final print refinement: reader-friendly introduction, notes before insight, expanded Tzolk'in and moon guide */
+@media print{
+ .intro-page{padding:7mm 11mm!important;display:flex!important;flex-direction:column!important;gap:0!important}
+ .intro-page .sheet-top{padding:0 0 2mm!important;margin:0 0 1mm!important}
+ .intro-page .sheet-top h2{font-size:23pt!important;margin:1mm 0 .5mm!important}
+ .intro-page .sheet-top .brand{font-size:7pt!important}
+ .intro-page .sheet-top .period{font-size:8pt!important}
+ .intro-page p{font:8pt/1.22 Georgia,serif!important;margin:0 0 1mm!important}
+ .intro-page h3{font:700 8.4pt Georgia,serif!important;margin:1.2mm 0 .4mm!important}
+ .intro-page .intro-opening{font-size:8.6pt!important;line-height:1.26!important;margin:.5mm 0 1.2mm!important;padding:.8mm 0 .8mm 2.5mm!important}
+ .intro-page .intro-closing{margin-top:.5mm!important}
+ .intro-signature{margin:.8mm 0 0!important}
+ .intro-signature span{font-size:16pt!important}
+ .intro-signature em{font-size:8pt!important}
+ .intro-page .intro-last{font-size:7.2pt!important;margin-top:.4mm!important}
+ .month-page{display:flex!important;flex-direction:column!important;gap:1.5mm!important}
+ .month-page .month-notes{flex:1 1 auto!important;min-height:32mm!important;margin:1mm 0 2mm!important;padding:2mm 1mm 0!important}
+ .month-page .month-notes b{font-size:7.8pt!important;margin-bottom:2mm!important}
+ .month-page .writing-lines{height:100%!important;min-height:27mm!important;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7mm,#d9dfe2 7.1mm,#d9dfe2 7.25mm)!important}
+ .month-page .month-insight{flex:0 0 auto!important;margin: auto 0 10mm!important;min-height:28mm!important;padding:3mm 4mm!important;font-size:8.5pt!important;line-height:1.34!important}
+ .month-page .month-insight h4{font-size:10pt!important;margin-bottom:1mm!important}
+ .month-page .month-insight p{margin:1mm 0!important}
+ .month-page .month-art-strip{position:absolute!important;left:10mm!important;right:10mm!important;bottom:0!important;width:190mm!important;height:7mm!important;object-fit:cover!important}
+ .sheet:has(#toneLegend) .legend-grid{gap:6px!important;margin-top:8px!important}
+ .sheet:has(#toneLegend) .legend-item{min-height:0!important;padding:5px!important;gap:6px!important;align-items:flex-start!important;font:8.5pt/1.2 Arial,sans-serif!important}
+ .sheet:has(#toneLegend) .legend-item img{width:30px!important;height:30px!important;flex:0 0 30px!important}
+ .sheet:has(#toneLegend) .legend-item b{font-size:9pt!important;line-height:1.15!important;margin-bottom:2px!important}
+ .sheet:has(#toneLegend) .legend-keywords{display:block!important;color:#9a742b!important;font-size:7.2pt!important;line-height:1.2!important;margin:1mm 0!important}
+ .sheet:has(#toneLegend) .legend-item p{font:7.6pt/1.23 Georgia,serif!important;color:#526a7e!important;margin:1mm 0 0!important}
+ .sheet:has(#toneLegend) h3{font-size:14pt!important;margin:9px 0 5px!important}
+ .sheet:has(#toneLegend) .legend-intro{font-size:9pt!important;line-height:1.35!important;margin:6px auto!important}
+ .sheet:has(#toneLegend) #toneLegend{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .sheet:has(#toneLegend) #signLegend{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .sheet:has(#toneLegend) #toneLegend .legend-item{min-height:20mm!important}
+ .sheet:has(#toneLegend) #signLegend .legend-item{min-height:24mm!important}
+ .moon-page .legend-intro{font:11pt/1.55 Arial,sans-serif!important;margin:10px auto!important}
+ .moon-page .reference-table{font:10.5pt/1.4 Arial,sans-serif!important;margin-top:12px!important}
+ .moon-page .reference-table td,.moon-page .reference-table th{padding:6px 7px!important}
+}
+
+/* Final adjustment requested: concise, larger intro; clear month-page footer hierarchy */
+@media print{
+ .intro-page{padding:10mm 13mm!important}
+ .intro-page .sheet-top{padding:0 0 3mm!important;margin:0 0 3mm!important}
+ .intro-page .sheet-top h2{font-size:25pt!important;margin:2mm 0 1mm!important}
+ .intro-page .sheet-top .brand{font-size:7.5pt!important}
+ .intro-page .sheet-top .period{font-size:8.5pt!important}
+ .intro-page p{font:11.5pt/1.43 Georgia,serif!important;margin:0 0 2.3mm!important}
+ .intro-page .intro-opening{font-size:11.5pt!important;line-height:1.46!important;margin:1mm 0 3mm!important;padding:2mm 0 2mm 3mm!important}
+ .intro-page h3{display:none!important}
+ .intro-page .intro-closing{margin-top:1mm!important}
+ .intro-signature{margin:2mm 0 0!important}
+ .intro-signature span{font-size:19pt!important}
+ .intro-signature em{font-size:9pt!important}
+ .intro-page .intro-last{font-size:8pt!important;margin-top:1mm!important}
+ .month-page .month-notes{flex:1 1 auto!important;min-height:24mm!important;margin:1mm 0 2mm!important}
+ .month-page .month-notes b{font-size:7.5pt!important}
+ .month-page .writing-lines{min-height:20mm!important}
+ .month-page .month-insight{margin:auto 0 2mm!important;min-height:27mm!important;padding:3mm 4mm!important;font-size:8.3pt!important;line-height:1.3!important}
+ .month-page .month-insight h4{font-size:10pt!important;margin-bottom:1mm!important}
+ .month-page .month-art-strip{position:absolute!important;left:10mm!important;right:10mm!important;bottom:10mm!important;width:190mm!important;height:7mm!important;object-fit:cover!important;border-radius:0!important}
+ .sheet:has(#toneLegend) .legend-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin-top:6px!important}.sheet:has(#toneLegend) #toneLegend{grid-template-columns:repeat(4,minmax(0,1fr))!important}.sheet:has(#toneLegend) .legend-item{font:6.2pt/1.1 Arial,sans-serif!important;padding:2.5px!important;gap:3px!important;min-height:0!important}
+ .sheet:has(#toneLegend) .legend-item img{width:17px!important;height:17px!important;flex:0 0 17px!important}
+ .sheet:has(#toneLegend) .legend-item b{font-size:6.7pt!important}
+ .sheet:has(#toneLegend) .legend-keywords{font-size:5.4pt!important}
+ .sheet:has(#toneLegend) .legend-item p{font:5.8pt/1.1 Georgia,serif!important}
+ .sheet:has(#toneLegend) #toneLegend .legend-item{min-height:0!important}
+ .sheet:has(#toneLegend) #signLegend .legend-item{min-height:0!important}
+ .moon-page .legend-intro{font:9.5pt/1.4 Arial,sans-serif!important;margin:7px auto!important}
+ .moon-page .reference-table{font:9.5pt/1.3 Arial,sans-serif!important;margin-top:9px!important}
+ .moon-page .reference-table td,.moon-page .reference-table th{padding:4px 6px!important}
+}
+
+/* One continuous gold-framed feature: insight and artwork stay together */
+.month-feature{margin-top:22px;border:1px solid var(--gold);border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#fbf4e5,#f4f8f8);box-shadow:0 3px 12px #163a5510}
+.month-feature .month-insight{margin:0;border:0;border-left:0;border-radius:0;background:linear-gradient(125deg,#f8efd9 0%,#f6f4e9 48%,#eaf3f2 100%);padding:16px 18px}
+.month-feature .month-art-strip{display:block;width:100%;height:18px;object-fit:cover;object-position:center;margin:0;border-radius:0}
+@media print{
+ .month-page .month-feature{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:auto 0 0!important;border:1px solid #b9954c!important;border-radius:5px!important;overflow:hidden!important;background:linear-gradient(125deg,#f8efd9 0%,#f6f4e9 48%,#eaf3f2 100%)!important}
+ .month-page .month-feature .month-insight{flex:0 0 auto!important;margin:0!important;min-height:0!important;padding:3mm 4mm!important;border:0!important;border-radius:0!important;background:linear-gradient(125deg,#f8efd9 0%,#f6f4e9 48%,#eaf3f2 100%)!important;font:8.3pt/1.3 Arial,sans-serif!important}
+ .month-page .month-feature .month-insight b{display:block!important;font:700 9pt Arial,sans-serif!important;letter-spacing:.13em!important;color:#94702e!important;margin:0 0 1.2mm!important}
+ .month-page .month-feature .month-insight h4{font:700 10pt Georgia,serif!important;color:#173a54!important;margin:0 0 1mm!important}
+ .month-page .month-feature .month-insight p{font:8.3pt/1.3 Arial,sans-serif!important;margin:1mm 0!important}
+ .month-page .month-feature .month-insight .remember{color:#80622e!important;font-weight:700!important}
+ .month-page .month-feature .month-art-strip{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 7mm!important;width:100%!important;height:7mm!important;margin:0!important;object-fit:cover!important;border-radius:0!important}
+}
+/* The general print rule sets every generated sheet to display:block.
+   Restore flex specifically for monthly pages so the notes area expands
+   and the celestial feature stays anchored at the bottom of the page. */
+@media print{
+ #allSheets>.sheet.month-page{display:flex!important;flex-direction:column!important;gap:2mm!important}
+ #allSheets>.sheet.month-page .month-notes{flex:1 1 auto!important;min-height:24mm!important;margin:1mm 0 2mm!important}
+ #allSheets>.sheet.month-page .month-feature{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;margin:0 0 7mm!important;align-self:stretch!important}
+ #allSheets>.sheet.month-page.single-month-print .month-feature{margin-top:auto!important;margin-bottom:7mm!important}
+ #allSheets>.sheet.month-page .month-feature .month-insight{flex:0 0 auto!important;margin:0!important}
+ #allSheets>.sheet.month-page .month-feature .month-art-strip{position:static!important;flex:0 0 7mm!important;height:7mm!important;width:100%!important;margin:0!important}
+}
+
+/* Mobile calendar layout: keep all seven columns readable on narrow screens. */
+@media(max-width:520px){
+  main{padding-left:10px;padding-right:10px}
+  .sheet{padding:12px 8px;margin:14px 0;border-radius:12px}
+  .sheet-top{padding:8px 4px 12px}
+  .sheet h2{font-size:clamp(25px,8vw,32px);line-height:1.12}
+  .sheet .period{font-size:11px;line-height:1.4}
+  .calendar{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:3px;margin-top:10px}
+  .weekday{min-width:0;padding:6px 0;font-size:8px;letter-spacing:-.25px}
+  .day{min-width:0;min-height:70px;height:auto;padding:3px 2px;border-radius:5px;overflow:hidden}
+  .day .date{min-width:0;gap:1px;font-size:11px;line-height:1.1}
+  .day .date>span:first-child{min-width:0;white-space:nowrap}
+  .day-month{display:none}
+  .date-right{font-size:9px;line-height:1}
+  .moon-mark{min-width:13px;min-height:13px;font-size:12px}
+  .day .tz{font-size:7px;line-height:1.12;letter-spacing:-.15px;margin-top:3px;overflow-wrap:anywhere}
+  .day .glyph{min-height:15px;gap:1px;margin-top:2px}
+  .day .glyph img{width:14px;height:14px}
+  .day .glyph img.tone-glyph{width:11px;height:11px}
+  .planet-entry{margin-top:2px;font-size:6px;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+  .planet-entry span{white-space:normal;overflow-wrap:anywhere;padding:1px 0;line-height:1.1}
+  .sky-composite{margin:10px auto 12px;border-radius:10px}
+  .constellation-map{height:210px}
+  .zodiac-art{width:31%;max-height:100px;right:7px;bottom:7px}
+}
+@media(max-width:370px){
+  main{padding-left:7px;padding-right:7px}
+  .sheet{padding-left:5px;padding-right:5px}
+  .calendar{gap:1px;padding:2px}
+  .weekday{font-size:7px}
+  .day{min-height:66px;padding:2px 1px}
+  .day .date{font-size:10px}
+  .day .tz{font-size:6.5px}
+  .day .glyph img{width:12px;height:12px}
+  .day .glyph img.tone-glyph{width:10px;height:10px}
+  .planet-entry{font-size:5.5px}
+}
+
+.universe-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:20px auto 0}.universe-nav .sky-cta{margin:0}.universe-nav .sky-cta:nth-child(2){background:linear-gradient(135deg,#e4f4f0,#9fcac4);border-color:#d5eee6;color:#092b45}.universe-nav .sky-cta:nth-child(3){background:linear-gradient(135deg,#fffaf0,#ead9b2);border-color:#d9c28e;color:#59451e}@media(max-width:600px){.universe-nav{gap:8px}.universe-nav .sky-cta{flex:1 1 145px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">BLINKITA MULTIVERSE · KOLEDAR 2027</div>
+ <h1>KOLEDAR 2027</h1>
+ <p>13 OZVEZDIJ · 13 MESECEV · EN KOZMIČNI KROG</p>
+ <nav class="universe-nav" aria-label="Razišči BLINKITA">
+  <a class="sky-cta" href="planetarium/">✦ PLANETARIUM</a>
+  <a class="sky-cta" href="earth-stars/">✦ EARTH STARS</a>
+  <a class="sky-cta" href="premium/" title="Tvoj osebni zvezdni izvor · rojstno nebo, planeti in 13 nebesnih hiš">✦ MY STAR ORIGIN</a>
+ </nav>
+</header>
+<main>
+ <section class="hero">
+  <img src="assets/width_550 (1).png" alt="Karibsko nebo BLINKITA 13">
+  <div class="intro">
+   <h2>Tvoje nebo. Tvoja zgodba.</h2>
+   <p>Kozmični koledar od 18. decembra 2026 do 17. decembra 2027.</p>
+   <div class="intro-explainer">
+    <p>BLINKITA 13 združuje dve samostojni poti merjenja časa. Prva sledi Sončevi poti skozi 13 ozvezdij ekliptike, vključno z Ophiuchusom. Ker imajo ozvezdja različne velikosti, so tudi koledarski odseki različno dolgi. Druga pot je tradicionalni majevski Tzolk’in, 260-dnevni cikel 13 številskih tonov in 20 dnevnih znamenj.</p>
+    <p>Obe časovni strukturi sta prikazani vzporedno: ena opazuje letno pot Sonca po nebu, druga ohranja ritem 260 dni. Skupaj odpirata drugačen pogled na čas, nebo in človekovo mesto v njunem prepletanju.</p>
+    <div class="intro-more"><button class="guide-cta" type="button" onclick="openPrintedGuide()">✦ PODROBNEJŠA RAZLAGA IN LEGENDE</button></div>
+   </div>
+  </div>
+ </section>
+ <section class="offer-section no-print" id="purchase">
+  <h2 class="offer-heading">BLINKITA 2027 · Tvoj osebni zemljevid časa</h2>
+  <p class="offer-sub">Koledar, ki združuje 13 astronomskih ozvezdij in tradicionalni majevski Tzolk’in. Izberi digitalno izdajo ali praznični paket z dostopom do aplikacije.</p>
+  <div class="offer-cards">
+   <article class="offer-card"><h3>DIGITALNI KOLEDAR PDF</h3><div class="offer-price">33 €</div><ul><li>Celoten koledar v PDF-obliki.</li><li>Natisneš ga lahko poljubno število krat.</li><li>Natisnjene izvode lahko podariš.</li></ul></article>
+   <article class="offer-card featured"><h3>PDF + APLIKACIJA</h3><div class="offer-price">55 €</div><ul><li>Celoten PDF koledar.</li><li>Celoletni dostop do aplikacije BLINKITA 2027.</li><li>Redna cena aplikacije je 77 €.</li></ul><p><b>Praznični paket do 31. 12. 2026.</b></p></article>
+  </div>
+  <div class="offer-deadline">PRAZNIČNA PONUDBA VELJA DO 31. DECEMBRA 2026 DO POLNOČI</div>
+  <p class="offer-sub"><b>Osebna licenca za PDF:</b> datoteke ni dovoljeno pošiljati, deliti ali javno objavljati v digitalni obliki. Kupec jo lahko natisne v poljubnem številu izvodov za osebno uporabo in obdarovanje. Oseba, ki želi svojo digitalno različico, jo lahko naroči neposredno na tej strani.</p>
+  <div class="order-form">
+   <h3>Izberi paket in način plačila</h3>
+   <form id="orderForm" onsubmit="sendOrder(event)">
+    <div class="order-grid">
+     <div class="order-field"><label for="buyerName">Ime in priimek</label><input id="buyerName" name="buyerName" autocomplete="name" required maxlength="100" placeholder="Tvoje ime"></div>
+     <div class="order-field"><label for="buyerEmail">E-poštni naslov</label><input id="buyerEmail" name="buyerEmail" type="email" autocomplete="email" required maxlength="160" placeholder="ime@email.com"></div>
+     <div class="order-field full"><label for="buyerPackage">Izberi paket</label><select id="buyerPackage" name="buyerPackage" required onchange="updatePaymentDetails()"><option value="PDF koledar · 33 €">PDF koledar · 33 €</option><option value="PDF + aplikacija · 55 €">PDF + aplikacija · 55 €</option></select></div>
+     <div class="order-field full"><label for="paymentMethod">Način plačila</label><select id="paymentMethod" name="paymentMethod" required onchange="updatePaymentDetails()"><option value="bank">Bančno nakazilo</option><option value="paypal">PayPal / plačilo s kartico</option></select></div>
+    </div>
+    <div id="paymentDetails" class="payment-panel" aria-live="polite"></div>
+    <label class="order-consent"><input type="checkbox" id="licenseConsent" required><span>Strinjam se s pogoji osebne licence: PDF-ja ne smem pošiljati, deliti ali objavljati v digitalni obliki. Dovoljeno ga je natisniti v poljubnem številu izvodov za osebno uporabo in obdarovanje.</span></label>
+    <button type="submit">Pošlji naročilo po e-pošti</button>
+    <p class="order-note">Pošlji naročilo in nato izvedi plačilo z izbranim načinom. Plačilo se potrjuje ročno. Po prejemu plačila ti pošljem personaliziran PDF; pri paketu PDF + aplikacija prejmeš še kodo za dostop. PayPal oziroma kartično plačilo se izvede na varni PayPal strani.</p>
+   </form>
+  </div>
+ </section>
+ <div class="access-panel no-print"><b>Že imaš kodo za svoj paket BLINKITA 13?</b><p>Po potrjenem plačilu vnesi prejeto kodo. Koda za PDF odklene prenos in tiskanje celotnega koledarja; koda za paket PDF + aplikacija odklene tudi vse mesece v spletni aplikaciji.</p><button class="secondary" onclick="openUnlock()">Vnesi kodo za odklep</button><p id="accessStatus" aria-live="polite"></p></div>
+ <div class="toolbar no-print">
+  <a href="#calendarSheet" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">Koledar in Tzolk’in</a>
+  <a href="planetarni-premiki.html" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">✦ Planetarni premiki 2027</a>
+  <button id="printAllButton" onclick="printAll()">Natisni / shrani celoten PDF</button>
+  <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
+ </div>
+ <div class="grid no-print" id="months"></div>
+ <section class="sheet month-page" id="calendarSheet">
+  <div class="sheet-top">
+   <div class="brand">BLINKITA 13 · KOLEDAR 2027</div>
+   <div class="sky-composite"><img class="constellation-map" id="constellationMap" src="assets/constellations/strelec.svg" alt="Zvezdni zemljevid ozvezdja Strelec"><img class="zodiac-art" id="monthArt" src="assets/zodiacs/10.png" alt="BLINKITA simbol Strelca"></div>
+   <h2 id="monthTitle">Strelec</h2>
+   <div class="period" id="monthPeriod"></div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div class="month-feature" id="monthFeature"><div class="month-insight" id="monthInsight"><b>NEBESNA ZANIMIVOST</b></div><img id="digitalArtStrip" class="month-art-strip" src="assets/width_550 (1).png" alt="Karibski umetniški pas"></div>
+ </section>
+ <div class="hidden" id="allSheets"></div>
+ <div class="lock-overlay" id="unlockOverlay"><div class="lock-dialog"><h2>Odkleni BLINKITA 13</h2><p>Vnesi ime in priimek ter kodo, ki si jo prejela po potrjenem plačilu.</p><input id="unlockName" type="text" autocomplete="name" maxlength="100" placeholder="Ime in priimek"><input id="unlockCode" type="password" autocomplete="off" placeholder="Koda za odklep"><p id="unlockError" class="error"></p><button onclick="submitUnlock()">Odkleni</button><button class="secondary" onclick="closeUnlock()">Zapri</button></div></div>
+ <div class="guide-overlay" id="guideOverlay" onclick="if(event.target===this)closePrintedGuide()"><div class="guide-dialog"><button class="guide-close" onclick="closePrintedGuide()">Zapri ✕</button><div class="brand">BLINKITA 13 · VODNIK PO ŽIVEM NEBU</div><h2>Kako brati ta koledar</h2><p class="guide-opening">Preden odpreš ta koledar, za trenutek odloži uro in dvigni pogled proti nebu. Nad tabo je zemljevid, ki je obstajal dolgo pred našimi koledarji. Zvezde svetijo, planeti potujejo, Luna spreminja svojo podobo, Zemlja pa nas tiho pelje skozi prostor.</p><p>BLINKITA 13 spremlja Sončevo letno pot skozi 13 astronomskih ozvezdij ekliptike, vključno z Ophiuchusom. Ozvezdja imajo različne velikosti, zato so tudi njihovi koledarski odseki različno dolgi. Ob tem je prikazan tradicionalni majevski Tzolk’in, 260-dnevni cikel 13 številskih tonov in 20 dnevnih znamenj.</p><p>Gre za dva samostojna sistema opazovanja časa. Astronomski del sledi dejanskemu nebu, Tzolk’in pa svojemu tradicionalnemu zaporedju. V koledarju ju lahko opazuješ vzporedno, brez mešanja njunih pravil.</p><h3>13 številskih tonov</h3><div class="guide-legend" id="guideToneLegend"></div><h3>20 dnevnih znamenj</h3><div class="guide-legend" id="guideSignLegend"></div><p style="margin-top:20px;font-style:italic;color:#80622e">Legenda je zemljevid pomenov. Najlepše pa se začne brati takrat, ko jo povežeš z opazovanjem lastnega dneva.</p></div></div>
+ <div class="info-overlay" id="infoOverlay" onclick="if(event.target===this)closeInfo()"><div class="info-dialog"><h3 id="infoTitle"></h3><div id="infoBody" class="info-content"></div><button onclick="closeInfo()">Zapri</button></div></div>
+</main>
+<footer class="site-footer">
+ <div class="site-footer-inner">
+  <div class="footer-brand">BLINKITA® · LIVING TIME</div>
+  <nav class="footer-links" aria-label="Pravne in informativne povezave">
+   <a href="pravne-informacije.html#pogoji">Pogoji poslovanja</a>
+   <a href="pravne-informacije.html#zasebnost">Politika zasebnosti</a>
+   <a href="pravne-informacije.html#piskotki">Piškotki</a>
+   <a href="pravne-informacije.html#digitalno">Dostava in dostop do digitalnih izdelkov</a>
+   <a href="pravne-informacije.html#odstop">Reklamacije, odstop in vračila</a>
+   <a href="pravne-informacije.html#avtorske">Avtorske pravice</a>
+   <a href="pravne-informacije.html#kontakt">Kontakt</a>
+  </nav>
+  <div class="footer-copy">Tvoje nebo. Tvoja zgodba. · © BLINKITA 2026–2027 · Vse pravice pridržane.</div>
+ </div>
+</footer>
+<script>
+const months=[
+["Strelec","2026-12-18","2027-01-19","strelec"],["Kozorog","2027-01-20","2027-02-15","kozorog"],
+["Vodnar","2027-02-16","2027-03-11","vodnar"],["Ribi","2027-03-12","2027-04-18","ribi"],
+["Oven","2027-04-19","2027-05-13","oven"],["Bik","2027-05-14","2027-06-20","bik"],
+["Dvojčka","2027-06-21","2027-07-20","dvojcka"],["Rak","2027-07-21","2027-08-10","rak"],
+["Lev","2027-08-11","2027-09-16","lev"],["Devica","2027-09-17","2027-10-30","devica"],
+["Tehtnica","2027-10-31","2027-11-22","tehtnica"],["Škorpijon","2027-11-23","2027-11-29","skorpijon"],
+["Ophiuchus","2027-11-30","2027-12-17","ophiuchus"]
+];
+const weekdays=["PON","TOR","SRE","ČET","PET","SOB","NED"];
+// Traditional 20-sign sequence. User-confirmed anchor: 18.12.2026 = 5 Pes · Oc.
+const signs=[
+ ["Krokodil","Imix"],["Veter","Ik"],["Noč","Akbal"],["Kuščar","Kan / K'at"],
+ ["Kača","Chicchan"],["Smrt","Cimi"],["Jelen","Manik"],["Zajec","Lamat"],
+ ["Voda","Muluc"],["Pes","Oc"],["Opica","Chuen"],["Človek","Eb"],
+ ["Trs","Ben"],["Jaguar","Ix"],["Orel","Men"],["Sova","Cib"],
+ ["Zemlja","Caban"],["Kremen","Etznab"],["Nevihta","Cauac"],["Sonce","Ahau"]
+];
+const signFiles=["imix","ik","akbal","kan","chicchan","cimi","manik","lamat","muluc","oc","chuen","eb","ben","ix","men","cib","caban","etznab","cauac","ahau"];
+const signKeywords=["začetek · izvor · hranjenje","veter · dih · gibanje","tema · sanje · notranji svet","seme · rast · kalitev","življenjska sila · instinkt · preobrazba","predniki · prehod · osvoboditev","ravnovesje · narava · zdravljenje","ritem · lepota · harmonija","voda · čustva · očiščenje","zvestoba · srce · pot","igra · ustvarjalnost · radost","človek · pot · raziskovanje","rast · pokončnost · povezava","intuicija · skrivnost · zaščita","vizija · širina · svoboda","modrost · spomin · uvid","zemlja · gibanje · sinhronost","jasnost · rez · resnica","nevihta · čiščenje · obnova","svetloba · celovitost · izpolnitev"];
+const toneDescriptions=["Enota prinaša seme namere. To je trenutek, ko se nekaj zbere v eno jasno točko: kaj želiš začeti, negovati ali povabiti v svoje življenje?","Dvojnost odpira prostor odnosu. Dve sili se srečata, primerjata in učita sodelovanja. Ton vabi k izbiri, ki upošteva tako tvojo samostojnost kot povezavo z drugimi.","Tretji ton požene namero v gibanje. Kar je bilo doslej možnost, išče svoj ritem, glas in prvo dejanje. Vprašanje dneva: kaj potrebuje zagon?","Četrti ton daje ideji obliko. Meje, struktura in jasen načrt ustvarijo prostor, v katerem se lahko zamisel uresniči.","Peti ton zbere moč in jo usmeri. Govori o notranjem središču, razpoložljivih virih in odgovornosti za to, kam usmerjaš svojo energijo.","Šesti ton išče ravnovesje v gibanju. Prilagajanje ni popuščanje; je sposobnost, da najdeš pravi ritem med nasprotnimi zahtevami.","Sedmi ton uglašuje. Vabi k poslušanju, navdihu in iskanju prave frekvence, preden narediš naslednji korak.","Osmi ton povezuje posamezne dele v celoto. Preverja, ali so tvoje besede, namere in dejanja v skladnem odnosu.","Deveti ton prinaša zorenje. Potrebuje potrpežljivost, vztrajnost in pozornost do podrobnosti, ki odločajo o kakovosti končnega rezultata.","Deseti ton postavlja namero v svet. Kar je dozorelo, želi postati vidno, oprijemljivo in odgovorno uresničeno.","Enajsti ton sprošča tisto, kar je postalo pretesno. Odpira prostor spremembi, razrešitvi in opuščanju vzorcev, ki ne služijo več.","Dvanajsti ton poudarja sodelovanje. Različni deli izkušnje se povežejo v razumevanje, ki ga posameznik sam ne bi mogel ustvariti.","Trinajsti ton zaokroži cikel. Vabi k prisotnosti, pregledu poti in prepoznanju, kaj je dozorelo ter kaj lahko odide naprej v naslednji krog."];
+const signDescriptions=["Imix je podoba prvobitnega izvora in hranilne vode. Njegov ključ je začetek, ki še nima dokončne oblike, a že nosi življenjski potencial.","Ik predstavlja veter, dih in gibanje. Odpira prostor besedi, navdihu in spremembi, ki se začne, ko nekaj končno izrečemo ali spustimo v tok.","Akbal je noč, notranji prostor in svet sanj. Vabi k poslušanju tišine, intuicije in vsebin, ki se pokažejo, ko zunanji hrup nekoliko utihne.","Kan nosi podobo semena in kalitve. Njegova tema je rast, zorenje in potrpežljivost, s katero varujemo nekaj dragocenega, dokler ni pripravljeno pokukati na svet.","Chicchan je življenjska sila in instinkt. Spominja na telesno modrost, vitalnost in sposobnost, da se preobrazba začne globoko v nas.","Cimi govori o minljivosti, prednikih in prehodih. Vabi k spoštovanju zaključkov ter k osvobajanju prostora za novo poglavje.","Manik je povezan z jelenom, naravnim ravnovesjem in zdravljenjem. Njegov ključ je nežna moč, ki zna delovati odločno, ne da bi izgubila občutek za celoto.","Lamat nosi podobo zvezde in ritma. Povezuje lepoto, ustvarjalnost, harmonijo ter pozornost do tega, kar v vsakdan vnaša svetlobo.","Muluc je voda, čustvo in dar. Odpira temo očiščenja, iskrenega čutenja in sposobnosti, da sprejmemo ter spustimo tisto, kar se pretaka skozi nas.","Oc je pes, zvestoba in srčna povezanost. Sprašuje, čemu ostajamo zvesti in ali naše vezi temeljijo na zaupanju ter resnični bližini.","Chuen je opica, ustvarjalna igra in spretnost. Spominja, da domišljija ni okrasek življenja, temveč način, kako najdemo nove poti in se učimo z radovednostjo.","Eb predstavlja človeka in pot. Poudarja osebno izkušnjo, izbire in korake, iz katerih nastaja življenjska smer.","Ben je trs, pokončnost in povezava med nebom in zemljo. Njegov ključ je drža: ostati prožen, a ne izgubiti notranje osi.","Ix je jaguar, skrivnost in intuicija. Povezan je z naravno močjo, zaščito in pozornim zaznavanjem tistega, česar ni mogoče vedno razložiti z besedami.","Men je orel, vizija in širina pogleda. Vabi, da stopimo nekoliko višje, vidimo povezave in izberemo smer, ki presega trenutni obzor.","Cib je povezan s sovo, modrostjo in spominom prednikov. Njegov ključ je uvid, ki nastane, ko izkušnje ne odrivamo, temveč se iz njih učimo.","Caban predstavlja Zemljo, gibanje in sinhronost. Opozarja na povezanost človeka z živim svetom ter na posledice naših odločitev.","Etznab je kremenovo rezilo, jasnost in resnica. Njegova podoba razločuje bistveno od odvečnega ter nas spodbuja k poštenemu pogledu.","Cauac je nevihta, čiščenje in obnova. Njegov pomen je v intenzivnosti spremembe, ki lahko razkroji staro in odpre prostor za novo življenje.","Ahau je Sonce, svetloba in celovitost. Povezuje jasnost, zavest in zmožnost, da svojo pot vidimo v širši sliki."];
+const toneKeywords=["enota · začetek · namen","dvojnost · odnos · izbira","gibanje · aktivacija · povezava","oblika · red · opora","središče · moč · odločitev","ravnovesje · prilagoditev · organizacija","uglaševanje · navdih · usmeritev","celovitost · harmonija · zrelost","potrpežljivost · vztrajnost · izpopolnitev","manifestacija · uresničitev · odgovornost","osvoboditev · razrešitev · sprememba","sodelovanje · stabilnost · povezovanje","zaključek · prisotnost · izpolnitev"];
+
+const zodiacImages={strelec:"10.png",kozorog:"9.png",vodnar:"8.png",ribi:"7.png",oven:"6.png",bik:"5.png",dvojcka:"4.png",rak:"3.png",lev:"2.png",devica:"1.png",tehtnica:"12.png",skorpijon:"11.png",ophiuchus:"ophiuchus%20znamenje.png"};
+const anchorDate=new Date(2026,11,18);
+const pageArt=i=>`assets/${i===0?"width_550.png":`width_550 (${i}).png`}`;
+const monthInsights=[
+'<h4>V središču Galaksije živi črna luknja</h4><p>V smeri ozvezdja Strelca leži središče Rimske ceste. Tam se nahaja Sagittarius A*, supermasivna črna luknja z maso približno štirih milijonov Sonc, oddaljena več kot 25.000 svetlobnih let.</p><p class="remember">Zapomni si: V smeri Strelca se skriva gravitacijsko srce naše Galaksije. · Vir: NASA</p>',
+'<h4>Zvezdno mesto, starejše od našega Osončja</h4><p>V Kozorogu je kroglasta kopica Messier 30, gosta skupnost zelo starih zvezd. Kroglaste kopice sodijo med najstarejše zvezdne strukture v Rimski cesti in hranijo zapis zgodnje zgodovine Galaksije.</p><p class="remember">Zapomni si: V Kozorogu lahko pogledamo v eno od starodavnih zvezdnih skupnosti Rimske ceste. · Vir: Cambridge University Press</p>',
+'<h4>Oko, ki je v resnici umirajoča zvezda</h4><p>V ozvezdju Vodnarja leži meglica Helix, pogosto imenovana Božje oko. Nastala je, ko je zvezda v pozni fazi svojega življenja odvrgla zunanje plasti; v središču ostaja vroče zvezdno jedro, ki osvetljuje plin.</p><p class="remember">Zapomni si: Meglica Helix je pogled v prihodnost zvezd, podobnih našemu Soncu. · Vir: NASA</p>',
+'<h4>Galaksija, ki je videti kot popoln kozmični vrtinec</h4><p>V ozvezdju Rib je spiralna galaksija M74. Njena skoraj čelna lega proti nam razkrije spiralne rokave, območja nastajanja zvezd in svetle oblake medzvezdnega plina.</p><p class="remember">Zapomni si: V Ribah se pred nami razpre ena najlepših spiralnih struktur globokega vesolja. · Vir: ESA/Hubble</p>',
+'<h4>Zvezda, po kateri so nekoč določali začetek pomladi</h4><p>V Ovnu je Hamal, najsvetlejša zvezda ozvezdja. V antični astronomiji je bilo območje Ovna povezano s pomladnim enakonočjem; zaradi precesije Zemljine osi se je točka enakonočja skozi stoletja premaknila.</p><p class="remember">Zapomni si: Nebo se spreminja tudi takrat, ko se nam zdi, da je koledar nespremenljiv. · Vir: NASA</p>',
+'<h4>Sedem sester, ki jih lahko vidiš s prostim očesom</h4><p>Plejade oziroma M45 so odprta zvezdna kopica v Biku. V temnih krajih lahko s prostim očesom opazimo več njenih svetlih zvezd, čeprav kopica vsebuje precej več članic, povezanih s skupnim nastankom.</p><p class="remember">Zapomni si: Sedem sester je le najbolj znan obraz veliko večje zvezdne družine. · Vir: NASA</p>',
+'<h4>Ena zvezda, ki je pravzaprav šest</h4><p>Kastor, ena od dveh svetlih zvezd Dvojčkov, je večkratni zvezdni sistem. Sestavlja ga šest zvezd, razporejenih v tri gravitacijsko povezane pare.</p><p class="remember">Zapomni si: Kar je videti kot ena svetla pika, je lahko cel majhen zvezdni svet. · Vir: NASA</p>',
+'<h4>Čebelji roj sredi zvezd</h4><p>V ozvezdju Raka leži Praesepe, znan tudi kot Jasli ali M44. Gre za odprto zvezdno kopico, ki je bila zaradi videza megličastega roja včasih opisana kot majhen oblak ali čebelji roj.</p><p class="remember">Zapomni si: Jasli so skupina zvezd, ki jih povezuje skupen izvor in gravitacija. · Vir: ESA</p>',
+'<h4>Tri galaksije v kozmičnem objemu</h4><p>V ozvezdju Leva najdemo Triplet v Levu: tri spiralne galaksije M65, M66 in NGC 3628. Na nebu so navidezno blizu druga drugi, njihove gravitacijske interakcije pa razkrivajo, kako se galaksije medsebojno spreminjajo.</p><p class="remember">Zapomni si: Tudi galaksije živijo v odnosih in se z gravitacijo oblikujejo druga ob drugi. · Vir: NASA</p>',
+'<h4>Na tisoče galaksij v enem delu neba</h4><p>Devica vsebuje območje jate galaksij v Devici, velike zbirke galaksij, oddaljene približno 50–60 milijonov svetlobnih let. Na tem delu neba lahko teleskopi razkrijejo na stotine galaksij, povezanih v večjo kozmično strukturo.</p><p class="remember">Zapomni si: Majhen košček neba lahko skriva celo mesto galaksij. · Vir: NASA</p>',
+'<h4>Zvezde, ki so bile nekoč škorpijonovi kremplji</h4><p>Tehtnica je bila v starejših tradicijah tesno povezana s Škorpijonom; njene svetlejše zvezde so predstavljale njegove kremplje. Pozneje se je utrdila kot samostojno ozvezdje tehtnice.</p><p class="remember">Zapomni si: Meje in imena na nebu nosijo zgodovino človeškega opazovanja. · Vir: International Astronomical Union</p>',
+'<h4>Zvezda, ki tekmuje z Marsom</h4><p>Antares je rdeča nadorjakinja in najsvetlejša zvezda Škorpijona. Ime izhaja iz grščine in pomeni približno »Marsov tekmec«, saj njena rdečkasta barva spominja na barvo planeta Marsa.</p><p class="remember">Zapomni si: Antares je tako rdeč, da je na nebu dobil ime po planetu, s katerim tekmuje. · Vir: ESO</p>',
+'<h4>Zvezdna kopica blizu galaktičnega središča</h4><p>Kačenosec leži ob Rimski cesti in v njem najdemo več kroglastih kopic, med njimi Messier 10 in Messier 12. Njihove stare zvezde so kot fosilni zapis zgodnjih obdobij naše Galaksije.</p><p class="remember">Zapomni si: Kačenosec odpira pogled na starodavne zvezdne skupnosti ob gosto posejanem območju Galaksije. · Vir: NASA</p>'
+];
+function removeWhiteBackground(img){
+ if(!img||img.dataset.whiteRemoved==="1"||!img.naturalWidth)return;
+ try{const c=document.createElement("canvas"),ctx=c.getContext("2d",{willReadFrequently:true});c.width=img.naturalWidth;c.height=img.naturalHeight;ctx.drawImage(img,0,0);const frame=ctx.getImageData(0,0,c.width,c.height),p=frame.data;
+ for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b);if(lo>235&&hi-lo<34){p[i+3]=Math.max(0,Math.min(255,Math.round((255-lo)*13)));}}
+ ctx.putImageData(frame,0,0);img.dataset.whiteRemoved="1";img.src=c.toDataURL("image/png");
+ }catch(e){console.warn("Ozadja ilustracije ni bilo mogoče odstraniti:",e)}
+}
+function setZodiacImage(img,src){img.dataset.whiteRemoved="";img.onload=()=>removeWhiteBackground(img);img.src=src;if(img.complete&&img.naturalWidth)removeWhiteBackground(img)}
+const moonEvents={
+"2026-12-23":["full","19:28"],"2027-01-07":["new","14:24"],"2027-01-22":["full","06:17"],
+"2027-02-06":["new","09:56"],"2027-02-20":["full","17:23"],"2027-03-08":["new","03:29"],
+"2027-03-22":["full","04:44"],"2027-04-06":["new","17:51"],"2027-04-20":["full","16:27"],
+"2027-05-06":["new","04:58"],"2027-05-20":["full","04:59"],"2027-06-04":["new","13:40"],
+"2027-06-18":["full","18:44"],"2027-07-03":["new","21:02"],"2027-07-18":["full","09:45"],
+"2027-08-02":["new","04:05"],"2027-08-17":["full","01:29"],"2027-08-31":["new","11:41"],
+"2027-09-15":["full","17:03"],"2027-09-29":["new","20:36"],"2027-10-15":["full","07:47"],
+"2027-10-29":["new","07:36"],"2027-11-13":["full","21:26"],"2027-11-27":["new","21:24"],
+"2027-12-13":["full","10:09"],"2027-12-27":["new","14:12"]};
+const planetEvents={};
+const planetSymbols={sun:"☉",moon:"☽",mercury:"☿",venus:"♀",mars:"♂",jupiter:"♃",saturn:"♄",uranus:"♅",neptune:"♆",pluto:"♇"};
+const constellationLabels={Aqr:"Vodnar (Aquarius)",Ari:"Oven (Aries)",Cap:"Kozorog (Capricornus)",Cet:"Kit (Cetus)",Cnc:"Rak (Cancer)",Gem:"Dvojčka (Gemini)",Leo:"Lev (Leo)",Lib:"Tehtnica (Libra)",Oph:"Kačenosec (Ophiuchus)",Ori:"Orion (Orion)",Psc:"Ribe (Pisces)",Sco:"Škorpijon (Scorpius)",Sex:"Sekstant (Sextans)",Sgr:"Strelec (Sagittarius)",Tau:"Bik (Taurus)",Vir:"Devica (Virgo)"};
+const planetDataReady=fetch("data/planetary-events-2027.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
+ if(!data||data.status!=="generated_from_jpl_horizons")return;
+ window.blinkitaPlanetaryData=data;
+ (data.events||[]).forEach(e=>{
+  if(!planetEvents[e.date])planetEvents[e.date]=[];
+  const symbol=planetSymbols[e.body]||"✦";
+  const fromName=constellationLabels[e.from]||e.from,toName=constellationLabels[e.to]||e.to;
+  planetEvents[e.date].push({body:e.body,bodyName:e.bodyName,date:e.date,time:e.time,utc:e.utc,from:e.from,to:e.to,direction:e.direction,raDeg:e.raDeg,decDeg:e.decDeg,text:symbol,title:e.bodyName+": "+fromName+" → "+toName+" · "+e.time+" · Belize · "+(e.direction==="retrograde"?"retrogradno":"direktno")});
+ });
+ if(typeof renderMonth==="function")renderMonth(appUnlocked?selected:(currentIndex>=0?currentIndex:selected));
+ }).catch(()=>{});
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function moonMarkup(d){const e=moonEvents[dateKey(d)];if(!e)return "";const key=dateKey(d),label=e[0]==="new"?"Nova luna":"Polna luna";return '<span class="date-right" title="'+label+", Belize "+e[1]+'"><span class="moon-mark" role="button" tabindex="0" aria-label="Odpri razlago: '+label+'" data-moon-date="'+key+'">'+(e[0]==="new"?"●":"○")+"</span></span>"}
+function planetMarkup(d){const e=planetEvents[dateKey(d)];return e?'<div class="planet-entry">'+e.map((x,i)=>'<span role="button" tabindex="0" data-planet-date="'+x.date+'" data-planet-index="'+i+'" aria-label="Odpri planetarni prehod: '+x.title.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'" title="'+x.title.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'">'+x.text+'</span>').join("")+"</div>":""}
+function tzolkinFor(date){
+ const n=Math.round((date-anchorDate)/86400000);
+ const tone=((5-1+n)%13)+1;
+ const signIndex=(9+n)%20;
+ const [sl,name]=signs[signIndex];
+ return {tone,sl,name,signFile:signFiles[signIndex]};
+}
+function tzolkinMarkup(date){
+ const z=tzolkinFor(date);
+ return `<div class="tz">${z.tone} ${z.sl} · ${z.name}</div><div class="glyph" aria-label="Tzolk'in: ${z.tone} ${z.sl} ${z.name}"><img class="tone-glyph" src="tzolkin/tone-${z.tone}.png" alt="Ton ${z.tone}"><img src="tzolkin/${z.signFile}.png" alt="${z.name}"></div>`;
+}
+let selected=0;
+const currentIndex=(()=>{const t=new Date(),k=dateKey(t);return months.findIndex(m=>k>=m[1]&&k<=m[2]);})();
+const savedAccess=localStorage.getItem("blinkita13_access");
+const legacyFullAccess=localStorage.getItem("blinkita13_unlocked")==="yes";
+let pdfUnlocked=legacyFullAccess||savedAccess==="pdf"||savedAccess==="app";
+let appUnlocked=legacyFullAccess||savedAccess==="app";
+const PDF_UNLOCK_CODE="BLINKITA-33-2027";
+const APP_UNLOCK_CODE="BLINKITA-55-2027";
+function updatePaymentDetails(){
+ const pack=document.getElementById("buyerPackage").value;
+ const method=document.getElementById("paymentMethod").value;
+ const isBundle=pack.includes("aplikacija");
+ const amount=isBundle?"55 €":"33 €";
+ const panel=document.getElementById("paymentDetails");
+ if(method==="bank"){
+  panel.innerHTML='<h4>Bančno nakazilo · '+amount+'</h4><p>Prosimo, nakaži znesek za izbrani paket na naslednji račun:</p><div class="bank-data"><b>Prejemnik:</b> AKADEMIJA ŽIVLJENJA<br>Pod hribom 22, 1000 Ljubljana, Slovenija<br><b>TRR:</b> SI56 1010 0006 0655 938<br><b>Banka:</b> Banka Intesa Sanpaolo d.d.</div><p>V namen plačila vpiši: BLINKITA 2027 – '+(isBundle?"PDF + APLIKACIJA":"PDF")+'. Po nakazilu pošlji naročilo po e-pošti.</p>';
+ }else{
+  const url=isBundle?"https://www.paypal.com/ncp/payment/JCL6ZH9MESPEY":"https://www.paypal.com/ncp/payment/XV52D9K7KLYYJ";
+  panel.innerHTML='<h4>PayPal / plačilo s kartico · '+amount+'</h4><p>Za plačilo klikni spodnjo povezavo. Na PayPal strani lahko izbereš razpoložljiv način plačila, tudi kartico, če je ta možnost na voljo.</p><a class="pay-link" href="'+url+'" target="_blank" rel="noopener noreferrer">Plačaj '+amount+' prek PayPal</a><p>Po plačilu se vrni na to stran in pošlji naročilo po e-pošti, da lahko povežem plačilo s tvojim naročilom.</p>';
+ }
+}
+function sendOrder(event){
+ event.preventDefault();
+ const name=document.getElementById("buyerName").value.trim();
+ const email=document.getElementById("buyerEmail").value.trim();
+ const pack=document.getElementById("buyerPackage").value;
+ const method=document.getElementById("paymentMethod").value;
+ if(!name||!email||!document.getElementById("licenseConsent").checked)return;
+ const payment=method==="bank"?"Bančno nakazilo":"PayPal / kartica";
+ const subject=encodeURIComponent("Naročilo BLINKITA 2027 · "+pack);
+ const body=encodeURIComponent("Pozdravljeni,\n\nželim naročiti: "+pack+"\nNačin plačila: "+payment+"\nIme in priimek: "+name+"\nE-pošta: "+email+"\n\nPotrjujem, da sem se seznanil/-a s pogoji osebne licence za PDF.\n\nHvala!");
+ window.location.href="mailto:info@blinkita.si?subject="+subject+"&body="+body;
+}
+updatePaymentDetails();
+function openUnlock(){document.getElementById("unlockError").textContent="";document.getElementById("unlockName").value=localStorage.getItem("blinkita13_customer_name")||"";document.getElementById("unlockCode").value="";document.getElementById("unlockOverlay").classList.add("open");}
+function closeUnlock(){document.getElementById("unlockOverlay").classList.remove("open");}
+function submitUnlock(){
+ const customerName=document.getElementById("unlockName").value.trim().replace(/\s+/g," ");
+ const code=document.getElementById("unlockCode").value.trim().toUpperCase();
+ if(customerName.split(" ").filter(Boolean).length<2){document.getElementById("unlockError").textContent="Vnesi ime in priimek.";return;}
+ if(code!==PDF_UNLOCK_CODE&&code!==APP_UNLOCK_CODE){document.getElementById("unlockError").textContent="Koda ni pravilna. Preveri prejeto kodo in poskusi znova.";return;}
+ localStorage.setItem("blinkita13_customer_name",customerName.slice(0,100));
+ if(code===PDF_UNLOCK_CODE){pdfUnlocked=true;if(!appUnlocked)localStorage.setItem("blinkita13_access","pdf");closeUnlock();updateAccessUI();alert("PDF koledar je odklenjen. Vnesi ime in priimek ob pripravi osebnega PDF-ja. Aplikacija ostaja zaklenjena.");return;}
+ if(code===APP_UNLOCK_CODE){pdfUnlocked=true;appUnlocked=true;localStorage.setItem("blinkita13_access","app");closeUnlock();updateAccessUI();renderMonth(selected);alert("Odklenjena sta PDF koledar in celotna aplikacija BLINKITA 13.");return;}
+}
+function updateAccessUI(){document.querySelectorAll(".month").forEach((e,i)=>{e.classList.toggle("locked",!appUnlocked&&i!==currentIndex);e.classList.toggle("current",i===currentIndex)});const b=document.getElementById("printAllButton");if(b){b.disabled=!pdfUnlocked;b.style.opacity=pdfUnlocked?"1":".55"}const status=document.getElementById("accessStatus");if(status){status.textContent=appUnlocked?"Paket PDF + aplikacija je odklenjen.":pdfUnlocked?"PDF koledar je odklenjen za prenos in tiskanje. Spletna aplikacija ostaja zaklenjena.":"Dostop še ni odklenjen.";}}
+function openPrintedGuide(){const overlay=document.getElementById("guideOverlay");const tones=document.getElementById("guideToneLegend");const signsBox=document.getElementById("guideSignLegend");if(!tones.dataset.ready){for(let i=0;i<13;i++){const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/tone-'+(i+1)+'.png" alt=""><div><b>'+(i+1)+'. ton</b><span class="legend-keywords">'+toneKeywords[i]+'</span><p>'+toneDescriptions[i]+'</p></div>';tones.append(item)}for(let i=0;i<20;i++){const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/'+signFiles[i]+'.png" alt=""><div><b>'+signs[i][0]+' · '+signs[i][1]+'</b><span class="legend-keywords">'+signKeywords[i]+'</span><p>'+signDescriptions[i]+'</p></div>';signsBox.append(item)}tones.dataset.ready="yes"}overlay.classList.add("open");document.body.style.overflow="hidden"}function closePrintedGuide(){document.getElementById("guideOverlay").classList.remove("open");document.body.style.overflow=""}
+function openInfo(title,body){document.getElementById("infoTitle").textContent=title;document.getElementById("infoBody").textContent=body;document.getElementById("infoOverlay").classList.add("open")}
+function closeInfo(){document.getElementById("infoOverlay").classList.remove("open")}
+function showDayInfo(d){const key=dateKey(d),z=tzolkinFor(d),e=moonEvents[key],si=signFiles.indexOf(z.signFile);document.getElementById("infoTitle").textContent=fmt(d)+" · Tzolk’in";document.getElementById("infoBody").innerHTML='<section class="popup-section"><div class="popup-kicker">ŠTEVILSKI TON</div><div class="popup-heading">'+z.tone+' · '+toneKeywords[z.tone-1]+'</div><p>'+toneDescriptions[z.tone-1]+'</p></section><section class="popup-section"><div class="popup-kicker">DNEVNO ZNAMENJE</div><div class="popup-heading">'+z.sl+' · '+z.name+'</div><p>'+signDescriptions[si]+'</p></section>'+(e?'<div class="popup-moon">'+(e[0]==="new"?"NOVA LUNA":"POLNA LUNA")+' · '+e[1]+' · lokalni čas Belize</div>':"")+'<section class="day-note-area"><label for="dayNoteInput">MOJ OSEBNI ZAPIS ZA TA DAN</label><textarea id="dayNoteInput" maxlength="2000" placeholder="Zapiši sestanek, opomnik, idejo ali karkoli, kar želiš povezati s tem dnem..."></textarea><div class="day-note-actions"><span id="dayNoteStatus" class="note-status">Zapis se shrani v tem brskalniku.</span><button type="button" onclick="saveDayNote(\''+key+'\')">Shrani zapis</button></div></section>';document.getElementById("infoOverlay").classList.add("open");document.getElementById("dayNoteInput").value=localStorage.getItem("blinkita13_note_"+key)||""}
+function showPlanetInfo(key,index){
+ const event=(planetEvents[key]||[])[index];if(!event)return;
+ const glyph=planetSymbols[event.body]||"✦";
+ const from=constellationLabels[event.from]||event.from,to=constellationLabels[event.to]||event.to;
+ const direction=event.direction==="retrograde"?"RETROGRADNI PREHOD":"DIREKTNI PREHOD";
+ const date=dateObj(key);
+ document.getElementById("infoTitle").textContent=event.bodyName+" · prehod ozvezdja";
+ document.getElementById("infoBody").innerHTML='<div class="popup-planet-event"><div class="planet-glyph">'+glyph+'</div><div class="planet-popup-kicker">'+fmt(date)+' · '+event.time+' · LOKALNI ČAS BELIZE</div><div class="planet-route">'+from+' <span style="color:#a17d39">→</span> '+to+'</div><div class="planet-meta">'+direction+'</div><p>'+event.bodyName+' je ob navedenem času prestopil uradno astronomsko mejo med ozvezdjema '+from+' in '+to+'. Prehod je določen iz geocentričnega navideznega položaja telesa in uradnih meja ozvezdij IAU.</p><p>Oznaka '+(event.direction==="retrograde"?"retrogradno":"direktno")+' opisuje smer navideznega gibanja glede na zvezdno ozadje v trenutku prehoda. Retrogradno gibanje je opazovalni učinek, povezan z relativnim gibanjem Zemlje in planeta.</p></div>';
+ document.getElementById("infoOverlay").classList.add("open");
+}
+function saveDayNote(key){const input=document.getElementById("dayNoteInput"),status=document.getElementById("dayNoteStatus"),value=input.value.trim();if(value)localStorage.setItem("blinkita13_note_"+key,value);else localStorage.removeItem("blinkita13_note_"+key);status.textContent=value?"Zapis je shranjen za ta dan.":"Zapis je odstranjen.";updateNoteMarker(key)}
+function updateNoteMarker(key){const cell=document.querySelector('.day[data-date="'+key+'"]');if(!cell)return;const hasNote=!!localStorage.getItem("blinkita13_note_"+key)||!!localStorage.getItem("blinkita13_moon_note_"+key);cell.classList.toggle("has-note",hasNote);let dot=cell.querySelector(".day-note-dot");if(hasNote&&!dot){dot=document.createElement("i");dot.className="day-note-dot";dot.title="Shranjena osebna opomba";cell.querySelector(".date span").append(dot)}else if(!hasNote&&dot)dot.remove()}
+function saveMoonNote(key){const input=document.getElementById("moonNoteInput"),status=document.getElementById("moonNoteStatus"),value=input.value.trim();if(value)localStorage.setItem("blinkita13_moon_note_"+key,value);else localStorage.removeItem("blinkita13_moon_note_"+key);status.textContent=value?"Lunin zapis je shranjen v tem brskalniku.":"Lunin zapis je odstranjen.";updateNoteMarker(key)}
+function showMoonInfo(key){const e=moonEvents[key];if(!e)return;const phase=e[0],isNew=phase==="new",date=dateObj(key),month=months.find(m=>key>=m[1]&&key<=m[2]),constellation=month?month[0]:"";const title=isNew?"Nova luna":"Polna luna";const intro=isNew?"Nova luna je simboličen začetek novega luninega cikla. Primerna je za umiritev, postavljanje namer in izbiro ene ali dveh stvari, ki jim želiš v prihodnjih tednih nameniti pozornost.":"Polna luna označuje vrhunec luninega cikla. Dober čas je za pregled doseženega, iskren pogovor, praznovanje rezultatov in spuščanje tistega, kar je svoje že opravilo.";const focus=isNew?"V času, ko je Sonce v ozvezdju "+constellation+", lahko namero povežeš s temami, ki jih odpira ta del neba. Zapiši konkreten prvi korak, začni nekaj majhnega ali pripravi prostor za novo izkušnjo.":"V času, ko je Sonce v ozvezdju "+constellation+", lahko pogledaš, kaj je na tem področju dozorelo. Dokončaj odprte naloge, uredi odnose ali obveznosti in si vzemi čas za zavesten počitek.";document.getElementById("infoTitle").textContent=title;document.getElementById("infoBody").innerHTML='<section class="popup-section"><div class="popup-kicker">'+fmt(date)+' · BELIZE '+e[1]+'</div><div class="popup-heading">'+title+' · '+constellation+'</div><p>'+intro+'</p><p>'+focus+'</p></section><section class="day-note-area"><label for="moonNoteInput">MOJ LUNIN ZAPIS</label><textarea id="moonNoteInput" maxlength="2000" placeholder="Zapiši namero, razmislek, ritual, načrt ali osebni opomnik za to lunino fazo..."></textarea><div class="day-note-actions"><span id="moonNoteStatus" class="note-status">Zapis se shrani v tem brskalniku.</span><button type="button" onclick="saveMoonNote(\''+key+'\')">Shrani zapis</button></div></section>';document.getElementById("infoOverlay").classList.add("open");document.getElementById("moonNoteInput").value=localStorage.getItem("blinkita13_moon_note_"+key)||""}
+
+const fmt=d=>new Intl.DateTimeFormat('sl-SI',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
+function dateObj(s){let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function days(a,b){return Math.round((dateObj(b)-dateObj(a))/86400000)+1}
+function renderMonth(i){
+ if(!appUnlocked&&i!==currentIndex){openUnlock();return;}
+ selected=i; const [name,start,end]=months[i], a=dateObj(start), b=dateObj(end);
+ document.getElementById('monthTitle').textContent=name;
+ const slug=months[i][3]; const art=document.getElementById('monthArt'); setZodiacImage(art,`assets/zodiacs/${zodiacImages[slug]}`); art.alt=`BLINKITA simbol znamenja ${name}`; document.getElementById("calendarSheet").style.setProperty("--page-art",`url("${pageArt(i+1)}")`);
+ const sky=document.getElementById('constellationMap'); sky.src=`assets/constellations/${slug}.svg`; sky.alt=`Zvezdni zemljevid ozvezdja ${name}`;
+ document.getElementById('monthPeriod').textContent=fmt(a)+" – "+fmt(b)+" · "+days(start,end)+" dni"; document.getElementById("monthInsight").innerHTML="<b>NEBESNA ZANIMIVOST</b>"+monthInsights[i];document.getElementById("digitalArtStrip").src=pageArt(i+1);
+ const cal=document.getElementById('calendar');cal.innerHTML='';
+ weekdays.forEach(w=>{let x=document.createElement('div');x.className='weekday';x.textContent=w;cal.append(x)});
+ let offset=(a.getDay()+6)%7;for(let j=0;j<offset;j++){let x=document.createElement('div');x.className='day empty';cal.append(x)}
+ for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
+  let x=document.createElement('div');x.className='day';
+  x.dataset.date=dateKey(d);const noteExists=!!localStorage.getItem("blinkita13_note_"+dateKey(d))||!!localStorage.getItem("blinkita13_moon_note_"+dateKey(d));if(noteExists)x.classList.add("has-note");x.innerHTML=`<div class="date"><span class="date-label"><span class="day-number">${d.getDate()}.</span><span class="day-month">${d.getMonth()+1}.</span></span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;const moonButton=x.querySelector("[data-moon-date]");if(moonButton){const openMoon=ev=>{ev.preventDefault();ev.stopPropagation();showMoonInfo(moonButton.dataset.moonDate)};moonButton.addEventListener("click",openMoon);moonButton.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){openMoon(ev)}})}x.querySelectorAll("[data-planet-date]").forEach(planetButton=>{const openPlanet=ev=>{ev.preventDefault();ev.stopPropagation();showPlanetInfo(planetButton.dataset.planetDate,Number(planetButton.dataset.planetIndex))};planetButton.addEventListener("click",openPlanet);planetButton.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){openPlanet(ev)}})});if(noteExists){const dot=document.createElement("i");dot.className="day-note-dot";dot.title="Shranjena osebna opomba";x.querySelector(".date span").append(dot)}x.style.cursor="pointer";x.title="Klikni za hitro legendo dneva";const clickedDate=dateKey(d);x.addEventListener("click",()=>showDayInfo(dateObj(clickedDate)));
+  cal.append(x);
+ }
+ document.querySelectorAll('.month').forEach((x,j)=>{x.classList.toggle('active',j===i);x.classList.toggle('locked',!appUnlocked&&j!==currentIndex);x.classList.toggle('current',j===currentIndex)});
+}
+function printAll(){
+ if(!pdfUnlocked){openUnlock();return;}
+ const cleanCustomerName=(localStorage.getItem("blinkita13_customer_name")||"").trim().slice(0,100);
+ if(cleanCustomerName.split(/\s+/).filter(Boolean).length<2){openUnlock();alert("Za pripravo osebnega PDF-ja najprej vnesi ime in priimek ter kodo svojega paketa.");return;}
+ const old=selected;let all=document.getElementById('allSheets');all.innerHTML='';
+ let cover=document.createElement("section");cover.className="sheet cover-page";cover.innerHTML=`<img src="assets/width_550 (1).png" alt="Karibsko nebo BLINKITA 13"><div class="cover-copy"><div class="brand">ASTRONOMSKA ASTROLOGIJA · ŽIVO NEBO</div><h2 style="font-size:48px;margin:10mm 0 4mm">BLINKITA 13</h2><div style="font-size:22px;color:#126a9a">13 OZVEZDIJ · 13 MESECEV</div><p style="font-size:16px;margin-top:8mm">KOZMIČNI KOLEDAR 2027</p><p style="color:#64788b">18. 12. 2026 – 17. 12. 2027</p><p style="margin-top:10mm;font-style:italic">Tvoje nebo. Tvoja zgodba.</p></div>`;all.append(cover);
+ const introPage=document.createElement("section");introPage.className="sheet intro-page";introPage.innerHTML=`<div class="sheet-top"><div class="brand">B L I N K I T A  1 3 · U V O D  V  Ž I V O  N E B O</div><h2>Koledar, ki sledi nebu</h2><div class="period">13 ozvezdij · 13 neenako dolgih odsekov · 260-dnevni Tzolk’in</div></div>
+ <p class="intro-opening">Preden odpreš ta koledar, za trenutek odloži uro in dvigni pogled proti nebu. Nad tabo je zemljevid, ki je obstajal dolgo pred našimi koledarji. Zvezde svetijo, planeti potujejo, Luna spreminja svojo podobo, Zemlja pa nas tiho pelje skozi prostor. Vse to je del velikega ritma, v katerem živimo tudi mi.</p>
+ <p>BLINKITA 13 te spremlja skozi obdobje od 18. decembra 2026 do 17. decembra 2027. Združuje dva samostojna časovna sistema: astronomsko pot Sonca skozi trinajst ozvezdij ekliptike in tradicionalni majevski Tzolk’in, 260-dnevni cikel trinajstih tonov in dvajsetih dnevnih znamenj. Vsak ohranja svojo logiko in zgodovino.</p>
+ <p>Koledar se začne s Strelcem, saj se Sonce 18. decembra 2026 na svoji navidezni letni poti nahaja pred tem ozvezdjem. Zemlja kroži okoli Sonca, zato se nam zdi, da se Sonce pomika po ozadju oddaljenih zvezd. Tej navidezni poti pravimo ekliptika. Koledarski krog se zaključi 17. decembra 2027.</p>
+ <p>Po ekliptiki poteka trinajst uradno določenih ozvezdij, tudi Ophiuchus oziroma Kačenosec. Njihove meje in velikosti niso enake, zato tudi posamezni koledarski odseki nimajo enakega števila dni. To je astronomski zemljevid dejanskega neba, ne dvanajst enakih astroloških sektorjev. Ozvezdje je območje nebesne krogle z določenimi mejami; astrološko znamenje pa pripada drugačnemu simbolnemu sistemu.</p>
+ <p>Ko se ustaviš ob posameznem ozvezdju, poišči njegove zvezde in si vzemi čas za raziskovanje. Svetloba, ki danes doseže tvoje oči, je lahko potovala desetletja ali stoletja. Nočno nebo je zato tudi pogled v preteklost, v zgodbe zvezd, kopic, meglic in oddaljenih svetov.</p>
+ <p>Tzolk’in teče vzporedno z astronomskim letom. Njegovih 260 dni nastaja s povezovanjem trinajstih številskih tonov in dvajsetih dnevnih znamenj. Zaporedje se vsak dan nadaljuje in se po 260 kombinacijah sklene v celoten krog. Tega ritma ne izpeljujemo iz Sončeve poti po ozvezdjih; v koledarju sta sistema prikazana drug ob drugem, vsak v svoji celovitosti.</p>
+ <p>Na mesečnih straneh najdeš ime ozvezdja, datumski razpon, zvezdni zemljevid, simbol BLINKITA, lunine faze in dnevno kombinacijo Tzolk’ina. Referenčne strani ti pomagajo prepoznati tone, znamenja, planete in ozvezdja. Ob koncu vsakega meseca te čaka še nebesna zanimivost, majhno okno v širše vesolje.</p>
+ <p>Prostor za zapiske je namenjen tvojemu življenju: načrtom, srečanjem, potovanjem, idejam, sanjam ali drobnim opažanjem pod nočnim nebom. Zapiši, kaj se je zgodilo, kaj si opazil ali opazila in kaj ti je ostalo v mislih. Ko se boš vrnil ali vrnila k tem stranem, boš pred seboj imel ali imela tudi osebni zemljevid svojega leta.</p>
+ <p class="intro-closing">Ta koledar ti ponuja astronomske podatke in simbolne jezike za raziskovanje. Kaj boš v njih prepoznal ali prepoznala, ostaja odprto. Opazuj, primerjaj, zapisuj in si dovoli biti radoveden ali radovedna. Nebo ima dovolj prostora za vprašanja.</p>
+ <div class="intro-signature"><span>Blanka Thomas</span><em>Maginja Blinkita</em></div>
+ <p class="intro-last">BLINKITA 13 · Opazuj nebo. Preberi ritem. Ostani radovedna.</p>`;all.append(introPage);
+ months.forEach((m,i)=>{let section=document.createElement("section");section.className="sheet month-page";
+ section.innerHTML=`<div class="sheet-top"><div class="brand">BLINKITA 13 · ŽIVO NEBO</div><div class="sky-composite"><img class="constellation-map" src="assets/constellations/${m[3]}.svg" alt="Zvezdni zemljevid ozvezdja ${m[0]}"><img class="zodiac-art" alt="BLINKITA simbol znamenja ${m[0]}"></div><h2>${m[0]}</h2><div class="period">${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))} · ${days(m[1],m[2])} dni</div></div><div class="calendar"></div>`;
+ setZodiacImage(section.querySelector(".zodiac-art"),`assets/zodiacs/${zodiacImages[m[3]]}`);
+ let c=section.querySelector(".calendar");weekdays.forEach(w=>{let x=document.createElement("div");x.className="weekday";x.textContent=w;c.append(x)});
+ let a=dateObj(m[1]),b=dateObj(m[2]),off=(a.getDay()+6)%7;for(let j=0;j<off;j++){let x=document.createElement('div');x.className='day empty';c.append(x)}
+ for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){let x=document.createElement('div');x.className='day';x.innerHTML=`<div class="date"><span>${d.getDate()}.${d.getMonth()+1}.</span>${moonMarkup(d)}</div>${tzolkinMarkup(d)}${planetMarkup(d)}`;c.append(x)}
+ const notes=document.createElement("div");notes.className="month-notes";notes.innerHTML='<b>PROSTOR ZA ZAPISKE</b><div class="writing-lines"></div>';section.append(notes);const feature=document.createElement("div");feature.className="month-feature";const insight=document.createElement("div");insight.className="month-insight";insight.innerHTML="<b>NEBESNA ZANIMIVOST</b>"+monthInsights[i];feature.append(insight);const strip=document.createElement("img");strip.className="month-art-strip";strip.src=pageArt(i+1);strip.alt="Karibski umetniški pas";feature.append(strip);section.append(feature);all.append(section);
+ });
+
+ const tonePage=document.createElement("section");tonePage.className="sheet";
+ const toneNames=Array.from({length:13},(_,i)=>"Številski ton "+(i+1));
+ tonePage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Legenda Tzolk’ina</h2><div class="period">13 tonov in 20 znamenj · tradicionalni 260-dnevni cikel · brez Dreamspell</div></div><p class="legend-intro">Tzolk’in je tradicionalno štetje 260 dni, ki povezuje 13 številskih tonov z 20 dnevnimi znamenji. Vsak dan nastane enkratna kombinacija. Legenda prikazuje zaporedje in izvirne glife, ne dodaja tujih interpretacij tonov.</p><h3>13 tonov</h3><div class="legend-grid" id="toneLegend"></div><h3 style="margin-top:22px">20 znamenj</h3><div class="legend-grid" id="signLegend"></div>';
+ const toneLegend=tonePage.querySelector("#toneLegend");
+ toneNames.forEach((name,i)=>{const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/tone-'+(i+1)+'.png"><div><b>'+(i+1)+'. ton · '+name+'</b><span class="legend-keywords">'+toneKeywords[i]+'</span><p>'+toneDescriptions[i]+'</p></div>';toneLegend.append(item)});
+ const signLegend=tonePage.querySelector("#signLegend");
+ signs.forEach((z,i)=>{const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="tzolkin/'+signFiles[i]+'.png"><div><b>'+z[0]+' · '+z[1]+'</b><span class="legend-keywords">'+signKeywords[i]+'</span><p>'+signDescriptions[i]+'</p></div>';signLegend.append(item)});
+ all.append(tonePage);
+ const skyPage=document.createElement("section");skyPage.className="sheet";
+ skyPage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Planeti in 13 ozvezdij</h2><div class="period">Kako brati astronomsko karto neba</div></div><p class="legend-intro">Planet pove, katero nebesno telo opazujemo; ozvezdje pove, v katerem uradno določenem območju neba se nahaja. Koledar uporablja 13 ozvezdij vzdolž ekliptike, vključno z Ophiuchusom. Njihove meje niso enakomerni 30-stopinjski odseki.</p><h3>Osem planetov in njihova simbolna govorica</h3><table class="reference-table"><tbody><tr><th>Merkur</th><td>misel, govor, učenje, dogovori in izmenjava informacij</td></tr><tr><th>Venera</th><td>vrednote, privlačnost, odnosi, užitek in način povezovanja</td></tr><tr><th>Mars</th><td>pogon, pogum, telesna energija, pobuda in delovanje</td></tr><tr><th>Jupiter</th><td>rast, širina, znanje, raziskovanje in širjenje obzorij</td></tr><tr><th>Saturn</th><td>čas, meje, odgovornost, struktura in dolgoročna gradnja</td></tr><tr><th>Uran</th><td>sprememba, svoboda, neodvisnost in nepričakovani preobrati</td></tr><tr><th>Neptun</th><td>domišljija, občutljivost, ideali, navdih in raztapljanje meja</td></tr><tr><th>Pluton</th><td>globoka preobrazba, moč, razgradnja in regeneracija</td></tr></tbody></table><h3 style="margin-top:20px">Kaj pomeni prehod planeta v naslednje ozvezdje?</h3><p class="legend-intro">Ko planet na svoji navidezni poti po ekliptiki prestopi uradno mejo ozvezdja, se spremeni območje neba, v katerem ga opazujemo. Vsak prehod je treba določiti iz astronomskega položaja planeta in dejanskih meja ozvezdij. Planet lahko zaradi retrogradnega gibanja mejo prečka večkrat, zato se pri vsakem dogodku navede datum in smer prehoda.</p><p class="legend-intro"><b>Opomba:</b> Sonce in Luna sta namenoma izpuščena s tega seznama. Ta list je namenjen planetom od Merkurja do Plutona.</p><h3 style="margin-top:20px">13 ozvezdij ekliptike</h3><div class="legend-grid" id="constellationLegend"></div><p class="legend-intro">Astrološke hiše niso vključene: pripadajo posameznikovi rojstni karti in zahtevajo rojstni čas ter kraj. Za dnevni pregled planetov in ozvezdij niso potrebne.</p>';
+ const constellationLegend=skyPage.querySelector("#constellationLegend");
+ constellationKeywords=["smer · raziskovanje · obzorje","vztrajnost · struktura · morski kozel","pretok · skupnost · izmenjava","povezava · domišljija · prehod","začetek · pobuda · pomlad","Plejade · Aldebaran · zvezdna kopica","Kastor · Poluks · dvojnost","Jasli · Rakova meglica · šibko ozvezdje","Regulus · levja griva · svetlost","Spika · največje zodiakalno ozvezdje","ravnovesje · tehtnica · jesensko nebo","Antares · rdeča orjakinja · škorpijonov rep","Kačenosec · kača · 13. ozvezdje ekliptike"];
+months.forEach((m,i)=>{const item=document.createElement("div");item.className="legend-item";item.innerHTML='<img src="assets/constellations/'+m[3]+'.svg"><div><b>'+m[0]+'</b><br>'+constellationKeywords[i]+'</div>';constellationLegend.append(item)});
+ all.append(skyPage);
+ const moonPage=document.createElement("section");moonPage.className="sheet moon-page";
+ moonPage.innerHTML='<div class="sheet-top"><div class="brand">BLINKITA 13 · REFERENČNI LIST</div><h2>Lunin koledar</h2><div class="period">Polne in prazne lune · lokalni čas Belize (UTC−6)</div></div><p class="legend-intro">Astronomski trenutki polne in prazne lune so preračunani iz univerzalnega časa v lokalni čas Belizeja. Simbola sta označena tudi ob datumu na mesečnih straneh.</p><table class="reference-table"><thead><tr><th>Datum</th><th>Faza</th><th>Čas</th></tr></thead><tbody id="moonTable"></tbody></table><p class="legend-intro">Vir: U.S. Naval Observatory, Dates of Primary Phases of the Moon.</p>';
+ const moonTable=moonPage.querySelector("#moonTable");
+ Object.entries(moonEvents).forEach(([date,e])=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+date.split("-").reverse().join(". ")+"</td><td>"+(e[0]==="new"?"Nova luna":"Polna luna")+"</td><td>"+e[1]+"</td>";moonTable.append(tr)});
+ all.append(moonPage);
+
+ let back=document.createElement("section");back.className="sheet back-page";
+ back.innerHTML=`<img class="back-art" src="assets/width_550 (15).png" alt="Umetniška podoba neba BLINKITA 13"><div class="back-copy"><div class="brand">B L I N K I T A  1 3</div><h2>TVOJE NEBO. TVOJA ZGODBA.</h2><p>13 ozvezdij · 13 mesecev · 260-dnevni Tzolk’in</p><div class="back-ornament">✧ · ✦ · ✧</div><p class="back-quote">Čas ni le nekaj, kar mineva.<br>Je prostor, v katerem se življenje razkriva.</p><div class="back-signature">Blanka Thomas · Maginja Blinkita</div><div class="back-web">BLINKITA · LIVING TIME</div></div>`;
+ all.append(back);
+ all.querySelectorAll(".sheet").forEach(page=>{const mark=document.createElement("div");mark.className="personal-license-mark";mark.textContent="OSEBNA IZDAJA · "+cleanCustomerName+" · © BLINKITA";page.append(mark)});
+ const calendarSheet=document.getElementById('calendarSheet');
+ calendarSheet.classList.add('hidden');calendarSheet.style.setProperty('display','none','important');
+ all.classList.remove('hidden');
+ all.style.display='block';
+ const restore=()=>{all.classList.add('hidden');all.style.display='';calendarSheet.classList.remove('hidden');calendarSheet.style.removeProperty('display');renderMonth(old);window.removeEventListener('afterprint',restore)};
+ window.addEventListener('afterprint',restore,{once:true});
+ const images=[...all.querySelectorAll("img")];
+ Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()))
+  .then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+  .then(()=>setTimeout(()=>{window.print()},300));
+}
+function printMonth(){
+ const all=document.getElementById("allSheets"),calendarSheet=document.getElementById("calendarSheet");
+ all.innerHTML="";
+ const page=calendarSheet.cloneNode(true);
+ page.removeAttribute("id");
+ page.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+ page.classList.add("single-month-print");
+ all.append(page);
+ calendarSheet.classList.add("hidden");
+ calendarSheet.style.setProperty("display","none","important");
+ all.classList.remove("hidden");
+ all.style.display="block";
+ let restored=false;
+ const restore=()=>{if(restored)return;restored=true;all.innerHTML="";all.classList.add("hidden");all.style.display="";calendarSheet.classList.remove("hidden");calendarSheet.style.removeProperty("display");window.removeEventListener("afterprint",restore)};
+ window.addEventListener("afterprint",restore,{once:true});
+ const images=[...page.querySelectorAll("img")];
+ Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()))
+  .then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+  .then(()=>setTimeout(()=>window.print(),250));
+}
+months.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.className='month';b.innerHTML=`<div class="num">MESEC ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><p>${fmt(dateObj(m[1]))} – ${fmt(dateObj(m[2]))}</p><span class="count">${days(m[1],m[2])} dni</span>`;b.addEventListener('click',event=>{event.preventDefault();if(!appUnlocked&&i!==currentIndex){openUnlock();return;}renderMonth(i);requestAnimationFrame(()=>document.getElementById("calendarSheet").scrollIntoView({behavior:"smooth",block:"start"}));});document.getElementById('months').append(b)});
+renderMonth(currentIndex>=0?currentIndex:0);updateAccessUI();
+</script>
+</body></html>
