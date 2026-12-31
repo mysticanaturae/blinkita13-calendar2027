@@ -1097,7 +1097,7 @@ async function loadProfiles(){
  const userId=currentSessionUserId;
  const list=$("profileList");
  $("profileStatus").textContent="Nalagam shranjene profile …";
- const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,birth_utc_offset_seconds,birth_utc_datetime,natal_model_version,boundary_data_version,time_scale_metadata,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false});
+ const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,birth_utc_offset_seconds,birth_utc_datetime,natal_model_version,boundary_data_version,time_scale_metadata,created_at,updated_at").eq("user_id",userId).order("updated_at",{ascending:false});
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
  if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
  if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
@@ -1128,7 +1128,7 @@ async function renameSavedProfile(profile){
   return;
  }
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- const {data,error}=await db.from("natal_profiles").update({profile_name:name,updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
+ const {data,error}=await db.from("natal_profiles").update({profile_name:name}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
  if(error){
   $("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;
@@ -1224,9 +1224,10 @@ async function openSavedProfile(profile){
    return;
   }
   currentProfileId=profile.id;lastChart=chart;
+  const {error:selectionError}=await db.from("natal_profiles").update({updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId);
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
-  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
+  $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"")+(selectionError?" Profil je odprt, vendar izbire ni bilo mogoče sinhronizirati z drugimi svetovi: "+selectionError.message:"");
  }catch(error){
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
    openingProfileId=null;currentProfileId=null;lastChart=null;
