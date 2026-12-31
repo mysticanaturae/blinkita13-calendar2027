@@ -145,6 +145,16 @@ td strong{color:var(--cream)}
 .membership-card .primary{margin-top:18px}
 .membership-ribbon{position:absolute;top:16px;right:17px;color:#e6d09c;font-size:9px;letter-spacing:.16em}
 .membership-footnote{font-size:11px;color:#9eafbe;margin-top:18px}
+.tier-status{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:12px 15px;border:1px solid #b99b6255;border-radius:12px;background:#d8bb7a0c;color:#d8e2ec;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tier-status strong{color:#e4c98f;font-size:12px}
+.tier-locked{position:relative;isolation:isolate}
+.tier-locked>*:not(.tier-lock-overlay){filter:blur(2.5px);opacity:.2;pointer-events:none;user-select:none}
+.tier-lock-overlay{position:absolute;z-index:5;inset:12px 0;display:grid;place-items:center;padding:22px;border:1px solid #c5a76c66;border-radius:17px;background:rgba(5,15,28,.94);backdrop-filter:blur(12px);text-align:center}
+.tier-lock-copy{max-width:460px}
+.tier-lock-copy .eyebrow{margin-bottom:9px}
+.tier-lock-copy h3{margin:0 0 9px;color:#f6eddd;font:400 clamp(22px,3vw,30px) Georgia,serif}
+.tier-lock-copy p{margin:0;color:#bdcbd7;font:13px/1.7 Georgia,serif}
+.tier-lock-level{display:inline-block;margin-top:14px;padding:7px 11px;border:1px solid #b99b6288;border-radius:30px;color:#e4c98f;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .selected-plan-summary{padding:18px 20px;margin:14px 0;border:1px solid #b89b6577;border-radius:14px;background:linear-gradient(135deg,#17364b,#0b1d2e);font:20px Georgia,serif;color:#f1dfb6}
 .selected-plan-summary small{display:block;margin-top:6px;font:11px/1.5 Arial,sans-serif;color:#b9c8d4}
 #paypal-selected-button{max-width:440px;margin:18px 0}
@@ -460,17 +470,17 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <section class="membership-chooser" id="membershipChooser" aria-labelledby="membershipTitle" hidden>
 <div class="eyebrow">ZASEBNI PROSTOR · BLINKITA 13 PREMIUM</div>
 <h2 id="membershipTitle">Tvoj osebni nebesni arhiv</h2>
-<p class="lead">Odkleni prostor za svoje rojstne zemljevide, osebne profile in nadaljnje kozmične analize. Najprej izberi članstvo. Račun in plačilo uredimo v naslednjem koraku.</p>
+<p class="lead">Mesečno in letno članstvo odklepata raven BASIC. Če imaš višjo aktivno raven v povezanem BLINKITA/YOUNIQUE članstvu, jo sistem upošteva samodejno. Račun in plačilo uredimo v naslednjem koraku.</p>
 <div class="membership-cards">
 <article class="membership-card">
-<div class="eyebrow">SVOBODA PO MESECIH</div><h3>Mesečno članstvo</h3>
+<div class="eyebrow">BASIC · SVOBODA PO MESECIH</div><h3>Mesečno članstvo</h3>
 <div class="membership-price">13 € <span>/ mesec</span></div>
 <p>Prilagodljiv dostop do osebnega nebesnega arhiva. Naročnina se obnavlja mesečno.</p>
 <button class="primary choose-plan" type="button" data-plan="monthly">Izberi mesečno članstvo</button>
 </article>
 <article class="membership-card membership-card-featured">
 <div class="membership-ribbon">LETNI DOSTOP</div>
-<div class="eyebrow">CELO LETO RAZISKOVANJA</div><h3>Letno članstvo</h3>
+<div class="eyebrow">BASIC · CELO LETO RAZISKOVANJA</div><h3>Letno članstvo</h3>
 <div class="membership-price">130 € <span>/ leto</span></div>
 <p>Eno plačilo za celo leto dostopa. Naročnina se nato obnavlja letno.</p>
 <button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
@@ -532,7 +542,8 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </section>
 
 <section class="result" id="result" aria-live="polite" hidden>
-<div class="panel">
+<div class="tier-status" id="tierStatus" aria-live="polite">Tvoj dostop <strong>BASIC</strong></div>
+<div class="panel>
 <div class="eyebrow">02 · TVOJ NEBESNI PODPIS</div>
 <div class="chart-hero">
 <div class="chart-sign"><div class="eyebrow" id="profileLabel">OSEBNI ZEMLJEVID</div><h2 id="ascTitle">Ascendent</h2><p id="birthSummary"></p><p id="ascMeaning"></p></div>
@@ -543,10 +554,10 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
 </div>
 <div class="panel"><div class="eyebrow">03 · TVOJE ASTROLOŠKO KOLO</div><h2>13 ozvezdij · 13 hiš</h2><p class="hint">Kolo poteka v nasprotni smeri urinega kazalca. Prikazuje položaje planetov, aspekte, retrogradno gibanje in meje 13 ozvezdij.</p><div id="natalWheel"></div></div>
-<div class="panel"><div class="eyebrow">04 · ASPEKTNA MATRICA</div><h2>11 nebesnih teles · njihove povezave</h2><p class="hint">Pregled konjunkcij, sekstilov, kvadratov, trigonov in opozicij. Vsaka povezava se izračuna iz dejanskega kotnega razmika med telesoma.</p><div id="natalAspectMatrix"></div></div>
- <div class="panel"><div class="eyebrow">05 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><p class="hint">Astronomsko ozvezdje uporablja uradne meje 88 ozvezdij IAU v koordinatnem sistemu B1875 in dejanske J2000 koordinate telesa. Znamenje BLINKITA 13 se izračuna ločeno po lastnih neenakih mejah sistema.</p><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Astronomsko ozvezdje</th><th>Znamenje BLINKITA 13</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
-<div class="panel" id="transitPanelSection"><div class="eyebrow">06 · TVOJE NEBO ZDAJ</div><h2>Tranziti na tvoj rojstni zemljevid</h2><p class="hint">Kje so planeti danes in katera področja tvojega osebnega zemljevida trenutno aktivirajo.</p><div id="transitPanel"></div></div>
-<div class="panel"><div class="eyebrow">07 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
+<div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">04 · ASPEKTNA MATRICA</div><h2>11 nebesnih teles · njihove povezave</h2><p class="hint">Pregled konjunkcij, sekstilov, kvadratov, trigonov in opozicij. Vsaka povezava se izračuna iz dejanskega kotnega razmika med telesoma.</p><div id="natalAspectMatrix"></div></div>
+ <div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">05 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><p class="hint">Astronomsko ozvezdje uporablja uradne meje 88 ozvezdij IAU v koordinatnem sistemu B1875 in dejanske J2000 koordinate telesa. Znamenje BLINKITA 13 se izračuna ločeno po lastnih neenakih mejah sistema.</p><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Astronomsko ozvezdje</th><th>Znamenje BLINKITA 13</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
+<div class="panel" id="transitPanelSection" data-min-tier="ADVANCED"><div class="eyebrow">06 · TVOJE NEBO ZDAJ</div><h2>Tranziti na tvoj rojstni zemljevid</h2><p class="hint">Kje so planeti danes in katera področja tvojega osebnega zemljevida trenutno aktivirajo.</p><div id="transitPanel"></div></div>
+<div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">07 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
 </section>
 
 </main>
@@ -585,6 +596,29 @@ const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
 const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
 let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0,profileOpenSequence=0,openingProfileId=null,profileSaveInProgress=false,premiumAccessSequence=0;let premiumFormStateReady=false;
+const accessTierRank={BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4};
+let currentAccessTier="BASIC";
+function applyMembershipTier(tier){
+ const normalized=String(tier||"BASIC").trim().toUpperCase();
+ currentAccessTier=accessTierRank[normalized]?normalized:"BASIC";
+ const status=$("tierStatus");
+ if(status)status.innerHTML='Tvoj dostop <strong>'+currentAccessTier+'</strong>';
+ document.querySelectorAll("#result [data-min-tier]").forEach(panel=>{
+  const required=String(panel.dataset.minTier||"ADVANCED").toUpperCase();
+  const locked=(accessTierRank[currentAccessTier]||1)<(accessTierRank[required]||2);
+  panel.classList.toggle("tier-locked",locked);
+  let overlay=panel.querySelector(":scope > .tier-lock-overlay");
+  if(locked&&!overlay){
+   overlay=document.createElement("div");
+   overlay.className="tier-lock-overlay";
+   overlay.setAttribute("role","note");
+   overlay.innerHTML='<div class="tier-lock-copy"><div class="eyebrow">ZASEBNI NEBESNI ARHIV</div><h3>Ta del pripada ravni '+required+'</h3><p>Vsebina je del razširjene osebne analize. Tvoja trenutna raven dostopa je '+currentAccessTier+'.</p><span class="tier-lock-level">Vključeno v '+required+' in višjih ravneh</span></div>';
+   panel.appendChild(overlay);
+  }else if(!locked&&overlay){
+   overlay.remove();
+  }
+ });
+}
 function authMessage(message){gateStatus.textContent=message}
 function emailRedirectUrl(){
  const target=new URL("/premium/",window.location.origin);
@@ -732,6 +766,7 @@ async function refreshPremiumAccess(){
   }
   $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
   if(!session){
+   applyMembershipTier("BASIC");
    currentSessionUserId=null;currentProfileId=null;lastChart=null;
    clearPrivateChartView();
    $("accountFields").hidden=false;
@@ -748,6 +783,7 @@ async function refreshPremiumAccess(){
   }
   const isOwner=String(session.user.email||"").trim().toLowerCase()==="blanka.thomas11@gmail.com";
   if(isOwner){
+   applyMembershipTier("VIP");
    $("membershipOffer").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
    $("authSignOut").hidden=false;$("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
    authMessage("Lastniški dostop BLINKITA 13 je aktiven. Dobrodošla v svojem osebnem nebesnem arhivu.");
@@ -757,6 +793,7 @@ async function refreshPremiumAccess(){
   if(requestId!==premiumAccessSequence)return;
   if(membershipError)throw membershipError;
   if(!membership?.length){
+   applyMembershipTier("BASIC");
    currentProfileId=null;lastChart=null;
    clearPrivateChartView();
    $("entryChoice").hidden=true;$("accountFields").hidden=true;$("natalWorkspace").hidden=true;
@@ -771,12 +808,26 @@ async function refreshPremiumAccess(){
    renderSelectedPayPalButton(session);
    return;
   }
+  let resolvedTier="BASIC";
+  const {data:youniqueRows,error:youniqueError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("status","active");
+  if(youniqueError){
+   console.warn("Povezane ravni članstva trenutno niso dosegljive; uporabljen je dostop BASIC.",youniqueError);
+  }else{
+   const now=Date.now();
+   for(const row of (youniqueRows||[])){
+    const stillActive=!row.current_period_end||new Date(row.current_period_end).getTime()>now;
+    const candidate=String(row.plan||"").trim().toUpperCase();
+    if(stillActive&&accessTierRank[candidate]&&accessTierRank[candidate]>accessTierRank[resolvedTier])resolvedTier=candidate;
+   }
+  }
+  applyMembershipTier(resolvedTier);
   $("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
-  authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+  authMessage("Članstvo BLINKITA 13 je aktivno. Tvoja raven dostopa: "+resolvedTier+". Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
   $("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
   await loadProfiles();
  }catch(error){
   if(requestId!==premiumAccessSequence)return;
+  applyMembershipTier("BASIC");
   currentSessionUserId=null;currentProfileId=null;lastChart=null;openingProfileId=null;
   profileOpenSequence++;profileLoadSequence++;
   clearPrivateChartView();
