@@ -1,0 +1,21 @@
+const {getAuthenticatedUser}=require("../../lib/supabase");
+const {load,saveProfile,saveJournal,getState,access,dateValue}=require("../../lib/horoscope");
+module.exports=async function handler(req,res){
+ const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
+ const date=String(req.query?.date||new Date().toISOString().slice(0,10));
+ try{
+  if(req.method==="GET"){
+   if(!token)return res.status(200).json({profile:null,tier:"GUEST",is_premium:false,monthly_reads:0,monthly_journals:0,journal:null,recent_journals:[]});
+   const result=await load(token,dateValue(date));
+   return res.status(200).json({...result.state,tier:result.tier.tier,is_premium:result.tier.isPremium});
+  }
+  if(req.method==="POST"){
+   if(!token)return res.status(401).json({error:"Za shranjevanje profila ali dnevnika se prijavi v BLINKITA račun."});
+   const user=await getAuthenticatedUser(token);const body=typeof req.body==="string"?JSON.parse(req.body):(req.body||{});const action=String(body.action||"");
+   if(action==="profile"){const profile=await saveProfile(user.id,body);return res.status(200).json({ok:true,profile});}
+   if(action==="journal"){const tier=await access(user.id);if(!tier.isPremium)return res.status(403).json({error:"Shranjevanje osebnega dnevnika je vključeno v Premium dostop."});const date=String(body.reading_date||"");await saveJournal(user.id,body);const state=await getState(user.id,date);return res.status(200).json({ok:true,monthly_journals:state.monthly_journals});}
+   return res.status(400).json({error:"Neznana zahteva."});
+  }
+  res.setHeader("Allow","GET, POST");return res.status(405).json({error:"Method not allowed."});
+ }catch(error){console.error("BLINKITA horoscope request failed:",error);return res.status(error.status||500).json({error:error.status?error.message:"BLINKITA HOROSKOP trenutno ni dosegljiv."});}
+};

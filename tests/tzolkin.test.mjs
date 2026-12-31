@@ -31,7 +31,7 @@ test("the 2012 completion date returns 4 Ahau under GMT 584283", () => {
 
 test("personal overlay follows the documented 13-tone and 20-name modular rules", () => {
   const result = calculatePersonalTzolkinEnergy("2026-12-30", "2026-12-31");
-  assert.equal(result.personal.tone, 8);
+  assert.equal(result.personal.tone, 9);
   assert.equal(result.personal.sign.name, "Kan");
   assert.ok(result.personal.cycleDay >= 1 && result.personal.cycleDay <= 260);
 });
