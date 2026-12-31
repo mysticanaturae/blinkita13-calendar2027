@@ -582,7 +582,7 @@ function renderReading(){const sun=$("sun").value,moon=$("moon").value,asc=$("as
  $("readingPanel").hidden=false;
  return true;
 }
-async function api(method="GET",body,date=today,offset=null){const headers={Accept:"application/json"};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;if(body){headers["Content-Type"]="application/json"}const query="/api/horoscope?date="+encodeURIComponent(date)+(offset==null?"":"&history_offset="+encodeURIComponent(offset));const response=await fetch(query,{method,headers,body:body?JSON.stringify(body):undefined});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Zahteva ni uspela.");return data}
+async function api(method="GET",body,date=today,offset=null){const headers={Accept:"application/json"};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;if(body){headers["Content-Type"]="application/json"}const query="/api/horoscope?date="+encodeURIComponent(date)+(offset==null?"":"&history_offset="+encodeURIComponent(offset));const response=await fetch(query,{method,cache:"no-store",headers,body:body?JSON.stringify(body):undefined});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Zahteva ni uspela.");return data}
 let dailyContentReady=null;
 async function loadSharedDailyContent(){
   try{
