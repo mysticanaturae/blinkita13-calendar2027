@@ -4,7 +4,7 @@ module.exports=async function handler(req,res){
     res.setHeader("Allow","GET");
     return res.status(405).json({error:"Method not allowed."});
   }
-  const token=String(req.headers.authorization||"").replace(/^Bearer\\s+/i,"");
+  const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
   if(!token)return res.status(401).json({error:"Za ogled osebnega profila se prijavi v BLINKITA račun."});
   try{
     const result=await getSharedProfile(token);
