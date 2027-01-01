@@ -143,7 +143,24 @@ The first server-side foundation is now present on this development branch:
 - End-to-end authorization tests against Supabase remain pending until the migration is applied in a safe test environment.
 - Existing legacy callers without an `app_key` receive only an unambiguous single owned profile. Multi-profile app integration must pass its canonical `app_key` and use the active-profile API.
 
-## 9. Implementation sequence
+## 9. Permission management stage — committed
+
+The owner-managed permission lifecycle is now implemented on the development branch:
+
+- `GET /api/profiles/:id/permissions`: owner-only list of current and historical grants.
+- `POST /api/profiles/:id/permissions`: owner-only grant creation. Requires `granted_to_user_id`, `app_key` (one canonical app key or `*`), `permission_level` (`view`, `use`, `edit`) and optional future `expires_at`.
+- `DELETE /api/profiles/:id/permissions?permission_id=<uuid>`: owner-only revocation. Revocation is immediate for subsequent authorization checks.
+- Grant replacement and revocation are recorded in `profile_permission_audit`.
+- The owner cannot grant permissions to themselves; the profile owner cannot be changed through these endpoints.
+- Expired and revoked grants remain in the permission history and are excluded from authorization.
+
+### Operational caveats
+
+- The recipient is currently identified by Supabase Auth user UUID. A safe email-to-user lookup/invitation flow and user interface are not yet implemented.
+- Grant creation/replacement and audit insertion currently use sequential server-side database requests, not a single database transaction. A later hardening step should move this lifecycle into a transactional database function or equivalent.
+- No live Supabase test has been run because the migration is not applied. Do not treat the endpoints as production-ready until migration, integration tests and UI are complete.
+
+## 10. Implementation sequence
 
 1. Implement shared server-side authorization helpers and profile endpoints.
 2. Add automated tests for ownership, delegated view/use/edit, app scope, expiry, revocation, archive and entitlement boundaries.
