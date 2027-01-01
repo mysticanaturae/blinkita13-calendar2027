@@ -35,7 +35,7 @@ declare
   v_updated public.natal_profiles%rowtype;
   v_is_owner boolean;
 begin
-  if p_actor_user_id is null or p_profile_id is null or jsonb_typeof(p_payload) <> 'object' then
+  if p_actor_user_id is null or p_profile_id is null or p_payload is null or jsonb_typeof(p_payload) is distinct from 'object' then
     raise exception 'INVALID_PROFILE_UPDATE';
   end if;
 
