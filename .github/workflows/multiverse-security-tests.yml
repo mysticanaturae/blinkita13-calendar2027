@@ -23,6 +23,8 @@ jobs:
           node --check lib/multiverse-profiles.js
           node --check lib/shared-profile.js
           node --check lib/horoscope.js
+          node --check lib/global-lights.js
+          node --check api/lights/daily.js
           node --check api/profiles/index.js
           node --check api/profiles/[id].js
           node --check api/profiles/[id]/restore.js
