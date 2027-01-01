@@ -26,7 +26,5 @@ jobs:
           node --check api/profiles/index.js
           node --check api/profiles/[id].js
           node --check api/profile/active.js
-          node --check api/profiles/[id].js
-          node --check api/profile/active.js
       - name: Run shared profile authorization tests
         run: node --test tests/multiverse-profile-access.test.mjs tests/multiverse-migration-contract.test.mjs tests/horoscope-profile-integration.test.mjs
