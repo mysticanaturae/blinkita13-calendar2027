@@ -211,7 +211,9 @@ Email-based invitations are now implemented on the development branch:
 4. Add per-app active profile selection.
 5. Migrate HOROSCOPE and make its journal profile-scoped without losing history.
 6. Migrate EARTH STARS, PLANETARIUM, MY CONSCIOUSNESS and CALENDAR 2027.
-7. Add MY BLINKITA management UI.
-8. Apply database migration only after reviewed implementation and tests.
+7. Add the first MY BLINKITA invitation-management UI and acceptance page. (Committed; live validation pending.)
+8. Complete API and UI integration tests in a non-production environment.
+9. Apply the reviewed database migrations to the intended Supabase environment.
+10. Configure Supabase Auth redirects and Resend, then run end-to-end invitation tests.
 
 No production deployment or Supabase migration is authorized by this document.
