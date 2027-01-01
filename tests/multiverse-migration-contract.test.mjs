@@ -63,7 +63,7 @@ test("MY STAR ORIGIN birth-data changes are audited transactionally", () => {
   assert.match(starOriginSql, /create table if not exists public\.profile_change_audit/i);
   assert.match(starOriginSql, /create or replace function public\.create_natal_profile_from_star_origin/i);
   assert.match(starOriginSql, /create or replace function public\.update_natal_profile_from_star_origin/i);
-  assert.match(starOriginSql, /action in \\('birth_profile_created','birth_profile_updated','profile_archived','profile_restored'\\)/i);
+  assert.ok(starOriginSql.includes("action in ('birth_profile_created','birth_profile_updated','profile_archived','profile_restored')"));
   assert.match(starOriginSql, /insert into public\.profile_change_audit/i);
   assert.match(starOriginSql, /before update or delete on public\.profile_change_audit/i);
   assert.match(starOriginSql, /PROFILE_CHANGE_AUDIT_IS_APPEND_ONLY/i);
