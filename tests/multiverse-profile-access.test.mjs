@@ -2,6 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
+// The authorization tests use a mocked fetch implementation. Supply dummy
+// server credentials before loading the module so its configuration guard
+// does not fail before the mock database can be exercised.
+process.env.SUPABASE_URL ||= "https://unit-test.supabase.co";
+process.env.SUPABASE_SERVICE_ROLE_KEY ||= "test-service-role";
+
 const require = createRequire(import.meta.url);
 const profiles = require("../lib/multiverse-profiles.js");
 
@@ -28,7 +34,7 @@ function installDb(fixtures = {}) {
     if (query.revoked_at === "is.null") rows = rows.filter(r => !r.revoked_at);
     if (query.archived_at === "is.null") rows = rows.filter(r => !r.archived_at);
     if (query.or) {
-      const allowed = [...query.or.matchAll(/app_key\.eq\.([^,)]+)/g)].map(m => m[1]);
+      const allowed = [...query.or.matchAll(/app_key\\.eq\\.([^,)]+)/g)].map(m => m[1]);
       rows = rows.filter(r => allowed.includes(r.app_key));
     }
     if (query.select === "id" && table === "natal_profiles") rows = rows.map(r => ({ id: r.id }));
@@ -125,8 +131,6 @@ test("a stale active profile selection falls back to an unambiguous owned profil
 });
 
 test("Planetarium membership is not queried for global profile entitlement", async () => {
-  process.env.SUPABASE_URL = "https://unit-test.supabase.co";
-  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
   const calls = installDb({
     natal_profiles: [{ id: PROFILE, user_id: USER_A }],
     younique_memberships: [],
