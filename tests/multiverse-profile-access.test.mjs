@@ -34,7 +34,7 @@ function installDb(fixtures = {}) {
     if (query.revoked_at === "is.null") rows = rows.filter(r => !r.revoked_at);
     if (query.archived_at === "is.null") rows = rows.filter(r => !r.archived_at);
     if (query.or) {
-      const allowed = [...query.or.matchAll(/app_key\\.eq\\.([^,)]+)/g)].map(m => m[1]);
+      const allowed = [...query.or.matchAll(/app_key\.eq\.([^,)]+)/g)].map(m => m[1]);
       rows = rows.filter(r => allowed.includes(r.app_key));
     }
     if (query.select === "id" && table === "natal_profiles") rows = rows.map(r => ({ id: r.id }));
