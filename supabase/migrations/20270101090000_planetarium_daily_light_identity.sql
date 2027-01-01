@@ -78,7 +78,7 @@ begin
         set user_id = p_user_id, visitor_key_hash = p_user_key_hash,
             location_label = p_location_label, map_lat = p_map_lat, map_lon = p_map_lon
         where id = v_light.id;
-        return jsonb_build_object('ok', true, 'reading_date', p_reading_date);
+        return pg_catalog.jsonb_build_object('ok', true, 'reading_date', p_reading_date);
       end if;
     end if;
 
@@ -98,7 +98,7 @@ begin
                   map_lon = excluded.map_lon;
   end if;
 
-  return jsonb_build_object('ok', true, 'reading_date', p_reading_date);
+  return pg_catalog.jsonb_build_object('ok', true, 'reading_date', p_reading_date);
 end;
 $$;
 
