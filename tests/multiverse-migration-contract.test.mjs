@@ -87,3 +87,11 @@ test("delegated birth-data edits are limited to MY STAR ORIGIN and active edit g
   assert.match(starOriginSql, /pp\.revoked_at is null/i);
   assert.match(starOriginSql, /pp\.expires_at is null or pp\.expires_at > now\(\)/i);
 });
+
+test("MY STAR ORIGIN restore is owner-only, audited, and service-role only", () => {
+  assert.match(starOriginSql, /create or replace function public\\.restore_natal_profile_from_star_origin/i);
+  assert.match(starOriginSql, /profile_restored/i);
+  assert.match(starOriginSql, /set archived_at = null, updated_at = now\(\)/i);
+  assert.match(starOriginSql, /where id = p_profile_id\s+and user_id = p_actor_user_id\s+and archived_at is not null/i);
+  assert.match(starOriginSql, /grant execute on function public\\.restore_natal_profile_from_star_origin\\(uuid,uuid\\) to service_role/i);
+});
