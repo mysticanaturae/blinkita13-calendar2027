@@ -113,10 +113,11 @@ test("revoked permissions do not authorize access", async () => {
 });
 
 test("a stale active profile selection falls back to an unambiguous owned profile", async () => {
-  const owned = profile({ user_id: USER_A, profile_type: "self" });
+  const owned = profile({ id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", user_id: USER_A, profile_type: "self" });
   installDb({
     user_active_profiles: [{ user_id: USER_A, app_key: "horoscope", profile_id: PROFILE }],
-    natal_profiles: [owned]
+    natal_profiles: [profile(), owned],
+    profile_permissions: []
   });
   const result = await profiles.getActiveProfileForApp(USER_A, "horoscope");
   assert.equal(result.id, PROFILE);
