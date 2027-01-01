@@ -25,7 +25,7 @@ create or replace function public.prevent_profile_change_audit_mutation()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
   raise exception 'PROFILE_CHANGE_AUDIT_IS_APPEND_ONLY';
 end;
