@@ -83,13 +83,32 @@ begin
     raise exception 'PROFILE_ARCHIVED' using errcode = 'P0001';
   end if;
 
-  update public.profile_permissions
-  set revoked_at = now()
-  where profile_id = v_invitation.profile_id
-    and granted_to_user_id = p_accepting_user_id
-    and app_key = v_invitation.app_key
-    and revoked_at is null
-    and (expires_at is null or expires_at > now());
+  with replaced_grants as (
+    update public.profile_permissions
+    set revoked_at = now()
+    where profile_id = v_invitation.profile_id
+      and granted_to_user_id = p_accepting_user_id
+      and app_key = v_invitation.app_key
+      and revoked_at is null
+      and (expires_at is null or expires_at > now())
+    returning id, permission_level, expires_at
+  )
+  insert into public.profile_permission_audit (
+    profile_id, actor_user_id, target_user_id, app_key, action, previous_values, new_values
+  )
+  select
+    v_invitation.profile_id,
+    v_invitation.owner_user_id,
+    p_accepting_user_id,
+    v_invitation.app_key,
+    'permission_replaced_on_invitation_acceptance',
+    jsonb_build_object(
+      'permission_id', replaced_grants.id,
+      'permission_level', replaced_grants.permission_level,
+      'expires_at', replaced_grants.expires_at
+    ),
+    jsonb_build_object('revoked_at', now())
+  from replaced_grants;
 
   insert into public.profile_permissions (
     profile_id, granted_to_user_id, granted_by_user_id,
