@@ -232,7 +232,13 @@ Before applying migrations or deploying, verify at minimum:
 9. A concurrent or repeated invitation acceptance cannot create duplicate active grants.
 10. A Planetarium-only subscription does not increase global profile quota.
 
-No automated integration test has yet been run. These are required test cases, not claimed test results.
+Regression tests have now been added using Node's built-in test runner (no third-party test dependency):
+
+- `tests/multiverse-profile-access.test.mjs`: owner isolation, permission hierarchy, app scope, wildcard scope, expiry, revocation, archive behavior, stale active-profile fallback, and Planetarium/global membership separation.
+- `tests/multiverse-migration-contract.test.mjs`: invitation row locking and one-time acceptance markers, confirmed email matching, hashed token storage, atomic permission/audit writes, and service-role-only RPC grants.
+- `.github/workflows/multiverse-security-tests.yml`: runs JavaScript syntax checks and both test files on pushes and pull requests to the development branch.
+
+These are mocked API authorization tests and SQL migration contract tests. They do not replace live Supabase integration tests. GitHub Actions has not yet returned a run for the commits, so the suite is committed but its execution is not yet confirmed. No live invitation acceptance, database migration, or production deployment has occurred.
 
 ## 13. Implementation sequence
 
