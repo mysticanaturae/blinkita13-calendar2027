@@ -164,3 +164,9 @@ test("birth-profile SQL pins search paths and enforces existing schema constrain
   assert.ok(starOriginSql.includes("set search_path = ''"));
   assert.ok(starOriginSql.includes("char_length(trim(p_payload->>'profile_name')) > 70"));
 });
+
+
+test("profile audit trigger function has a valid dollar-quoted body", () => {
+  assert.match(starOriginSql, /create or replace function public\\.prevent_profile_change_audit_mutation\\([\\s\\S]*?as \\$\\$[\\s\\S]*?\\$\\$;/);
+  assert.doesNotMatch(starOriginSql, /prevent_profile_change_audit_mutation\\([\\s\\S]*?as \\$\\s/);
+});
