@@ -6,6 +6,10 @@ const invitationSql = await readFile(
   new URL("../supabase/migrations/20261231150000_blinkita_profile_invitations.sql", import.meta.url),
   "utf8"
 );
+const starOriginSql = await readFile(
+  new URL("../supabase/migrations/20261231170000_blinkita_star_origin_profile_audit.sql", import.meta.url),
+  "utf8"
+);
 const permissionSql = await readFile(
   new URL("../supabase/migrations/20261231160000_blinkita_transactional_profile_permissions.sql", import.meta.url),
   "utf8"
@@ -53,4 +57,20 @@ test("permission lifecycle RPCs are not executable by browser roles", () => {
   assert.match(permissionSql, /revoke all on function public\.revoke_profile_permission\(uuid,uuid,uuid\) from public, anon, authenticated/i);
   assert.match(permissionSql, /grant execute on function public\.grant_profile_permission\(uuid,uuid,uuid,text,text,timestamptz\) to service_role/i);
   assert.match(permissionSql, /grant execute on function public\.revoke_profile_permission\(uuid,uuid,uuid\) to service_role/i);
+});
+
+test("MY STAR ORIGIN birth-data changes are audited transactionally", () => {
+  assert.match(starOriginSql, /create table if not exists public\\.profile_change_audit/i);
+  assert.match(starOriginSql, /create or replace function public\\.update_natal_profile_from_star_origin/i);
+  assert.match(starOriginSql, /insert into public\\.profile_change_audit/i);
+  assert.match(starOriginSql, /for update/i);
+  assert.match(starOriginSql, /app_key = 'my-star-origin'/i);
+  assert.match(starOriginSql, /permission_level = 'edit'/i);
+});
+
+test("MY STAR ORIGIN archive is soft-delete and service-role only", () => {
+  assert.match(starOriginSql, /create or replace function public\\.archive_natal_profile_from_star_origin/i);
+  assert.match(starOriginSql, /set archived_at = now\(\)/i);
+  assert.match(starOriginSql, /delete from public\\.user_active_profiles/i);
+  assert.match(starOriginSql, /grant execute on function public\\.archive_natal_profile_from_star_origin\(uuid,uuid\) to service_role/i);
 });
