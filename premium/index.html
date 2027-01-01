@@ -1092,15 +1092,19 @@ $("clearForm").addEventListener("click",()=>{
  clearPrivateChartView();
  $("profileName").focus();
 });
+async function profileApiRequest(path,method="GET",body){
+ const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+ if(!session?.access_token)throw new Error("Prijava je potekla. Ponovno se prijavi v BLINKITA račun.");
+ const response=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,Accept:"application/json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Zahteva za profil ni uspela.");return result;
+}
 async function loadProfiles(){
- const requestId=++profileLoadSequence;
- const userId=currentSessionUserId;
- const list=$("profileList");
- $("profileStatus").textContent="Nalagam shranjene profile …";
- const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,birth_utc_offset_seconds,birth_utc_datetime,natal_model_version,boundary_data_version,time_scale_metadata,created_at,updated_at").eq("user_id",userId).order("updated_at",{ascending:false});
+ const requestId=++profileLoadSequence,userId=currentSessionUserId,list=$("profileList");
+ $("profileStatus").textContent="Nalagam shranjene profile …";let data;
+ try{const response=await profileApiRequest("/api/profiles?app_key=my-star-origin");data=response.profiles||[];}
+ catch(error){if(requestId===profileLoadSequence&&userId===currentSessionUserId){list.replaceChildren();$("profileStatus").textContent="Profilov trenutno ni mogoče naložiti: "+error.message;}return;}
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
- if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
- if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
+ if(!data.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
  const fragment=document.createDocumentFragment();
  data.forEach((profile,index)=>{
   const item=document.createElement("div");item.className="profile-item";
@@ -1118,64 +1122,27 @@ async function loadProfiles(){
  $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
 }
 async function renameSavedProfile(profile){
- const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
- if(!userId)return;
- const next=prompt("Novo ime rojstnega profila:",profile.profile_name);
- if(next===null)return;
- const name=next.trim();
- if(!name||name.length>70){
-  if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 70 znakov.";
-  return;
- }
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
+ const next=prompt("Novo ime rojstnega profila:",profile.profile_name);if(next===null)return;
+ const name=next.trim();if(!name||name.length>100){$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 100 znakov.";return;}
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- const {data,error}=await db.from("natal_profiles").update({profile_name:name}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
- if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- if(error){
-  $("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;
-  return;
- }
- if(!data){
-  $("profileStatus").textContent="Profila ni bilo mogoče najti v trenutnem zasebnem arhivu. Osvežujem seznam …";
-  await loadProfiles();
-  return;
- }
- if(currentProfileId===profile.id)$("profileName").value=name;
- await loadProfiles();
+ try{await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"?app_key=my-star-origin","PATCH",{...profile,profile_name:name});
+  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+  if(currentProfileId===profile.id)$("profileName").value=name;await loadProfiles();
+ }catch(error){if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;}
 }
 async function deleteSavedProfile(profile){
- const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
- if(!userId)return;
- if(!confirm("Izbrišem rojstni profil »"+profile.profile_name+"«? Tega dejanja ni mogoče razveljaviti."))return;
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
+ if(!confirm("Arhiviram rojstni profil »"+profile.profile_name+"«? Zgodovina ostane ohranjena."))return;
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- const {data,error}=await db.from("natal_profiles").delete().eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
- if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- if(error){$("profileStatus").textContent="Profila ni bilo mogoče izbrisati: "+error.message;return}
- if(!data){
-  $("profileStatus").textContent="Profila ni bilo mogoče najti v trenutnem zasebnem arhivu. Osvežujem seznam …";
-  await loadProfiles();
-  return;
- }
- const wasOpen=currentProfileId===profile.id;
- const wasOpening=openingProfileId===profile.id;
- if(wasOpen||wasOpening){
-  profileOpenSequence++;
-  openingProfileId=null;
-  currentProfileId=null;
-  $("saveProfile").textContent="Shrani rojstni profil";
-  if(!profileSaveInProgress)$("saveProfile").disabled=false;
-  if(wasOpen){
-   $("saveStatus").textContent="Profil je izbrisan iz arhiva. Trenutni zemljevid ostaja prikazan kot neshranjena kopija; če ga želiš obdržati, ga lahko shraniš znova.";
-  }else{
-   lastChart=null;
-   selectedPlace=null;
-   selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
-   form.reset();
-   results.hidden=true;
-   $("result").classList.remove("visible");
-   $("saveStatus").textContent="Profil je bil izbrisan, preden se je odprl. Izberi drug profil ali ustvari novega.";
-  }
- }
- await loadProfiles();
+ try{await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"?app_key=my-star-origin","DELETE");
+  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+  const wasOpen=currentProfileId===profile.id,wasOpening=openingProfileId===profile.id;
+  if(wasOpen||wasOpening){profileOpenSequence++;openingProfileId=null;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";if(!profileSaveInProgress)$("saveProfile").disabled=false;
+   if(wasOpen)$("saveStatus").textContent="Profil je arhiviran. Trenutni zemljevid ostaja prikazan kot neshranjena kopija.";
+   else{lastChart=null;selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;form.reset();results.hidden=true;$("result").classList.remove("visible");$("saveStatus").textContent="Profil je arhiviran. Izberi drug profil ali ustvari novega.";}
+  }await loadProfiles();
+ }catch(error){if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Profila ni bilo mogoče arhivirati: "+error.message;}
 }
 async function openSavedProfile(profile){
  const requestId=++profileOpenSequence;
@@ -1223,9 +1190,7 @@ async function openSavedProfile(profile){
    $("saveStatus").textContent="Podatki obrazca so se med odpiranjem spremenili. Izračun starega profila ni bil prikazan. Ko končaš urejanje, izračunaj nov zemljevid.";
    return;
   }
-  const {data:selection,error:selectionError}=await db.from("natal_profiles").update({updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
-  if(selectionError)throw selectionError;
-  if(!selection)throw new Error("Izbranega profila ni bilo mogoče potrditi v zasebnem arhivu. Drugi svetovi zato ohranijo dosedanji aktivni profil.");
+  await profileApiRequest("/api/profile/active","POST",{app_key:"my-star-origin",profile_id:profile.id});
   currentProfileId=profile.id;lastChart=chart;
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
@@ -1262,16 +1227,13 @@ async function saveCurrentProfile(){
  $("saveProfile").disabled=true;
  $("saveStatus").textContent="Shranjujem rojstni profil …";
  try{
-  let result;
-  if(targetProfileId)result=await db.from("natal_profiles").update(payload).eq("id",targetProfileId).eq("user_id",userId).select("id").single();
-  else result=await db.from("natal_profiles").insert(payload).select("id").single();
-  if(result.error){
-   if(viewIsUnchanged())$("saveStatus").textContent="Shranjevanje ni uspelo. Preveri, ali je migracija natal_profiles nameščena in ali ima račun aktivno Premium članstvo. Podrobnost: "+result.error.message;
-   return;
-  }
+  let saved;
+  if(targetProfileId){const response=await profileApiRequest("/api/profiles/"+encodeURIComponent(targetProfileId)+"?app_key=my-star-origin","PATCH",payload);saved=response.profile;}
+  else{const response=await profileApiRequest("/api/profiles","POST",{...payload,profile_type:"self"});saved=response.profile;}
   if(userId!==currentSessionUserId)return;
   if(viewIsUnchanged()){
-   currentProfileId=result.data.id;
+   currentProfileId=saved.id;
+   await profileApiRequest("/api/profile/active","POST",{app_key:"my-star-origin",profile_id:saved.id});
    $("saveProfile").textContent="Posodobi shranjeni profil";
    $("saveStatus").textContent="Rojstni profil je varno shranjen v tvojem zasebnem arhivu.";
   }else{
