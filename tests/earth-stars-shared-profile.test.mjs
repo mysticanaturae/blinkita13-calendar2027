@@ -42,3 +42,17 @@ test("Horoscope never substitutes birth place for current Earth Star location", 
   assert.match(horoscope, /savedEarthLocation\|\|localEarthLocation/);
   assert.doesNotMatch(horoscope, /savedEarthLocation\|\|localEarthLocation\|\|natalProfile\?\.birth_place/);
 });
+
+test("Horoscope and Earth Stars record daily presence through the same endpoint", () => {
+  assert.match(horoscope, /fetch\("\/api\/lights\/daily"/);
+  assert.match(earthStars, /fetch\("\/api\/lights\/daily"/);
+  assert.match(horoscope, /tzolkin=lastReading\?\.tzolkin_snapshot/);
+  assert.match(horoscope, /tvoja osebna energija:/);
+});
+
+test("daily public presence payload does not include private birth or Tzolkin snapshots", () => {
+  const clickHandler = horoscope.match(/\$\("markRead"\)\.addEventListener\("click",async\(\)=>\{([\s\S]*?)\n\s*\}\);/);
+  assert.ok(clickHandler, "daily presence handler should exist");
+  assert.match(clickHandler[1], /reading_date:today,visitor_token:token\(\),location_label:location/);
+  assert.doesNotMatch(clickHandler[1], /birth_date|tzolkin_snapshot|personal_energy/);
+});
