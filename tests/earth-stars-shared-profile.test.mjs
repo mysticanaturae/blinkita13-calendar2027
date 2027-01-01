@@ -55,11 +55,12 @@ test("daily public presence payload does not include private birth or Tzolkin sn
   const handlerEnd = horoscope.indexOf('$("saveJournal").addEventListener', handlerStart);
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "daily presence handler should exist");
   const clickHandler = horoscope.slice(handlerStart, handlerEnd);
-  assert.match(clickHandler, /reading_date:today,visitor_token:token\(\),location_label:location/);
-  const payloadMatch = clickHandler.match(/JSON\\.stringify\\(\\{([^}]*)\\}\\)/);
-  assert.ok(payloadMatch, "daily presence request payload should exist");
-  assert.match(payloadMatch[1], /reading_date:today,visitor_token:token\\(\\),location_label:location/);
-  assert.doesNotMatch(payloadMatch[1], /birth_date|tzolkin_snapshot|personal_energy/);
+  const payloadStart = clickHandler.indexOf("JSON.stringify({");
+  const payloadEnd = clickHandler.indexOf("})", payloadStart);
+  assert.ok(payloadStart >= 0 && payloadEnd > payloadStart, "daily presence request payload should exist");
+  const payload = clickHandler.slice(payloadStart, payloadEnd);
+  assert.match(payload, /reading_date:today,visitor_token:token\(\),location_label:location/);
+  assert.doesNotMatch(payload, /birth_date|tzolkin_snapshot|personal_energy/);
 });
 
 test("daily presence uses a stable account identity and atomically claims a guest visit", async () => {
@@ -73,7 +74,11 @@ test("daily presence uses a stable account identity and atomically claims a gues
   assert.match(migration, /unique index[\s\S]*reading_date, user_id/i);
 });
 
-test("Horoscope and Earth Stars share the same anonymous visitor token", () => {
+test("Horoscope and Earth Stars share the same anonymous visitor token and claim guest reads after sign-in", () => {
   assert.match(horoscope, /blinkita13_daily_light_visitor_v1/);
   assert.match(earthStars, /blinkita13_daily_light_visitor_v1/);
+  assert.match(horoscope, /claimExistingDailyLight\\(session\\)/);
+  assert.match(earthStars, /claimExistingDailyLight\\(session\\)/);
+  assert.match(horoscope, /blinkita13_daily_light_read_/);
+  assert.match(earthStars, /blinkita13_daily_light_read_/);
 });
