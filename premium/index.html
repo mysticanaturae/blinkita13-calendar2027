@@ -1229,7 +1229,7 @@ async function saveCurrentProfile(){
  try{
   let saved;
   if(targetProfileId){const response=await profileApiRequest("/api/profiles/"+encodeURIComponent(targetProfileId)+"?app_key=my-star-origin","PATCH",payload);saved=response.profile;}
-  else{const response=await profileApiRequest("/api/profiles","POST",{...payload,profile_type:"self"});saved=response.profile;}
+  else{const response=await profileApiRequest("/api/profiles","POST",{...payload,profile_type:"self",app_key:"my-star-origin"});saved=response.profile;}
   if(userId!==currentSessionUserId)return;
   if(viewIsUnchanged()){
    currentProfileId=saved.id;
