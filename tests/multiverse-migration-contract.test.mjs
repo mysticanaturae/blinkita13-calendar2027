@@ -106,11 +106,11 @@ const databaseHardeningSql = await readFile(
 );
 
 test("public trigger-only signup function cannot be called through the Data API", () => {
-  assert.match(databaseHardeningSql, /revoke all on function public\.younique_handle_new_user\(\) from public, anon, authenticated/i);
-  assert.match(databaseHardeningSql, /grant execute on function public\.younique_handle_new_user\(\) to service_role/i);
+  assert.match(databaseHardeningSql, /revoke all on function public\.younique_handle_new_user\(\)\s+from public, anon, authenticated/i);
+  assert.match(databaseHardeningSql, /grant execute on function public\.younique_handle_new_user\(\)\s+to service_role/i);
   assert.match(databaseHardeningSql, /PostgreSQL checks EXECUTE permission when CREATE TRIGGER is issued/i);
 });
 
 test("Planetarium membership timestamp trigger has a fixed empty search path", () => {
-  assert.match(databaseHardeningSql, /alter function public\.set_planetarium_memberships_updated_at\(\) set search_path = ''/i);
+  assert.match(databaseHardeningSql, /alter function public\.set_planetarium_memberships_updated_at\(\)\s+set search_path = ''/i);
 });
