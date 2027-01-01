@@ -1,4 +1,4 @@
-const handler = require("../../../../lib/api-handlers/profiles-restore");
+const handler = require("../../../lib/api-handlers/profiles-restore");
 
 module.exports = async function profileRestoreRoute(req, res) {
   const id = String(req.query?.id || "").trim();
