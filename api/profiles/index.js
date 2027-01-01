@@ -4,7 +4,7 @@ module.exports=async function handler(req,res){
   res.setHeader("Pragma","no-cache");
   try{
     const {user}=await authenticateRequest(req);
-    if(req.method==="GET") return res.status(200).json({profiles:await listAccessibleProfiles(user.id)});
+    if(req.method==="GET") return res.status(200).json({profiles:await listAccessibleProfiles(user.id, req.query?.app_key || "my-blinkita")});
     if(req.method==="POST"){
       const body=typeof req.body==="string"?JSON.parse(req.body):(req.body||{});
       const profile=await createOwnedProfile(user.id,body);
