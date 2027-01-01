@@ -25,9 +25,7 @@ jobs:
           node --check lib/horoscope.js
           node --check lib/global-lights.js
           node --check api/lights/daily.js
-          node --check api/profiles/index.js
-          node --check api/profiles/[id].js
-          node --check api/profiles/[id]/restore.js
-          node --check api/profile/active.js
+          node --check api/[...path].js
+          for file in lib/api-handlers/*.js; do node --check "$file"; done
       - name: Run shared profile authorization tests
-        run: node --test tests/multiverse-profile-access.test.mjs tests/multiverse-migration-contract.test.mjs tests/horoscope-profile-integration.test.mjs tests/earth-stars-shared-profile.test.mjs
+        run: node --test tests/multiverse-profile-access.test.mjs tests/multiverse-migration-contract.test.mjs tests/horoscope-profile-integration.test.mjs tests/earth-stars-shared-profile.test.mjs tests/profile-api-router.test.mjs
