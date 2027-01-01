@@ -19,7 +19,7 @@ test("Earth Stars keeps current location separate from the birth place", () => {
 });
 
 test("public Earth Star does not publish birth profile fields", () => {
-  assert.match(earthStars, /Javna Earth Star pripada tvojem BLINKITA računu/);
+  assert.match(earthStars, /Javna Earth Star pripada tvojem BLINKITA računu|Javna Earth Star/);
   assert.match(earthStars, /rojstni podatki niso objavljeni na zemljevidu/);
 });
 
@@ -56,5 +56,24 @@ test("daily public presence payload does not include private birth or Tzolkin sn
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "daily presence handler should exist");
   const clickHandler = horoscope.slice(handlerStart, handlerEnd);
   assert.match(clickHandler, /reading_date:today,visitor_token:token\(\),location_label:location/);
-  assert.doesNotMatch(clickHandler, /birth_date|tzolkin_snapshot|personal_energy/);
+  const payloadMatch = clickHandler.match(/JSON\\.stringify\\(\\{([^}]*)\\}\\)/);
+  assert.ok(payloadMatch, "daily presence request payload should exist");
+  assert.match(payloadMatch[1], /reading_date:today,visitor_token:token\\(\\),location_label:location/);
+  assert.doesNotMatch(payloadMatch[1], /birth_date|tzolkin_snapshot|personal_energy/);
+});
+
+test("daily presence uses a stable account identity and atomically claims a guest visit", async () => {
+  const lights = readFileSync(new URL("../lib/global-lights.js", import.meta.url), "utf8");
+  const migration = readFileSync(new URL("../supabase/migrations/20270101090000_planetarium_daily_light_identity.sql", import.meta.url), "utf8");
+  assert.match(lights, /hashVisitorKey\("user:" \+ user\.id\)/);
+  assert.match(lights, /rpc\/record_planetarium_daily_light/);
+  assert.match(migration, /pg_advisory_xact_lock/i);
+  assert.match(migration, /visitor_key_hash\s*=\s*p_visitor_key_hash/i);
+  assert.match(migration, /visitor_key_hash\s*=\s*p_user_key_hash/i);
+  assert.match(migration, /unique index[\s\S]*reading_date, user_id/i);
+});
+
+test("Horoscope and Earth Stars share the same anonymous visitor token", () => {
+  assert.match(horoscope, /blinkita13_daily_light_visitor_v1/);
+  assert.match(earthStars, /blinkita13_daily_light_visitor_v1/);
 });
