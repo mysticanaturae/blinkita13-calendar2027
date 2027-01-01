@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+const dailyLightSql = await readFile(
+  new URL("../supabase/migrations/20270101090000_planetarium_daily_light_identity.sql", import.meta.url),
+  "utf8"
+);
 const invitationSql = await readFile(
   new URL("../supabase/migrations/20261231150000_blinkita_profile_invitations.sql", import.meta.url),
   "utf8"
@@ -94,4 +98,19 @@ test("MY STAR ORIGIN restore is owner-only, audited, and service-role only", () 
   assert.match(starOriginSql, /set archived_at = null, updated_at = now\(\)/i);
   assert.match(starOriginSql, /where id = p_profile_id\s+and user_id = p_actor_user_id\s+and archived_at is not null/i);
   assert.match(starOriginSql, /grant execute on function public\.restore_natal_profile_from_star_origin\(uuid,uuid\) to service_role/i);
+});
+
+const databaseHardeningSql = await readFile(
+  new URL("../supabase/migrations/20270101100000_harden_public_trigger_function_privileges.sql", import.meta.url),
+  "utf8"
+);
+
+test("public trigger-only signup function cannot be called through the Data API", () => {
+  assert.match(databaseHardeningSql, /revoke all on function public\\.younique_handle_new_user\\(\\) from public, anon, authenticated/i);
+  assert.match(databaseHardeningSql, /grant execute on function public\\.younique_handle_new_user\\(\\) to service_role/i);
+  assert.match(databaseHardeningSql, /trigger function execute is checked when the trigger is created/i);
+});
+
+test("Planetarium membership timestamp trigger has a fixed empty search path", () => {
+  assert.match(databaseHardeningSql, /alter function public\\.set_planetarium_memberships_updated_at\\(\\) set search_path = ''/i);
 });
