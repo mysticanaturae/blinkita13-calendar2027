@@ -60,17 +60,17 @@ test("permission lifecycle RPCs are not executable by browser roles", () => {
 });
 
 test("MY STAR ORIGIN birth-data changes are audited transactionally", () => {
-  assert.match(starOriginSql, /create table if not exists public\\.profile_change_audit/i);
-  assert.match(starOriginSql, /create or replace function public\\.update_natal_profile_from_star_origin/i);
-  assert.match(starOriginSql, /insert into public\\.profile_change_audit/i);
+  assert.match(starOriginSql, /create table if not exists public\.profile_change_audit/i);
+  assert.match(starOriginSql, /create or replace function public\.update_natal_profile_from_star_origin/i);
+  assert.match(starOriginSql, /insert into public\.profile_change_audit/i);
   assert.match(starOriginSql, /for update/i);
   assert.match(starOriginSql, /app_key = 'my-star-origin'/i);
   assert.match(starOriginSql, /permission_level = 'edit'/i);
 });
 
 test("MY STAR ORIGIN archive is soft-delete and service-role only", () => {
-  assert.match(starOriginSql, /create or replace function public\\.archive_natal_profile_from_star_origin/i);
+  assert.match(starOriginSql, /create or replace function public\.archive_natal_profile_from_star_origin/i);
   assert.match(starOriginSql, /set archived_at = now\(\)/i);
-  assert.match(starOriginSql, /delete from public\\.user_active_profiles/i);
-  assert.match(starOriginSql, /grant execute on function public\\.archive_natal_profile_from_star_origin\(uuid,uuid\) to service_role/i);
+  assert.match(starOriginSql, /delete from public\.user_active_profiles/i);
+  assert.match(starOriginSql, /grant execute on function public\.archive_natal_profile_from_star_origin\(uuid,uuid\) to service_role/i);
 });
