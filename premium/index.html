@@ -1109,7 +1109,7 @@ async function loadProfiles(){
  data.forEach((profile,index)=>{
   const item=document.createElement("div");item.className="profile-item";
   const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
-  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place+(index===0?" · trenutno uporabljen v Multiverse":"");
+  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place+(profile.id===activeProfileId?" · trenutno uporabljen v tem svetu":"");
   info.append(title,detail);
   const actions=document.createElement("div");actions.className="profile-actions";
   const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
