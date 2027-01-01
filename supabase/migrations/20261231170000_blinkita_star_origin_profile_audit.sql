@@ -19,7 +19,22 @@ create index if not exists profile_change_audit_profile_idx
 
 alter table public.profile_change_audit enable row level security;
 revoke all on public.profile_change_audit from anon, authenticated;
-grant all on public.profile_change_audit to service_role;
+grant select, insert on public.profile_change_audit to service_role;
+
+create or replace function public.prevent_profile_change_audit_mutation()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  raise exception 'PROFILE_CHANGE_AUDIT_IS_APPEND_ONLY';
+end;
+$;
+
+revoke all on function public.prevent_profile_change_audit_mutation() from public, anon, authenticated;
+create trigger profile_change_audit_append_only
+before update or delete on public.profile_change_audit
+for each row execute function public.prevent_profile_change_audit_mutation();
 
 create or replace function public.create_natal_profile_from_star_origin(
   p_actor_user_id uuid,
