@@ -21,6 +21,54 @@ alter table public.profile_change_audit enable row level security;
 revoke all on public.profile_change_audit from anon, authenticated;
 grant all on public.profile_change_audit to service_role;
 
+create or replace function public.create_natal_profile_from_star_origin(
+  p_actor_user_id uuid,
+  p_payload jsonb
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth
+as $
+declare
+  v_profile public.natal_profiles%rowtype;
+begin
+  if p_actor_user_id is null or p_payload is null or jsonb_typeof(p_payload) is distinct from 'object' then
+    raise exception 'INVALID_PROFILE_CREATE';
+  end if;
+
+  insert into public.natal_profiles(
+    user_id, profile_name, profile_type, birth_date, birth_local_time, birth_place,
+    latitude, longitude, time_zone, birth_utc_offset_minutes, birth_utc_offset_seconds,
+    birth_utc_datetime, natal_model_version, boundary_data_version, time_scale_metadata
+  ) values (
+    p_actor_user_id, trim(p_payload->>'profile_name'), p_payload->>'profile_type',
+    (p_payload->>'birth_date')::date, (p_payload->>'birth_local_time')::time,
+    trim(p_payload->>'birth_place'), nullif(p_payload->>'latitude','')::double precision,
+    nullif(p_payload->>'longitude','')::double precision, nullif(trim(p_payload->>'time_zone'),''),
+    nullif(p_payload->>'birth_utc_offset_minutes','')::integer,
+    nullif(p_payload->>'birth_utc_offset_seconds','')::integer,
+    nullif(p_payload->>'birth_utc_datetime','')::timestamptz,
+    nullif(p_payload->>'natal_model_version',''), nullif(p_payload->>'boundary_data_version',''),
+    coalesce(p_payload->'time_scale_metadata','{}'::jsonb)
+  ) returning * into v_profile;
+
+  insert into public.profile_change_audit(
+    profile_id, actor_user_id, app_key, action, previous_values, new_values
+  ) values (
+    v_profile.id, p_actor_user_id, 'my-star-origin', 'birth_profile_created', null,
+    jsonb_build_object(
+      'profile_name',v_profile.profile_name,'profile_type',v_profile.profile_type,
+      'birth_date',v_profile.birth_date,'birth_local_time',v_profile.birth_local_time,
+      'birth_place',v_profile.birth_place,'latitude',v_profile.latitude,
+      'longitude',v_profile.longitude,'time_zone',v_profile.time_zone,
+      'birth_utc_datetime',v_profile.birth_utc_datetime
+    )
+  );
+
+  return to_jsonb(v_profile);
+end;
+$;
+
 create or replace function public.update_natal_profile_from_star_origin(
   p_actor_user_id uuid,
   p_profile_id uuid,
@@ -147,8 +195,10 @@ begin
 end;
 $$;
 
+revoke all on function public.create_natal_profile_from_star_origin(uuid,jsonb) from public, anon, authenticated;
 revoke all on function public.update_natal_profile_from_star_origin(uuid,uuid,jsonb) from public, anon, authenticated;
 revoke all on function public.archive_natal_profile_from_star_origin(uuid,uuid) from public, anon, authenticated;
+grant execute on function public.create_natal_profile_from_star_origin(uuid,jsonb) to service_role;
 grant execute on function public.update_natal_profile_from_star_origin(uuid,uuid,jsonb) to service_role;
 grant execute on function public.archive_natal_profile_from_star_origin(uuid,uuid) to service_role;
 
