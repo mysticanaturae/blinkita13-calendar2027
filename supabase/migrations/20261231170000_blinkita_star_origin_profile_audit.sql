@@ -25,7 +25,7 @@ create or replace function public.prevent_profile_change_audit_mutation()
 returns trigger
 language plpgsql
 set search_path = public
-as $
+as $$
 begin
   raise exception 'PROFILE_CHANGE_AUDIT_IS_APPEND_ONLY';
 end;
@@ -43,7 +43,7 @@ create or replace function public.create_natal_profile_from_star_origin(
 language plpgsql
 security definer
 set search_path = public, auth
-as $
+as $$
 declare
   v_profile public.natal_profiles%rowtype;
 begin
@@ -184,7 +184,7 @@ create or replace function public.restore_natal_profile_from_star_origin(
 language plpgsql
 security definer
 set search_path = public, auth
-as $
+as $$
 declare
   v_profile public.natal_profiles%rowtype;
 begin
