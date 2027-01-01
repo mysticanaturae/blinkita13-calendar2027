@@ -19,7 +19,7 @@ alter table public.natal_profiles
     not null default 'other',
   add column if not exists archived_at timestamptz;
 
-do $$
+do $migration$
 begin
   if not exists (
     select 1
@@ -40,7 +40,7 @@ begin
       );
   end if;
 end;
-$;
+$migration$;
 
 -- 2. Profile permissions.
 create table if not exists public.profile_permissions (
