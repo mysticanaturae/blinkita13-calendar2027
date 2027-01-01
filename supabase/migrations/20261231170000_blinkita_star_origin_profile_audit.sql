@@ -8,7 +8,7 @@ create table if not exists public.profile_change_audit (
   profile_id uuid not null references public.natal_profiles(id) on delete restrict,
   actor_user_id uuid references auth.users(id) on delete set null,
   app_key text not null check (app_key = 'my-star-origin'),
-  action text not null check (action in ('birth_profile_created','birth_profile_updated','profile_archived')),
+  action text not null check (action in ('birth_profile_created','birth_profile_updated','profile_archived','profile_restored')),
   previous_values jsonb,
   new_values jsonb,
   created_at timestamptz not null default now()
@@ -177,6 +177,42 @@ begin
 end;
 $$;
 
+create or replace function public.restore_natal_profile_from_star_origin(
+  p_actor_user_id uuid,
+  p_profile_id uuid
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth
+as $
+declare
+  v_profile public.natal_profiles%rowtype;
+begin
+  if p_actor_user_id is null or p_profile_id is null then
+    raise exception 'INVALID_PROFILE_RESTORE';
+  end if;
+
+  update public.natal_profiles
+  set archived_at = null, updated_at = now()
+  where id = p_profile_id
+    and user_id = p_actor_user_id
+    and archived_at is not null
+  returning * into v_profile;
+
+  if not found then raise exception 'PROFILE_NOT_OWNED_OR_NOT_ARCHIVED'; end if;
+
+  insert into public.profile_change_audit(
+    profile_id, actor_user_id, app_key, action, previous_values, new_values
+  ) values (
+    p_profile_id, p_actor_user_id, 'my-star-origin', 'profile_restored',
+    jsonb_build_object('archived_at','archived'),
+    jsonb_build_object('archived_at',null)
+  );
+
+  return to_jsonb(v_profile);
+end;
+$;
+
 create or replace function public.archive_natal_profile_from_star_origin(
   p_actor_user_id uuid,
   p_profile_id uuid
@@ -213,8 +249,10 @@ $$;
 revoke all on function public.create_natal_profile_from_star_origin(uuid,jsonb) from public, anon, authenticated;
 revoke all on function public.update_natal_profile_from_star_origin(uuid,uuid,jsonb) from public, anon, authenticated;
 revoke all on function public.archive_natal_profile_from_star_origin(uuid,uuid) from public, anon, authenticated;
+revoke all on function public.restore_natal_profile_from_star_origin(uuid,uuid) from public, anon, authenticated;
 grant execute on function public.create_natal_profile_from_star_origin(uuid,jsonb) to service_role;
 grant execute on function public.update_natal_profile_from_star_origin(uuid,uuid,jsonb) to service_role;
 grant execute on function public.archive_natal_profile_from_star_origin(uuid,uuid) to service_role;
+grant execute on function public.restore_natal_profile_from_star_origin(uuid,uuid) to service_role;
 
 commit;
