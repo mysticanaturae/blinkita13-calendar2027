@@ -1,4 +1,4 @@
-const {authenticateRequest,handleCors,assertAppKey,httpError,listAccessibleProfiles,createOwnedProfile}=require("../../lib/multiverse-profiles");
+const {authenticateRequest,handleCors,assertAppKey,httpError,listAccessibleProfiles,listArchivedOwnedProfiles,createOwnedProfile}=require("../../lib/multiverse-profiles");
 module.exports=async function handler(req,res){
   if(handleCors(req,res,"GET, POST")) return;
   res.setHeader("Cache-Control","private, no-store, max-age=0, must-revalidate");
