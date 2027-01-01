@@ -125,6 +125,6 @@ test("Planetarium membership timestamp trigger has a fixed empty search path", (
 });
 
 test("payment webhook event table is restricted to server-side processing", () => {
-  assert.match(databaseHardeningSql, /revoke all on table public\\.planetarium_payment_events from anon, authenticated/i);
-  assert.match(databaseHardeningSql, /grant select, insert, update, delete on table public\\.planetarium_payment_events to service_role/i);
+  assert.match(databaseHardeningSql, /revoke all on table public\.planetarium_payment_events from anon, authenticated/i);
+  assert.match(databaseHardeningSql, /grant select, insert, update, delete on table public\.planetarium_payment_events to service_role/i);
 });
