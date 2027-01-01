@@ -51,8 +51,10 @@ test("Horoscope and Earth Stars record daily presence through the same endpoint"
 });
 
 test("daily public presence payload does not include private birth or Tzolkin snapshots", () => {
-  const clickHandler = horoscope.match(/\$\("markRead"\)\.addEventListener\("click",async\(\)=>\{([\s\S]*?)\n\s*\}\);/);
-  assert.ok(clickHandler, "daily presence handler should exist");
-  assert.match(clickHandler[1], /reading_date:today,visitor_token:token\(\),location_label:location/);
-  assert.doesNotMatch(clickHandler[1], /birth_date|tzolkin_snapshot|personal_energy/);
+  const handlerStart = horoscope.indexOf('$("markRead").addEventListener("click"');
+  const handlerEnd = horoscope.indexOf('$("saveJournal").addEventListener', handlerStart);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "daily presence handler should exist");
+  const clickHandler = horoscope.slice(handlerStart, handlerEnd);
+  assert.match(clickHandler, /reading_date:today,visitor_token:token\(\),location_label:location/);
+  assert.doesNotMatch(clickHandler, /birth_date|tzolkin_snapshot|personal_energy/);
 });
