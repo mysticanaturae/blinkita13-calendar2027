@@ -139,7 +139,7 @@ The first server-side foundation is now present on this development branch:
 
 - The SQL migration `20261231130000_blinkita_multiverse_shared_profiles.sql` must be applied before these new endpoints can operate; the new tables and `profile_type` / `archived_at` columns do not yet exist in the live database.
 - The new endpoints are committed to the development branch only. No production deployment or Supabase migration has been performed.
-- Birth-data editing, profile archive/restore, permission grant/revocation management, and the user-interface profile selector are not implemented in this stage.
+- Birth-data editing, profile archive/restore, and the user-interface profile/permission manager are not implemented yet. Owner-managed permission grant/revocation API endpoints are now present as described in section 9.
 - End-to-end authorization tests against Supabase remain pending until the migration is applied in a safe test environment.
 - Existing legacy callers without an `app_key` receive only an unambiguous single owned profile. Multi-profile app integration must pass its canonical `app_key` and use the active-profile API.
 
