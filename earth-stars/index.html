@@ -167,6 +167,12 @@ import { calculateTzolkin, calculatePersonalTzolkinEnergy } from "../assets/plan
   if(!value){value=crypto.randomUUID();localStorage.setItem(key,value);}
   return value;
  };
+ const dailyPresenceMarker=()=> "blinkita13_daily_light_read_"+localDate();
+ async function claimExistingDailyLight(session){
+  if(!session?.access_token||localStorage.getItem(dailyPresenceMarker())!=="1")return;
+  const headers={"Content-Type":"application/json",Authorization:"Bearer "+session.access_token};
+  await fetch("/api/lights/daily",{method:"POST",headers,body:JSON.stringify({reading_date:localDate(),visitor_token:visitorToken(),location_label:localStorage.getItem("blinkita13_daily_light_location_v1")||""})});
+ }
  const setText=(id,value)=>{$(id).textContent=value==null?"":String(value);};
  function showLocationPopup(place){
   const modal=$("worldLightModal");
@@ -286,6 +292,7 @@ import { calculateTzolkin, calculatePersonalTzolkinEnergy } from "../assets/plan
  }
  async function loadOwnProfile(session){
   currentSession=session||null;
+  if(session)claimExistingDailyLight(session).catch(error=>console.warn("Daily light account claim unavailable:",error));
   $("lightsSignIn").hidden=!!session;
   $("lightsProfileForm").hidden=!session;
   if(!session)return;
@@ -363,7 +370,7 @@ import { calculateTzolkin, calculatePersonalTzolkinEnergy } from "../assets/plan
    if(currentSession?.access_token)headers.Authorization="Bearer "+currentSession.access_token;
    const response=await fetch("/api/lights/daily",{method:"POST",headers,body:JSON.stringify({reading_date:localDate(),visitor_token:visitorToken(),location_label:$("dailyLightLocation").value})});
    const result=await response.json();if(!response.ok)throw new Error(result.error||"Današnje prisotnosti ni bilo mogoče zabeležiti.");
-   status.textContent="Tvoja današnja prisotnost je zabeležena. Hvala, ker si del naše skupne Zemlje. ✦";
+   localStorage.setItem(dailyPresenceMarker(),"1");localStorage.setItem("blinkita13_daily_light_location_v1",$("dailyLightLocation").value.trim());status.textContent="Tvoja današnja prisotnost je zabeležena. Hvala, ker si del naše skupne Zemlje. ✦";
    await loadLights();
   }catch(error){status.textContent=error.message;}
  });
