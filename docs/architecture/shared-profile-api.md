@@ -121,7 +121,7 @@ The server verifies ownership or an active `use` permission scoped to the app or
 - CALENDAR 2027 keeps its own calendar settings and entries while optionally using the selected profile.
 - MY BLINKITA coordinates account, profile, permissions, membership and shared archive; app-specific histories remain owned by their respective app domains.
 
-## 9. First implementation stage — committed
+## 8. First implementation stage — committed
 
 The first server-side foundation is now present on this development branch:
 
@@ -143,7 +143,7 @@ The first server-side foundation is now present on this development branch:
 - End-to-end authorization tests against Supabase remain pending until the migration is applied in a safe test environment.
 - Existing legacy callers without an `app_key` receive only an unambiguous single owned profile. Multi-profile app integration must pass its canonical `app_key` and use the active-profile API.
 
-## 8. Implementation sequence
+## 9. Implementation sequence
 
 1. Implement shared server-side authorization helpers and profile endpoints.
 2. Add automated tests for ownership, delegated view/use/edit, app scope, expiry, revocation, archive and entitlement boundaries.
