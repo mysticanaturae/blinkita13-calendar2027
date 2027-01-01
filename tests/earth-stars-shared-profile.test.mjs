@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const earthStars = readFileSync(new URL("../earth-stars/index.html", import.meta.url), "utf8");
+const horoscope = readFileSync(new URL("../horoscope/index.html", import.meta.url), "utf8");
 
 test("Earth Stars reads birth data through its own shared-profile app scope", () => {
   assert.match(earthStars, /api\/profiles\?app_key=earth-stars/);
@@ -35,4 +36,9 @@ test("private Tzolk'in birth and daily energies are not auto-copied to the publi
   assert.match(earthStars, /Javna Tzolk'in oznaka · neobvezno/);
   assert.match(earthStars, /tzolkin_energy:\$\("lightTzolkin"\)\.value/);
   assert.doesNotMatch(earthStars, /\$\("lightTzolkin"\)\.value\s*=\s*personal\./);
+});
+
+test("Horoscope never substitutes birth place for current Earth Star location", () => {
+  assert.match(horoscope, /savedEarthLocation\|\|localEarthLocation/);
+  assert.doesNotMatch(horoscope, /savedEarthLocation\|\|localEarthLocation\|\|natalProfile\?\.birth_place/);
 });
