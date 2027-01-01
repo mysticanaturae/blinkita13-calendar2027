@@ -569,7 +569,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
-<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><h3 class="archive-subtitle">Arhivirani profili</h3><div class="profile-list" id="archivedProfileList"><p class="empty">Arhivirani profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
+<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><h3 class="archive-subtitle" id="archivedProfileHeading" hidden>Arhivirani profili</h3><div class="profile-list" id="archivedProfileList" hidden><p class="empty">Arhivirani profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
 <form id="natalForm" novalidate>
 <div class="form-grid">
 <label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
@@ -1134,10 +1134,9 @@ async function loadProfiles(){
  });
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
  list.replaceChildren(fragment);
- const archivedList=$("archivedProfileList");
+ const archivedList=$("archivedProfileList"),archivedHeading=$("archivedProfileHeading");
  if(archivedList){
   const archivedFragment=document.createDocumentFragment();
-  if(!archived.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Arhiviranih profilov še ni.";archivedFragment.append(empty);}
   archived.forEach(profile=>{
    const item=document.createElement("div");item.className="profile-item";
    const info=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
@@ -1148,6 +1147,9 @@ async function loadProfiles(){
    item.append(info,actions);archivedFragment.append(item);
   });
   archivedList.replaceChildren(archivedFragment);
+  const hasArchivedProfiles=archived.length>0;
+  archivedList.hidden=!hasArchivedProfiles;
+  if(archivedHeading)archivedHeading.hidden=!hasArchivedProfiles;
  }
  $("profileStatus").textContent=data.length+" aktivnih · "+archived.length+" arhiviranih profilov";
  const activeProfile=data.find(profile=>profile.id===activeProfileId);
