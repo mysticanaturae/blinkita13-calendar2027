@@ -1,4 +1,6 @@
 const {getSharedProfile}=require("../../lib/shared-profile");
+const {getAuthenticatedUser}=require("../../lib/supabase");
+const {getActiveProfileForApp,assertAppKey}=require("../../lib/multiverse-profiles");
 module.exports=async function handler(req,res){
   const allowedOrigins=new Set(["https://www.blinkita.si","https://blinkita.si","https://multiverse.blinkita.com"]);
   const origin=String(req.headers.origin||"");
@@ -22,6 +24,12 @@ module.exports=async function handler(req,res){
   try{
     res.setHeader("Cache-Control","private, no-store, max-age=0, must-revalidate");
     res.setHeader("Pragma","no-cache");
+    const appKey=req.query?.app_key ? assertAppKey(req.query.app_key) : null;
+    if(appKey){
+      const user=await getAuthenticatedUser(token);
+      const profile=await getActiveProfileForApp(user.id,appKey);
+      return res.status(200).json({profile,app_key:appKey});
+    }
     const result=await getSharedProfile(token);
     return res.status(200).json({profile:result.profile});
   }catch(error){
