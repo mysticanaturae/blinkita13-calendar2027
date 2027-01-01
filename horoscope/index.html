@@ -629,7 +629,7 @@ async function loadAccount(){const result=await db.auth.getSession();session=res
    const lightsData=await lightsResponse.json();
    const savedEarthLocation=lightsData.my_profile?.location_label||"";
    const localEarthLocation=localStorage.getItem("blinkita_horoscope_earth_location_v1")||"";
-   $("earthLocation").value=savedEarthLocation||localEarthLocation||natalProfile?.birth_place||"";
+   $("earthLocation").value=savedEarthLocation||localEarthLocation;
   }
  }catch(_error){}
  if(natalProfile){
