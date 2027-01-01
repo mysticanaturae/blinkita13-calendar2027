@@ -125,7 +125,7 @@ test("Planetarium membership timestamp trigger has a fixed empty search path", (
 });
 
 test("payment webhook event table is restricted to server-side processing", () => {
-  assert.match(databaseHardeningSql, /revoke all on table public\.planetarium_payment_events from anon, authenticated/i);
+  assert.match(databaseHardeningSql, /revoke all on table public\.planetarium_payment_events from public, anon, authenticated/i);
   assert.match(databaseHardeningSql, /grant select, insert, update, delete on table public\.planetarium_payment_events to service_role/i);
 });
 
@@ -134,8 +134,6 @@ test("payment webhook event table is restricted to server-side processing", () =
 const sharedProfilesSql = await readFile(new URL("../supabase/migrations/20261231130000_blinkita_multiverse_shared_profiles.sql", import.meta.url), "utf8");
 const profileApiSource = await readFile(new URL("../lib/multiverse-profiles.js", import.meta.url), "utf8");
 const premiumUiSource = await readFile(new URL("../premium/index.html", import.meta.url), "utf8");
-const starOriginSql = await readFile(new URL("../supabase/migrations/20261231170000_blinkita_star_origin_profile_audit.sql", import.meta.url), "utf8");
-const dailyLightSql = await readFile(new URL("../supabase/migrations/20270101090000_planetarium_daily_light_identity.sql", import.meta.url), "utf8");
 
 test("natal profile data is accessed through the authenticated server API only", () => {
   assert.ok(sharedProfilesSql.includes("revoke all on table public.natal_profiles from public, anon, authenticated;"));
