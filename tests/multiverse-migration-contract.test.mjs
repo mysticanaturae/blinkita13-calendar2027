@@ -19,6 +19,15 @@ const permissionSql = await readFile(
   "utf8"
 );
 
+
+test("daily light RPC is invoker-only and restricted to the trusted server role", () => {
+  assert.match(dailyLightSql, /security invoker/i);
+  assert.match(dailyLightSql, /set search_path = ''/i);
+  assert.match(dailyLightSql, /revoke all on function public\\.record_planetarium_daily_light\\([^)]+\\)\\s+from public, anon, authenticated/i);
+  assert.match(dailyLightSql, /grant execute on function public\\.record_planetarium_daily_light\\([^)]+\\)\\s+to service_role/i);
+  assert.doesNotMatch(dailyLightSql, /security definer/i);
+});
+
 test("invitation acceptance locks the invitation row against concurrent reuse", () => {
   assert.match(invitationSql, /where token_hash\s*=\s*p_token_hash\s+for update/i);
   assert.match(invitationSql, /accepted_at\s+is not null/i);
