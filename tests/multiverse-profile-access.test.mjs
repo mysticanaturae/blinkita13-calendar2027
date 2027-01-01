@@ -120,7 +120,7 @@ test("a stale active profile selection falls back to an unambiguous owned profil
     profile_permissions: []
   });
   const result = await profiles.getActiveProfileForApp(USER_A, "horoscope");
-  assert.equal(result.id, PROFILE);
+  assert.equal(result.id, "cccccccc-cccc-4ccc-8ccc-cccccccccccc");
   assert.equal(result.user_id, USER_A);
 });
 
