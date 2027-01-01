@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061326">
+<meta name="robots" content="noindex,nofollow">
+<title>BLINKITA · Sprejem povabila</title>
+<style>
+:root{color-scheme:dark;--night:#061326;--deep:#0b2438;--panel:#102d42;--gold:#d9b66d;--ivory:#fff6e5;--muted:#b7c6ce;--line:#b99b6055;--aqua:#8acbd0;--green:#78bba5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ivory);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,#214657 0,#0a2035 42%,#030914 100%);display:grid;place-items:center;padding:24px}
+main{width:min(100%,620px)}.brand{text-align:center;color:var(--gold);font:600 11px Georgia,serif;letter-spacing:.25em;margin-bottom:28px}
+.card{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,42px);background:linear-gradient(145deg,#123149ee,#071a2cee);box-shadow:0 24px 80px #0006}
+.eyebrow{color:var(--gold);font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+h1{font:400 clamp(31px,6vw,46px)/1.12 Georgia,serif;margin:10px 0 12px}
+.lead{color:#d0dce0;font:14px/1.75 Georgia,serif;margin:0 0 22px}
+.details{border:1px solid #8acbd044;border-radius:14px;background:#06172a88;padding:17px;margin:18px 0}
+.detail{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid #526b7e55;font-size:12px}.detail:last-child{border:0}.detail span{color:var(--muted)}.detail strong{text-align:right;color:#f5e5c2;font-weight:500}
+label{display:grid;gap:7px;margin:13px 0;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+input{width:100%;padding:13px 14px;border:1px solid #526b7e;border-radius:9px;background:#06172a;color:var(--ivory);font:14px Arial,sans-serif}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+button{border:1px solid #b99b6088;border-radius:9px;padding:12px 16px;background:#0b263a;color:var(--ivory);font-weight:600;cursor:pointer}
+button.primary{background:linear-gradient(130deg,#f4dfaa,#c79d4d);color:#102641;border-color:#f4dfaa}
+button:disabled{opacity:.55;cursor:wait}
+.tabs{display:flex;gap:8px;margin:20px 0 10px}.tabs button{flex:1;font-size:11px}.tabs button.active{border-color:var(--gold);color:var(--gold);background:#d9b66d12}
+.status{min-height:24px;margin:15px 0 0;color:var(--aqua);font-size:12px;line-height:1.65}.status.error{color:#f1a99e}
+.hint{color:var(--muted);font-size:11px;line-height:1.65;margin:13px 0 0}
+[hidden]{display:none!important}.footer{text-align:center;color:#8396a3;font-size:10px;line-height:1.7;margin:20px 10px}
+@media(max-width:480px){.detail{align-items:flex-start}.actions button{flex:1}.tabs button{padding:11px 7px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="brand">BLINKITA® · MULTIVERSE</div>
+ <section class="card">
+  <div class="eyebrow">ZASEBNI PROSTOR · DELJENI PROFIL</div>
+  <h1>Sprejmi povabilo</h1>
+  <p class="lead">Nekdo ti je odprl vrata v svoj BLINKITA prostor. Pred potrditvijo si oglej, do česa boš dobil oziroma dobila dostop.</p>
+  <div id="loading" class="status">Preverjam povabilo …</div>
+  <div id="invitation" hidden>
+   <div class="details">
+    <div class="detail"><span>Profil</span><strong id="profileName">—</strong></div>
+    <div class="detail"><span>Povabilo poslano na</span><strong id="inviteEmail">—</strong></div>
+    <div class="detail"><span>Dovoljenje</span><strong id="permission">—</strong></div>
+    <div class="detail"><span>Velja v</span><strong id="appName">—</strong></div>
+    <div class="detail"><span>Rok za sprejem</span><strong id="expiry">—</strong></div>
+   </div>
+   <div id="signedIn" hidden>
+    <p class="lead" id="signedInAs"></p>
+    <div class="actions">
+     <button class="primary" id="acceptButton">Sprejmi povabilo</button>
+     <button id="switchAccount">Zamenjaj račun</button>
+    </div>
+   </div>
+   <div id="authPanel" hidden>
+    <p class="hint">Za sprejem se prijavi ali ustvari BLINKITA račun z zgornjim e-poštnim naslovom. Če moraš potrditi nov račun, se boš po potrditvi vrnil oziroma vrnila na to povabilo.</p>
+    <div class="tabs">
+     <button type="button" id="loginTab" class="active">Prijava</button>
+     <button type="button" id="registerTab">Ustvari račun</button>
+    </div>
+    <form id="authForm">
+     <label>E-poštni naslov<input id="email" type="email" autocomplete="email" required></label>
+     <label>Geslo<input id="password" type="password" autocomplete="current-password" minlength="10" required></label>
+     <div class="actions"><button class="primary" id="authSubmit" type="submit">Prijavi se</button></div>
+    </form>
+   </div>
+  </div>
+  <div id="done" hidden>
+   <p class="lead">Povabilo je sprejeto. Dovoljenje je zdaj povezano s tvojim BLINKITA računom.</p>
+   <div class="actions"><a href="/" style="color:#f4dfaa;text-decoration:none;font-size:12px">Odpri BLINKITA MULTIVERSE ↗</a></div>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+ </section>
+ <div class="footer">Dostop je oseben in vezan na potrjen e-poštni naslov. Lastnik profila lahko dovoljenje kadar koli prekliče.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search);
+ const invitationToken=params.get("token")||"";
+ const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
+ const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
+ const supabase=window.supabase.createClient(supabaseUrl,supabasePublicKey);
+ const permissionLabels={view:"Ogled",use:"Uporaba",edit:"Urejanje"};
+ const appLabels={"*":"Vseh sedmih svetovih BLINKITA","my-star-origin":"MY STAR ORIGIN","earth-stars":"EARTH STARS","horoscope":"BLINKITA HOROSKOP","planetarium":"BLINKITA PLANETARIUM","my-consciousness":"MY CONSCIOUSNESS","my-blinkita":"MY BLINKITA","calendar-2027":"KOLEDAR 2027"};
+ let mode="login",preview=null,busy=false;
+ function message(value,error=false){$("status").textContent=value||"";$("status").classList.toggle("error",!!error)}
+ function setBusy(value){busy=value;document.querySelectorAll("button").forEach(b=>b.disabled=value)}
+ function showAuth(){ $("authPanel").hidden=false;$("signedIn").hidden=true; }
+ function showSession(session){
+  $("authPanel").hidden=true;$("signedIn").hidden=false;
+  $("signedInAs").textContent="Prijavljen račun: "+(session.user.email||"e-poštni naslov ni prikazan")+". Povabilo sprejmeš samo, če se ta naslov ujema s prejemnikom.";
+ }
+ async function loadSession(){
+  const {data,error}=await supabase.auth.getSession();
+  if(error)throw error;
+  if(data.session)showSession(data.session);else showAuth();
+ }
+ async function loadPreview(){
+  if(!invitationToken){$("loading").textContent="Povezava ne vsebuje veljavnega povabila.";message("Odpri celotno povezavo iz e-pošte.",true);return;}
+  try{
+   const response=await fetch("/api/profile-invitations/preview?token="+encodeURIComponent(invitationToken),{headers:{Accept:"application/json"},cache:"no-store"});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"Povabila ni mogoče preveriti.");
+   preview=data.invitation;
+   $("profileName").textContent=preview.profile_name;
+   $("inviteEmail").textContent=preview.invited_email;
+   $("permission").textContent=permissionLabels[preview.permission_level]||preview.permission_level;
+   $("appName").textContent=appLabels[preview.app_key]||preview.app_key;
+   $("expiry").textContent=new Intl.DateTimeFormat("sl-SI",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(new Date(preview.expires_at))+" UTC";
+   $("loading").hidden=true;$("invitation").hidden=false;
+   $("email").value=preview.invited_email;
+   await loadSession();
+  }catch(error){$("loading").textContent="Povabila ni mogoče prikazati.";message(error.message,true);}
+ }
+ async function accept(){
+  if(busy)return;
+  setBusy(true);message("Preverjam račun in aktiviram dovoljenje …");
+  try{
+   const {data:{session}}=await supabase.auth.getSession();
+   if(!session)throw new Error("Najprej se prijavi v BLINKITA račun.");
+   const response=await fetch("/api/profile-invitations/accept",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({token:invitationToken})});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"Povabila ni mogoče sprejeti.");
+   $("invitation").hidden=true;$("done").hidden=false;message("Dostop je uspešno aktiviran.");
+  }catch(error){message(error.message,true);}
+  finally{setBusy(false);}
+ }
+ $("acceptButton").addEventListener("click",accept);
+ $("switchAccount").addEventListener("click",async()=>{
+  await supabase.auth.signOut();showAuth();$("password").value="";message("Odjavljen račun. Zdaj se prijavi z naslovom, na katerega je bilo poslano povabilo.");
+ });
+ $("loginTab").addEventListener("click",()=>setMode("login"));
+ $("registerTab").addEventListener("click",()=>setMode("register"));
+ function setMode(next){
+  mode=next;$("loginTab").classList.toggle("active",mode==="login");$("registerTab").classList.toggle("active",mode==="register");
+  $("authSubmit").textContent=mode==="login"?"Prijavi se":"Ustvari račun";
+  $("password").autocomplete=mode==="login"?"current-password":"new-password";
+  message("");
+ }
+ $("authForm").addEventListener("submit",async event=>{
+  event.preventDefault();if(busy)return;
+  const email=$("email").value.trim(),password=$("password").value;
+  if(email.toLowerCase()!==String(preview?.invited_email||"").toLowerCase()){message("Uporabi e-poštni naslov, na katerega je bilo poslano povabilo.",true);return;}
+  if(mode==="register"&&password.length<10){message("Geslo mora vsebovati najmanj 10 znakov.",true);return;}
+  setBusy(true);message(mode==="login"?"Prijavljam …":"Ustvarjam BLINKITA račun …");
+  try{
+   if(mode==="login"){
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
+    showSession(data.session);message("Prijava uspešna. Zdaj lahko sprejmeš povabilo.");
+   }else{
+    const redirect=location.origin+location.pathname+location.search;
+    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:redirect}});if(error)throw error;
+    if(data.session){showSession(data.session);message("Račun je ustvarjen. Zdaj lahko sprejmeš povabilo.");}
+    else message("Preveri e-pošto in potrdi račun. Nato se vrni na to povezavo in se prijavi.");
+   }
+  }catch(error){message(error.message||"Prijava trenutno ni uspela.",true);}
+  finally{setBusy(false);}
+ });
+ supabase.auth.onAuthStateChange((_event,session)=>{if(session&&preview)showSession(session);});
+ loadPreview();
+})();
+</script>
+</body>
+</html>
