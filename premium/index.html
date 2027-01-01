@@ -569,7 +569,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
-<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
+<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><h3 class="archive-subtitle">Arhivirani profili</h3><div class="profile-list" id="archivedProfileList"><p class="empty">Arhivirani profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
 <form id="natalForm" novalidate>
 <div class="form-grid">
 <label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
@@ -1100,26 +1100,54 @@ async function profileApiRequest(path,method="GET",body){
 }
 async function loadProfiles(){
  const requestId=++profileLoadSequence,userId=currentSessionUserId,list=$("profileList");
- $("profileStatus").textContent="Nalagam shranjene profile …";let data;
- try{const response=await profileApiRequest("/api/profiles?app_key=my-star-origin");data=response.profiles||[];}
- catch(error){if(requestId===profileLoadSequence&&userId===currentSessionUserId){list.replaceChildren();$("profileStatus").textContent="Profilov trenutno ni mogoče naložiti: "+error.message;}return;}
+ $("profileStatus").textContent="Nalagam shranjene profile …";let data=[],activeProfileId=null,archived=[];
+ try{
+  const response=await profileApiRequest("/api/profiles?app_key=my-star-origin");data=response.profiles||[];
+  const active=await profileApiRequest("/api/profile?app_key=my-star-origin");activeProfileId=active.profile?.id||null;
+  const archivedResponse=await profileApiRequest("/api/profiles?app_key=my-star-origin&include_archived=true");archived=archivedResponse.profiles||[];
+ }catch(error){if(requestId===profileLoadSequence&&userId===currentSessionUserId){list.replaceChildren();$("profileStatus").textContent="Arhiva trenutno ni mogoče naložiti: "+error.message;}return;}
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
- if(!data.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
  const fragment=document.createDocumentFragment();
- data.forEach((profile,index)=>{
+ if(!data.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Trenutno nimaš aktivnih rojstnih profilov.";fragment.append(empty);}
+ data.forEach(profile=>{
   const item=document.createElement("div");item.className="profile-item";
-  const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
-  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place+(profile.id===activeProfileId?" · trenutno uporabljen v tem svetu":"");
+  const info=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
+  title.textContent=profile.profile_name;detail.textContent=profile.birth_date+" · "+profile.birth_place+(profile.id===activeProfileId?" · trenutno uporabljen v tem svetu":"");
   info.append(title,detail);
   const actions=document.createElement("div");actions.className="profile-actions";
-  const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
-  const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));
-  const del=document.createElement("button");del.type="button";del.textContent="Izbriši";del.addEventListener("click",()=>deleteSavedProfile(profile));
-  actions.append(open,rename,del);item.append(info,actions);fragment.append(item);
+  const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));actions.append(open);
+  if(profile.is_owner||profile.permission_level==="edit"){const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));actions.append(rename);}
+  if(profile.is_owner){const archive=document.createElement("button");archive.type="button";archive.textContent="Arhiviraj";archive.addEventListener("click",()=>deleteSavedProfile(profile));actions.append(archive);}
+  item.append(info,actions);fragment.append(item);
  });
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
  list.replaceChildren(fragment);
- $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
+ const archivedList=$("archivedProfileList");
+ if(archivedList){
+  const archivedFragment=document.createDocumentFragment();
+  if(!archived.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Arhiviranih profilov še ni.";archivedFragment.append(empty);}
+  archived.forEach(profile=>{
+   const item=document.createElement("div");item.className="profile-item";
+   const info=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
+   title.textContent=profile.profile_name;detail.textContent=profile.birth_date+" · "+profile.birth_place+" · arhiviran "+(profile.archived_at?new Date(profile.archived_at).toLocaleDateString():"");
+   info.append(title,detail);
+   const actions=document.createElement("div");actions.className="profile-actions";
+   const restore=document.createElement("button");restore.type="button";restore.textContent="Obnovi";restore.addEventListener("click",()=>restoreSavedProfile(profile));actions.append(restore);
+   item.append(info,actions);archivedFragment.append(item);
+  });
+  archivedList.replaceChildren(archivedFragment);
+ }
+ $("profileStatus").textContent=data.length+" aktivnih · "+archived.length+" arhiviranih profilov";
+}
+async function restoreSavedProfile(profile){
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
+ if(!confirm("Obnovim profil »"+profile.profile_name+"« v aktivni zasebni arhiv?"))return;
+ if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+ try{
+  await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"/restore","POST");
+  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+  $("profileStatus").textContent="Profil je obnovljen.";await loadProfiles();
+ }catch(error){if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Profila ni bilo mogoče obnoviti: "+error.message;}
 }
 async function renameSavedProfile(profile){
  const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
