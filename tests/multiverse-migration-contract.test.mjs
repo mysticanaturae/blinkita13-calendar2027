@@ -63,7 +63,9 @@ test("MY STAR ORIGIN birth-data changes are audited transactionally", () => {
   assert.match(starOriginSql, /create table if not exists public\.profile_change_audit/i);
   assert.match(starOriginSql, /create or replace function public\.create_natal_profile_from_star_origin/i);
   assert.match(starOriginSql, /create or replace function public\.update_natal_profile_from_star_origin/i);
+  assert.match(starOriginSql, /action in \\(\x27birth_profile_created\x27,\x27birth_profile_updated\x27,\x27profile_archived\x27\\)/i);
   assert.match(starOriginSql, /insert into public\.profile_change_audit/i);
+  assert.match(starOriginSql, /as \$\$[\s\S]*?birth_profile_created[\s\S]*?end;\n\$\$;/i);
   assert.match(starOriginSql, /for update/i);
   assert.match(starOriginSql, /app_key = 'my-star-origin'/i);
   assert.match(starOriginSql, /permission_level = 'edit'/i);
@@ -75,4 +77,11 @@ test("MY STAR ORIGIN archive is soft-delete and service-role only", () => {
   assert.match(starOriginSql, /delete from public\.user_active_profiles/i);
   assert.match(starOriginSql, /grant execute on function public\.create_natal_profile_from_star_origin\(uuid,jsonb\) to service_role/i);
   assert.match(starOriginSql, /grant execute on function public\.archive_natal_profile_from_star_origin\(uuid,uuid\) to service_role/i);
+});
+
+test("delegated birth-data edits are limited to MY STAR ORIGIN and active edit grants", () => {
+  assert.match(starOriginSql, /pp\.app_key = '\*' or pp\.app_key = 'my-star-origin'/i);
+  assert.match(starOriginSql, /pp\.permission_level = 'edit'/i);
+  assert.match(starOriginSql, /pp\.revoked_at is null/i);
+  assert.match(starOriginSql, /pp\.expires_at is null or pp\.expires_at > now\(\)/i);
 });
