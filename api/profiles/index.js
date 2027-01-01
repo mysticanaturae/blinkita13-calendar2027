@@ -1,4 +1,4 @@
-const {authenticateRequest,handleCors,listAccessibleProfiles,createOwnedProfile}=require("../../lib/multiverse-profiles");
+const {authenticateRequest,handleCors,assertAppKey,httpError,listAccessibleProfiles,createOwnedProfile}=require("../../lib/multiverse-profiles");
 module.exports=async function handler(req,res){
   if(handleCors(req,res,"GET, POST")) return;
   res.setHeader("Cache-Control","private, no-store, max-age=0, must-revalidate");
@@ -8,6 +8,7 @@ module.exports=async function handler(req,res){
     if(req.method==="GET") return res.status(200).json({profiles:await listAccessibleProfiles(user.id, req.query?.app_key || "my-blinkita")});
     if(req.method==="POST"){
       const body=typeof req.body==="string"?JSON.parse(req.body):(req.body||{});
+      if(assertAppKey(body.app_key||"")!=="my-star-origin") throw httpError(403,"Ustvarjanje rojstnih profilov je mogoče samo v MY STAR ORIGIN.");
       const profile=await createOwnedProfile(user.id,body);
       return res.status(201).json({profile});
     }
