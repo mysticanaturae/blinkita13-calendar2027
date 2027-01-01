@@ -19,6 +19,11 @@ create unique index if not exists planetarium_daily_lights_date_user_unique
   on public.planetarium_daily_lights (reading_date, user_id)
   where user_id is not null;
 
+-- Keep the foreign-key cleanup and user lookup efficient independently of the date key.
+create index if not exists planetarium_daily_lights_user_id_idx
+  on public.planetarium_daily_lights (user_id)
+  where user_id is not null;
+
 create or replace function public.record_planetarium_daily_light(
   p_user_id uuid,
   p_visitor_key_hash text,
@@ -29,8 +34,8 @@ create or replace function public.record_planetarium_daily_light(
   p_map_lon numeric
 ) returns jsonb
 language plpgsql
-security definer
-set search_path = public, pg_temp
+security invoker
+set search_path = ''
 as $$
 declare
   v_light public.planetarium_daily_lights%rowtype;
@@ -42,7 +47,7 @@ begin
       raise exception 'INVALID_USER_KEY_HASH';
     end if;
 
-    perform pg_advisory_xact_lock(hashtextextended(p_user_id::text || ':' || p_reading_date::text, 0));
+    perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text || ':' || p_reading_date::text, 0));
 
     select * into v_light
     from public.planetarium_daily_lights
@@ -60,7 +65,7 @@ begin
         delete from public.planetarium_daily_lights
         where reading_date = p_reading_date and visitor_key_hash = p_visitor_key_hash and user_id is null;
       end if;
-      return jsonb_build_object('ok', true, 'reading_date', p_reading_date);
+      return pg_catalog.jsonb_build_object('ok', true, 'reading_date', p_reading_date);
     end if;
 
     if p_visitor_key_hash is not null then
@@ -99,6 +104,7 @@ $$;
 
 revoke all on function public.record_planetarium_daily_light(uuid,text,text,date,text,numeric,numeric)
   from public, anon, authenticated;
+grant select, insert, update, delete on public.planetarium_daily_lights to service_role;
 grant execute on function public.record_planetarium_daily_light(uuid,text,text,date,text,numeric,numeric)
   to service_role;
 
