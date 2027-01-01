@@ -39,8 +39,8 @@ begin
         )
       );
   end if;
-end
-$$;
+end;
+$;
 
 -- 2. Profile permissions.
 create table if not exists public.profile_permissions (
