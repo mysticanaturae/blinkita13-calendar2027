@@ -1,6 +1,6 @@
 # BLINKITA MULTIVERSE — Shared Profile API
 
-Status: architecture contract; implementation not yet applied.
+Status: development implementation committed; database migration, configuration and end-to-end validation remain pending.
 Branch: feature/blinkita-multiverse-portal
 
 ## 1. Core ownership rules
@@ -186,7 +186,24 @@ Email-based invitations are now implemented on the development branch:
 - No production deployment or live email has been performed.
 - End-to-end tests remain pending in a separate test environment.
 
-## 11. Implementation sequence
+## 11. Invitation acceptance and MY BLINKITA UI — committed
+
+- `GET /api/profile-invitations/preview?token=<raw-token>` validates the high-entropy invitation token and returns only the profile display name, invited email, app scope, permission level and expiry. No raw token or token hash is returned.
+- `accept-invitation.html?token=<raw-token>` displays the invitation details, supports sign-in or account creation, and requires an explicit acceptance click.
+- Signup redirects back to the same invitation URL so the recipient can confirm their email and return to complete acceptance.
+- `my-blinkita/index.html` provides a first management surface: profile list, owner-only invitation creation, invitation history and cancellation of pending invitations.
+- The Multiverse landing page now links to MY BLINKITA.
+
+### Remaining validation and known boundaries
+
+- Configure Supabase Auth's allowed redirect URLs to include the exact acceptance page URL.
+- Configure the Resend environment variables documented above and verify the sender.
+- The new database migrations still need review and application in a non-production/test Supabase environment.
+- The acceptance page and dashboard have not yet been exercised against a live test account.
+- Profile birth-data editing, archive/restore UI, direct permission editing, and complete membership management remain separate follow-up work.
+- The initial dashboard is a functional first pass, not yet a finished account center.
+
+## 12. Implementation sequence
 
 1. Implement shared server-side authorization helpers and profile endpoints.
 2. Add automated tests for ownership, delegated view/use/edit, app scope, expiry, revocation, archive and entitlement boundaries.
