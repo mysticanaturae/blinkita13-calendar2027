@@ -1138,6 +1138,10 @@ async function loadProfiles(){
   archivedList.replaceChildren(archivedFragment);
  }
  $("profileStatus").textContent=data.length+" aktivnih · "+archived.length+" arhiviranih profilov";
+ const activeProfile=data.find(profile=>profile.id===activeProfileId);
+ if(activeProfile&&currentProfileId!==activeProfile.id&&openingProfileId!==activeProfile.id){
+  await openSavedProfile(activeProfile);
+ }
 }
 async function restoreSavedProfile(profile){
  const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
