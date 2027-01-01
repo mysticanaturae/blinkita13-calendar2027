@@ -71,7 +71,7 @@ test("daily presence uses a stable account identity and atomically claims a gues
   assert.match(migration, /pg_advisory_xact_lock/i);
   assert.match(migration, /security invoker/i);
   assert.match(migration, /set search_path = ''/i);
-  assert.match(migration, /grant select, insert, update, delete on public\\.planetarium_daily_lights to service_role/i);
+  assert.match(migration, /grant select, insert, update, delete on public\.planetarium_daily_lights to service_role/i);
   assert.match(migration, /create index if not exists planetarium_daily_lights_user_id_idx/i);
   assert.match(migration, /visitor_key_hash\s*=\s*p_visitor_key_hash/i);
   assert.match(migration, /visitor_key_hash\s*=\s*p_user_key_hash/i);
