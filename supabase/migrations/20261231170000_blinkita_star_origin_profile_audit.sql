@@ -8,7 +8,7 @@ create table if not exists public.profile_change_audit (
   profile_id uuid not null references public.natal_profiles(id) on delete restrict,
   actor_user_id uuid references auth.users(id) on delete set null,
   app_key text not null check (app_key = 'my-star-origin'),
-  action text not null check (action in ('birth_profile_updated','profile_archived')),
+  action text not null check (action in ('birth_profile_created','birth_profile_updated','profile_archived')),
   previous_values jsonb,
   new_values jsonb,
   created_at timestamptz not null default now()
