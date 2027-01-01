@@ -23,8 +23,8 @@ const permissionSql = await readFile(
 test("daily light RPC is invoker-only and restricted to the trusted server role", () => {
   assert.match(dailyLightSql, /security invoker/i);
   assert.match(dailyLightSql, /set search_path = ''/i);
-  assert.match(dailyLightSql, /revoke all on function public\\.record_planetarium_daily_light\\([^)]+\\)\\s+from public, anon, authenticated/i);
-  assert.match(dailyLightSql, /grant execute on function public\\.record_planetarium_daily_light\\([^)]+\\)\\s+to service_role/i);
+  assert.match(dailyLightSql, /revoke all on function public\.record_planetarium_daily_light\([^)]+\)\s+from public, anon, authenticated/i);
+  assert.match(dailyLightSql, /grant execute on function public\.record_planetarium_daily_light\([^)]+\)\s+to service_role/i);
   assert.doesNotMatch(dailyLightSql, /security definer/i);
 });
 
