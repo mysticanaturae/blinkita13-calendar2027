@@ -128,3 +128,42 @@ test("payment webhook event table is restricted to server-side processing", () =
   assert.match(databaseHardeningSql, /revoke all on table public\.planetarium_payment_events from anon, authenticated/i);
   assert.match(databaseHardeningSql, /grant select, insert, update, delete on table public\.planetarium_payment_events to service_role/i);
 });
+
+
+const sharedProfilesSql = await readFile(
+  new URL("../supabase/migrations/20261231130000_blinkita_multiverse_shared_profiles.sql", import.meta.url),
+  "utf8"
+);
+const profileApiSource = await readFile(
+  new URL("../lib/multiverse-profiles.js", import.meta.url),
+  "utf8"
+);
+const premiumUiSource = await readFile(
+  new URL("../premium/index.html", import.meta.url),
+  "utf8"
+);
+
+test("natal profile data is accessed through the authenticated server API only", () => {
+  assert.ok(sharedProfilesSql.includes("revoke all on table public.natal_profiles from public, anon, authenticated;"));
+  assert.ok(sharedProfilesSql.includes('drop policy if exists "Planetarium members and owner can update own natal profiles"'));
+});
+
+test("profile API validation matches database name and required location constraints", () => {
+  assert.ok(profileApiSource.includes("name.length>70"));
+  assert.ok(profileApiSource.includes("values.latitude===null"));
+  assert.ok(profileApiSource.includes("values.longitude===null"));
+  assert.ok(profileApiSource.includes("!values.time_zone"));
+  assert.ok(profileApiSource.includes("lat===null"));
+  assert.ok(profileApiSource.includes("lon===null"));
+  assert.ok(premiumUiSource.includes("name.length>70"));
+});
+
+test("daily light records are not directly writable through browser Data API roles", () => {
+  const daily = readFileSync(new URL("../supabase/migrations/20270101090000_planetarium_daily_light_identity.sql", import.meta.url), "utf8");
+  assert.ok(daily.includes("revoke all on table public.planetarium_daily_lights from public, anon, authenticated;"));
+});
+
+test("invitation acceptance verifies the invitation owner actually owns the profile", () => {
+  assert.ok(invitationSql.includes("user_id = v_invitation.owner_user_id"));
+  assert.ok(invitationSql.includes("INVITATION_PROFILE_OWNER_MISMATCH"));
+});
