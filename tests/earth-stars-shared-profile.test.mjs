@@ -77,8 +77,8 @@ test("daily presence uses a stable account identity and atomically claims a gues
 test("Horoscope and Earth Stars share the same anonymous visitor token and claim guest reads after sign-in", () => {
   assert.match(horoscope, /blinkita13_daily_light_visitor_v1/);
   assert.match(earthStars, /blinkita13_daily_light_visitor_v1/);
-  assert.match(horoscope, /claimExistingDailyLight\\(session\\)/);
-  assert.match(earthStars, /claimExistingDailyLight\\(session\\)/);
+  assert.ok(horoscope.includes("claimExistingDailyLight(session)"));
+  assert.ok(earthStars.includes("claimExistingDailyLight(session)"));
   assert.match(horoscope, /blinkita13_daily_light_read_/);
   assert.match(earthStars, /blinkita13_daily_light_read_/);
 });
