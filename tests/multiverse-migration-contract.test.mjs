@@ -108,7 +108,7 @@ const databaseHardeningSql = await readFile(
 test("public trigger-only signup function cannot be called through the Data API", () => {
   assert.match(databaseHardeningSql, /revoke all on function public\\.younique_handle_new_user\\(\\) from public, anon, authenticated/i);
   assert.match(databaseHardeningSql, /grant execute on function public\\.younique_handle_new_user\\(\\) to service_role/i);
-  assert.match(databaseHardeningSql, /trigger function execute is checked when the trigger is created/i);
+  assert.match(databaseHardeningSql, /PostgreSQL checks EXECUTE permission when CREATE TRIGGER is issued/i);
 });
 
 test("Planetarium membership timestamp trigger has a fixed empty search path", () => {
