@@ -203,7 +203,38 @@ Email-based invitations are now implemented on the development branch:
 - Profile birth-data editing, archive/restore UI, direct permission editing, and complete membership management remain separate follow-up work.
 - The initial dashboard is a functional first pass, not yet a finished account center.
 
-## 12. Implementation sequence
+## 12. Security review corrections — committed
+
+A review of the current development implementation found and corrected these issues:
+
+- Planetarium membership was being treated as global BASIC membership for profile quotas. Global profile entitlements now come only from `younique_memberships`; Planetarium remains a separate product membership.
+- Archived owned profiles were still appearing in the ordinary active profile list and counted against active profile creation limits. The active list and quota now exclude archived profiles. The legacy single-profile lookup also excludes archived profiles.
+- A previously selected profile that has since been archived or whose delegated `use` permission expired/revoked no longer blocks the app from resolving another unambiguous eligible profile.
+- Invitation acceptance URLs now use a no-referrer policy to avoid sending the token URL as a referrer.
+
+Permission grant and revoke operations now use database functions in a single transaction. Each operation validates profile ownership, writes the permission change and its audit event atomically. The API server invokes these functions using the service role; direct client execution remains revoked.
+
+New migration:
+`supabase/migrations/20261231160000_blinkita_transactional_profile_permissions.sql`
+
+### Security test cases still required
+
+Before applying migrations or deploying, verify at minimum:
+
+1. A user cannot read a profile by guessing its UUID without an active grant.
+2. A `view` grant cannot select a profile for `use` or `edit`.
+3. A grant for one app does not authorize access in another app; `*` applies to all allowed apps.
+4. Expired and revoked grants stop access immediately.
+5. Archiving a profile stops both owner and delegate app access.
+6. A stale active-profile selection falls back safely or returns no profile; it never returns an inaccessible profile.
+7. Only the owner can grant/revoke permissions or create/cancel invitations.
+8. An invitation can be accepted only once, before expiry, by a confirmed matching email.
+9. A concurrent or repeated invitation acceptance cannot create duplicate active grants.
+10. A Planetarium-only subscription does not increase global profile quota.
+
+No automated integration test has yet been run. These are required test cases, not claimed test results.
+
+## 13. Implementation sequence
 
 1. Implement shared server-side authorization helpers and profile endpoints.
 2. Add automated tests for ownership, delegated view/use/edit, app scope, expiry, revocation, archive and entitlement boundaries.
