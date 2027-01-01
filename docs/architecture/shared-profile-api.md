@@ -121,6 +121,28 @@ The server verifies ownership or an active `use` permission scoped to the app or
 - CALENDAR 2027 keeps its own calendar settings and entries while optionally using the selected profile.
 - MY BLINKITA coordinates account, profile, permissions, membership and shared archive; app-specific histories remain owned by their respective app domains.
 
+## 9. First implementation stage — committed
+
+The first server-side foundation is now present on this development branch:
+
+- `lib/multiverse-profiles.js`: token authentication wrapper, canonical app-key allowlist, server-only database access, owner/delegate permission checks, app-scoped profile listing, membership-based profile creation limits, and per-app active-profile selection.
+- `GET /api/profiles?app_key=<key>`: lists owned profiles and profiles shared with the user for that app scope.
+- `POST /api/profiles`: creates an owned profile after input validation and membership quota checks.
+- `GET /api/profiles/:id?app_key=<key>`: reads a profile only for its owner or a user with a valid app-scoped view/use/edit grant.
+- `POST /api/profile/active`: stores the selected profile for one application after a use-permission check.
+- `GET /api/profile?app_key=<key>`: returns the active profile for that application, or a safe unambiguous fallback.
+- CORS is restricted to the approved BLINKITA origins; profile responses are private and non-cacheable.
+- Legacy shared-profile lookup no longer guesses by most recently updated profile; it returns a profile only when exactly one owned profile exists.
+- HOROSCOPE profile selection no longer updates `natal_profiles.updated_at`.
+
+### Activation requirements and known limits
+
+- The SQL migration `20261231130000_blinkita_multiverse_shared_profiles.sql` must be applied before these new endpoints can operate; the new tables and `profile_type` / `archived_at` columns do not yet exist in the live database.
+- The new endpoints are committed to the development branch only. No production deployment or Supabase migration has been performed.
+- Birth-data editing, profile archive/restore, permission grant/revocation management, and the user-interface profile selector are not implemented in this stage.
+- End-to-end authorization tests against Supabase remain pending until the migration is applied in a safe test environment.
+- Existing legacy callers without an `app_key` receive only an unambiguous single owned profile. Multi-profile app integration must pass its canonical `app_key` and use the active-profile API.
+
 ## 8. Implementation sequence
 
 1. Implement shared server-side authorization helpers and profile endpoints.
