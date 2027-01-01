@@ -76,6 +76,12 @@ begin
   if p_accepting_user_id = v_invitation.owner_user_id then
     raise exception 'OWNER_CANNOT_ACCEPT_OWN_INVITATION' using errcode = 'P0001';
   end if;
+  if not exists (
+    select 1 from public.natal_profiles
+    where id = v_invitation.profile_id and user_id = v_invitation.owner_user_id
+  ) then
+    raise exception 'INVITATION_PROFILE_OWNER_MISMATCH' using errcode = 'P0001';
+  end if;
   if exists (
     select 1 from public.natal_profiles
     where id = v_invitation.profile_id and archived_at is not null

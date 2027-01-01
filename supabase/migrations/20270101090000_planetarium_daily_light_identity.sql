@@ -104,6 +104,7 @@ $$;
 
 revoke all on function public.record_planetarium_daily_light(uuid,text,text,date,text,numeric,numeric)
   from public, anon, authenticated;
+revoke all on table public.planetarium_daily_lights from public, anon, authenticated;
 grant select, insert, update, delete on public.planetarium_daily_lights to service_role;
 grant execute on function public.record_planetarium_daily_light(uuid,text,text,date,text,numeric,numeric)
   to service_role;

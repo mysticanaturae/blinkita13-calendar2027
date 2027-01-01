@@ -1152,7 +1152,7 @@ async function restoreSavedProfile(profile){
 async function renameSavedProfile(profile){
  const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
  const next=prompt("Novo ime rojstnega profila:",profile.profile_name);if(next===null)return;
- const name=next.trim();if(!name||name.length>100){$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 100 znakov.";return;}
+ const name=next.trim();if(!name||name.length>70){$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 70 znakov.";return;}
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
  try{await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"?app_key=my-star-origin","PATCH",{...profile,profile_name:name});
   if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;

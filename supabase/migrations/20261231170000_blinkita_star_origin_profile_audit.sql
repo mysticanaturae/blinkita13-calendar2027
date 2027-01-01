@@ -24,8 +24,8 @@ grant select, insert on public.profile_change_audit to service_role;
 create or replace function public.prevent_profile_change_audit_mutation()
 returns trigger
 language plpgsql
-set search_path = public
-as $$
+set search_path = ''
+as $
 begin
   raise exception 'PROFILE_CHANGE_AUDIT_IS_APPEND_ONLY';
 end;
@@ -42,12 +42,24 @@ create or replace function public.create_natal_profile_from_star_origin(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public, auth
+set search_path = pg_catalog, public, auth
 as $$
 declare
   v_profile public.natal_profiles%rowtype;
 begin
   if p_actor_user_id is null or p_payload is null or jsonb_typeof(p_payload) is distinct from 'object' then
+    raise exception 'INVALID_PROFILE_CREATE';
+  end if;
+
+  if nullif(trim(p_payload->>'profile_name'), '') is null
+     or char_length(trim(p_payload->>'profile_name')) > 70
+     or coalesce(p_payload->>'profile_type', '') not in ('self','family','partner','client','other')
+     or nullif(trim(p_payload->>'birth_place'), '') is null
+     or char_length(trim(p_payload->>'birth_place')) > 200
+     or nullif(p_payload->>'latitude', '') is null
+     or nullif(p_payload->>'longitude', '') is null
+     or nullif(trim(p_payload->>'time_zone'), '') is null
+     or char_length(trim(p_payload->>'time_zone')) > 100 then
     raise exception 'INVALID_PROFILE_CREATE';
   end if;
 
@@ -91,7 +103,7 @@ create or replace function public.update_natal_profile_from_star_origin(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public, auth
+set search_path = pg_catalog, public, auth
 as $$
 declare
   v_profile public.natal_profiles%rowtype;
@@ -124,6 +136,17 @@ begin
 
   if not (p_payload ? 'profile_name' and p_payload ? 'birth_date'
       and p_payload ? 'birth_local_time' and p_payload ? 'birth_place') then
+    raise exception 'INVALID_PROFILE_UPDATE';
+  end if;
+
+  if nullif(trim(p_payload->>'profile_name'), '') is null
+     or char_length(trim(p_payload->>'profile_name')) > 70
+     or nullif(trim(p_payload->>'birth_place'), '') is null
+     or char_length(trim(p_payload->>'birth_place')) > 200
+     or nullif(p_payload->>'latitude', '') is null
+     or nullif(p_payload->>'longitude', '') is null
+     or nullif(trim(p_payload->>'time_zone'), '') is null
+     or char_length(trim(p_payload->>'time_zone')) > 100 then
     raise exception 'INVALID_PROFILE_UPDATE';
   end if;
 
@@ -183,7 +206,7 @@ create or replace function public.restore_natal_profile_from_star_origin(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public, auth
+set search_path = pg_catalog, public, auth
 as $$
 declare
   v_profile public.natal_profiles%rowtype;
@@ -219,7 +242,7 @@ create or replace function public.archive_natal_profile_from_star_origin(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public, auth
+set search_path = pg_catalog, public, auth
 as $$
 declare
   v_profile public.natal_profiles%rowtype;

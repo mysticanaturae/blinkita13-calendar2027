@@ -10,7 +10,7 @@ grant execute on function public.younique_handle_new_user()
   to service_role;
 
 -- The payment event table is server-managed; browser roles need no direct privileges.
-revoke all on table public.planetarium_payment_events from anon, authenticated;
+revoke all on table public.planetarium_payment_events from public, anon, authenticated;
 grant select, insert, update, delete on table public.planetarium_payment_events to service_role;
 
 -- The function only uses NEW and pg_catalog.now(); an empty path is sufficient.

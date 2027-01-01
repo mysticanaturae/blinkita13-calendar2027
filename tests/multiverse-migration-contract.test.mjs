@@ -130,18 +130,12 @@ test("payment webhook event table is restricted to server-side processing", () =
 });
 
 
-const sharedProfilesSql = await readFile(
-  new URL("../supabase/migrations/20261231130000_blinkita_multiverse_shared_profiles.sql", import.meta.url),
-  "utf8"
-);
-const profileApiSource = await readFile(
-  new URL("../lib/multiverse-profiles.js", import.meta.url),
-  "utf8"
-);
-const premiumUiSource = await readFile(
-  new URL("../premium/index.html", import.meta.url),
-  "utf8"
-);
+
+const sharedProfilesSql = await readFile(new URL("../supabase/migrations/20261231130000_blinkita_multiverse_shared_profiles.sql", import.meta.url), "utf8");
+const profileApiSource = await readFile(new URL("../lib/multiverse-profiles.js", import.meta.url), "utf8");
+const premiumUiSource = await readFile(new URL("../premium/index.html", import.meta.url), "utf8");
+const starOriginSql = await readFile(new URL("../supabase/migrations/20261231170000_blinkita_star_origin_profile_audit.sql", import.meta.url), "utf8");
+const dailyLightSql = await readFile(new URL("../supabase/migrations/20270101090000_planetarium_daily_light_identity.sql", import.meta.url), "utf8");
 
 test("natal profile data is accessed through the authenticated server API only", () => {
   assert.ok(sharedProfilesSql.includes("revoke all on table public.natal_profiles from public, anon, authenticated;"));
@@ -159,11 +153,16 @@ test("profile API validation matches database name and required location constra
 });
 
 test("daily light records are not directly writable through browser Data API roles", () => {
-  const daily = readFileSync(new URL("../supabase/migrations/20270101090000_planetarium_daily_light_identity.sql", import.meta.url), "utf8");
-  assert.ok(daily.includes("revoke all on table public.planetarium_daily_lights from public, anon, authenticated;"));
+  assert.ok(dailyLightSql.includes("revoke all on table public.planetarium_daily_lights from public, anon, authenticated;"));
 });
 
 test("invitation acceptance verifies the invitation owner actually owns the profile", () => {
   assert.ok(invitationSql.includes("user_id = v_invitation.owner_user_id"));
   assert.ok(invitationSql.includes("INVITATION_PROFILE_OWNER_MISMATCH"));
+});
+
+test("birth-profile SQL pins search paths and enforces existing schema constraints", () => {
+  assert.ok(starOriginSql.includes("set search_path = pg_catalog, public, auth"));
+  assert.ok(starOriginSql.includes("set search_path = ''"));
+  assert.ok(starOriginSql.includes("char_length(trim(p_payload->>'profile_name')) > 70"));
 });

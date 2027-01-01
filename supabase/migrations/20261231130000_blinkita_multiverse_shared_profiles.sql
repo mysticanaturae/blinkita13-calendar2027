@@ -5,7 +5,7 @@
 -- permission audit history, and per-app active profile selection.
 --
 -- IMPORTANT:
--- - Existing natal_profiles ownership and RLS policies are intentionally unchanged.
+-- - Birth-profile access is mediated by authenticated server APIs.
 -- - All access to the new tables is server-side through service_role.
 -- - Every API endpoint using service_role MUST independently verify ownership,
 --   active permissions, app scope, expiry, and revocation.
@@ -41,6 +41,15 @@ begin
   end if;
 end;
 $migration$;
+
+-- Close the legacy direct Data API path. Current clients use the authenticated profile
+-- API, which enforces app scope and profile permissions.
+drop policy if exists "Planetarium members and owner can create own natal profiles" on public.natal_profiles;
+drop policy if exists "Planetarium members and owner can delete own natal profiles" on public.natal_profiles;
+drop policy if exists "Planetarium members and owner can read own natal profiles" on public.natal_profiles;
+drop policy if exists "Planetarium members and owner can update own natal profiles" on public.natal_profiles;
+revoke all on table public.natal_profiles from public, anon, authenticated;
+grant all on table public.natal_profiles to service_role;
 
 -- 2. Profile permissions.
 create table if not exists public.profile_permissions (
