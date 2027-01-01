@@ -1,0 +1,29 @@
+name: Multiverse security tests
+
+on:
+  push:
+    branches:
+      - feature/blinkita-multiverse-portal
+  pull_request:
+    branches:
+      - feature/blinkita-multiverse-portal
+
+jobs:
+  profile-authorization:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check shared profile JavaScript syntax
+        run: |
+          node --check lib/multiverse-profiles.js
+          node --check lib/shared-profile.js
+          node --check api/profiles/index.js
+          node --check api/profiles/[id].js
+          node --check api/profile/active.js
+      - name: Run shared profile authorization tests
+        run: node --test tests/multiverse-profile-access.test.mjs
