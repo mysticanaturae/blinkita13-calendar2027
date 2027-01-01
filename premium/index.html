@@ -1092,11 +1092,23 @@ $("clearForm").addEventListener("click",()=>{
  clearPrivateChartView();
  $("profileName").focus();
 });
+function formatProfileError(error){
+ if(error instanceof Error&&typeof error.message==="string"&&error.message.trim()&&error.message!=="[object Object]")return error.message;
+ if(typeof error==="string"&&error.trim())return error;
+ if(error&&typeof error==="object"){
+  const detail=error.message??error.error??error.details??error.hint;
+  if(typeof detail==="string"&&detail.trim())return detail;
+  try{return JSON.stringify(error)}catch{return "Neznana strukturirana napaka."}
+ }
+ return String(error??"Neznana napaka.");
+}
 async function profileApiRequest(path,method="GET",body){
- const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+ const {data:{session},error}=await db.auth.getSession();if(error)throw new Error(formatProfileError(error));
  if(!session?.access_token)throw new Error("Prijava je potekla. Ponovno se prijavi v BLINKITA račun.");
  const response=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,Accept:"application/json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
- const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Zahteva za profil ni uspela.");return result;
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(formatProfileError(result.error??result.message??("Zahteva za profil ni uspela (HTTP "+response.status+").")));
+ return result;
 }
 async function loadProfiles(){
  const requestId=++profileLoadSequence,userId=currentSessionUserId,list=$("profileList");
@@ -1105,7 +1117,7 @@ async function loadProfiles(){
   const response=await profileApiRequest("/api/profiles?app_key=my-star-origin");data=response.profiles||[];
   const active=await profileApiRequest("/api/profile?app_key=my-star-origin");activeProfileId=active.profile?.id||null;
   const archivedResponse=await profileApiRequest("/api/profiles?app_key=my-star-origin&include_archived=true");archived=archivedResponse.profiles||[];
- }catch(error){if(requestId===profileLoadSequence&&userId===currentSessionUserId){list.replaceChildren();$("profileStatus").textContent="Arhiva trenutno ni mogoče naložiti: "+error.message;}return;}
+ }catch(error){if(requestId===profileLoadSequence&&userId===currentSessionUserId){list.replaceChildren();$("profileStatus").textContent="Arhiva trenutno ni mogoče naložiti: "+formatProfileError(error);}return;}
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
  const fragment=document.createDocumentFragment();
  if(!data.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Trenutno nimaš aktivnih rojstnih profilov.";fragment.append(empty);}
@@ -1191,6 +1203,7 @@ async function openSavedProfile(profile){
  $("placeSearch").value=profile.birth_place;$("latitude").value=profile.latitude;$("longitude").value=profile.longitude;
  $("timeZone").value=profile.time_zone;selectedPlace={label:profile.birth_place,lat:Number(profile.latitude),lon:Number(profile.longitude),timeZone:profile.time_zone};
  const formSnapshot={profileName:$("profileName").value,birthDate:$("birthDate").value,birthTime:$("birthTime").value,placeSearch:$("placeSearch").value,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value,place:{...selectedPlace}};
+ let openStage="rekonstrukcija lokalnega rojstnega časa";
  try{
   const hasSavedUtcInstant=typeof profile.birth_utc_datetime==="string"&&profile.birth_utc_datetime.length>0;
   const resolved=hasSavedUtcInstant?{timeZone:profile.time_zone}:resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
@@ -1209,10 +1222,12 @@ async function openSavedProfile(profile){
   const selectedCandidate=savedCandidate||resolved.selected;
   selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;selectedBirthUtcOffsetSeconds=selectedCandidate.utcOffsetSeconds;
   formSnapshot.utcOffset=selectedBirthUtcOffsetMinutes;formSnapshot.utcOffsetSeconds=selectedBirthUtcOffsetSeconds;
+  openStage="izračun astronomskega rojstnega zemljevida";
   const chart=calculateNatalChart({date:profile.birth_date,time:String(profile.birth_local_time).slice(0,5),latitude:Number(profile.latitude),longitude:Number(profile.longitude),utcOffsetHours:selectedCandidate.utcOffsetHours});
   chart.savedTimeScaleMetadata=profile.time_scale_metadata&&typeof profile.time_scale_metadata==="object"?profile.time_scale_metadata:null;
   if(hasSavedUtcInstant&&chart.utc!==savedInstant.utc)throw new Error("Izračunani UTC-trenutek se ne ujema s shranjenim rojstnim trenutkom. Profil sem ustavila zaradi varnosti.");
-  try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=ephemerisError.message}
+  openStage="dopolnitev položajev z NASA/JPL Horizons";
+  try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=formatProfileError(ephemerisError)}
   const requestIsCurrent=()=>requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence;
   if(!requestIsCurrent())return;
   const formIsUnchanged=$("profileName").value===formSnapshot.profileName&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.placeSearch&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value===formSnapshot.timeZone&&selectedPlace?.label===formSnapshot.place.label&&selectedPlace?.lat===formSnapshot.place.lat&&selectedPlace?.lon===formSnapshot.place.lon&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset&&selectedBirthUtcOffsetSeconds===formSnapshot.utcOffsetSeconds;
@@ -1222,8 +1237,10 @@ async function openSavedProfile(profile){
    $("saveStatus").textContent="Podatki obrazca so se med odpiranjem spremenili. Izračun starega profila ni bil prikazan. Ko končaš urejanje, izračunaj nov zemljevid.";
    return;
   }
+  openStage="shranjevanje aktivnega profila";
   await profileApiRequest("/api/profile/active","POST",{app_key:"my-star-origin",profile_id:profile.id});
   currentProfileId=profile.id;lastChart=chart;
+  openStage="izris osebnega zemljevida";
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
   $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
@@ -1233,7 +1250,8 @@ async function openSavedProfile(profile){
    openingProfileId=null;currentProfileId=null;lastChart=null;
    $("saveProfile").textContent="Shrani rojstni profil";
    $("result").hidden=true;$("result").classList.remove("visible");
-   $("profileStatus").textContent="Profila ni bilo mogoče odpreti ali sinhronizirati: "+error.message;
+   console.error("[MY STAR ORIGIN] Profile open failed at stage: "+openStage,error);
+   $("profileStatus").textContent="Profila ni bilo mogoče odpreti ("+openStage+"): "+formatProfileError(error);
   }
  }finally{
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
