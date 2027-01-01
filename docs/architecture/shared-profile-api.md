@@ -160,7 +160,33 @@ The owner-managed permission lifecycle is now implemented on the development bra
 - Grant creation/replacement and audit insertion currently use sequential server-side database requests, not a single database transaction. A later hardening step should move this lifecycle into a transactional database function or equivalent.
 - No live Supabase test has been run because the migration is not applied. Do not treat the endpoints as production-ready until migration, integration tests and UI are complete.
 
-## 10. Implementation sequence
+## 10. Email invitation stage — committed
+
+Email-based invitations are now implemented on the development branch:
+
+- `POST /api/profiles/:id/invitations`: profile owner invites an email address with one app scope (or all apps), permission level and expiry (1–30 days; default 7).
+- `GET /api/profiles/:id/invitations`: owner lists current and historical invitations.
+- `DELETE /api/profiles/:id/invitations?invitation_id=<uuid>`: owner cancels a pending invitation. An accepted invitation must be revoked through the permission-management endpoint instead.
+- `POST /api/profile-invitations/accept`: authenticated recipient accepts the invitation.
+- Invitation tokens are generated with cryptographic randomness; only SHA-256 hashes are stored. Raw tokens are sent only in the email link.
+- Acceptance requires a confirmed Supabase Auth email matching the invited address. The invitation cannot be accepted by its owner.
+- SQL function `public.accept_profile_invitation` performs token validation, verified-email matching, permission creation, audit insertion and invitation acceptance atomically.
+- Accepted grants are subject to the same app scope, expiry and revocation checks as direct grants.
+
+### Required Vercel environment variables
+
+- `RESEND_API_KEY`: Resend API key used only by the server.
+- `BLINKITA_INVITE_FROM`: verified sender address, for example `BLINKITA <info@blinkita.si>` after the sender/domain is verified in Resend.
+- `BLINKITA_APP_URL`: optional app base URL; defaults to `https://koledar2027.blinkita.si`.
+
+### Not yet complete
+
+- The acceptance page `/accept-invitation` and the MY BLINKITA invitation UI are not built yet.
+- The live database migration has not been applied, and the Resend environment variables have not been configured or tested.
+- No production deployment or live email has been performed.
+- End-to-end tests remain pending in a separate test environment.
+
+## 11. Implementation sequence
 
 1. Implement shared server-side authorization helpers and profile endpoints.
 2. Add automated tests for ownership, delegated view/use/edit, app scope, expiry, revocation, archive and entitlement boundaries.
