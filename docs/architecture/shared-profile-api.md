@@ -1,0 +1,135 @@
+# BLINKITA MULTIVERSE — Shared Profile API
+
+Status: architecture contract; implementation not yet applied.
+Branch: feature/blinkita-multiverse-portal
+
+## 1. Core ownership rules
+
+- `natal_profiles` is the canonical source for personal birth data.
+- MY STAR ORIGIN is the canonical application for creating and editing birth data.
+- A profile remains owned by its original Supabase Auth user.
+- A delegated `edit` permission allows birth-data edits only through MY STAR ORIGIN, and only while the grant is active and applicable to `my-star-origin` or `*`.
+- Other applications may read/use permitted profile data but must not write birth-data fields.
+- MY BLINKITA manages profiles, permissions, membership, archive and shared navigation; it does not directly edit birth data.
+- Profiles are archived using `archived_at`; normal application flows must not hard-delete them.
+- Profile selection must never change `natal_profiles.updated_at`.
+
+## 2. Canonical application keys
+
+- `my-star-origin`
+- `earth-stars`
+- `horoscope`
+- `planetarium`
+- `my-consciousness`
+- `my-blinkita`
+- `calendar-2027`
+
+These keys are stable identifiers, not display names.
+
+## 3. API contract
+
+### `GET /api/profiles`
+
+Returns profiles the authenticated user owns or is authorized to view/use, including:
+- profile summary and `profile_type`
+- ownership indicator
+- effective permissions
+- archived state
+- membership entitlement summary where relevant
+
+Archived profiles are listed for archive management but are not selectable for normal use.
+
+### `POST /api/profiles`
+
+Creates a profile owned by the authenticated user. The server derives `user_id` from the verified access token. The endpoint validates profile quotas and required birth fields.
+
+### `GET /api/profiles/:id`
+
+Returns a profile only after server-side ownership or active `view` permission validation.
+
+### `PATCH /api/profiles/:id`
+
+Birth-data mutation is permitted only when:
+1. the caller owns the profile, or has an active `edit` grant;
+2. the request originates from the MY STAR ORIGIN application;
+3. the grant applies to `my-star-origin` or `*`, if delegated;
+4. the profile is not archived.
+
+All changed fields are validated and the mutation is audit logged. Other applications cannot use this endpoint to modify birth data.
+
+### `POST /api/profiles/:id/archive`
+
+Soft archives a profile. It rejects archiving a profile that is currently required as the user's only active/self profile unless a safe replacement has first been selected. Audit the action. No hard delete endpoint is exposed in normal application APIs.
+
+### `POST /api/profiles/:id/restore`
+
+Restores a profile for its owner or an explicitly authorized administrator workflow. Restore does not automatically grant access to other users.
+
+### `GET /api/profile?app_key=<key>`
+
+Returns the selected profile for the specified app, plus the user's eligible profile list and effective permissions. The server validates the app key against the canonical allowlist.
+
+### `POST /api/profile/active`
+
+Body:
+```json
+{
+  "app_key": "horoscope",
+  "profile_id": "UUID"
+}
+```
+
+The server verifies ownership or an active `use` permission scoped to the app or `*`, checks that the profile is not archived, checks membership limits where applicable, then upserts `user_active_profiles`. Selection does not update the profile's `updated_at`.
+
+## 4. Permission semantics
+
+- `view`: read permitted profile information.
+- `use`: includes view; allows use in app calculations and features.
+- `edit`: includes use and view; allows mutation only through MY STAR ORIGIN.
+- A grant applies only when not revoked and not expired.
+- App scope is either an exact canonical app key or `*`.
+- The server must evaluate effective permission on every request; a previously selected profile does not preserve access after revocation/expiry.
+- Grant creation, change, revocation and expiry management are audit logged.
+- Ownership is never transferred by sharing.
+
+## 5. Authentication and service-role requirements
+
+- Never accept caller `user_id` as authority from request body, query string or client state.
+- Verify the Supabase access token and derive the authenticated user ID server-side.
+- Keep the service-role key server-only.
+- Because service_role bypasses RLS, every endpoint must independently enforce owner, permission, app scope, expiry, revocation, archive and entitlement checks.
+- Return private/no-store cache headers for personal profile responses.
+- Validate HTTP method, input shape, UUIDs and app keys; avoid leaking database internals in client errors.
+
+## 6. Backward compatibility and migration
+
+- Do not select the newest profile by `updated_at`; viewing or selecting a profile must not affect content timestamps.
+- If there is exactly one eligible owned profile and no active selection, it may be used as a compatibility fallback.
+- If multiple eligible profiles exist, prefer the explicitly classified owned `self` profile.
+- If no unambiguous self profile exists, require explicit selection rather than guessing.
+- Existing rows defaulted to `profile_type = 'other'` remain unchanged until the user classifies them.
+- Keep existing app endpoints working during staged migration; switch one app at a time.
+- Do not apply the existing shared-profile SQL migration until API implementation, tests and migration ordering are reviewed.
+
+## 7. App-specific data boundaries
+
+- MY STAR ORIGIN owns birth-data editing.
+- HOROSCOPE keeps horoscope settings and journal content; journal entries must become profile-scoped.
+- EARTH STARS keeps current location separate from immutable birth place and links public presentations to an explicit profile ID with opt-in visibility.
+- PLANETARIUM keeps sky/observation preferences and history separate from canonical birth data.
+- MY CONSCIOUSNESS keeps Tzolk'in tools and history while using the selected profile where relevant.
+- CALENDAR 2027 keeps its own calendar settings and entries while optionally using the selected profile.
+- MY BLINKITA coordinates account, profile, permissions, membership and shared archive; app-specific histories remain owned by their respective app domains.
+
+## 8. Implementation sequence
+
+1. Implement shared server-side authorization helpers and profile endpoints.
+2. Add automated tests for ownership, delegated view/use/edit, app scope, expiry, revocation, archive and entitlement boundaries.
+3. Migrate MY STAR ORIGIN from direct Supabase table access to the API; replace hard delete with archive.
+4. Add per-app active profile selection.
+5. Migrate HOROSCOPE and make its journal profile-scoped without losing history.
+6. Migrate EARTH STARS, PLANETARIUM, MY CONSCIOUSNESS and CALENDAR 2027.
+7. Add MY BLINKITA management UI.
+8. Apply database migration only after reviewed implementation and tests.
+
+No production deployment or Supabase migration is authorized by this document.
