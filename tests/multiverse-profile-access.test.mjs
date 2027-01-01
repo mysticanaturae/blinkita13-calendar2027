@@ -145,3 +145,26 @@ test("Planetarium membership is not queried for global profile entitlement", asy
   );
   assert.equal(calls.some(call => call.table === "planetarium_memberships"), false);
 });
+
+
+test("an explicit edit grant can edit a birth profile through MY STAR ORIGIN", async () => {
+  installDb({ natal_profiles: [profile()], profile_permissions: [grant({ app_key: "my-star-origin", permission_level: "edit" })] });
+  const result = await profiles.getAccessibleProfile(USER_A, PROFILE, "my-star-origin", "edit");
+  assert.equal(result.permission_level, "edit");
+  assert.equal(result.is_owner, false);
+});
+
+test("an MY STAR ORIGIN-only edit grant cannot edit through another app", async () => {
+  installDb({ natal_profiles: [profile()], profile_permissions: [grant({ app_key: "my-star-origin", permission_level: "edit" })] });
+  await assert.rejects(
+    profiles.getAccessibleProfile(USER_A, PROFILE, "earth-stars", "edit"),
+    error => error.status === 403
+  );
+});
+
+test("a wildcard edit grant remains subject to the MY STAR ORIGIN write endpoint boundary", async () => {
+  installDb({ natal_profiles: [profile()], profile_permissions: [grant({ app_key: "*", permission_level: "edit" })] });
+  const result = await profiles.getAccessibleProfile(USER_A, PROFILE, "my-star-origin", "edit");
+  assert.equal(result.permission_level, "edit");
+  assert.equal(result.is_owner, false);
+});
