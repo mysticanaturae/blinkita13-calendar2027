@@ -1,5 +1,6 @@
-const {authenticateRequest,assertAppKey,getAccessibleProfile,httpError}=require("../../lib/multiverse-profiles");
+const {authenticateRequest,handleCors,assertAppKey,getAccessibleProfile,httpError}=require("../../lib/multiverse-profiles");
 module.exports=async function handler(req,res){
+  if(handleCors(req,res,"GET")) return;
   res.setHeader("Cache-Control","private, no-store, max-age=0, must-revalidate");
   res.setHeader("Pragma","no-cache");
   try{
