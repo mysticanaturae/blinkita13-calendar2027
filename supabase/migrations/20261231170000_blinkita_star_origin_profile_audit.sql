@@ -29,7 +29,7 @@ as $
 begin
   raise exception 'PROFILE_CHANGE_AUDIT_IS_APPEND_ONLY';
 end;
-$;
+$$;
 
 revoke all on function public.prevent_profile_change_audit_mutation() from public, anon, authenticated;
 create trigger profile_change_audit_append_only
@@ -82,7 +82,7 @@ begin
 
   return to_jsonb(v_profile);
 end;
-$;
+$$;
 
 create or replace function public.update_natal_profile_from_star_origin(
   p_actor_user_id uuid,
@@ -211,7 +211,7 @@ begin
 
   return to_jsonb(v_profile);
 end;
-$;
+$$;
 
 create or replace function public.archive_natal_profile_from_star_origin(
   p_actor_user_id uuid,
