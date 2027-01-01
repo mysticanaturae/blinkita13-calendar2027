@@ -21,3 +21,18 @@ test("public Earth Star does not publish birth profile fields", () => {
   assert.match(earthStars, /Javna Earth Star pripada tvojem BLINKITA računu/);
   assert.match(earthStars, /rojstni podatki niso objavljeni na zemljevidu/);
 });
+
+test("Earth Stars calculates private Tzolk'in context from the selected shared birth profile", () => {
+  assert.match(earthStars, /from "\.\.\/assets\/planetarium\/js\/tzolkin\.js"/);
+  assert.match(earthStars, /calculateTzolkin\(today\)/);
+  assert.match(earthStars, /calculatePersonalTzolkinEnergy\(profile\.birth_date,today\)/);
+  assert.match(earthStars, /renderPrivateTzolkin\(activeProfile\)/);
+  assert.match(earthStars, /earthStarTzolkinContext/);
+  assert.match(earthStars, /TVOJ OSEBNI ČAS · ZASEBNI PRIKAZ/);
+});
+
+test("private Tzolk'in birth and daily energies are not auto-copied to the public map", () => {
+  assert.match(earthStars, /Javna Tzolk'in oznaka · neobvezno/);
+  assert.match(earthStars, /tzolkin_energy:\$\("lightTzolkin"\)\.value/);
+  assert.doesNotMatch(earthStars, /\$\("lightTzolkin"\)\.value\s*=\s*personal\./);
+});
