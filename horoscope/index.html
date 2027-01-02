@@ -305,17 +305,19 @@ let session=null,isPremium=false,profile=null,lastReading=null,currentTier="GUES
 const token=()=>{let t=localStorage.getItem("blinkita13_daily_light_visitor_v1");if(!t){t=crypto.randomUUID();localStorage.setItem("blinkita13_daily_light_visitor_v1",t)}return t};
 const dailyPresenceMarker=(date=today)=>"blinkita13_daily_light_read_"+date;
 async function recordButterflyActivity(activity,date=today){
- if(!session?.access_token)return;
- try{await fetch("/api/lights/galactic-butterfly-activity",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({activity,activity_date:date})})}catch(error){console.info("Galactic Butterfly activity marker could not be saved.");}
+ if(!session?.access_token)return false;
+ try{
+  const response=await fetch("/api/lights/galactic-butterfly-activity",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({activity,activity_date:date})});
+  return response.ok;
+ }catch(error){console.info("Galactic Butterfly activity marker could not be saved.");return false;}
 }
 let horoscopeReadTimer=null,horoscopeReadRecorded=false;
 function scheduleHoroscopeReadMarker(){
  if(horoscopeReadTimer)clearTimeout(horoscopeReadTimer);
- if(horoscopeReadRecorded||!session?.access_token)return;
+ if(horoscopeReadRecorded||!session?.access_token||!lastReading||document.visibilityState!=="visible")return;
  horoscopeReadTimer=setTimeout(async()=>{
   if(document.visibilityState!=="visible")return;
-  await recordButterflyActivity("horoscope",today);
-  horoscopeReadRecorded=true;
+  if(await recordButterflyActivity("horoscope",today))horoscopeReadRecorded=true;
  },10000);
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleHoroscopeReadMarker();});
