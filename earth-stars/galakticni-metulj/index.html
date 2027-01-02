@@ -6,99 +6,98 @@
 <title>GALAKTIČNI METULJ · EARTH STARS · BLINKITA</title>
 <meta name="description" content="260 energij, prostovoljno povezovanje ljudi in skupna vizija zavestnega sodelovanja.">
 <style>
-:root{color-scheme:dark;--night:#06152b;--deep:#0b2441;--gold:#d8b66b;--cream:#fff7e8;--muted:#aebed0;--line:#34516e;--aqua:#80c9d1;--emerald:#8bc4a8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#1a4058 0,#091d34 44%,#030b18 100%);font-family:Arial,sans-serif}
-.mv-global-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040;font:10px Arial,sans-serif}
-.mv-global-nav a{display:inline-flex;align-items:center;min-height:30px;padding:6px 9px;border:1px solid transparent;border-radius:999px;color:#dce5e8;text-decoration:none;letter-spacing:.09em;white-space:nowrap}.mv-global-nav a:hover{border-color:#b99b6077;color:#f1dfb6}.mv-global-nav .mv-home{font:600 11px Georgia,serif;letter-spacing:.19em;color:var(--gold)}.mv-global-nav nav{display:flex;gap:3px;flex-wrap:wrap}
-header{text-align:center;padding:58px 18px 40px;border-bottom:1px solid #b99b6033;background:radial-gradient(ellipse at 50% 10%,#275a5b88,transparent 70%)}
-.eyebrow{color:var(--emerald);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
-h1{font:400 clamp(36px,6vw,68px)/1.08 Georgia,serif;margin:15px 0 12px;color:#fff1d2}
-header p{max-width:780px;margin:0 auto;color:#d3dfe7;font:15px/1.8 Georgia,serif}
-main{max-width:1160px;margin:auto;padding:28px 18px 70px}
-.panel{margin:17px 0;padding:clamp(18px,3vw,28px);border:1px solid #8b754a88;border-radius:18px;background:linear-gradient(145deg,#112f49e8,#07182beF);box-shadow:0 18px 48px #0004}
-h2{font:400 clamp(23px,3vw,31px) Georgia,serif;color:#f5dfae;margin:5px 0 12px}
-p{color:#c6d3de;font-size:13px;line-height:1.75}
-.lead{max-width:850px;font:16px/1.8 Georgia,serif;color:#e5e9e8}
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.principle{padding:16px;border:1px solid #526b7e;border-radius:13px;background:#06172a}
-.principle small{color:var(--gold);font-size:9px;letter-spacing:.15em}.principle h3{font:400 20px Georgia,serif;color:#fff0c8;margin:9px 0}.principle p{margin:0;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-.stat{padding:14px;border:1px solid #34516e;border-radius:12px;background:#06172a}.stat strong{display:block;color:var(--gold);font:400 27px Georgia,serif}.stat small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}
-.grid-wrap{overflow-x:auto;padding-bottom:8px}
-.energy-grid{position:relative;display:grid;grid-template-columns:repeat(31,minmax(0,1fr));grid-template-rows:repeat(10,minmax(58px,auto));gap:5px;min-width:1080px;padding:14px 8px 18px;isolation:isolate}
-.energy-grid:before{content:"";position:absolute;z-index:-1;left:50%;top:5%;bottom:5%;width:3px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(180deg,transparent,#d8b66b,#f9e8b5,#d8b66b,transparent);box-shadow:0 0 16px #e3c47799}
-.energy-grid:after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:20px;height:76%;transform:translate(-50%,-50%);border:1px solid #d8b66b99;border-radius:50%;background:linear-gradient(90deg,#7b5b34,#f5dfae 48%,#7b5b34);box-shadow:0 0 22px #d8b66b88;pointer-events:none}
-.energy-cell{position:relative;min-width:0;min-height:58px;padding:7px 2px;border:1px solid var(--portal-edge);border-radius:10px;background:linear-gradient(145deg,var(--portal-hi),var(--portal-low));text-align:center;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);transition:filter .25s,box-shadow .25s}
-.energy-cell.color-red{--portal-hi:#a94349;--portal-low:#4b1d2a;--portal-edge:#e07a7d;--portal-ink:#ffe1d9}
-.energy-cell.color-white{--portal-hi:#d9d7c9;--portal-low:#777f89;--portal-edge:#fff4dc;--portal-ink:#182b3d}
-.energy-cell.color-blue{--portal-hi:#3679a6;--portal-low:#15344f;--portal-edge:#75bce2;--portal-ink:#e2f4ff}
-.energy-cell.color-yellow{--portal-hi:#b98a32;--portal-low:#55401e;--portal-edge:#f0cf76;--portal-ink:#fff1c5}
-.energy-cell .number{display:block;color:var(--portal-ink);font-size:9px;letter-spacing:.08em}
-.energy-cell strong{color:var(--portal-ink)}
-.energy-cell small{color:var(--portal-ink);opacity:.82}
-.energy-cell.is-awakened{border-color:var(--portal-edge);filter:brightness(1.24) saturate(1.2);box-shadow:0 0 12px var(--portal-edge),inset 0 0 16px var(--portal-edge)}
-.energy-cell.is-awakened .number{color:var(--portal-ink);font-weight:700}
-.energy-cell strong{display:block;margin-top:5px;color:#fff0c8;font:15px Georgia,serif}
-.energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}.energy-cell.is-target{outline:2px solid #ffe5a2;outline-offset:2px;filter:brightness(1.3);box-shadow:0 0 22px #f3d16caa;transform:scale(1.06);z-index:3}.energy-cell.is-target strong,.energy-cell.is-target small,.energy-cell.is-target .number{color:var(--portal-ink)}.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b88;border-radius:10px;background:#d8b66b12;color:#f6e6bf;font-size:12px;line-height:1.6}.energy-cell{scroll-margin:24px}
-.grid-note{font-size:11px;color:#91a7bb}
-.notice{padding:14px 16px;border-left:2px solid var(--gold);background:#d8b66b0c;color:#d4dfE6;font-size:12px;line-height:1.7;margin-top:16px}
-.join-panel{border:1px solid #6b9c8799;background:linear-gradient(145deg,#103a3c,#071d2b)}
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+:root{--gold:#d8ad45;--ink:#26332b;--soft:#d0f0c0;--red:#f28c82;--white:#fff;--blue:#aecbfa;--yellow:#fff475}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#d0f0c0;margin:0;padding:20px;color:#26332b;display:flex;flex-direction:column;align-items:center}
+.mv-global-nav{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;background:#183b2b;border-radius:12px}
+.mv-global-nav a{color:#fff4cf;text-decoration:none;font-size:10px;letter-spacing:.08em;padding:7px 9px}.mv-global-nav nav{display:flex;gap:4px;flex-wrap:wrap}
+header{text-align:center;padding:6px 10px 12px;border:0;background:none}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:#526c45;text-transform:uppercase}
+h1{font-family:'Great Vibes',cursive;font-size:clamp(42px,6vw,58px);font-weight:400;margin:0 0 4px;text-align:center;color:#254b31}
+header p{font-size:18px;margin:0;color:#444}
+main{width:100%;max-width:1600px;margin:0 auto;padding:0 0 40px}
+.matrix-layout{display:grid;grid-template-columns:160px minmax(650px,1fr) 320px;gap:10px;align-items:start;background:rgba(255,255,255,.3);padding:10px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.22);overflow-x:auto}
+#signs{display:grid;grid-template-rows:repeat(20,50px);row-gap:3px;position:sticky;left:0;background:#fff;z-index:2;box-shadow:2px 0 5px rgba(0,0,0,.1)}
+.sign{display:flex;align-items:center;gap:8px;font-size:13px;height:50px;white-space:nowrap;padding-left:5px;overflow:hidden}
+.sign img{width:32px;height:32px;object-fit:contain}
+.matrix-center{min-width:650px}
+#progressBar{margin:0 0 12px;font-size:16px;color:#333;background:rgba(255,255,255,.7);padding:8px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 10px rgba(0,0,0,.06);text-align:center}
+#progressBar strong{font-weight:700}
+#energyGrid{display:grid;grid-template-columns:repeat(13,minmax(38px,1fr));grid-template-rows:repeat(20,50px);gap:3px;min-width:650px;transition:transform .6s ease;animation:breathing 4s ease-in-out infinite}
+@keyframes breathing{0%,100%{transform:scale(1)}50%{transform:scale(1.01)}}
+.energy-cell{display:flex;justify-content:center;align-items:center;border:1px solid #999;font-size:13px;cursor:pointer;border-radius:5px;transition:all .2s;position:relative;min-width:0;padding:0;color:#243342}
+.energy-cell.color-red{background:#f28c82}.energy-cell.color-white{background:#fff}.energy-cell.color-blue{background:#aecbfa}.energy-cell.color-yellow{background:#fff475}
+.energy-cell .number{font-size:13px;letter-spacing:0;color:inherit}
+.energy-cell.is-awakened{filter:brightness(.88) saturate(1.15);border:2px solid #b88917;box-shadow:0 0 7px 2px #d7ad36;z-index:2}
+.energy-cell .portal-status{position:absolute;right:3px;bottom:2px;background:rgba(0,0,0,.65);color:#fff;font-size:9px;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.energy-cell:hover{transform:scale(1.05) translateY(-2px);z-index:4}
+.energy-cell.is-target{outline:3px solid rgba(255,215,0,.45);outline-offset:2px;filter:brightness(1.12);transform:scale(1.06);z-index:5}
+@keyframes glow{0%,100%{box-shadow:0 0 5px 2px gold;transform:scale(1.05)}50%{box-shadow:0 0 15px 5px gold;transform:scale(1.1)}}
+.energy-cell.is-awakened{animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes goldRipple{0%{box-shadow:0 0 0 0 rgba(241,196,15,.8);transform:scale(1)}50%{box-shadow:0 0 20px 8px rgba(241,196,15,.15);transform:scale(1.08)}100%{box-shadow:0 0 0 0 rgba(241,196,15,0);transform:scale(1)}}
+.energy-cell.cell-ripple{animation:goldRipple 1.2s ease-out forwards}
+#right-column{display:flex;flex-direction:column;gap:16px;width:320px;align-self:start}
+#about{background:rgba(255,255,255,.9);padding:15px;border-radius:15px;border:2px solid gold;box-shadow:0 5px 15px rgba(0,0,0,.22);max-width:300px;font-size:14px;line-height:1.5;color:#333;position:sticky;top:20px}
+#about h3{margin-top:0;color:#385b36}
+.right-box{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.image-box{padding:0;border:2px solid gold;border-radius:18px;overflow:hidden;background:transparent}
+.image-box img{width:100%;height:auto;display:block;border-radius:16px;transition:transform .3s,filter .3s}
+.image-box img:hover{transform:scale(1.03);filter:brightness(1.1) contrast(1.05)}
+.panel{margin:18px 0;padding:22px;border:1px solid #b99b60;border-radius:15px;background:rgba(255,255,255,.78);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+h2{font:400 27px Georgia,serif;color:#385b36;margin:4px 0 12px}
+p{line-height:1.65}
 .join-panel .lead{font-size:14px}
-.consent-row{display:flex;align-items:flex-start;gap:10px;margin:16px 0;color:#d8e3e5;font-size:12px;line-height:1.7}
-.consent-row input{accent-color:#d8b66b;width:17px;height:17px;flex:0 0 auto;margin-top:2px}
-.join-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.join-actions button{font:inherit;cursor:pointer}
-.join-actions button:disabled{opacity:.45;cursor:not-allowed}
-.join-status{min-height:24px;margin:12px 0 0;color:#c6d3de;font-size:12px;line-height:1.7}.creator-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px}.creator-item{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #34516e;border-radius:10px;background:#06172a;color:#e5e9e8;font-size:12px}.creator-item small{color:var(--gold);white-space:nowrap}
-.button.secondary{background:#0b2436;border-color:#6e8d99}
-
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #b99b60;border-radius:999px;color:#fff0c8;text-decoration:none;font-size:11px;letter-spacing:.08em}
-.button.primary{background:linear-gradient(135deg,#e7cb8e,#b98d45);color:#10243a;border-color:#e7cb8e;font-weight:700}
-footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;border-top:1px solid #b99b6033}
-@media(max-width:760px){.principles{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-global-nav{justify-content:center}.mv-global-nav nav{width:100%;justify-content:center}}
+.consent-row{display:flex;align-items:flex-start;gap:10px;margin:16px 0;color:#26332b;font-size:12px;line-height:1.7}
+.consent-row input{accent-color:#c69b2c;width:17px;height:17px;flex:0 0 auto;margin-top:2px}
+.join-actions,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.join-actions button{font:inherit;cursor:pointer}.join-actions button:disabled{opacity:.45;cursor:not-allowed}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #9c7a2c;border-radius:8px;color:#26332b;text-decoration:none;font-size:12px;letter-spacing:.03em;background:#f4d03f}
+.button.secondary{background:#fff;border-color:#9b9b8c}
+.join-status{min-height:24px;margin:12px 0 0;color:#40513c;font-size:12px;line-height:1.7}
+.creator-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px}
+.creator-item{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #d5d5c7;border-radius:10px;background:#fff;color:#26332b;font-size:12px}
+.creator-item small{color:#8b6a19;white-space:nowrap}
+.notice{padding:12px 14px;border-left:3px solid #c69b2c;background:#fff9e7;color:#354434;font-size:12px;line-height:1.7;margin-top:14px}
+.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b;border-radius:10px;background:#fff9e7;color:#354434;font-size:12px;line-height:1.6}
+.grid-note{font-size:11px;color:#52624f}
+.empty{color:#52624f;font-size:12px}
+footer{text-align:center;padding:20px;color:#52624f;font-size:10px}
+@media(max-width:1050px){.matrix-layout{grid-template-columns:150px minmax(650px,1fr) 300px}#right-column{width:300px}}
+@media(max-width:767px){body{padding:10px}.matrix-layout{grid-template-columns:150px minmax(650px,1fr) 300px}.sign{font-size:12px;gap:5px}#about{position:relative;top:auto;max-width:280px}}
 </style>
 </head>
 <body>
 <div class="mv-global-nav"><a class="mv-home" href="../../">✦ BLINKITA MULTIVERSE</a><nav aria-label="Prehodi med svetovi"><a href="../../earth-stars/">EARTH STARS</a><a href="../../my-consciousness/">MY CONSCIOUSNESS</a><a href="../../horoscope/">HOROSKOP</a><a href="../../planetarium/">PLANETARIUM</a></nav></div>
-<header><div class="eyebrow">EARTH STARS · SKUPNA VIZIJA</div><h1>Galaktični metulj 🦋</h1><p>260 različnih energij. Odprto srce za vsakega človeka, ki se želi pridružiti skupni viziji in sodelovanju.</p></header>
+<header><h1>Galaktičen Metulj 🦋</h1><p>Tzolkin Matrika 20 × 13</p></header>
 <main>
-<section class="panel">
- <div class="eyebrow">DOLGOLETNA VIZIJA BLINKITA</div>
- <h2>Ko se posamezne zvezde povežejo v živo celoto</h2>
- <p class="lead">Galaktični metulj je vizija povezovanja ljudi, ki skupaj zastopajo vseh 260 kombinacij tradicionalnega Tzolk'ina. Vsak človek prispeva svojo edinstveno izkušnjo, pogled, znanje in ustvarjalnost. Skupaj gradimo odnose, sodelujemo pri skupnih namenih in ustvarjamo projekte, ki presegajo posameznika.</p>
- <div class="principles">
-  <article class="principle"><small>01 · PREPOZNAVANJE</small><h3>260 energij</h3><p>Najti vseh 260 različnih kombinacij 13 tonov in 20 dnevnih znamenj po tradicionalnem Tzolk'inu.</p></article>
-  <article class="principle"><small>02 · POVEZOVANJE</small><h3>Vsak šteje</h3><p>Sprejeti vsakega, ki se prostovoljno prijavi. Več ljudi lahko deli isto rojstno energijo, vsak prispeva svojo izkušnjo in vsak šteje.</p></article>
-  <article class="principle"><small>03 · SKUPNO DELOVANJE</small><h3>Skupna vizija</h3><p>Skupaj oblikovati namere, srečanja in projekte ter spremljati, kaj nastaja iz sodelovanja.</p></article>
+<section class="matrix-layout" aria-label="Galaktični metulj, matrika 260 energij">
+ <div id="signs" aria-label="Dvajset dnevnih znamenj"></div>
+ <div class="matrix-center">
+  <div id="progressBar">🌟 Prebujenih je <strong id="representedCount">…</strong> / 260 galaktičnih src · <span id="participantCount">…</span> sodelujočih</div>
+  <p class="target-note" id="targetEnergyNote" hidden></p>
+  <div id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div>
+  <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje predstavlja eno od 260 kombinacij. Številka v spodnjem desnem kotu označuje število sodelujočih s to energijo.</p>
  </div>
-</section>
-<section class="panel">
- <div class="eyebrow">260 MEST · TRADICIONALNI TZOLK'IN</div>
- <h2>Celotna struktura Galaktičnega metulja</h2><p>Levo in desno krilo nosita vseh 260 različnih energij. Sredinska svetlobna os povezuje obe polovici v eno celoto. Skozi posamezen portal lahko vstopi poljubno število ljudi.</p>
- <p>Vsako polje predstavlja eno od 260 kombinacij. Zaporedje je izračunano po tradicionalnem Tzolk’inu in korelaciji GMT 584283. Vsak BLINKITA račun lahko prispeva eno prijavo. Več različnih ljudi lahko vstopi skozi isti portal; številka ob portalu pokaže, koliko sodelujočih ga je prižgalo.</p>
- <div class="stats"><div class="stat"><strong>260</strong><small>različnih kombinacij</small></div><div class="stat"><strong>13 × 20</strong><small>tonov in dnevnih znamenj</small></div><div class="stat"><strong id="representedCount">…</strong><small>zastopanih različnih energij od 260</small></div><div class="stat"><strong id="participantCount">…</strong><small>vseh sodelujočih ljudi</small></div></div>
- <p class="target-note" id="targetEnergyNote" hidden></p><div class="grid-wrap"><div class="energy-grid" id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div></div>
- <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje je edinstvena kombinacija in nosi eno od štirih barv Tzolk’ina. Ob prijavi zasije v svoji izvorni barvi. Imena in rojstni podatki niso javni.</p>
- <div class="notice"><strong>Pomembno:</strong> zapolnitev 260 polj sama po sebi ni cilj ali dokaz spremembe zavesti. Osrednji del vizije je to, kar ljudje skupaj naredijo: pogovor, sodelovanje, skrb, ustvarjanje in skupno delovanje.</div>
+ <aside id="right-column">
+  <div id="about"><h3>🦋 Galaktični Metulj – Vizija 260 Src</h3>
+   <p>Dobrodošel_a v <strong>Galaktičnem Metulju</strong>, dihu Tzolkina, mreži, ki povezuje 260 različnih galaktičnih energij, 260 src in 260 različnih izrazov istega Univerzalnega Bitja.</p>
+   <p>Vsak Kin je svetlobni piksel v skupni mreži. Ko se ljudje povežejo skozi vseh 260 energij, nastane prostor za srečanja, sodelovanje, ustvarjanje in skupno delovanje. Vsak človek, ki se prostovoljno pridruži, prispeva svojo izkušnjo, pogled, znanje in ustvarjalnost.</p>
+   <p>Ko se celica zasveti, sporoča: »Tukaj sem. Pripadam mreži Življenja.«</p>
+   <p>🪶 Sodeluj.<br>🌀 Dodaj svojo energijo.<br>🌈 Pomagaj prebuditi celoten Galaktični Metulj.</p>
+  </div>
+  <div class="right-box image-box"><img src="https://static.wixstatic.com/media/7535eb_818f5015b54843aeaaae1d619a578a14~mv2.png" alt="Quetzalcoatl – Kukulkan – Pernata Kača – Varuh Časa"></div>
+ </aside>
 </section>
 <section class="panel join-panel" id="galacticJoin">
  <div class="eyebrow">PROSTOVOLJNA PRIJAVA · TVOJA ENERGIJA</div>
  <h2>Prižgi svoje mesto v Galaktičnem metulju</h2>
  <p class="lead">Vstopi s svojim obstoječim BLINKITA računom. Creator Space se ustvari znotraj MY BLINKITA in uporablja tvoj lastni profil iz MY STAR ORIGIN. Ne potrebuješ novega računa. Javno ime lahko pozneje urediš v MY BLINKITA; sodeluješ lahko tudi brez javnega imena.</p>
  <label class="consent-row"><input id="galacticConsent" type="checkbox"><span>Izrecno soglašam, da se moja rojstna kombinacija Tzolk’ina iz mojega osebnega profila prikaže kot zastopana energija v Galaktičnem metulju. Razumem, da se moj rojstni datum in identiteta javno ne objavita ter da lahko sodelovanje kadar koli prekličem.</span></label>
- <div class="join-actions"><button class="button primary" id="joinGalactic" type="button" disabled>Prijavi mojo energijo ✦</button><button class="button secondary" id="leaveGalactic" type="button" hidden>Prekliči sodelovanje</button></div>
- <p class="join-status" id="galacticJoinStatus" role="status" aria-live="polite">Preverjam stanje tvoje prijave …</p><div class="actions"><a class="button" href="../../my-blinkita/">Upravljaj moj Creator Space v MY BLINKITA ↗</a></div>
+ <div class="join-actions"><button class="button" id="joinGalactic" type="button" disabled>Prijavi mojo energijo ✦</button><button class="button secondary" id="leaveGalactic" type="button" hidden>Prekliči sodelovanje</button></div>
+ <p class="join-status" id="galacticJoinStatus" role="status" aria-live="polite">Preverjam stanje tvoje prijave …</p><div class="actions"><a class="button secondary" href="../../my-blinkita/">Upravljaj moj Creator Space v MY BLINKITA ↗</a></div>
 </section>
-<section class="panel" id="recentCreatorsPanel">
- <div class="eyebrow">SKUPNOST · ZADNJI VNOSI</div><h2>Recent Creators</h2><p>Prikazana so samo imena, za katera so ustvarjalci izrecno dovolili javno objavo. Vsak sodelujoči šteje, tudi kadar deli energijo z drugimi.</p><div id="recentCreators" class="creator-list"><div class="empty">Nalagam zadnje ustvarjalce …</div></div>
-</section>
-<section class="panel">
- <div class="eyebrow">NASLEDNJA FAZA</div>
- <h2>Najprej prižgi svojo Earth Star</h2>
- <p>EARTH STARS je skupni dom te vizije. Tu lahko ustvariš svojo Earth Star in postaneš del globalne mreže. Prijava v Galaktičnega metulja zahteva tvojo izrecno privolitev in izračun osebne Tzolk’in kombinacije iz tvojega lastnega profila. Skozi isto energijo lahko vstopi več ljudi. Tvoj rojstni datum ne bo javno prikazan.</p>
- <div class="actions"><a class="button primary" href="../#lightsProfileForm">Odpri EARTH STARS ↗</a><a class="button" href="../">Nazaj na zemljevid zvezd ↗</a></div>
-</section>
+<section class="panel" id="recentCreatorsPanel"><div class="eyebrow">SKUPNOST · ZADNJI VNOSI</div><h2>Recent Creators</h2><p>Prikazana so samo imena, za katera so ustvarjalci izrecno dovolili javno objavo. Vsak sodelujoči šteje, tudi kadar deli energijo z drugimi.</p><div id="recentCreators" class="creator-list"><div class="empty">Nalagam zadnje ustvarjalce …</div></div></section>
 </main>
 <footer>BLINKITA · EARTH STARS · GALAKTIČNI METULJ</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -168,37 +167,36 @@ leaveButton.addEventListener("click",async()=>{
 });
 
 const grid=document.getElementById("energyGrid");
+const signsContainer=document.getElementById("signs");
 const requestedEnergy=new URLSearchParams(location.search).get("energy");
 const mod=(n,m)=>((n%m)+m)%m;
 const cells=[];
-const rowCounts=[7,10,12,14,15,15,15,15,14,13];
-let offset=0;
-// Keep portal numbering aligned with the personal butterfly:
-// portals 1–130 fill the left wing; 131–260 fill the right wing.
-for(let side=0;side<2;side++){
- for(let row=0;row<rowCounts.length;row++){
-  const count=rowCounts[row];
-  const start=Math.floor((15-count)/2);
-  for(let index=0;index<count;index++){
-   const tone=mod(offset+3,13)+1;
-   const sign=TZOLKIN_DAY_NAMES[mod(offset+19,20)];
-   const cell=document.createElement("div");
-   const signIndex=mod(offset+19,20);
-   const signColor=["red","white","blue","yellow"][signIndex%4];
-   cell.className="energy-cell color-"+signColor;
-   cell.dataset.energy=tone+" "+sign.name;
-   cell.dataset.signColor=signColor;
-   cell.style.gridRow=String(row+1);
-   const wingColumn=side===0?start+index+1:17+(14-(start+index));
-   cell.style.gridColumn=String(wingColumn);
-   cell.innerHTML='<span class="number">ENERGIJA '+String(offset+1).padStart(3,"0")+'</span><strong>'+tone+' '+sign.name+'</strong><small>'+sign.meaning.split(",")[0].replace(/\.$/,"")+'</small>';
-   cell.setAttribute("aria-label","Portal "+(offset+1)+" · "+tone+" "+sign.name);
-   cells.push(cell);
-   offset++;
-  }
- }
+const rowColors=["red","white","blue","yellow"];
+TZOLKIN_DAY_NAMES.forEach((day,index)=>{
+ const item=document.createElement("div");item.className="sign";
+ const glyph=document.createElement("img");glyph.src="../../assets/planetarium/tzolkin/"+day.glyph+".png";glyph.alt=day.name;glyph.loading="lazy";
+ const label=document.createElement("span");label.textContent=day.name;
+ item.append(glyph,label);signsContainer.append(item);
+});
+// The sequential portal number follows the traditional GMT cycle order.
+// Its visual position is the matching day-sign row and tone column.
+for(let portal=0;portal<260;portal++){
+ const tone=mod(portal+3,13)+1;
+ const signIndex=mod(portal+19,20);
+ const sign=TZOLKIN_DAY_NAMES[signIndex];
+ const cell=document.createElement("div");
+ cell.className="energy-cell color-"+rowColors[signIndex%4];
+ cell.dataset.energy=tone+" "+sign.name;
+ cell.dataset.portal=String(portal+1);
+ cell.dataset.signColor=rowColors[signIndex%4];
+ cell.style.gridRow=String(signIndex+1);
+ cell.style.gridColumn=String(tone);
+ cell.innerHTML='<span class="number">'+(portal+1)+'</span>';
+ cell.setAttribute("aria-label","Kin "+(portal+1)+" · "+tone+" "+sign.name);
+ cell.title="Kin "+(portal+1)+" · "+tone+" "+sign.name;
+ grid.append(cell);cells.push(cell);
 }
-grid.replaceChildren(...cells);
+
 async function loadRepresentation(){
  const count=document.getElementById("representedCount");
  const participantCount=document.getElementById("participantCount");
@@ -217,7 +215,7 @@ async function loadRepresentation(){
    for(const creator of recent){
     const item=document.createElement("div");item.className="creator-item";
     const name=document.createElement("strong");name.textContent=creator.display_name;
-    const portal=document.createElement("small");portal.textContent="Portal "+(cells.findIndex(cell=>cell.dataset.energy===creator.energy_code)+1);
+    const portal=document.createElement("small");portal.textContent="Kin "+(cells.find(cell=>cell.dataset.energy===creator.energy_code)?.dataset.portal||"");
     item.append(name,portal);recentHost.append(item);
    }
   }else{const empty=document.createElement("div");empty.className="empty";empty.textContent="Še ni ustvarjalcev, ki bi dovolili javni prikaz svojega imena.";recentHost.append(empty);}
@@ -231,9 +229,9 @@ async function loadRepresentation(){
     if(!cell.querySelector(".portal-status")){const status=document.createElement("small");status.className="portal-status";status.textContent="✦ "+participantTotal;status.setAttribute("aria-hidden","true");cell.append(status);}
    }
   }
-  count.textContent=String(Number(summary.total_represented)||0)+" / 260";
+  count.textContent=String(Number(summary.total_represented)||0);
   participantCount.textContent=String(Number(summary.total_participants)||0);
-  note.textContent=(Number(summary.total_represented)||0)+" od 260 različnih energij je trenutno zastopanih, skozi njihove portale pa je vstopilo "+(Number(summary.total_participants)||0)+" sodelujočih. Številka ✦ ob polju kaže število ljudi s to energijo. Vsak šteje; energij ni treba zapolniti po načelu en človek na portal. Identiteta in rojstni podatki ostajajo zasebni.";
+  note.textContent="Vsaka osvetljena celica predstavlja zastopano energijo. Številka v njenem spodnjem desnem kotu kaže število sodelujočih. Identiteta in rojstni podatki ostajajo zasebni.";
  }catch(error){
   count.textContent="Ni podatka";
   participantCount.textContent="Ni podatka";
