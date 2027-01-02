@@ -38,6 +38,7 @@ test("Galactic Butterfly initializes and refreshes participation from the shared
 
 test("MY BLINKITA keeps its current access token after Supabase auth state changes", () => {
   const page = fs.readFileSync(path.join(__dirname, "../my-blinkita/index.html"), "utf8");
+  assert.match(page, /<script>\s*\(async \(\) => \{/);
   assert.match(page, /supabase\.auth\.onAuthStateChange\(\(_event,s\)=>\{\s*session=s\|\|null;/);
 });
 
