@@ -95,6 +95,6 @@ $("resetCycle").addEventListener("click",()=>{startDate=cycleStartFor(today);sel
 $("previousDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,-1);render();});
 $("nextDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,1);render();});
 $("todayButton").addEventListener("click",()=>{selectedDate=today;render();});
-render();loadJournalMarkers();
+loadJournalMarkers();
 </script>
 </body></html>
