@@ -76,7 +76,7 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
 <section class="panel">
  <div class="eyebrow">260 MEST · TRADICIONALNI TZOLK'IN</div>
  <h2>Celotna struktura Galaktičnega metulja</h2><p>Levo in desno krilo nosita vseh 260 različnih energij. Sredinska svetlobna os povezuje obe polovici v eno celoto. Skozi posamezen portal lahko vstopi poljubno število ljudi.</p>
- <p>Vsako polje predstavlja eno od 260 kombinacij. Zaporedje je izračunano po tradicionalnem Tzolk'inu in korelaciji GMT 584283. Zastopanost se šteje po edinstvenih BLINKITA računih. To preprečuje podvajanje istega računa, ne potrjuje pa še neodvisno, da za vsakim računom stoji druga fizična oseba.</p>
+ <p>Vsako polje predstavlja eno od 260 kombinacij. Zaporedje je izračunano po tradicionalnem Tzolk’inu in korelaciji GMT 584283. Vsak BLINKITA račun lahko prispeva eno prijavo. Več različnih ljudi lahko vstopi skozi isti portal; številka ob portalu pokaže, koliko sodelujočih ga je prižgalo.</p>
  <div class="stats"><div class="stat"><strong>260</strong><small>različnih kombinacij</small></div><div class="stat"><strong>13 × 20</strong><small>tonov in dnevnih znamenj</small></div><div class="stat"><strong id="representedCount">…</strong><small>zastopanih različnih energij od 260</small></div><div class="stat"><strong id="participantCount">…</strong><small>vseh sodelujočih ljudi</small></div></div>
  <p class="target-note" id="targetEnergyNote" hidden></p><div class="grid-wrap"><div class="energy-grid" id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div></div>
  <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje je edinstvena kombinacija in nosi eno od štirih barv Tzolk’ina. Ob prijavi zasije v svoji izvorni barvi. Imena in rojstni podatki niso javni.</p>
@@ -197,10 +197,12 @@ async function loadRepresentation(){
   const represented=new Set(Array.isArray(summary.represented_energies)?summary.represented_energies:[]);
   const counts=summary.participants_by_energy&&typeof summary.participants_by_energy==="object"?summary.participants_by_energy:{};
   for(const cell of cells){
+   cell.classList.remove("is-awakened");
+   cell.querySelector(".portal-status")?.remove();
    const participantTotal=Number(counts[cell.dataset.energy])||0;
    if(represented.has(cell.dataset.energy)){
     cell.classList.add("is-awakened");
-    cell.setAttribute("aria-label",cell.dataset.energy+" · zastopano · "+cell.dataset.signColor);
+    cell.setAttribute("aria-label",cell.dataset.energy+" · zastopano · "+participantTotal+" sodelujočih · "+cell.dataset.signColor);
     if(!cell.querySelector(".portal-status")){const status=document.createElement("small");status.className="portal-status";status.textContent="✦ "+participantTotal;status.setAttribute("aria-hidden","true");cell.append(status);}
    }
   }
