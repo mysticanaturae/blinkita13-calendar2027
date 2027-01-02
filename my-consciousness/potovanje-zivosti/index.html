@@ -76,7 +76,7 @@ function render(){
 async function loadJournalMarkers(){
  try{
   const {data:{session}}=await db.auth.getSession();token=session?.access_token||null;
-  if(!token){$("journeyStatus").textContent="Za osebnega metulja se prijavi v svoj BLINKITA račun.";return;}
+  if(!token){$("journeyStatus").textContent="Za osebnega metulja se prijavi v svoj BLINKITA račun.";$("journeyJournalStatus").textContent="Prijavi se v svoj BLINKITA račun. Shranjevanje zasebnih zapisov je na voljo članom Premium in VIP.";return;}
   journeyStorageKey="blinkita13:personal-journey-start:"+session.user.id;
   const savedStart=localStorage.getItem(journeyStorageKey);
   if(savedStart&&/^\d{4}-\d{2}-\d{2}$/.test(savedStart)){const parsed=dateObj(savedStart);if(dateStr(parsed)===savedStart){startDate=savedStart;if(today<startDate)selectedDate=startDate;}}
@@ -84,7 +84,7 @@ async function loadJournalMarkers(){
   const profileData=await profileResponse.json().catch(()=>({}));
   if(!profileResponse.ok)throw new Error(profileData.error||"Rojstnega profila ni mogoče naložiti.");
   birthDate=profileData.profile?.birth_date||null;
-  if(!birthDate){$("journeyStatus").textContent="V MY STAR ORIGIN najprej shrani svoj rojstni profil. Nato se bo tvoj osebni metulj odprl pri tvoji rojstni energiji.";return;}
+  if(!birthDate){$("journeyStatus").textContent="V MY STAR ORIGIN najprej shrani svoj rojstni profil. Nato se bo tvoj osebni metulj odprl pri tvoji rojstni energiji.";$("journeyJournalStatus").textContent="Za osebni dnevnik najprej potrebuješ shranjen rojstni profil v MY STAR ORIGIN.";return;}
   birthEnergy=calculateTzolkin(birthDate);
   $("journeyStatus").textContent="Tvoja prva energija je "+birthEnergy.combination+" · rojstni portal. Od tu se odpre tvoje osebno zaporedje 260 energij.";
   render();
@@ -93,7 +93,7 @@ async function loadJournalMarkers(){
   const response=await fetch("../../api/horoscope?"+params,{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+token}});
   if(!response.ok)return;
   const data=await response.json();journalDates=new Set((data.journal_dates||[]).map(row=>typeof row==="string"?row:row.reading_date).filter(Boolean));render();
- }catch(error){console.info("Dnevniški označevalniki trenutno niso na voljo.");}
+ }catch(error){$("journeyJournalStatus").textContent="Dnevnik trenutno ni dosegljiv. "+(error?.message||"Poskusi znova pozneje.");console.info("Dnevniški označevalniki trenutno niso na voljo.");}
 }
 
 function journeyJournalHeaders(withBody=false){const headers={Accept:"application/json",Authorization:"Bearer "+token};if(withBody)headers["Content-Type"]="application/json";return headers;}
