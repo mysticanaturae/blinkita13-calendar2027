@@ -3,10 +3,10 @@ const {load,saveProfile,saveJournal,saveJourneyClosure,getState,access,dateValue
 module.exports=async function handler(req,res){
  const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
  const date=String(req.query?.date||new Date().toISOString().slice(0,10));
+ try{
   const cycleStart=req.query?.cycle_start?dateValue(req.query.cycle_start):null;
   const cycleEnd=req.query?.cycle_end?dateValue(req.query.cycle_end):null;
   if((cycleStart&&!cycleEnd)||(!cycleStart&&cycleEnd)||(cycleStart&&Math.round((Date.parse(cycleEnd+"T00:00:00Z")-Date.parse(cycleStart+"T00:00:00Z"))/86400000)!==259))return res.status(400).json({error:"Obdobje koledarja mora obsegati natanko 260 dni."});
- try{
   if(req.method==="GET"){
    if(!token)return res.status(200).json({profile:null,tier:"GUEST",is_premium:false,monthly_reads:0,monthly_journals:0,journal:null,recent_journals:[],journal_dates:[]});
    const result=await load(token,dateValue(date),cycleStart,cycleEnd);
