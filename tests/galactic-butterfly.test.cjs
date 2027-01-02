@@ -14,8 +14,8 @@ test("Galactic Butterfly rejects malformed or impossible Gregorian dates", () =>
 
 test("Galactic Butterfly accepts repeated energies and counts people separately from portals", () => {
   const summary = summarizeGalacticParticipants([
-    { energy_code: "13 Men", is_active: true },
-    { energy_code: "13 Men", is_active: true },
+    { energy_code: "13 Men", is_active: true, creator_display_name: "Blinkita", show_public_name: true, created_at: "2027-01-01T10:00:00Z" },
+    { energy_code: "13 Men", is_active: true, creator_display_name: "Skrita oseba", show_public_name: false, created_at: "2027-01-01T11:00:00Z" },
     { energy_code: "11 Ik’", is_active: true },
     { energy_code: "5 Kan", is_active: false },
     { energy_code: null, is_active: true }
@@ -25,4 +25,5 @@ test("Galactic Butterfly accepts repeated energies and counts people separately 
   assert.equal(summary.remaining, 258);
   assert.deepEqual(summary.represented_energies.sort(), ["11 Ik’", "13 Men"].sort());
   assert.deepEqual(summary.participants_by_energy, { "13 Men": 2, "11 Ik’": 1 });
+  assert.deepEqual(summary.recent_creators, [{ display_name: "Blinkita", energy_code: "13 Men", created_at: "2027-01-01T10:00:00Z" }]);
 });
