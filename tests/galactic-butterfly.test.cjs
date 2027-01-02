@@ -40,3 +40,9 @@ test("MY BLINKITA keeps its current access token after Supabase auth state chang
   const page = fs.readFileSync(path.join(__dirname, "../my-blinkita/index.html"), "utf8");
   assert.match(page, /supabase\.auth\.onAuthStateChange\(\(_event,s\)=>\{\s*session=s\|\|null;/);
 });
+
+test("Active Creator Space opens the personal 260-day journey, not the collective butterfly", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../my-blinkita/index.html"), "utf8");
+  assert.match(page, /Odpri moje osebno Potovanje živosti/);
+  assert.match(page, /creatorEnterLink"\)\.href="\.\.\/my-consciousness\/potovanje-zivosti\//);
+});
