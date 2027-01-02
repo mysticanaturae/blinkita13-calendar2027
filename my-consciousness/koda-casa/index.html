@@ -81,7 +81,7 @@ const status=document.getElementById("status");
 let birthDate=null;
 let selectedDate=localGregorianDate();
 const requestedDate=new URLSearchParams(window.location.search).get("date");
-if(requestedDate&&/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate)){
+if(requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)){
  const [year,month,day]=requestedDate.split("-").map(Number);
  const parsed=new Date(Date.UTC(year,month-1,day));
  if(parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day)selectedDate=requestedDate;
@@ -204,7 +204,6 @@ async function load(){
   if(!profile){showError("Tvoj račun je povezan, vendar še nima aktivnega rojstnega profila. Ustvari ga v MY STAR ORIGIN.");return;}
   const birth=calculateTzolkin(profile.birth_date);
   birthDate=profile.birth_date;
-  selectedDate=localGregorianDate();
   document.getElementById("exploreDate").value=selectedDate;
   const personal=calculatePersonalTzolkinEnergy(profile.birth_date,selectedDate).personal;
   const dayInsight=TZOLKIN_DAY_INTERPRETATIONS[birth.signIndex];
