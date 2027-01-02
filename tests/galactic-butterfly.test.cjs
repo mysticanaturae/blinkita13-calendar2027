@@ -89,3 +89,15 @@ test("All 260 collective portals are unique and every personal cycle maps to the
     }
   }
 });
+
+
+test("Personal journey begins with the traditional Tzolk'in energy of the chosen start date", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../my-consciousness/potovanje-zivosti/index.html"), "utf8");
+  assert.match(page, /Tvoje potovanje se začne, ko se odločiš/);
+  assert.match(page, /ne glede na rojstni dan ali začetek novega Tzolk’in cikla/);
+  assert.match(page, /startEnergy=calculateTzolkin\(startDate\)/);
+  assert.match(page, /if\(!startEnergy\)return null/);
+  assert.match(page, /const tone=\(\(startEnergy\.tone-1\+offset\)%13\)\+1/);
+  assert.match(page, /const signIndex=\(startEnergy\.signIndex\+offset\)%20/);
+  assert.doesNotMatch(page, /birthEnergy|rojstni portal/);
+});
