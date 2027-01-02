@@ -48,6 +48,20 @@ const dateStr=value=>value.toISOString().slice(0,10);
 const shift=(value,n)=>dateStr(new Date(dateObj(value).getTime()+n*dayMs));
 const dayDiff=(a,b)=>Math.round((dateObj(b)-dateObj(a))/dayMs);
 let startDate=today,selectedDate=today,token=null,journalDates=new Set(),activityDates=new Set(),journeyStorageKey=null,journalRequestVersion=0;
+let journeyTzTimer=null,journeyTzRecorded=false;
+function scheduleJourneyTzolkinMarker(){
+ if(journeyTzTimer)clearTimeout(journeyTzTimer);
+ if(!token||journeyTzRecorded||startDate>today||today>shift(startDate,259))return;
+ journeyTzTimer=setTimeout(async()=>{
+  if(document.visibilityState!=="visible"){scheduleJourneyTzolkinMarker();return;}
+  try{
+   const response=await fetch("../../api/lights/galactic-butterfly-activity",{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({activity:"tzolkin",activity_date:today})});
+   if(response.ok){journeyTzRecorded=true;activityDates.add(today);render();}
+  }catch(error){console.info("Tzolk’in activity marker could not be saved.");}
+ },8000);
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleJourneyTzolkinMarker();});
+
 function render(){
  const elapsed=dayDiff(startDate,today),position=dayDiff(startDate,selectedDate)+1;
  const current=personalEnergyAt(position),index=current?current.signIndex:0;
@@ -90,7 +104,7 @@ async function loadJournalMarkers(){
   $("journeyStatus").textContent="Tvoje potovanje se je začelo "+startDate+" z energijo "+startEnergy.combination+". Ta dan je tvoj 1. portal. Od tu se odpre tvoje osebno zaporedje 260 energij.";
   render();
   await loadJournalForDate();
-  if(startDate<=today&&today<=shift(startDate,259)){setTimeout(async()=>{if(document.visibilityState!=="visible"||!token)return;try{await fetch("../../api/lights/galactic-butterfly-activity",{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({activity:"tzolkin",activity_date:today})});activityDates.add(today);render();}catch(error){console.info("Tzolk’in activity marker could not be saved.");}},8000);}
+  scheduleJourneyTzolkinMarker();
   const end=shift(startDate,259),params=new URLSearchParams({date:today,cycle_start:startDate,cycle_end:end});
   const response=await fetch("../../api/horoscope?"+params,{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+token}});
   if(!response.ok)return;
