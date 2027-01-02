@@ -42,6 +42,8 @@ jobs:
           node --check api/lights/galactic-butterfly-activity.js
           node --check tests/galactic-butterfly.test.cjs
           sed -n '/^<script>$/,/^<\/script>$/p' my-blinkita/index.html | sed '1d;$d' | node --check
+          sed -n '/^<script>$/,/^<\/script>$/p' horoscope/index.html | sed '1d;$d' | node --check
+          sed -n '/<script type="module">/,/<\/script>/p' my-consciousness/tzolkin-kolektiv/index.html | sed '1d;$d' | node --input-type=module --check
           sed -n '/<script type="module">/,/<\/script>/p' earth-stars/galakticni-metulj/index.html | sed '1d;$d' | node --input-type=module --check
           sed -n '/<script type="module">/,/<\/script>/p' my-consciousness/potovanje-zivosti/index.html | sed '1d;$d' | node --input-type=module --check
       - name: Run project tests
