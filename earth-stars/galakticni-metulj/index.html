@@ -49,7 +49,7 @@ p{color:#c6d3de;font-size:13px;line-height:1.75}
 .join-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .join-actions button{font:inherit;cursor:pointer}
 .join-actions button:disabled{opacity:.45;cursor:not-allowed}
-.join-status{min-height:24px;margin:12px 0 0;color:#c6d3de;font-size:12px;line-height:1.7}
+.join-status{min-height:24px;margin:12px 0 0;color:#c6d3de;font-size:12px;line-height:1.7}.creator-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px}.creator-item{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #34516e;border-radius:10px;background:#06172a;color:#e5e9e8;font-size:12px}.creator-item small{color:var(--gold);white-space:nowrap}
 .button.secondary{background:#0b2436;border-color:#6e8d99}
 
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -85,10 +85,13 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
 <section class="panel join-panel" id="galacticJoin">
  <div class="eyebrow">PROSTOVOLJNA PRIJAVA · TVOJA ENERGIJA</div>
  <h2>Prižgi svoje mesto v Galaktičnem metulju</h2>
- <p class="lead">Če želiš, lahko svojo rojstno kombinacijo povežeš s skupnim metuljem. Sistem jo preveri iz tvojega lastnega profila v MY STAR ORIGIN. Javno bo prikazana samo kombinacija Tzolk’ina, brez imena, rojstnega datuma ali drugih osebnih podatkov.</p>
+ <p class="lead">Vstopi s svojim obstoječim BLINKITA računom. Creator Space se ustvari znotraj MY BLINKITA in uporablja tvoj lastni profil iz MY STAR ORIGIN. Ne potrebuješ novega računa. Javno ime lahko pozneje urediš v MY BLINKITA; sodeluješ lahko tudi brez javnega imena.</p>
  <label class="consent-row"><input id="galacticConsent" type="checkbox"><span>Izrecno soglašam, da se moja rojstna kombinacija Tzolk’ina iz mojega osebnega profila prikaže kot zastopana energija v Galaktičnem metulju. Razumem, da se moj rojstni datum in identiteta javno ne objavita ter da lahko sodelovanje kadar koli prekličem.</span></label>
  <div class="join-actions"><button class="button primary" id="joinGalactic" type="button" disabled>Prijavi mojo energijo ✦</button><button class="button secondary" id="leaveGalactic" type="button" hidden>Prekliči sodelovanje</button></div>
- <p class="join-status" id="galacticJoinStatus" role="status" aria-live="polite">Preverjam stanje tvoje prijave …</p>
+ <p class="join-status" id="galacticJoinStatus" role="status" aria-live="polite">Preverjam stanje tvoje prijave …</p><div class="actions"><a class="button" href="../../my-blinkita/">Upravljaj moj Creator Space v MY BLINKITA ↗</a></div>
+</section>
+<section class="panel" id="recentCreatorsPanel">
+ <div class="eyebrow">SKUPNOST · ZADNJI VNOSI</div><h2>Recent Creators</h2><p>Prikazana so samo imena, za katera so ustvarjalci izrecno dovolili javno objavo. Vsak sodelujoči šteje, tudi kadar deli energijo z drugimi.</p><div id="recentCreators" class="creator-list"><div class="empty">Nalagam zadnje ustvarjalce …</div></div>
 </section>
 <section class="panel">
  <div class="eyebrow">NASLEDNJA FAZA</div>
@@ -189,6 +192,7 @@ async function loadRepresentation(){
  const count=document.getElementById("representedCount");
  const participantCount=document.getElementById("participantCount");
  const note=document.getElementById("representationNote");
+ const recentHost=document.getElementById("recentCreators");
  try{
   const response=await fetch("../../api/lights/galactic-butterfly",{cache:"no-store"});
   const result=await response.json();
@@ -196,6 +200,16 @@ async function loadRepresentation(){
   const summary=result.summary||{};
   const represented=new Set(Array.isArray(summary.represented_energies)?summary.represented_energies:[]);
   const counts=summary.participants_by_energy&&typeof summary.participants_by_energy==="object"?summary.participants_by_energy:{};
+  const recent=Array.isArray(summary.recent_creators)?summary.recent_creators:[];
+  recentHost.replaceChildren();
+  if(recent.length){
+   for(const creator of recent){
+    const item=document.createElement("div");item.className="creator-item";
+    const name=document.createElement("strong");name.textContent=creator.display_name;
+    const portal=document.createElement("small");portal.textContent="Portal "+(cells.findIndex(cell=>cell.dataset.energy===creator.energy_code)+1);
+    item.append(name,portal);recentHost.append(item);
+   }
+  }else{const empty=document.createElement("div");empty.className="empty";empty.textContent="Še ni ustvarjalcev, ki bi dovolili javni prikaz svojega imena.";recentHost.append(empty);}
   for(const cell of cells){
    cell.classList.remove("is-awakened");
    cell.querySelector(".portal-status")?.remove();
