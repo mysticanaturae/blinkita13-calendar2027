@@ -62,7 +62,7 @@ test("a user cannot read another owner's profile by guessing its UUID", async ()
   installDb({ natal_profiles: [profile()], profile_permissions: [] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "horoscope", "view"),
-    error => error.status === 403
+    error => error.status === 404
   );
 });
 
@@ -70,12 +70,12 @@ test("view permission does not authorize use or edit", async () => {
   installDb({ natal_profiles: [profile()], profile_permissions: [grant({ permission_level: "view" })] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "horoscope", "use"),
-    error => error.status === 403
+    error => error.status === 404
   );
   installDb({ natal_profiles: [profile()], profile_permissions: [grant({ permission_level: "view" })] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "horoscope", "edit"),
-    error => error.status === 403
+    error => error.status === 404
   );
 });
 
@@ -83,7 +83,7 @@ test("app-scoped permissions do not authorize another app", async () => {
   installDb({ natal_profiles: [profile()], profile_permissions: [grant({ app_key: "earth-stars" })] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "horoscope", "view"),
-    error => error.status === 403
+    error => error.status === 404
   );
 });
 
@@ -98,7 +98,7 @@ test("expired permissions do not authorize access", async () => {
   installDb({ natal_profiles: [profile()], profile_permissions: [grant({ expires_at: "2000-01-01T00:00:00Z" })] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "horoscope", "view"),
-    error => error.status === 403
+    error => error.status === 404
   );
 });
 
@@ -114,7 +114,7 @@ test("revoked permissions do not authorize access", async () => {
   installDb({ natal_profiles: [profile()], profile_permissions: [grant({ revoked_at: "2026-12-01T00:00:00Z" })] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "horoscope", "view"),
-    error => error.status === 403
+    error => error.status === 404
   );
 });
 
@@ -158,7 +158,7 @@ test("an MY STAR ORIGIN-only edit grant cannot edit through another app", async 
   installDb({ natal_profiles: [profile()], profile_permissions: [grant({ app_key: "my-star-origin", permission_level: "edit" })] });
   await assert.rejects(
     profiles.getAccessibleProfile(USER_A, PROFILE, "earth-stars", "edit"),
-    error => error.status === 403
+    error => error.status === 404
   );
 });
 
