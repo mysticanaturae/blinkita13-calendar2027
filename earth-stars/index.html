@@ -127,7 +127,14 @@ body.modal-open{overflow:hidden}
    <h3 id="profileTitle">Moja Earth Star</h3>
    <div id="lightsSignIn" class="light-empty"><p style="margin:0 0 14px">Za shranjevanje in urejanje svoje Earth Star potrebuješ brezplačen BLINKITA račun. Članstvo oziroma plačljivi paket ni pogoj.</p><a class="lights-primary" href="../premium/?flow=login&amp;return=earth-stars" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 20px;border-radius:999px">Prijava v BLINKITA račun</a><p style="font-size:12px;margin:12px 0 0;color:var(--muted)">Po prijavi te samodejno vrnemo sem, kjer lahko shraniš svojo Earth Star.</p></div>
    <form id="lightsProfileForm" class="lights-form" hidden>
-    <label id="earthStarProfilePickerLabel" hidden>Osebni profil za ta svet<select id="earthStarProfilePicker"><option value="">Izberi rojstni profil</option></select></label><p class="lights-footnote" id="earthStarBirthPlace" hidden></p><section class="earth-tzolkin-context" id="earthStarTzolkinContext" aria-live="polite" hidden><div class="earth-tzolkin-heading">TVOJ OSEBNI ČAS · ZASEBNI PRIKAZ</div><div class="earth-tzolkin-cards" id="earthStarTzolkinCards"></div><p class="lights-footnote">Podatki iz rojstnega profila ostanejo zasebni. Dnevni izračun uporablja isti tradicionalni Tzolk’in in GMT 584283 kot BLINKITA HOROSKOP.</p></section><p class="lights-footnote">Javna Earth Star pripada tvojemu BLINKITA računu. Izbrani rojstni profil se uporablja samo zasebno za osebni kontekst; rojstni podatki niso objavljeni na zemljevidu.</p><label>Prikazno ime · samo za aktivne člane<input id="lightDisplayName" maxlength="60" autocomplete="nickname" placeholder="Kako želiš biti prikazan/a?"></label>
+    <label id="earthStarProfilePickerLabel" hidden>Osebni profil za ta svet<select id="earthStarProfilePicker"><option value="">Izberi rojstni profil</option></select></label><p class="lights-footnote" id="earthStarBirthPlace" hidden></p><section class="earth-tzolkin-context" id="earthStarTzolkinContext" aria-live="polite" hidden><div class="earth-tzolkin-heading">TVOJ OSEBNI ČAS · ZASEBNI PRIKAZ</div><div class="earth-tzolkin-cards" id="earthStarTzolkinCards"></div><p class="lights-footnote">Podatki iz rojstnega profila ostanejo zasebni. Dnevni izračun uporablja isti tradicionalni Tzolk’in in GMT 584283 kot BLINKITA HOROSKOP.</p></section><section class="earth-tzolkin-context" id="galacticParticipationPanel" aria-labelledby="galacticParticipationTitle">
+ <div class="earth-tzolkin-heading">GALAKTIČNI METULJ · PROSTOVOLJNA PRIJAVA</div>
+ <h3 id="galacticParticipationTitle" style="font:400 20px Georgia,serif;color:#f5dfae;margin:9px 0">Zastopaj svojo energijo</h3>
+ <p class="lights-footnote">Prijaviš lahko svojo rojstno kombinacijo iz izbranega profila MY STAR ORIGIN. Vsako energijo lahko zastopa samo en račun. Tvoj rojstni datum, ime in profil ostanejo zasebni. V javnem prikazu bo vidna samo kombinacija, če se odločiš za sodelovanje.</p>
+ <label class="lights-check"><input id="galacticParticipationConsent" type="checkbox"> Izrecno soglašam, da se moja Tzolk’in kombinacija vključi v javni prikaz zastopanosti Galaktičnega metulja. Razumem, da lahko prijavo kadarkoli prekličem.</label>
+ <div class="lights-actions"><button class="lights-primary" type="button" id="galacticParticipationJoin">Prijavi mojo energijo</button><button type="button" id="galacticParticipationRevoke" hidden>Prekliči sodelovanje</button></div>
+ <p class="lights-status" id="galacticParticipationStatus" role="status" aria-live="polite"></p>
+</section><p class="lights-footnote">Javna Earth Star pripada tvojemu BLINKITA računu. Izbrani rojstni profil se uporablja samo zasebno za osebni kontekst; rojstni podatki niso objavljeni na zemljevidu.</p><label>Prikazno ime · samo za aktivne člane<input id="lightDisplayName" maxlength="60" autocomplete="nickname" placeholder="Kako želiš biti prikazan/a?"></label>
     <label>Kraj, kjer trenutno zasidraš svojo Earth Star<input id="lightLocation" maxlength="100" autocomplete="address-level2" placeholder="npr. Hopkins, Belize"></label><p class="lights-footnote" id="earthStarLocationHint">Vnesi kraj, kjer si trenutno. Rojstni kraj iz MY STAR ORIGIN se uporablja ločeno in se ne kopira v tvojo lokacijo Earth Star.</p>
     <label>Javna Tzolk'in oznaka · neobvezno<input id="lightTzolkin" maxlength="100" placeholder="Vnesi oznako, ki jo želiš javno deliti"></label>
     <label>Kratek opis<input id="lightBio" maxlength="500" placeholder="Nekaj besed o tebi (neobvezno)"></label>
@@ -167,7 +174,7 @@ import { calculateTzolkin, calculatePersonalTzolkinEnergy } from "../assets/plan
  const supabaseUrl = "https://cwwunvwrtyxaemsywava.supabase.co";
  const supabasePublicKey = "sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
  const db = window.supabase.createClient(supabaseUrl, supabasePublicKey);
- let currentSession = null;
+ let currentSession = null;\n let activeBirthEnergy = null;
  const localDate = () => { const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"); };
  const visitorToken = () => {
   const key="blinkita13_daily_light_visitor_v1";
@@ -298,7 +305,45 @@ import { calculateTzolkin, calculatePersonalTzolkinEnergy } from "../assets/plan
    panel.hidden=false;
   }catch(error){panel.hidden=false;cards.textContent="Tzolk’in trenutno ni mogoče izračunati za izbrani rojstni profil.";}
  }
- async function loadOwnProfile(session){
+
+ async function loadGalacticParticipation(){
+  const status=$("galacticParticipationStatus");
+  if(!currentSession?.access_token){status.textContent="Za sodelovanje se prijavi v BLINKITA račun.";return;}
+  try{
+   const response=await fetch("/api/lights/galactic-butterfly",{headers:{Authorization:"Bearer "+currentSession.access_token},cache:"no-store"});
+   const result=await response.json();if(!response.ok)throw new Error(result.error||"Stanja prijave ni mogoče naložiti.");
+   const active=result.participation?.is_active===true;
+   status.textContent=active?"Tvoja energija "+result.participation.energy_code+" je prijavljena v Galaktičnem metulju. ✦": "Tvoja energija še ni prijavljena.";
+   $("galacticParticipationJoin").hidden=active;
+   $("galacticParticipationRevoke").hidden=!active;
+   $("galacticParticipationConsent").checked=false;
+  }catch(error){status.textContent=error.message;}
+ }
+ $("galacticParticipationJoin").addEventListener("click",async()=>{
+  const status=$("galacticParticipationStatus");
+  if(!currentSession?.access_token){status.textContent="Najprej se prijavi v BLINKITA račun.";return;}
+  if(!activeBirthEnergy){status.textContent="Najprej izberi rojstni profil v MY STAR ORIGIN.";return;}
+  if(!$("galacticParticipationConsent").checked){status.textContent="Za prijavo moraš najprej izrecno potrditi soglasje.";return;}
+  const button=$("galacticParticipationJoin");button.disabled=true;status.textContent="Preverjam razpoložljivost energije …";
+  try{
+   const response=await fetch("/api/lights/galactic-butterfly",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+currentSession.access_token},body:JSON.stringify({energy_code:activeBirthEnergy,consent:true})});
+   const result=await response.json();if(!response.ok)throw new Error(result.error||"Prijava ni uspela.");
+   status.textContent="Tvoja energija "+result.participation.energy_code+" je prijavljena. Dobrodošla v skupni viziji. ✦";
+   await loadGalacticParticipation();
+  }catch(error){status.textContent=error.message;}
+  finally{button.disabled=false;}
+ });
+ $("galacticParticipationRevoke").addEventListener("click",async()=>{
+  const status=$("galacticParticipationStatus");const button=$("galacticParticipationRevoke");button.disabled=true;
+  try{
+   const response=await fetch("/api/lights/galactic-butterfly",{method:"DELETE",headers:{Authorization:"Bearer "+currentSession.access_token}});
+   const result=await response.json();if(!response.ok)throw new Error(result.error||"Preklic ni uspel.");
+   status.textContent="Tvoje sodelovanje je preklicano. Energija je ponovno prosta.";
+   await loadGalacticParticipation();
+  }catch(error){status.textContent=error.message;}
+  finally{button.disabled=false;}
+ });
+\n async function loadOwnProfile(session){
   currentSession=session||null;
   if(session)claimExistingDailyLight(session).catch(error=>console.warn("Daily light account claim unavailable:",error));
   $("lightsSignIn").hidden=!!session;
@@ -315,7 +360,7 @@ import { calculateTzolkin, calculatePersonalTzolkinEnergy } from "../assets/plan
    if(!activeResponse.ok)throw new Error("Aktivnega rojstnega profila ni bilo mogoče preveriti.");
    const data=await ownResponse.json(),p=data.my_profile||{};
    const profileData=await profilesResponse.json(),profiles=(profileData.profiles||[]).filter(profile=>profile.is_owner||["use","edit","owner"].includes(profile.permission_level));
-   const activeData=await activeResponse.json();let activeProfile=activeData.profile||null;
+   const activeData=await activeResponse.json();let activeProfile=activeData.profile||null;\n   activeBirthEnergy=activeProfile?.birth_date?calculateTzolkin(activeProfile.birth_date).combination:null;\n   await loadGalacticParticipation();
    const picker=$("earthStarProfilePicker"),pickerLabel=$("earthStarProfilePickerLabel");
    picker.replaceChildren();
    const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Izberi rojstni profil";picker.append(placeholder);
