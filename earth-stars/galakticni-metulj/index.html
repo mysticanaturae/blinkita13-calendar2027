@@ -172,10 +172,39 @@ const requestedEnergy=new URLSearchParams(location.search).get("energy");
 const mod=(n,m)=>((n%m)+m)%m;
 const cells=[];
 const rowColors=["red","white","blue","yellow"];
+const originalSignLabels=[
+ "Imix / Krokodil","Ik / Veter","Akbal / Noč","Kan / Seme",
+ "Chicchan / Kača","Cimi / Smrt","Manik / Jelen","Lamat / Zajec",
+ "Muluc / Voda","Oc / Pes","Chuen / Opica","Eb / Cesta",
+ "Ben / Trstika","Ix / Jaguar","Men / Orel","Cib / Sova",
+ "Caban / Zemlja","Eznab / Ogledalo","Cauac / Nevihta","Ahau / Sonce"
+];
+const originalSignImages=[
+ "https://static.wixstatic.com/media/7535eb_8b15827f3f0749f58b47edf2ec8ff34a~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_da5c22d0b20c4650ae78bd78d44bdf90~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_1431fb4ee97a418383209553a73974e5~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_63fa92348cef45778a33ea8df474f3b8~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_b144e80ceccc4304b10027e8d2f1e674~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_9eda107ea6ed46e8880d6cd3394b3eca~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_498008e2e9fb4c7ebc66e4a2cf25a1d4~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_a86c9fe89c5f4f4d8a810c284e40bf13~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_b1612f1d298245a483212ca3997b6872~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_fcf459036d31451fb913cd556bdf98b1~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_c5e4c01f59e74424806a8b82d55ea9c9~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_8b1bd5f0bebf4e9e84734d0dd7c18a55~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_5a43cbda692c4bff8790b8d4fe769ec5~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_891ac2c5109f44c8927f69170b93aa78~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_bcc1d28cea634696895554c9f25a2788~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_acd453dcd54e4ca29483cb610e3bab2e~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_d413aa3902864a09a3c2bb1ae2996b53~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_57d9eafe0dd249ddb5194e43a629e516~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_413ee006283f479dbb46cc737b796bb4~mv2.png",
+ "https://static.wixstatic.com/media/7535eb_18fc81a965aa4e69974f11d5bb68dc60~mv2.png"
+];
 TZOLKIN_DAY_NAMES.forEach((day,index)=>{
  const item=document.createElement("div");item.className="sign";
- const glyph=document.createElement("img");glyph.src="../../assets/planetarium/tzolkin/"+day.glyph+".png";glyph.alt=day.name;glyph.loading="lazy";
- const label=document.createElement("span");label.textContent=day.name;
+ const glyph=document.createElement("img");glyph.src=originalSignImages[index];glyph.alt=originalSignLabels[index];glyph.loading="lazy";
+ const label=document.createElement("span");label.textContent=originalSignLabels[index];
  item.append(glyph,label);signsContainer.append(item);
 });
 // The sequential portal number follows the traditional GMT cycle order.
