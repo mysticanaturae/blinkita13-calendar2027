@@ -101,3 +101,34 @@ test("Personal journey begins with the traditional Tzolk'in energy of the chosen
   assert.match(page, /const signIndex=\(startEnergy\.signIndex\+offset\)%20/);
   assert.doesNotMatch(page, /birthEnergy|rojstni portal/);
 });
+
+
+test("Personal butterfly activity markers are private, account-scoped and monotonic per day", () => {
+  const migration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20270102090000_galactic_butterfly_daily_activity.sql"), "utf8");
+  const api = fs.readFileSync(path.join(__dirname, "../api/lights/galactic-butterfly-activity.js"), "utf8");
+  const library = fs.readFileSync(path.join(__dirname, "../lib/galactic-butterfly.js"), "utf8");
+  assert.match(migration, /primary key \(user_id, activity_date\)/);
+  assert.match(migration, /enable row level security/i);
+  assert.match(migration, /revoke all on table public\.galactic_butterfly_daily_activity from public, anon, authenticated/i);
+  assert.match(migration, /journal_completed = public\.galactic_butterfly_daily_activity\.journal_completed or excluded\.journal_completed/);
+  assert.match(migration, /tzolkin_read = public\.galactic_butterfly_daily_activity\.tzolkin_read or excluded\.tzolkin_read/);
+  assert.match(migration, /horoscope_read = public\.galactic_butterfly_daily_activity\.horoscope_read or excluded\.horoscope_read/);
+  assert.match(api, /getGalacticDailyActivity/);
+  assert.match(api, /recordGalacticDailyActivity/);
+  assert.match(library, /getAuthenticatedUser\(accessToken\)/);
+  assert.match(library, /activity_date/);
+});
+
+test("Journal, confirmed horoscope reading and active Tzolk'in reading light the personal portal", () => {
+  const horoscopeApi = fs.readFileSync(path.join(__dirname, "../api/horoscope/index.js"), "utf8");
+  const horoscopePage = fs.readFileSync(path.join(__dirname, "../horoscope/index.html"), "utf8");
+  const tzolkinPage = fs.readFileSync(path.join(__dirname, "../my-consciousness/tzolkin-kolektiv/index.html"), "utf8");
+  const journeyPage = fs.readFileSync(path.join(__dirname, "../my-consciousness/potovanje-zivosti/index.html"), "utf8");
+  assert.match(horoscopeApi, /activity:"journal",activity_date:date/);
+  assert.match(horoscopePage, /recordButterflyActivity\("horoscope",today\)/);
+  assert.match(tzolkinPage, /activity:"tzolkin",activity_date:localGregorianDate\(\)/);
+  assert.match(tzolkinPage, /},10000\)/);
+  assert.match(journeyPage, /activity:"tzolkin",activity_date:today/);
+  assert.match(journeyPage, /activityDates\.has\(date\)/);
+  assert.match(journeyPage, /\.day\.lit/);
+});
