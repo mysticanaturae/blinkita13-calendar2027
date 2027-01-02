@@ -55,7 +55,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outl
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(() => {
+(async () => {
  const $=id=>document.getElementById(id);
  const supabase=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
  let session=null,register=false,profiles=[];
