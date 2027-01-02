@@ -1,7 +1,7 @@
 const { recordGalacticDailyActivity, getGalacticDailyActivity } = require("../../lib/galactic-butterfly");
 
 module.exports = async function handler(req, res) {
-  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   res.setHeader("Cache-Control", "private, no-store");
   try {
     if (!token) return res.status(401).json({ error: "Za beleženje dnevne aktivnosti se prijavi v BLINKITA račun." });
