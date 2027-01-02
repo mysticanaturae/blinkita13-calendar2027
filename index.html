@@ -349,6 +349,7 @@ footer{text-align:center;color:#d5e0e8;font:11px Arial,sans-serif;padding:26px 1
   <a href="planetarni-premiki.html" class="secondary" style="display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--navy);background:#fff;font-weight:700">✦ Planetarni premiki 2027</a>
   <button id="printAllButton" onclick="printAll()">Natisni / shrani celoten PDF</button>
   <button class="secondary" onclick="printMonth()">Natisni izbrani mesec</button>
+  <button class="secondary" type="button" onclick="exportPersonalNotes()">Izvozi moje zapiske</button>
  </div>
  <div class="grid no-print" id="months"></div>
  <section class="sheet month-page" id="calendarSheet">
@@ -530,6 +531,37 @@ function showPlanetInfo(key,index){
  document.getElementById("infoBody").innerHTML='<div class="popup-planet-event"><div class="planet-glyph">'+glyph+'</div><div class="planet-popup-kicker">'+fmt(date)+' · '+event.time+' · LOKALNI ČAS BELIZE</div><div class="planet-route">'+from+' <span style="color:#a17d39">→</span> '+to+'</div><div class="planet-meta">'+direction+'</div><p>'+event.bodyName+' je ob navedenem času prestopil uradno astronomsko mejo med ozvezdjema '+from+' in '+to+'. Prehod je določen iz geocentričnega navideznega položaja telesa in uradnih meja ozvezdij IAU.</p><p>Oznaka '+(event.direction==="retrograde"?"retrogradno":"direktno")+' opisuje smer navideznega gibanja glede na zvezdno ozadje v trenutku prehoda. Retrogradno gibanje je opazovalni učinek, povezan z relativnim gibanjem Zemlje in planeta.</p></div>';
  document.getElementById("infoOverlay").classList.add("open");
 }
+
+// Portable export of the user's own calendar notes. Source localStorage values remain untouched.
+function exportPersonalNotes(){
+ const dayNotes=[],moonNotes=[];
+ const datePattern=/^\\d{4}-\\d{2}-\\d{2}$/;
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  let match=key&&key.match(/^blinkita13_(note|moon_note)_(\\d{4}-\\d{2}-\\d{2})$/);
+  if(!match||!datePattern.test(match[2]))continue;
+  const value=localStorage.getItem(key);
+  if(typeof value!=="string"||!value.trim())continue;
+  (match[1]==="note"?dayNotes:moonNotes).push({date:match[2],text:value});
+ }
+ dayNotes.sort((a,b)=>a.date.localeCompare(b.date));
+ moonNotes.sort((a,b)=>a.date.localeCompare(b.date));
+ const payload={
+  format:"BLINKITA_LIVING_TIME_NOTES",
+  schemaVersion:1,
+  source:"BLINKITA 13 standalone calendar",
+  exportedAt:new Date().toISOString(),
+  timezone:"America/Belize",
+  notes:{day:dayNotes,moon:moonNotes}
+ };
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;
+ link.download="blinkita-living-time-notes-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ alert("Izvoz pripravljen: "+dayNotes.length+" dnevnih in "+moonNotes.length+" Luninih zapisov. Izvirni zapiski v tem brskalniku ostanejo nespremenjeni.");
+}
+
 function saveDayNote(key){const input=document.getElementById("dayNoteInput"),status=document.getElementById("dayNoteStatus"),value=input.value.trim();if(value)localStorage.setItem("blinkita13_note_"+key,value);else localStorage.removeItem("blinkita13_note_"+key);status.textContent=value?"Zapis je shranjen za ta dan.":"Zapis je odstranjen.";updateNoteMarker(key)}
 function updateNoteMarker(key){const cell=document.querySelector('.day[data-date="'+key+'"]');if(!cell)return;const hasNote=!!localStorage.getItem("blinkita13_note_"+key)||!!localStorage.getItem("blinkita13_moon_note_"+key);cell.classList.toggle("has-note",hasNote);let dot=cell.querySelector(".day-note-dot");if(hasNote&&!dot){dot=document.createElement("i");dot.className="day-note-dot";dot.title="Shranjena osebna opomba";cell.querySelector(".date span").append(dot)}else if(!hasNote&&dot)dot.remove()}
 function saveMoonNote(key){const input=document.getElementById("moonNoteInput"),status=document.getElementById("moonNoteStatus"),value=input.value.trim();if(value)localStorage.setItem("blinkita13_moon_note_"+key,value);else localStorage.removeItem("blinkita13_moon_note_"+key);status.textContent=value?"Lunin zapis je shranjen v tem brskalniku.":"Lunin zapis je odstranjen.";updateNoteMarker(key)}
