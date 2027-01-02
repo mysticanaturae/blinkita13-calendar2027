@@ -90,7 +90,7 @@ async function loadJournalMarkers(){
   const data=await response.json();journalDates=new Set((data.journal_dates||[]).map(row=>typeof row==="string"?row:row.reading_date).filter(Boolean));render();
  }catch(error){console.info("Dnevniški označevalniki trenutno niso na voljo.");}
 }
-$("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;journalDates.clear();render();loadJournalMarkers();});
+$("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;journalDates.clear();loadJournalMarkers();});
 $("resetCycle").addEventListener("click",()=>{startDate=cycleStartFor(today);selectedDate=today;journalDates.clear();render();loadJournalMarkers();});
 $("previousDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,-1);render();});
 $("nextDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,1);render();});
