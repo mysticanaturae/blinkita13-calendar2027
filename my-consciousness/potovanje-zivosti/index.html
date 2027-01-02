@@ -43,7 +43,7 @@ const dateObj=value=>{const [y,m,d]=value.split("-").map(Number);return new Date
 const dateStr=value=>value.toISOString().slice(0,10);
 const shift=(value,n)=>dateStr(new Date(dateObj(value).getTime()+n*dayMs));
 const dayDiff=(a,b)=>Math.round((dateObj(b)-dateObj(a))/dayMs);
-let startDate=today,selectedDate=today,token=null,journalDates=new Set();
+let startDate=today,selectedDate=today,token=null,journalDates=new Set(),journeyStorageKey=null;
 function render(){
  const elapsed=dayDiff(startDate,today),position=dayDiff(startDate,selectedDate)+1;
  const current=personalEnergyAt(position),index=current?current.signIndex:0;
@@ -75,6 +75,10 @@ async function loadJournalMarkers(){
  try{
   const {data:{session}}=await db.auth.getSession();token=session?.access_token||null;
   if(!token){$("journeyStatus").textContent="Za osebnega metulja se prijavi v svoj BLINKITA račun.";return;}
+  journeyStorageKey="blinkita13:personal-journey-start:"+session.user.id;
+  const savedStart=localStorage.getItem(journeyStorageKey);
+  if(savedStart&&/^\\d{4}-\\d{2}-\\d{2}$/.test(savedStart)){const parsed=dateObj(savedStart);if(dateStr(parsed)===savedStart)startDate=savedStart;}
+  selectedDate=today;
   const profileResponse=await fetch("../../api/profile?app_key=my-consciousness",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+token}});
   const profileData=await profileResponse.json().catch(()=>({}));
   if(!profileResponse.ok)throw new Error(profileData.error||"Rojstnega profila ni mogoče naložiti.");
@@ -89,8 +93,8 @@ async function loadJournalMarkers(){
   const data=await response.json();journalDates=new Set((data.journal_dates||[]).map(row=>typeof row==="string"?row:row.reading_date).filter(Boolean));render();
  }catch(error){console.info("Dnevniški označevalniki trenutno niso na voljo.");}
 }
-$("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;journalDates.clear();loadJournalMarkers();});
-$("resetCycle").addEventListener("click",()=>{startDate=today;selectedDate=today;journalDates.clear();render();loadJournalMarkers();});
+$("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();loadJournalMarkers();});
+$("resetCycle").addEventListener("click",()=>{startDate=today;selectedDate=today;if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();render();loadJournalMarkers();});
 $("previousDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,-1);render();});
 $("nextDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,1);render();});
 $("todayButton").addEventListener("click",()=>{selectedDate=today;render();});
