@@ -173,10 +173,12 @@ const mod=(n,m)=>((n%m)+m)%m;
 const cells=[];
 const rowCounts=[7,10,12,14,15,15,15,15,14,13];
 let offset=0;
-for(let row=0;row<rowCounts.length;row++){
- const count=rowCounts[row];
- const start=Math.floor((15-count)/2);
- for(let side=0;side<2;side++){
+// Keep portal numbering aligned with the personal butterfly:
+// portals 1–130 fill the left wing; 131–260 fill the right wing.
+for(let side=0;side<2;side++){
+ for(let row=0;row<rowCounts.length;row++){
+  const count=rowCounts[row];
+  const start=Math.floor((15-count)/2);
   for(let index=0;index<count;index++){
    const tone=mod(offset+3,13)+1;
    const sign=TZOLKIN_DAY_NAMES[mod(offset+19,20)];
@@ -190,7 +192,7 @@ for(let row=0;row<rowCounts.length;row++){
    const wingColumn=side===0?start+index+1:17+(14-(start+index));
    cell.style.gridColumn=String(wingColumn);
    cell.innerHTML='<span class="number">ENERGIJA '+String(offset+1).padStart(3,"0")+'</span><strong>'+tone+' '+sign.name+'</strong><small>'+sign.meaning.split(",")[0].replace(/\.$/,"")+'</small>';
-   cell.setAttribute("aria-label",tone+" "+sign.name);
+   cell.setAttribute("aria-label","Portal "+(offset+1)+" · "+tone+" "+sign.name);
    cells.push(cell);
    offset++;
   }
