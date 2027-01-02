@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { birthEnergyFromDate, summarizeGalacticParticipants } = require("../lib/galactic-butterfly");
 
 test("Galactic Butterfly derives the traditional energy from a birth date using GMT 584283", () => {
@@ -26,4 +28,15 @@ test("Galactic Butterfly accepts repeated energies and counts people separately 
   assert.deepEqual(summary.represented_energies.sort(), ["11 Ik’", "13 Men"].sort());
   assert.deepEqual(summary.participants_by_energy, { "13 Men": 2, "11 Ik’": 1 });
   assert.deepEqual(summary.recent_creators, [{ display_name: "Blinkita", energy_code: "13 Men", created_at: "2027-01-01T10:00:00Z" }]);
+});
+
+test("Galactic Butterfly initializes and refreshes participation from the shared BLINKITA session", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../earth-stars/galakticni-metulj/index.html"), "utf8");
+  assert.match(page, /loadRepresentation\(\);\s*refreshOwnParticipation\(\);\s*db\.auth\.onAuthStateChange/);
+  assert.match(page, /void refreshOwnParticipation\(session\|\|null\)/);
+});
+
+test("MY BLINKITA keeps its current access token after Supabase auth state changes", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../my-blinkita/index.html"), "utf8");
+  assert.match(page, /supabase\.auth\.onAuthStateChange\(\(_event,s\)=>\{\s*session=s\|\|null;/);
 });
