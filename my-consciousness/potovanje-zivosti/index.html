@@ -43,8 +43,7 @@ const dateObj=value=>{const [y,m,d]=value.split("-").map(Number);return new Date
 const dateStr=value=>value.toISOString().slice(0,10);
 const shift=(value,n)=>dateStr(new Date(dateObj(value).getTime()+n*dayMs));
 const dayDiff=(a,b)=>Math.round((dateObj(b)-dateObj(a))/dayMs);
-const cycleStartFor=date=>shift(date,-(calculateTzolkin(date).cycleDay-1));
-let startDate=cycleStartFor(today),selectedDate=today,token=null,journalDates=new Set();
+let startDate=today,selectedDate=today,token=null,journalDates=new Set();
 function render(){
  const elapsed=dayDiff(startDate,today),position=dayDiff(startDate,selectedDate)+1;
  const current=personalEnergyAt(position),index=current?current.signIndex:0;
@@ -91,7 +90,7 @@ async function loadJournalMarkers(){
  }catch(error){console.info("Dnevniški označevalniki trenutno niso na voljo.");}
 }
 $("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;journalDates.clear();loadJournalMarkers();});
-$("resetCycle").addEventListener("click",()=>{startDate=cycleStartFor(today);selectedDate=today;journalDates.clear();render();loadJournalMarkers();});
+$("resetCycle").addEventListener("click",()=>{startDate=today;selectedDate=today;journalDates.clear();render();loadJournalMarkers();});
 $("previousDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,-1);render();});
 $("nextDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,1);render();});
 $("todayButton").addEventListener("click",()=>{selectedDate=today;render();});
