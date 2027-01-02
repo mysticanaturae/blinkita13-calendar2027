@@ -535,10 +535,10 @@ function showPlanetInfo(key,index){
 // Portable export of the user's own calendar notes. Source localStorage values remain untouched.
 function exportPersonalNotes(){
  const dayNotes=[],moonNotes=[];
- const datePattern=/^\\d{4}-\\d{2}-\\d{2}$/;
+ const datePattern=/^\d{4}-\d{2}-\d{2}$/;
  for(let i=0;i<localStorage.length;i++){
   const key=localStorage.key(i);
-  let match=key&&key.match(/^blinkita13_(note|moon_note)_(\\d{4}-\\d{2}-\\d{2})$/);
+  let match=key&&key.match(/^blinkita13_(note|moon_note)_(\d{4}-\d{2}-\d{2})$/);
   if(!match||!datePattern.test(match[2]))continue;
   const value=localStorage.getItem(key);
   if(typeof value!=="string"||!value.trim())continue;
