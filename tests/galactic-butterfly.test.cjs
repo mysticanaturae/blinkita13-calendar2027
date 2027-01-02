@@ -131,4 +131,5 @@ test("Journal, confirmed horoscope reading and active Tzolk'in reading light the
   assert.match(journeyPage, /activity:"tzolkin",activity_date:today/);
   assert.match(journeyPage, /activityDates\.has\(date\)/);
   assert.match(journeyPage, /\.day\.lit/);
+  assert.doesNotMatch(journeyPage, /\.day\.today:not\(\.selected\)\\{animation:portalPulse/);
 });
