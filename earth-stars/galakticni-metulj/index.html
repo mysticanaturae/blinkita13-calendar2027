@@ -22,8 +22,6 @@ main{width:100%;max-width:1600px;margin:0 auto;padding:0 0 40px}
 .sign{display:flex;align-items:center;gap:8px;font-size:13px;height:50px;white-space:nowrap;padding-left:5px;overflow:hidden}
 .sign img{width:32px;height:32px;object-fit:contain}
 .matrix-center{min-width:650px}
-#progressBar{margin:0 0 12px;font-size:16px;color:#333;background:rgba(255,255,255,.7);padding:8px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 10px rgba(0,0,0,.06);text-align:center}
-#progressBar strong{font-weight:700}
 #energyGrid{display:grid;grid-template-columns:repeat(13,minmax(38px,1fr));grid-template-rows:repeat(20,50px);gap:3px;min-width:650px;transition:transform .6s ease;animation:breathing 4s ease-in-out infinite}
 @keyframes breathing{0%,100%{transform:scale(1)}50%{transform:scale(1.01)}}
 .energy-cell{display:flex;justify-content:center;align-items:center;border:1px solid #999;font-size:13px;cursor:pointer;border-radius:5px;transition:all .2s;position:relative;min-width:0;padding:0;color:#243342}
@@ -74,7 +72,6 @@ footer{text-align:center;padding:20px;color:#52624f;font-size:10px}
 <section class="matrix-layout" aria-label="Galaktični metulj, matrika 260 energij">
  <div id="signs" aria-label="Dvajset dnevnih znamenj"></div>
  <div class="matrix-center">
-  <div id="progressBar">🌟 Prebujenih je <strong id="representedCount">…</strong> / 260 galaktičnih src · <span id="participantCount">…</span> sodelujočih</div>
   <p class="target-note" id="targetEnergyNote" hidden></p>
   <div id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div>
   <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje predstavlja eno od 260 kombinacij. Številka v spodnjem desnem kotu označuje število sodelujočih s to energijo.</p>
@@ -258,12 +255,8 @@ async function loadRepresentation(){
     if(!cell.querySelector(".portal-status")){const status=document.createElement("small");status.className="portal-status";status.textContent="✦ "+participantTotal;status.setAttribute("aria-hidden","true");cell.append(status);}
    }
   }
-  count.textContent=String(Number(summary.total_represented)||0);
-  participantCount.textContent=String(Number(summary.total_participants)||0);
   note.textContent="Vsaka osvetljena celica predstavlja zastopano energijo. Številka v njenem spodnjem desnem kotu kaže število sodelujočih. Identiteta in rojstni podatki ostajajo zasebni.";
  }catch(error){
-  count.textContent="Ni podatka";
-  participantCount.textContent="Ni podatka";
   note.textContent="Trenutne zastopanosti ni bilo mogoče naložiti. Struktura 260 energij je še vedno prikazana.";
  }
 }
