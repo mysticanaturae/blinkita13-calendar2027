@@ -34,6 +34,43 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-global-nav{justify-content:center}.mv-global-nav nav{justify-content:center}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.card{min-height:180px}.hero{padding:52px 18px 42px}main{padding:36px 15px 54px}.mv-global-nav{align-items:flex-start}.mv-global-nav nav{width:100%;max-width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 7px;scrollbar-width:thin}.mv-global-nav nav a{flex:0 0 auto;font-size:9px;padding:7px 9px}.profile-details{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* Osebna plast tradicionalnega Tzolk'ina */
+.tzolkin-section{max-width:1100px;margin:0 auto 34px;padding:24px;border:1px solid #b99b6077;border-radius:18px;background:linear-gradient(145deg,#102c40,#071827);box-shadow:0 16px 42px #0003}
+.tzolkin-section h2{font:400 clamp(24px,3vw,32px) Georgia,serif;color:#fff1d2;margin:8px 0 10px}
+.tzolkin-section>.hint{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 16px}
+.tzolkin-intro{padding:12px 14px;margin:0 0 14px;border-left:2px solid var(--gold);background:#d8bb7a0b;color:var(--muted);font-size:11px;line-height:1.65}
+.tzolkin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tzolkin-energy-card{min-width:0;padding:16px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a)}
+.tzolkin-card-label{color:var(--emerald);font-size:9px;letter-spacing:.15em;text-transform:uppercase;line-height:1.5}
+.tzolkin-card-main{display:flex;align-items:center;gap:13px;margin:12px 0}
+.tzolkin-glyph{width:68px;height:68px;object-fit:contain;flex:0 0 auto}
+.tzolkin-combination{font:25px Georgia,serif;color:var(--gold);line-height:1.2}
+.tzolkin-tone-line{display:flex;align-items:center;gap:7px;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.4}
+.tzolkin-tone-glyph{width:26px;height:26px;object-fit:contain}
+.tzolkin-energy-card p{margin:10px 0 0;color:#c8d6e2;font:12px/1.65 Georgia,serif}
+.tzolkin-insight{margin-top:12px;padding:11px 12px;border-left:2px solid var(--gold);background:#d8bb7a0b}
+.tzolkin-insight strong{display:block;color:var(--gold);font:15px Georgia,serif}
+.tzolkin-insight p{margin:7px 0;color:#d8e2ea;font:12px/1.7 Georgia,serif}
+.tzolkin-insight small{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.6}
+.tzolkin-tone-insight{border-left-color:var(--emerald)}.tzolkin-tone-insight strong{color:var(--emerald)}
+.tzolkin-cycle-note,.tzolkin-method{margin:14px 0 0;padding:12px 14px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.65}
+.tzolkin-method strong{color:var(--gold)}.tzolkin-method p{margin:6px 0}
+.tzolkin-library{margin-top:18px;border:1px solid #8c744c88;border-radius:13px;background:#081a2b;overflow:hidden}
+.tzolkin-library-intro{padding:15px 16px;border-bottom:1px solid #52647a88}
+.tzolkin-library-intro strong{color:var(--gold);font:19px Georgia,serif}
+.tzolkin-library-intro p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+.tzolkin-library>details{border-bottom:1px solid #52647a66}.tzolkin-library>details:last-child{border-bottom:0}
+.tzolkin-library>details>summary{padding:14px 16px;color:#f4e6c9;font:16px Georgia,serif;cursor:pointer}
+.tzolkin-reference-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding:0 12px 14px}
+.tzolkin-reference-card{padding:13px;border:1px solid #52647a88;border-radius:11px;background:linear-gradient(145deg,#102a43,#08192a)}
+.tzolkin-reference-title{display:flex;align-items:center;gap:10px}.tzolkin-reference-title img{width:43px;height:43px;object-fit:contain;flex:0 0 auto}
+.tzolkin-reference-title strong{display:block;color:var(--gold);font:17px Georgia,serif}
+.tzolkin-reference-title span{display:block;margin-top:3px;color:var(--emerald);font-size:10px;line-height:1.5}
+.tzolkin-reference-card p{margin:10px 0;color:#d8e2ea;font:12px/1.7 Georgia,serif}
+.tzolkin-reference-card small{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:650px){.tzolkin-section{padding:17px}.tzolkin-grid,.tzolkin-reference-grid{grid-template-columns:1fr}.tzolkin-glyph{width:60px;height:60px}}
+
 </style>
 </head>
 <body>
@@ -42,6 +79,7 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
 <main>
 <section class="intro"><h2>Izberi svojo pot raziskovanja</h2><p>Vsako orodje odpira drug pogled na čas in zavest. Izberi področje, ki ga želiš raziskati, in nadaljuj svojo pot skozi tradicionalni Tzolk'in.</p></section>
 <section class="profile-panel" id="sharedProfile" aria-labelledby="sharedProfileTitle"><div class="profile-panel-head"><div><div class="eyebrow">SKUPNI OSEBNI PROFIL · BLINKITA MULTIVERSE</div><h3 id="sharedProfileTitle">Tvoj shranjeni rojstni profil</h3></div><div class="profile-status" id="sharedProfileStatus" role="status" aria-live="polite">Preverjam tvoj osebni prostor …</div></div><div id="sharedProfileContent"><p>En shranjeni profil povezuje MY STAR ORIGIN, MY CONSCIOUSNESS, BLINKITA HOROSCOPE in EARTH STARS.</p></div><div class="profile-actions"><a id="sharedProfileEdit" href="../premium/">ODPRI MY STAR ORIGIN ↗</a><a href="../horoscope/">BLINKITA HOROSCOPE ↗</a></div></section>
+<section class="tzolkin-section" id="personalTzolkinSection" aria-labelledby="personalTzolkinTitle"><div class="eyebrow">01 · TVOJ OSEBNI ČAS</div><h2 id="personalTzolkinTitle">Tvoja energija v živem ciklu Tzolk’ina</h2><p class="hint">Rojstna energija, današnji tradicionalni dan in osebna dnevna kombinacija. Vse izhaja iz istega shranjenega rojstnega profila, ki ga uporablja MY STAR ORIGIN.</p><div id="personalTzolkin" aria-live="polite"><p>Ko bo tvoj rojstni profil naložen, se bo tukaj prikazala osebna energija.</p></div></section>
 <section class="grid" aria-label="Orodja MY CONSCIOUSNESS">
 <a class="card featured" href="https://www.blinkita.si/sl/koda-casa.html" target="_blank" rel="noopener noreferrer"><span class="index">01 · OSEBNA ENERGIJA</span><h3>Koda Časa</h3><p>Odkrij svojo osebno kodo, rojstno energijo, treceno in povezavo z dnevnim ritmom tradicionalnega Tzolk'ina.</p><span class="go">Odpri Kodo Časa ↗</span></a>
 <a class="card" href="https://www.blinkita.si/sl/zivi-koledar-casa.html" target="_blank" rel="noopener noreferrer"><span class="index">02 · TRADICIONALNI TZOLK'IN</span><h3>Živi koledar Časa</h3><p>Spremljaj 260-dnevni tradicionalni cikel skozi trinajst tonov, dvajset znamenj in 260 obrazov časa.</p><span class="go">Odpri Živi koledar ↗</span></a>
@@ -57,7 +95,7 @@ footer strong{font:11px Georgia,serif;letter-spacing:.23em;color:var(--gold)}foo
 <footer><strong>BLINKITA® · MY CONSCIOUSNESS</strong><p>Tvoje nebo. Tvoja zgodba. · © BLINKITA 2026–2027</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
-import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
+import {calculateTzolkin,renderTzolkin} from "../assets/planetarium/js/tzolkin.js";
 (function(){
  const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
  const status=document.getElementById("sharedProfileStatus");
@@ -79,7 +117,7 @@ import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
    if(error)throw error;
    if(!session){
     setMessage("Prijava še ni aktivna.");
-    content.replaceChildren();
+    content.replaceChildren();document.getElementById("personalTzolkin").replaceChildren();
     const note=document.createElement("p");note.textContent="Ko se prijaviš v svoj BLINKITA račun, se tukaj prikaže tvoj shranjeni rojstni profil. Isti profil uporabljajo MY STAR ORIGIN, MY CONSCIOUSNESS, BLINKITA HOROSCOPE in EARTH STARS.";
     content.append(note);edit.href="../premium/?flow=login";edit.textContent="PRIJAVA IN MOJ PROFIL ↗";return;
    }
@@ -88,7 +126,7 @@ import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
    if(request!==sequence)return;
    if(!response.ok)throw new Error(data.error||"Osebnega profila trenutno ni mogoče naložiti.");
    const profile=data.profile||null;
-   content.replaceChildren();
+   content.replaceChildren();document.getElementById("personalTzolkin").replaceChildren();
    if(!profile){
     setMessage("Račun je povezan · rojstni profil še ni shranjen.");
     const note=document.createElement("p");note.textContent="V MY STAR ORIGIN ustvari in shrani svoj rojstni profil. Ko je shranjen, ga MY CONSCIOUSNESS, BLINKITA HOROSCOPE in EARTH STARS uporabljajo brez ponovnega vnosa rojstnih podatkov.";
@@ -103,6 +141,7 @@ import {calculateTzolkin} from "../assets/planetarium/js/tzolkin.js";
    addDetail("Rojstni kraj",profile.birth_place);
    addDetail("Časovni pas",profile.time_zone);
    const birthEnergy=calculateTzolkin(profile.birth_date);
+   renderTzolkin(document.getElementById("personalTzolkin"),profile.birth_date);
    addDetail("Rojstna energija Tzolk'in",birthEnergy.combination+" · Ton "+birthEnergy.tone);
    content=previous;
    edit.href="../premium/";edit.textContent="UREDI V MY STAR ORIGIN ↗";
