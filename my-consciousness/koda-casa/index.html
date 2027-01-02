@@ -21,7 +21,7 @@ main{max-width:980px;margin:auto;padding:35px 18px 65px}
 .result{padding:18px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a);min-width:0}
 .label{color:var(--emerald);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.kin{font:400 clamp(28px,4vw,40px) Georgia,serif;color:var(--gold);margin:13px 0 7px}.subtitle{font:16px Georgia,serif;color:#fff2d6}.meaning{font:12px/1.75 Georgia,serif;color:#c8d6e2;margin:12px 0 0}
 .insight{margin-top:15px;padding:13px;border-left:2px solid var(--gold);background:#d8bb7a0b}.insight strong{font:16px Georgia,serif;color:var(--gold)}.insight p{font:12px/1.75 Georgia,serif;color:#d8e2ea;margin:8px 0}.insight small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:7px}
-.note{margin-top:17px;padding:13px 15px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.75}.note strong{color:var(--gold)}
+.explorer{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.explorer h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.date-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0}.date-controls button,.date-controls input{font:11px Arial,sans-serif;color:#f0dcae;background:#091b2c;border:1px solid #b99b6077;border-radius:8px;padding:11px 13px}.date-controls button{cursor:pointer}.date-controls button:hover{border-color:var(--gold);background:#b99b6012}.date-controls input{color-scheme:dark;min-width:155px}.note{margin-top:17px;padding:13px 15px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.75}.note strong{color:var(--gold)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions a{display:inline-flex;padding:10px 15px;border:1px solid #b99b6077;border-radius:99px;color:#f0dcae;text-decoration:none;font-size:10px;letter-spacing:.1em}.actions a:hover{border-color:var(--gold);background:#b99b6012}
 footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;padding:25px 18px;color:#9eabb5;font-size:10px}
 @media(max-width:650px){.result-grid{grid-template-columns:1fr}.panel{padding:17px}header{padding:45px 16px 32px}}
@@ -39,6 +39,17 @@ footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;paddi
 <article class="result"><div class="label">Rojstna koda · tradicionalni Tzolk'in</div><div class="kin" id="birthCode"></div><div class="subtitle" id="birthTone"></div><p class="meaning" id="birthMeaning"></p><div class="insight"><strong id="birthInterpretation"></strong><p id="birthDepth"></p><small id="birthGift"></small><small id="birthQuestion"></small></div></article>
 <article class="result"><div class="label">Tvoja osebna dnevna energija</div><div class="kin" id="personalCode"></div><div class="subtitle" id="personalTone"></div><p class="meaning" id="todayLine"></p><div class="insight"><strong id="personalInterpretation"></strong><p id="personalDepth"></p><small id="personalQuestion"></small></div></article>
 </div>
+<section class="explorer" aria-label="Raziskovanje dnevne energije">
+<div class="eyebrow">ŽIVI 260-DNEVNI CIKEL</div>
+<h2>Razišči svoj dan</h2>
+<p class="lead">Izberi kateri koli gregorijanski datum in opazuj tradicionalno dnevno energijo ter svojo osebno kombinacijo. Lahko se sprehodiš po dnevih ali skočiš neposredno na datum.</p>
+<div class="date-controls"><button type="button" id="previousDay" aria-label="Prejšnji dan">← Prejšnji dan</button><input type="date" id="exploreDate" aria-label="Izberi datum"><button type="button" id="nextDay" aria-label="Naslednji dan">Naslednji dan →</button><button type="button" id="todayButton">Danes</button></div>
+<div class="result-grid">
+<article class="result"><div class="label">Tradicionalni Tzolk’in izbranega dne</div><div class="kin" id="exploreTraditionalCode"></div><div class="subtitle" id="exploreTraditionalTone"></div><p class="meaning" id="exploreTraditionalMeaning"></p><div class="insight"><strong id="exploreTraditionalInterpretation"></strong><p id="exploreTraditionalDepth"></p><small id="exploreTraditionalQuestion"></small></div></article>
+<article class="result"><div class="label">Tvoja osebna energija izbranega dne</div><div class="kin" id="explorePersonalCode"></div><div class="subtitle" id="explorePersonalTone"></div><p class="meaning" id="explorePersonalMeaning"></p><div class="insight"><strong id="explorePersonalInterpretation"></strong><p id="explorePersonalDepth"></p><small id="explorePersonalQuestion"></small></div></article>
+</div>
+<div class="note" id="exploreCyclePosition"></div>
+</section>
 <div class="note"><strong>Metodologija BLINKITA</strong><br>Tradicionalni Tzolk'in je izračunan s korelacijo GMT 584283. Osebna dnevna kombinacija je ločena interpretativna plast BLINKITA, sestavljena iz rojstnega in današnjega tona ter položaja dnevnega imena. Ne predstavlja zgodovinskega majevskega koledarskega datuma.</div>
 <div class="actions"><a href="../">NAZAJ V MY CONSCIOUSNESS ↗</a><a href="../../premium/">UREDI ROJSTNI PROFIL ↗</a></div>
 </section>
@@ -47,10 +58,33 @@ footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;paddi
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import {calculateTzolkin,calculatePersonalTzolkinEnergy,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS,localGregorianDate} from "../../assets/planetarium/js/tzolkin.js";
-const status=document.getElementById("status");
+const status=document.getElementById("status");\nlet birthDate=null;\nlet selectedDate=localGregorianDate();
 const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
 function showError(message){status.textContent=message;}
 function fill(id,value){document.getElementById(id).textContent=value||"";}
+function shiftDate(amount){const [y,m,d]=selectedDate.split("-").map(Number);const date=new Date(Date.UTC(y,m-1,d+amount));selectedDate=date.toISOString().slice(0,10);renderExplorer();}
+function renderExplorer(){
+ if(!birthDate||!selectedDate)return;
+ const traditional=calculateTzolkin(selectedDate);
+ const personal=calculatePersonalTzolkinEnergy(birthDate,selectedDate).personal;
+ const dayInsight=TZOLKIN_DAY_INTERPRETATIONS[traditional.signIndex];
+ const toneInsight=TZOLKIN_TONE_INTERPRETATIONS[traditional.tone-1];
+ const personalInsight=TZOLKIN_DAY_INTERPRETATIONS[personal.signIndex];
+ document.getElementById("exploreDate").value=selectedDate;
+ fill("exploreTraditionalCode",traditional.combination);
+ fill("exploreTraditionalTone","Ton "+traditional.tone+" · "+TZOLKIN_TONES[traditional.tone-1]);
+ fill("exploreTraditionalMeaning",traditional.sign.meaning);
+ fill("exploreTraditionalInterpretation",dayInsight.meaning+" · "+toneInsight.title);
+ fill("exploreTraditionalDepth",dayInsight.depth);
+ fill("exploreTraditionalQuestion","Vprašanje: "+dayInsight.question);
+ fill("explorePersonalCode",personal.combination);
+ fill("explorePersonalTone","Ton "+personal.tone+" · "+TZOLKIN_TONES[personal.tone-1]);
+ fill("explorePersonalMeaning","Osebna kombinacija za "+selectedDate+".");
+ fill("explorePersonalInterpretation",personalInsight.meaning);
+ fill("explorePersonalDepth",personalInsight.depth);
+ fill("explorePersonalQuestion","Vprašanje: "+personalInsight.question);
+ fill("exploreCyclePosition","Izbrani tradicionalni dan je "+traditional.cycleDay+". dan 260-dnevnega cikla. Osebna kombinacija je "+personal.cycleDay+". položaj v ciklu. Datum in obe ravni izračuna se posodobijo skupaj.");
+}
 async function load(){
  try{
   const {data:{session},error}=await db.auth.getSession();
@@ -62,7 +96,7 @@ async function load(){
   const profile=data.profile;
   if(!profile){showError("Tvoj račun je povezan, vendar še nima aktivnega rojstnega profila. Ustvari ga v MY STAR ORIGIN.");return;}
   const birth=calculateTzolkin(profile.birth_date);
-  const personal=calculatePersonalTzolkinEnergy(profile.birth_date,localGregorianDate()).personal;
+  birthDate=profile.birth_date;\n  selectedDate=localGregorianDate();\n  document.getElementById("exploreDate").value=selectedDate;\n  const personal=calculatePersonalTzolkinEnergy(profile.birth_date,selectedDate).personal;
   const dayInsight=TZOLKIN_DAY_INTERPRETATIONS[birth.signIndex];
   const toneInsight=TZOLKIN_TONE_INTERPRETATIONS[birth.tone-1];
   const personalInsight=TZOLKIN_DAY_INTERPRETATIONS[personal.signIndex];
@@ -81,6 +115,11 @@ async function load(){
   fill("personalInterpretation",personalInsight.meaning);
   fill("personalDepth",personalInsight.depth);
   fill("personalQuestion","Vprašanje: "+personalInsight.question);
+  renderExplorer();
+  document.getElementById("exploreDate").addEventListener("change",event=>{if(event.target.value){selectedDate=event.target.value;renderExplorer();}});
+  document.getElementById("previousDay").addEventListener("click",()=>shiftDate(-1));
+  document.getElementById("nextDay").addEventListener("click",()=>shiftDate(1));
+  document.getElementById("todayButton").addEventListener("click",()=>{selectedDate=localGregorianDate();renderExplorer();});
   status.innerHTML="<strong>Profil je povezan.</strong> Uporabljam rojstne podatke iz MY STAR ORIGIN. Za spremembo podatkov odpri svoj profil tam.";
   document.getElementById("reading").hidden=false;
  }catch(error){showError(error.message||"Povezava trenutno ni na voljo.");}
