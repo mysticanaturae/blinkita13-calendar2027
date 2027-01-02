@@ -126,7 +126,7 @@ async function saveJourneyJournal(){
  try{
   const response=await fetch("../../api/horoscope?"+new URLSearchParams({date}),{method:"POST",cache:"no-store",headers:journeyJournalHeaders(true),body:JSON.stringify({action:"journal",reading_date:date,entry_text:$("journeyJournalText").value,horoscope_snapshot:{source:"MY_CONSCIOUSNESS_POTOVANJE_ZIVOSTI",date},tzolkin_snapshot:{date,combination:traditional.combination,tone:traditional.tone,sign_name:traditional.sign.name,cycle_day:traditional.cycleDay,gmt_correlation:584283},personal_energy:{combination:personal.combination,tone:personal.tone,sign_name:personal.sign.name,cycle_day:personal.cycleDay}})});
   const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Zapis ni bil shranjen.");
-  status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";await loadJournalForDate();status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";
+  status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";activityDates.add(date);render();await loadJournalForDate();status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";
  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
 }
 $("journeyJournalText").addEventListener("input",updateJourneyJournalCount);
