@@ -1,0 +1,50 @@
+name: BLINKITA code checks
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "api/**"
+      - "lib/**"
+      - "assets/planetarium/js/tzolkin.js"
+      - "earth-stars/**"
+      - "my-consciousness/**"
+      - "my-blinkita/**"
+      - "tests/**"
+      - ".github/workflows/blinkita-code-checks.yml"
+  pull_request:
+    paths:
+      - "api/**"
+      - "lib/**"
+      - "assets/planetarium/js/tzolkin.js"
+      - "earth-stars/**"
+      - "my-consciousness/**"
+      - "my-blinkita/**"
+      - "tests/**"
+      - ".github/workflows/blinkita-code-checks.yml"
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Galactic Butterfly server syntax
+        run: |
+          node --check lib/galactic-butterfly.js
+          node --check api/lights/galactic-butterfly.js
+          node --check api/lights/galactic-butterfly-activity.js
+          node --check tests/galactic-butterfly.test.cjs
+          sed -n '/^<script>$/,/^<\/script>$/p' my-blinkita/index.html | sed '1d;$d' | node --check
+          sed -n '/^<script>$/,/^<\/script>$/p' horoscope/index.html | sed '1d;$d' | node --check
+          sed -n '/<script type="module">/,/<\/script>/p' my-consciousness/tzolkin-kolektiv/index.html | sed '1d;$d' | node --input-type=module --check
+          sed -n '/<script type="module">/,/<\/script>/p' earth-stars/galakticni-metulj/index.html | sed '1d;$d' | node --input-type=module --check
+          sed -n '/<script type="module">/,/<\/script>/p' my-consciousness/potovanje-zivosti/index.html | sed '1d;$d' | node --input-type=module --check
+      - name: Run project tests
+        run: node --test tests/*.test.mjs tests/*.test.cjs

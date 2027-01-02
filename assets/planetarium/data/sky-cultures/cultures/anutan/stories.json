@@ -1,0 +1,115 @@
+{
+  "title": "Anutansko nebo",
+  "eyebrow": "ANUTA · PTICA, ZVEZDE IN OCEANSKA POT",
+  "intro": "Anuta je majhen vulkanski otok v provinci Temotu na Salomonovih otokih. Geografsko leži v Melaneziji, njeni prebivalci pa govorijo polinezijski jezik in ohranjajo polinezijsko kulturno izročilo. V njihovem nebu se pojavlja Manu, velika ptica, katere telo in krila so razporejena čez več svetlih zvezd. Zvezdne podobe so bile del navigacijskega znanja, ki se je povezovalo z vetrovi, valovi, tokovi in poznavanjem sosednjih otokov. Opisi, ki jih danes poznamo, so bili zapisani v različnih obdobjih in niso popoln popis vsega lokalnega znanja.",
+  "stories": [
+    {
+      "title": "Manu · ptica, ki razpre krila čez nebo",
+      "text": "Manu pomeni ptica. V anutanskem nebu je to velika zvezdna podoba, ki se razteza čez precejšen del južnega neba. Njeno telo je Te Tino A Manu, Sirius, najsvetlejša zvezda nočnega neba. Eno krilo sega proti Prokionu, drugo proti Kanopusu. Ko človek pogleda to podobo, ne vidi le treh ločenih svetlih točk, temveč telo in razpon kril, ki pomagata določati smeri. Različni raziskovalci so posamezne dele risali nekoliko drugače, zato je treba upoštevati, kateri zapis uporabljamo.",
+      "sources": [
+        {
+          "label": "Meredith Osmond · Star, wind, and wave",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        },
+        {
+          "label": "RASC · World Asterisms Project, Bird of Flight",
+          "url": "https://rasc.rocks/sites/default/files/World%20Asterisms%20Project%20Handbook%20V%202025.6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Te Tino A Manu · telo iz Sirija",
+      "text": "Sirius je v tej podobi telo ptice. Ime Te Tino A Manu dobesedno usmerja pogled k telesu Manu, ne k samostojni zvezdi brez povezave z drugimi. Sirius je zaradi svoje izjemne svetlosti naravna orientacijska točka. V anutanskem sistemu pa dobi še vlogo središča večje podobe, ki jo navigator bere skupaj z njenimi krili in drugimi zvezdnimi znamenji.",
+      "sources": [
+        {
+          "label": "The Lexicon of Proto Oceanic · Anutan star names",
+          "url": "https://tlopo.clld.org/contributions/2-6"
+        },
+        {
+          "label": "Meredith Osmond · Star, wind, and wave",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        }
+      ]
+    },
+    {
+      "title": "Dve krili · Kanopus in Prokion",
+      "text": "Te Kapakau Tonga, vzhodno oziroma jugovzhodno krilo, je povezano s Kanopusom. Te Kapakau Pakatokerau, severno krilo, sega od Sirija proti Prokionu. Skupaj tvorita velik nebesni razpon. V nekaterih zapisih se kot severna konica pojavlja tudi Betelgeza, kar kaže, da se lahko rekonstrukcije in opisi razlikujejo. Takšne razlike niso napaka, ki jo moramo skriti; so del zgodovine ustnega znanja in njegovega zapisovanja.",
+      "sources": [
+        {
+          "label": "Meredith Osmond · Star, wind, and wave",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        },
+        {
+          "label": "RASC · World Asterisms Project, Bird of Flight",
+          "url": "https://rasc.rocks/sites/default/files/World%20Asterisms%20Project%20Handbook%20V%202025.6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Te Kaokao O Manu · ptičja pazduha",
+      "text": "V bližini telesa Manu je manjša skupina zvezd, imenovana Te Kaokao O Manu, ptičja pazduha oziroma prostor pod krilom. RASC-ov pregled jo umešča k zvezdama Delta in Epsilon Velikega psa, vzhodno od Sirija. V anutanskem izročilu je bila ta skupina povezana tudi s smerjo proti Tikopii, najbližjemu naseljenemu sosednjemu otoku. Zvezdna podoba tako ni bila le risba živali, temveč tudi način, kako si zapomniti odnose med kraji.",
+      "sources": [
+        {
+          "label": "RASC · World Asterisms Project, Bird’s Armpit",
+          "url": "https://rasc.rocks/sites/default/files/World%20Asterisms%20Project%20Handbook%20V%202025.6.pdf"
+        },
+        {
+          "label": "Richard Feinberg · Polynesian Seafaring and Navigation",
+          "url": "https://books.google.com/books?id=OYuBAAAAMAAJ"
+        }
+      ]
+    },
+    {
+      "title": "Ara Toru · pot treh bratov",
+      "text": "Tri zvezde Orionovega pasu so v anutanskem poimenovanju Ara Toru, Pot treh. Meredith Osmond povzema pripoved, v kateri so tri zvezde povezane s tremi brati, ki so se po sporu na plovilu povzpeli na nebo. V eni različici je spor pripeljal do tega, da se je njihovo plovilo ločilo oziroma pretrgalo. Zgodba je ohranjena v raziskovalnih zapisih o Tikopii in Anuti; zato je ne predstavljamo kot edino različico, ki bi jo poznali vsi prebivalci otoka.",
+      "sources": [
+        {
+          "label": "Meredith Osmond · Star, wind, and wave, Orion’s Belt",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        },
+        {
+          "label": "The Lexicon of Proto Oceanic · Star names",
+          "url": "https://tlopo.clld.org/contributions/2-6"
+        }
+      ]
+    },
+    {
+      "title": "Te Kope · bambus na nebu",
+      "text": "Te Kope pomeni bambus. Zvezdna črta poteka skozi ozvezdje Žerjava: od Gama Gruisa prek Bete Gruisa do Epsilona Gruisa. Ime spremeni skupino zvezd v prepoznavno rastlinsko podobo. V pokrajini, kjer je bambus del vsakdanjega materialnega sveta, takšna primerjava pomaga zvezde zapomniti in jih prepoznati kot celoto. Današnje oznake ozvezdij so uporabljene le kot orientacijski pripomoček za sodobnega bralca.",
+      "sources": [
+        {
+          "label": "RASC · World Asterisms Project, Bamboo",
+          "url": "https://rasc.rocks/sites/default/files/World%20Asterisms%20Project%20Handbook%20V%202025.6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Matariki · majhen obraz na nebu",
+      "text": "Anutansko ime Matariki se v raziskovalnem pregledu razlaga kot majhen obraz ali majhne oči in označuje zvezdno kopico Plejade. Ime je znano tudi drugod po Pacifiku, vendar se njegov pomen in koledarska vloga razlikujeta med skupnostmi. Zato ga tukaj ne enačimo samodejno z vsemi praznovanji ali sezonskimi sistemi, ki nosijo sorodna imena. Enaka beseda lahko potuje med jeziki, njena zgodba pa se na vsakem otoku razvija nekoliko drugače.",
+      "sources": [
+        {
+          "label": "RASC · World Asterisms Project, Matariki",
+          "url": "https://rasc.rocks/sites/default/files/World%20Asterisms%20Project%20Handbook%20V%202025.6.pdf"
+        },
+        {
+          "label": "The Lexicon of Proto Oceanic",
+          "url": "https://tlopo.clld.org/contributions/2-6"
+        }
+      ]
+    },
+    {
+      "title": "Kaavenga · zvezda, ki pokaže smer",
+      "text": "V širšem oceanskem navigacijskem besedju se pojavlja izraz kaveinga oziroma sorodne oblike za zvezdo ali drug znak, proti kateremu krmar usmeri plovilo. Na Anuti so glavne vodilne zvezde in zvezdne podobe poimenovane kot kaavenga, medtem ko se za zvezdne poti med otoki uporablja izraz kau panogna porau. Navigator si je zapomnil zaporedje znamenj: ko ena zvezda izgine ali se dvigne previsoko, smer prevzame druga. Pot je bila shranjena v znanju, ne na papirnatem zemljevidu.",
+      "sources": [
+        {
+          "label": "Meredith Osmond · Star, wind, and wave",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        },
+        {
+          "label": "Richard Feinberg · Polynesian Seafaring and Navigation",
+          "url": "https://books.google.com/books?id=OYuBAAAAMAAJ"
+        }
+      ]
+    }
+  ]
+}

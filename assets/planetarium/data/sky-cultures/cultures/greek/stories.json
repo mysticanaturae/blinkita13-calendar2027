@@ -1,0 +1,91 @@
+{
+  "title": "Grško nebo",
+  "eyebrow": "NEBESKO ZNANJE · ANTIČNA GRČIJA",
+  "intro": "Za stare Grke je bilo nebo hkrati zemljevid, koledar, pripoved in predmet matematičnega raziskovanja. Zvezde so pomagale določati čas setve in plovbe, v mitih so dobile obraze junakov in bitij, filozofi pa so poskušali razumeti geometrijo njihovega gibanja. Grška astronomija je rasla v pogovoru s starejšim babilonskim in egipčanskim znanjem. To, kar danes pogosto imenujemo grško nebo, je zato bogata zgodovinska sestavljanka.",
+  "stories": [
+    {
+      "title": "Homer · zvezde kot kompas",
+      "text": "V Iliadi se med podobami na Ahilovem ščitu pojavijo Plejade, Hijade, Orion in Medved. V Odiseji pa Kalipso svetuje Odiseju, naj pri plovbi opazuje Plejade, pozno zahajajočega Volarja in Velikega medveda. Zvezde so bile del praktičnega znanja o orientaciji in letnih časih. Mit in vsakdanje življenje sta si delila isto nebo, le da je eden pripovedoval, drugi pa moral priti varno do obale.",
+      "sources": [
+        {
+          "label": "Homer · Odiseja 5.270–277",
+          "url": "https://www.perseus.tufts.edu/hopper/text?doc=Hom.+Od.+5.270"
+        },
+        {
+          "label": "University of Michigan · Hellenistic Greek Astronomy",
+          "url": "https://www.early-astronomy-um.org/ancient_hellenistic.php"
+        }
+      ]
+    },
+    {
+      "title": "Arat · nebo v pesmi",
+      "text": "Pesnik Arat iz Solija je v 3. stoletju pr. n. št. napisal pesnitev Fenomeni. V verzih je opisal ozvezdja, nebesne kroge ter vzhajanje in zahajanje zvezd. Opiral se je na starejše astronomsko znanje, povezano z Evdoksom iz Knida. Njegova pesnitev je postala izjemno vplivna: stoletja so jo prepisovali, prevajali in uporabljali kot učni zemljevid neba. Včasih je bila poezija najboljša embalaža za znanost. Papirja še niso imeli v žepu, zato so si morali zapomniti verze.",
+      "sources": [
+        {
+          "label": "Oxford Bibliographies · Aratus",
+          "url": "https://academic.oup.com/reference/62365/reference-article-abstract/554622015"
+        },
+        {
+          "label": "Getty · The Leiden Aratea",
+          "url": "https://media.getty.edu/Text/15448b74-4102-5fbf-bc15-c387068c803d.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Zvezdni koledarji · čas, ki vzhaja",
+      "text": "Grki so opazovali, kdaj se posamezne zvezde prvič pokažejo pred sončnim vzhodom in kdaj izginejo v njegovem sijaju. Takšni pojavi so pomagali označevati sezonska opravila, od priprave zemlje do žetve in plovbe. Parapegme, kamnite ali zapisane zvezdne koledarske tabele, so povezovale nebesne pojave z dnevi v letu in včasih tudi z vremenskimi znamenji. Nebo je bilo nekakšna ura brez kazalcev, a z zelo zanesljivim občutkom za ritem leta.",
+      "sources": [
+        {
+          "label": "University of Michigan · Hellenistic Greek Astronomy",
+          "url": "https://www.early-astronomy-um.org/ancient_hellenistic.php"
+        },
+        {
+          "label": "Cambridge Classical Journal · The sidereal calendar",
+          "url": "https://www.cambridge.org/core/journals/cambridge-classical-journal/article/rereading-the-little-metropolis-calendar-frieze/074204F746229C7700B876131A4E075E"
+        }
+      ]
+    },
+    {
+      "title": "Katasterizmi · ko zgodbe postanejo zvezde",
+      "text": "V grški mitološki tradiciji so junaki, bogovi in bitja dobivali mesto med zvezdami. Eratostenovemu delu Katasterizmi pripisujemo zbirko pripovedi o tem, kako so se posamezne figure znašle na nebu. Med njimi so Medved, Zmaj, Pegaz in Perzej. Vendar vse zgodbe niso nastale hkrati: nekatera ozvezdja so bila znana že v starejših pesnitvah, njihove razširjene mitološke razlage pa so se dopolnjevale pozneje. Nebo je tako postalo knjižnica, v kateri so se različni avtorji dopisovali čez stoletja.",
+      "sources": [
+        {
+          "label": "University of Michigan · Eratosthenes’ Catasterismi",
+          "url": "https://www.early-astronomy-um.org/ancient_eratosthenes.php"
+        },
+        {
+          "label": "Harvard Center for Hellenic Studies · Ancient and Medieval Astrology",
+          "url": "https://www-current.chs.harvard.edu/masterpieces-of-ancient-and-medieval-astrology/"
+        }
+      ]
+    },
+    {
+      "title": "Nebeska krogla · svet v geometriji",
+      "text": "Grški misleci so razvijali predstavo neba kot krogle, na kateri je mogoče opisovati položaje zvezd in njihove navidezne poti. Evdoks, Avtolik in drugi so obravnavali krogle, kroge neba ter vzhajanje in zahajanje ozvezdij. To ni bila zgolj domišljijska podoba: geometrijski model je omogočal primerjavo opazovanj in napovedovanje nebesnih pojavov. Poznejši antični avtorji so znanje sistematizirali v vse bolj natančne kataloge in modele.",
+      "sources": [
+        {
+          "label": "University of Michigan · Hellenistic Greek Astronomy",
+          "url": "https://www.early-astronomy-um.org/ancient_hellenistic.php"
+        },
+        {
+          "label": "Library of Congress · Ancient Greek Astronomy and Cosmology",
+          "url": "https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/ancient-greek-astronomy-and-cosmology"
+        }
+      ]
+    },
+    {
+      "title": "Antikitera · mehanizem nebesnega časa",
+      "text": "Mehanizem iz Antikitere, izdelan približno v 2. ali 1. stoletju pr. n. št., je izjemen primer helenističnega tehničnega znanja. Sistem zobnikov je omogočal prikazovanje in računanje ciklov, povezanih s Soncem, Luno in mrki, ter koledarskih obdobij. Ni bil čarobna naprava, ki bi poznala prihodnost, temveč natančen mehanski model ponavljajočih se nebesnih ritmov. Ko danes gledamo njegove korodirane ostanke, gledamo dokaz, da je nekdo pred več kot dva tisoč leti poskušal vesolje spraviti v majhno kovinsko škatlo.",
+      "sources": [
+        {
+          "label": "National Archaeological Museum of Athens",
+          "url": "https://www.namuseum.gr/en/"
+        },
+        {
+          "label": "Library of Congress · Ancient Greek Astronomy and Cosmology",
+          "url": "https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/ancient-greek-astronomy-and-cosmology"
+        }
+      ]
+    }
+  ]
+}

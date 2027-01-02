@@ -1,0 +1,77 @@
+{
+  "title": "Egipčansko nebo",
+  "eyebrow": "NEBESKO ZNANJE · STARI EGIPT",
+  "intro": "V starem Egiptu je bilo nebo hkrati pokrajina bogov, ura za merjenje noči in prostor, v katerem se je obnavljalo življenje. Zvezdne skupine, Sonce in letni pojavi so povezovali opazovanje narave z obredi, koledarjem in predstavo o poti človeka po smrti. Ohranjenih je več različnih nebesnih prikazov iz različnih obdobij, zato jih ne združujemo v en sam nespremenljiv sistem.",
+  "stories": [
+    {
+      "title": "Nut · nebo, ki rojeva zvezde",
+      "text": "Boginja Nut je predstavljala nebo, razpeto nad Gebom, bogom Zemlje. V nekaterih verskih besedilih in podobah Sonce ob večeru vstopi v njeno telo, ponoči potuje skoznjo, zjutraj pa se ponovno rodi na vzhodnem obzorju. Zvezde so del tega velikega nebesnega cikla. Podobe Nut na stropih grobnic niso bile zgolj okras: prostor so spreminjale v kozmično pokrajino.",
+      "sources": [
+        {
+          "label": "Glencairn Museum · Ancient Egyptian Creation Myths",
+          "url": "https://www.glencairnmuseum.org/newsletter/2021/7/13/ancient-egyptian-creation-myths-from-watery-chaos-to-cosmic-egg"
+        },
+        {
+          "label": "Ancient Egyptian Pyramid Texts · prevod James P. Allen",
+          "url": "https://moodle.unifr.ch/pluginfile.php/1125087/mod_resource/content/0/Allen%20-%20Ancient%20Egyptian%20Pyramid%20Texts.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "title": "Dekani · zvezdna ura noči",
+      "text": "Egipčanski dekanalni sistemi so uporabljali zaporedja zvezdnih skupin, ki so vzhajale v približno desetdnevnih presledkih. Diagonalne zvezdne tabele na notranjih straneh krst so razporejale dekane v mreže, s katerimi so spremljali ure noči in letni krog. To niso bile sodobne zvezdne karte z natančnimi mejami ozvezdij, temveč poseben način razvrščanja neba in časa.",
+      "sources": [
+        {
+          "label": "Museo Egizio · The diagonal star tables of ancient Egypt",
+          "url": "https://www.museoegizio.it/en/collections-and-research/projects/the-diagonal-star-tables-of-ancient-egypt-corpus-texts-and-cosmology/"
+        },
+        {
+          "label": "Ancient Egyptian Astronomy Database · Diagonal Star Tables",
+          "url": "https://aea.mcmaster.ca/index.php/en/database/diagonal-star-tables"
+        }
+      ]
+    },
+    {
+      "title": "Sopdet · vrnitev Siriusa",
+      "text": "Zvezda, ki jo danes poznamo kot Sirius, je bila v Egiptu povezana z imenom Sopdet. Njen ponovni pojav na jutranjem nebu po obdobju nevidnosti je bil pomemben letni znak in je bil povezan z začetkom novega leta ter pričakovano poplavo Nila. Nebesni pojav je tako postal del opazovanja časa, rodovitnosti zemlje in obnove življenja.",
+      "sources": [
+        {
+          "label": "Museo Egizio · The diagonal star tables of ancient Egypt",
+          "url": "https://www.museoegizio.it/en/collections-and-research/projects/the-diagonal-star-tables-of-ancient-egypt-corpus-texts-and-cosmology/"
+        },
+        {
+          "label": "Ancient Egyptian Astronomy Database",
+          "url": "https://aea.mcmaster.ca/index.php/en/"
+        }
+      ]
+    },
+    {
+      "title": "Sah · Orion in Osiris",
+      "text": "V egiptoloških raziskavah je zvezdna podoba Sah pogosto približno povezana z današnjim ozvezdjem Orion. Sah je imel povezave z Ozirisom in s potovanjem pokojnika med zvezde. Takšne povezave so pomembne za razumevanje egipčanskega neba, vendar starodavnih podob ne smemo samodejno enačiti z današnjimi uradnimi mejami ozvezdij.",
+      "sources": [
+        {
+          "label": "Ancient Egyptian Astronomy Database · Glossary",
+          "url": "https://aea.mcmaster.ca/index.php/en/reference/glossary2"
+        },
+        {
+          "label": "Oxford Handbook · Ancient Egyptian astronomical traditions",
+          "url": "https://api.pageplace.de/preview/DT0400.9780190878825_A35478197/preview-9780190878825_A35478197.pdf#page=79"
+        }
+      ]
+    },
+    {
+      "title": "Dendera · kamniti zemljevid neba",
+      "text": "Znameniti zodiak iz Dendere je nastal v poznejšem, grško-rimskem obdobju, okoli leta 50 pr. n. št. Na stropu kapele templja boginje Hathor je prikazan krožni zemljevid neba z dekani, ozvezdji in nebesnimi pojavi. V njem se prepletajo egipčanske podobe ter grški in babilonski vplivi. Zato je Dendera čudovit dokaz kulturnega srečevanja, ne pa neposreden prikaz najstarejše faraonske astronomije.",
+      "sources": [
+        {
+          "label": "Louvre · Zodiaque de Dendéra",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010028871"
+        },
+        {
+          "label": "Egyptian Museum · Dendera Zodiac",
+          "url": "https://egyptianmuseum.org/explore/greco-roman-period-monuments-dendera-zodiac"
+        }
+      ]
+    }
+  ]
+}

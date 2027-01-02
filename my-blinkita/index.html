@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061326"><meta name="robots" content="noindex,nofollow">
+<title>MY BLINKITA · Tvoj osebni prostor</title>
+<style>
+:root{color-scheme:dark;--night:#061326;--deep:#0b2438;--panel:#102d42;--gold:#d9b66d;--ivory:#fff6e5;--muted:#b7c6ce;--line:#b99b6055;--aqua:#8acbd0;--green:#78bba5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ivory);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,#214657 0,#0a2035 42%,#030914 100%)}
+header{padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#030b16;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{color:var(--gold);font:600 11px Georgia,serif;letter-spacing:.22em;text-decoration:none}.header-actions{display:flex;gap:8px;align-items:center}
+button,a.button{border:1px solid #b99b6088;border-radius:9px;padding:10px 13px;background:#0b263a;color:var(--ivory);font-size:11px;text-decoration:none;cursor:pointer}
+button.primary{background:linear-gradient(130deg,#f4dfaa,#c79d4d);color:#102641;border-color:#f4dfaa;font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+main{max-width:1100px;margin:auto;padding:38px 18px 70px}.eyebrow{color:var(--gold);font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+h1{font:400 clamp(34px,6vw,54px)/1.1 Georgia,serif;margin:10px 0}.lead{max-width:720px;color:#cbd8df;font:14px/1.75 Georgia,serif;margin:0 0 25px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,26px);background:linear-gradient(145deg,#123149eF,#071a2cee);box-shadow:0 18px 55px #0004;margin:17px 0}
+.panel h2{font:400 24px Georgia,serif;margin:4px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.profile{border:1px solid #8acbd044;border-radius:14px;background:#06172a99;padding:16px;min-width:0}
+.profile h3{font:20px Georgia,serif;color:#f5e5c2;margin:4px 0 8px;overflow-wrap:anywhere}
+.meta{font-size:11px;line-height:1.7;color:var(--muted)}.tag{display:inline-block;border:1px solid #8acbd066;border-radius:99px;padding:4px 8px;color:var(--aqua);font-size:9px;letter-spacing:.08em;margin:0 5px 8px 0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;gap:6px;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+input,select{width:100%;min-width:0;padding:11px 12px;border:1px solid #526b7e;border-radius:9px;background:#06172a;color:var(--ivory);font:13px Arial,sans-serif}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.invitation{border-top:1px solid #526b7e66;margin-top:12px;padding-top:12px}.invitation-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;line-height:1.6;padding:6px 0}.invitation-row span{color:var(--muted);overflow-wrap:anywhere}
+.status{min-height:22px;color:var(--aqua);font-size:12px;line-height:1.6;margin:12px 0}.status.error{color:#f1a99e}
+.hint{color:var(--muted);font-size:11px;line-height:1.65}.creator-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.creator-form label{min-width:0}.creator-privacy{display:flex;grid-column:1/-1;align-items:flex-start;gap:9px;text-transform:none;letter-spacing:0;font-size:11px;line-height:1.6}.creator-privacy input{width:17px;flex:0 0 auto;margin-top:1px}.creator-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.auth{max-width:440px;margin:28px auto}.auth label{margin:12px 0}
+.empty{padding:22px;text-align:center;border:1px dashed #8acbd055;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.7}
+[hidden]{display:none!important}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.invitation-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../">✦ BLINKITA MULTIVERSE</a><div class="header-actions"><span id="accountEmail" class="meta"></span><button id="signOut" hidden>Odjava</button></div></header>
+<main>
+ <div class="eyebrow">EN RAČUN · TVOJI PROFILI · TVOJA DOVOLJENJA</div>
+ <h1>MY BLINKITA</h1>
+ <p class="lead">Tukaj upravljaš svoje profile in dostop, ki ga deliš z drugimi. Rojstne podatke urejaš v MY STAR ORIGIN. Tukaj določaš, kdo jih lahko vidi, uporablja ali ureja.</p>
+ <section id="authPanel" class="panel auth" hidden>
+  <h2 id="authTitle">Prijava v BLINKITA</h2>
+  <form id="authForm">
+   <label>E-poštni naslov<input id="email" type="email" autocomplete="email" required></label>
+   <label>Geslo<input id="password" type="password" autocomplete="current-password" minlength="10" required></label>
+   <div class="actions"><button id="authSubmit" class="primary" type="submit">Prijavi se</button><button id="toggleAuth" type="button">Ustvari račun</button></div>
+  </form><p id="authStatus" class="status" role="status"></p>
+ </section>
+ <section id="dashboard" hidden>
+  <section class="panel"><div class="eyebrow">TVOJ PROFILNI ARHIV</div><h2>Profili, do katerih imaš dostop</h2><p class="hint">Lastni profili so označeni kot tvoji. Deljeni profili prikazujejo dovoljenje, ki ti ga je podelil lastnik.</p><div id="profiles" class="grid"><div class="empty">Nalagam profile …</div></div></section>
+  <section class="panel" id="creatorSpacePanel"><div class="eyebrow">EARTH STARS · GALAKTIČNI METULJ</div><h2>MOJ CREATOR SPACE</h2><p class="hint">Tvoj osebni prostor v Galaktičnem metulju je del tega BLINKITA računa. Uporablja tvoj lastni profil iz MY STAR ORIGIN. Nov uporabniški račun ali dodatni rojstni profil ni potreben.</p><div id="creatorSpaceState" class="empty">Preverjam tvoje sodelovanje …</div><div id="creatorSpaceSettings" hidden><form id="creatorSpaceForm" class="creator-form"><label>Javno ime za skupnost<input id="creatorDisplayName" maxlength="40" placeholder="Ime, ki ga želiš pokazati"></label><button class="primary" type="submit">Shrani</button><label class="creator-privacy"><input id="creatorShowPublic" type="checkbox"><span>Dovoljujem, da se moje izbrano ime in Tzolk’in energija prikažeta na seznamu Recent Creators. Če tega ne označim, sodelujem brez javnega imena.</span></label></form><p class="hint">Javno ime je ločeno od imena BLINKITA računa. Rojstni datum, e-pošta in drugi osebni podatki niso javni.</p></div><div class="creator-actions"><a id="creatorEnterLink" class="button primary" href="../earth-stars/galakticni-metulj/#galacticJoin">Vstopi v Galaktičnega metulja</a><a class="button" href="../earth-stars/galakticni-metulj/">Odpri skupnega metulja ↗</a></div><p id="creatorSpaceStatus" class="status" role="status" aria-live="polite"></p></section>
+  <section class="panel"><div class="eyebrow">DELI DOSTOP</div><h2>Povabi nekoga v svoj profil</h2><p class="hint">Povabilo velja privzeto 7 dni. Prejemnik mora uporabiti potrjen BLINKITA račun z istim e-poštnim naslovom.</p><div id="ownerInvites"><div class="empty">Izberi oziroma odpri svoj profil za upravljanje povabil.</div></div></section>
+  <p id="dashboardStatus" class="status" role="status" aria-live="polite"></p>
+ </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async () => {
+ const $=id=>document.getElementById(id);
+ const supabase=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+ let session=null,register=false,profiles=[];
+ const appLabels={"*":"Vse aplikacije","my-star-origin":"MY STAR ORIGIN","earth-stars":"EARTH STARS","horoscope":"BLINKITA HOROSKOP","planetarium":"BLINKITA PLANETARIUM","my-consciousness":"MY CONSCIOUSNESS","my-blinkita":"MY BLINKITA","calendar-2027":"KOLEDAR 2027"};
+ const permissionLabels={view:"Ogled",use:"Uporaba",edit:"Urejanje"};
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=v=>v?new Intl.DateTimeFormat("sl-SI",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v)):"Brez roka";
+ function status(msg,error=false){$("dashboardStatus").textContent=msg||"";$("dashboardStatus").classList.toggle("error",!!error)}
+ async function api(path,options={}){
+  const response=await fetch(path,{...options,headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token,...(options.body?{"Content-Type":"application/json"}:{}),...(options.headers||{})},cache:"no-store"});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Zahteva ni uspela.");
+  return data;
+ }
+ async function loadCreatorSpace(){
+  const state=$("creatorSpaceState"),settings=$("creatorSpaceSettings"),form=$("creatorSpaceForm");
+  try{
+   const data=await api("/api/lights/galactic-butterfly");
+   const participation=data.participation;
+   if(!participation||!participation.is_active){
+    state.textContent="Tvoj Creator Space še ni aktiviran. Vstopi skozi skupnega Galaktičnega metulja in potrdi sodelovanje.";
+    settings.hidden=true;
+    $("creatorEnterLink").textContent="Ustvari moj Creator Space";
+    return;
+   }
+   state.textContent="Tvoj Creator Space je aktiven · "+participation.energy_code+". Lahko se kadarkoli vrneš in urediš javno ime.";
+   settings.hidden=false;
+   $("creatorEnterLink").textContent="Odpri moje osebno Potovanje živosti";
+   $("creatorEnterLink").href="../my-consciousness/potovanje-zivosti/";
+   $("creatorDisplayName").value=participation.creator_display_name||"";
+   $("creatorShowPublic").checked=participation.show_public_name===true;
+  }catch(error){state.textContent=error.message;}
+ }
+ async function load(){
+  status("Nalagam profile …");
+  try{
+   const data=await api("/api/profiles?app_key=my-blinkita");
+   profiles=data.profiles||[];
+   renderProfiles();
+   await loadCreatorSpace();
+   status("");
+  }catch(error){status(error.message,true);}
+ }
+ function renderProfiles(){
+  const host=$("profiles");
+  if(!profiles.length){host.innerHTML='<div class="empty">Trenutno še ni profilov. Svoj rojstni profil ustvari v MY STAR ORIGIN.</div>';return;}
+  host.innerHTML=profiles.map(p=>{
+   const owner=p.is_owner===true;
+   return '<article class="profile" data-profile="'+esc(p.id)+'"><span class="tag">'+(owner?"TVOJ PROFIL":"DELJEN PROFIL")+'</span><span class="tag">'+esc(permissionLabels[p.permission_level]||p.permission_level||"")+'</span>'+
+    '<h3>'+esc(p.profile_name)+'</h3><div class="meta">'+esc(p.profile_type||"")+' · '+esc(p.birth_date||"Datum ni naveden")+'<br>'+esc(p.birth_place||"")+'</div>'+
+    (owner?'<div class="actions"><button class="primary manage" data-id="'+esc(p.id)+'">Upravljaj povabili</button><a class="button" href="../premium/">Odpri v MY STAR ORIGIN</a></div>':'<p class="hint">Dostop ti je podelil lastnik profila. Za spremembo pravic se obrni nanj.</p>')+
+    '</article>';
+  }).join("");
+  host.querySelectorAll(".manage").forEach(btn=>btn.addEventListener("click",()=>showInvites(btn.dataset.id)));
+ }
+ async function showInvites(profileId){
+  const profile=profiles.find(p=>p.id===profileId&&p.is_owner);
+  if(!profile)return;
+  const host=$("ownerInvites");host.innerHTML='<div class="empty">Nalagam povabila za '+esc(profile.profile_name)+' …</div>';
+  try{
+   const data=await api("/api/profiles/"+encodeURIComponent(profileId)+"/invitations");
+   const invitations=data.invitations||[];
+   host.innerHTML='<div class="profile"><span class="tag">IZBRANI PROFIL</span><h3>'+esc(profile.profile_name)+'</h3>'+
+    '<form class="inviteForm" data-profile="'+esc(profileId)+'"><div class="form-grid">'+
+    '<label class="full">E-poštni naslov prejemnika<input name="email" type="email" required maxlength="254" placeholder="ime@primer.com"></label>'+
+    '<label>Dovoljenje<select name="permission_level"><option value="view">Ogled</option><option value="use">Uporaba</option><option value="edit">Urejanje</option></select></label>'+
+    '<label>Aplikacija<select name="app_key"><option value="*">Vse aplikacije</option><option value="my-star-origin">MY STAR ORIGIN</option><option value="earth-stars">EARTH STARS</option><option value="horoscope">BLINKITA HOROSKOP</option><option value="planetarium">BLINKITA PLANETARIUM</option><option value="my-consciousness">MY CONSCIOUSNESS</option><option value="my-blinkita">MY BLINKITA</option><option value="calendar-2027">KOLEDAR 2027</option></select></label>'+
+    '<label>Veljavnost<select name="expires_in_days"><option value="7">7 dni</option><option value="3">3 dni</option><option value="14">14 dni</option><option value="30">30 dni</option></select></label></div><div class="actions"><button class="primary" type="submit">Pošlji povabilo</button></div></form>'+
+    '<div class="invitation"><h3>Poslana povabila</h3>'+
+    (invitations.length?invitations.map(i=>{
+      const state=i.accepted_at?"Sprejeto":i.revoked_at?"Preklicano":new Date(i.expires_at)<=new Date()?"Poteklo":"Čaka na sprejem";
+      const pending=!i.accepted_at&&!i.revoked_at&&new Date(i.expires_at)>new Date();
+      return '<div class="invitation-row"><div><strong>'+esc(i.invited_email)+'</strong><br><span>'+esc(permissionLabels[i.permission_level]||i.permission_level)+' · '+esc(appLabels[i.app_key]||i.app_key)+' · '+esc(state)+' · do '+esc(date(i.expires_at))+'</span></div>'+
+       (pending?'<button class="cancelInvite" data-id="'+esc(i.id)+'" data-profile="'+esc(profileId)+'">Prekliči</button>':'')+'</div>';
+    }).join(""):'<p class="hint">Za ta profil še ni poslanih povabil.</p>')+'</div></div>';
+   host.querySelector(".inviteForm").addEventListener("submit",sendInvite);
+   host.querySelectorAll(".cancelInvite").forEach(btn=>btn.addEventListener("click",()=>cancelInvite(btn.dataset.profile,btn.dataset.id)));
+  }catch(error){host.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
+ }
+ async function sendInvite(event){
+  event.preventDefault();const form=event.currentTarget,profileId=form.dataset.profile,fd=new FormData(form);
+  const button=form.querySelector("button[type=submit]");button.disabled=true;button.textContent="Pošiljam …";status("");
+  try{
+   const data=await api("/api/profiles/"+encodeURIComponent(profileId)+"/invitations",{method:"POST",body:JSON.stringify({email:fd.get("email"),permission_level:fd.get("permission_level"),app_key:fd.get("app_key"),expires_in_days:Number(fd.get("expires_in_days"))})});
+   status("Povabilo je poslano na "+data.invitation.invited_email+".");
+   await showInvites(profileId);
+  }catch(error){status(error.message,true);button.disabled=false;button.textContent="Pošlji povabilo";}
+ }
+ async function cancelInvite(profileId,id){
+  if(!confirm("Prekličem to povabilo?"))return;
+  try{await api("/api/profiles/"+encodeURIComponent(profileId)+"/invitations?invitation_id="+encodeURIComponent(id),{method:"DELETE"});status("Povabilo je preklicano.");await showInvites(profileId);}
+  catch(error){status(error.message,true);}
+ }
+ async function showDashboard(s){
+  session=s;$("accountEmail").textContent=s.user.email||"";$("signOut").hidden=false;$("authPanel").hidden=true;$("dashboard").hidden=false;await load();
+ }
+ $("creatorSpaceForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled=true;$("creatorSpaceStatus").textContent="Shranjujem nastavitve …";
+  try{
+   const data=await api("/api/lights/galactic-butterfly",{method:"PATCH",body:JSON.stringify({creator_display_name:$("creatorDisplayName").value,show_public_name:$("creatorShowPublic").checked})});
+   $("creatorSpaceStatus").textContent="Nastavitve Creator Space so shranjene. "+(data.participation.show_public_name?"Tvoje izbrano ime je vidno na seznamu Creatorjev.":"Sodeluješ brez javnega imena.");
+  }catch(error){$("creatorSpaceStatus").textContent=error.message;}
+  finally{button.disabled=false;}
+ });
+ $("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();session=null;$("dashboard").hidden=true;$("authPanel").hidden=false;$("signOut").hidden=true;$("accountEmail").textContent="";});
+ $("toggleAuth").addEventListener("click",()=>{register=!register;$("authTitle").textContent=register?"Ustvari BLINKITA račun":"Prijava v BLINKITA";$("authSubmit").textContent=register?"Ustvari račun":"Prijavi se";$("toggleAuth").textContent=register?"Nazaj na prijavo":"Ustvari račun";$("password").autocomplete=register?"new-password":"current-password";$("authStatus").textContent="";});
+ $("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const email=$("email").value.trim(),password=$("password").value;$("authSubmit").disabled=true;
+  try{
+   if(register){
+    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+    if(data.session)await showDashboard(data.session);else $("authStatus").textContent="Preveri e-pošto in potrdi račun. Nato se vrni sem ter se prijavi.";
+   }else{
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await showDashboard(data.session);
+   }
+  }catch(error){$("authStatus").textContent=error.message||"Prijava ni uspela.";}
+  finally{$("authSubmit").disabled=false;}
+ });
+ const {data:{session:existing}}=await supabase.auth.getSession();
+ if(existing)await showDashboard(existing);else $("authPanel").hidden=false;
+ supabase.auth.onAuthStateChange((_event,s)=>{
+  session=s||null;
+  if(s){
+   $("accountEmail").textContent=s.user.email||"";
+   $("signOut").hidden=false;
+   if($("dashboard").hidden)void showDashboard(s);
+  }else{
+   $("dashboard").hidden=true;
+   $("authPanel").hidden=false;
+   $("signOut").hidden=true;
+   $("accountEmail").textContent="";
+  }
+ });
+})();
+</script>
+</body>
+</html>

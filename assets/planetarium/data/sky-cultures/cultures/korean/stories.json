@@ -1,0 +1,119 @@
+{
+  "title": "Korejsko nebo · kamen, zvezde in državni koledar",
+  "eyebrow": "KOREJA · NEBESNE KARTE, 28 POSTAJ IN OPAZOVANJE",
+  "intro": "Korejska astronomska zgodovina se je razvijala skozi kraljestva Silla, Goguryeo, Goryeo in Joseon. Povezana je bila z vzhodnoazijskimi koledarskimi sistemi, lokalnimi opazovanji, političnim življenjem in razvojem instrumentov. V tem poglavju ločujemo širšo vzhodnoazijsko tradicijo 28 lunarnih postaj od posebnih korejskih zgodovinskih dosežkov, kot sta kamnita zvezdna karta iz leta 1395 in observatorij Cheomseongdae.",
+  "stories": [
+    {
+      "title": "Cheonsang-yeolcha-bunyajido · Nebo vklesano v kamen",
+      "text": "Leta 1395, v začetku dinastije Joseon, je nastala kamnita zvezdna karta Cheonsang-yeolcha-bunyajido. Na njej je upodobljenih 1.467 zvezd, razporejenih okoli severnega nebesnega pola, skupaj z 28 lunarnimi postajami in razdelitvijo neba na sektorje. Karta ni bila le lep okras palače. Bila je izjava nove dinastije, da želi svojo oblast urediti v skladu z nebesnim redom. Njeno ime lahko prevedemo kot »podoba nebesnih pojavov, razporejenih po sektorjih«. In ja, kamen je bil takrat očitno precej resen medij za objavo državne vizije.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.gogung.go.kr/gogungEn/pgm/psgudMng/view.do?menuNo=1000015&psgudSn=359774"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://www.museum.go.kr/ENG/contents/E0402000000.do?relicId=17036&schM=view&searchId=search"
+        }
+      ]
+    },
+    {
+      "title": "Goguryeo · Starejši spomin na zvezdnem zemljevidu",
+      "text": "Po napisu na karti iz leta 1395 je njena osnova izvirala iz starejšega kamnitega zvezdnega zemljevida kraljestva Goguryeo. Izvirnik se ni ohranil, zato ne moremo preveriti vsake podrobnosti. Raziskave grobnih poslikav iz obdobja Goguryeo pa kažejo, da so bile tam upodobljene zvezdne skupine in razporeditve, ki se v nekaterih primerih razlikujejo od kitajskih in zahodnih vzorcev. To je pomembno: korejska astronomska zgodovina je bila tesno povezana z vzhodnoazijskimi izmenjavami, vendar ni bila zgolj kopija sosednjih tradicij.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.gogung.go.kr/gogungEn/pgm/psgudMng/view.do?menuNo=1000015&psgudSn=359774"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001354418"
+        }
+      ]
+    },
+    {
+      "title": "Iship-pal-su · Osemindvajset nebesnih postaj",
+      "text": "Tradicionalno vzhodnoazijsko nebo je razdeljeno na 28 lunarnih postaj, v korejščini znanih kot iship-pal-su. Luna v svojem navideznem mesečnem gibanju prehaja skozi te nebesne odseke, ki so služili kot orientacijski sistem za opazovanje in zapisovanje položajev. Postaje so razporejene v štiri skupine po sedem, povezane s štirimi smermi in simbolnimi varuhi. Sistem ima dolgo zgodovino v širši vzhodnoazijski astronomiji; korejski zemljevidi in zapisi so ga uporabljali, prilagajali in razvijali v lastnem zgodovinskem okolju.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.museum.go.kr/ENG/contents/E0402000000.do?relicId=2354&schM=view&searchId=search"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://web.astronomicalheritage.net/show-theme?idtheme=10"
+        }
+      ]
+    },
+    {
+      "title": "Štirje varuhi · Nebo v štirih smereh",
+      "text": "Štiri skupine sedmih lunarnih postaj so povezane s štirimi simbolnimi bitji: Modrim zmajem na vzhodu, Rdečo ptico na jugu, Belim tigrom na zahodu in Črno želvo na severu. Ta ureditev se pojavlja v korejskih grobnih poslikavah in nebesnih diagramih. Na poslikavah grobnic Goguryeo so smeri in razporeditve ozvezdij včasih drugačne od pričakovanih kitajskih vzorcev. Nebo je bilo hkrati zemljevid smeri, koledar in simbolni prikaz urejenega sveta. Štiri živali torej niso samo domišljijska dekoracija, ampak del sistema, ki je povezoval prostor na Zemlji z redom nad njim.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://web.astronomicalheritage.net/show-theme?idtheme=10"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001354418"
+        }
+      ]
+    },
+    {
+      "title": "Cheomseongdae · Stolp za opazovanje zvezd",
+      "text": "V Gyeongjuju stoji Cheomseongdae, kamniti stolp iz obdobja kraljestva Silla, zgrajen v 7. stoletju. Ime pomeni »stolp za opazovanje zvezd«. Pogosto ga predstavljamo kot starodavni observatorij, vendar podrobnosti njegove natančne uporabe še vedno razpravljajo raziskovalci. Stavba je preživela stoletja in ostaja izjemen dokaz, da je bilo opazovanje neba pomembno v političnem in kulturnem središču Sille. Ne bomo ji pripisovali izmišljenih astronomskih funkcij samo zato, ker je videti, kot da bi bila narejena za film o zvezdnih svečenikih.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://web.astronomicalheritage.net/show-entity?identity=250&idsubentity=1"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://web.astronomicalheritage.net/index.php/show-entity?identity=19"
+        }
+      ]
+    },
+    {
+      "title": "Sejong Veliki · Ko je nebo postalo znanstveni projekt",
+      "text": "Vladavina kralja Sejonga Velikega v 15. stoletju velja za eno najpomembnejših obdobij korejske znanosti. Dvor je podpiral opazovanja, izdelavo astronomskih instrumentov, koledarske izračune in pripravo novih nebesnih kart. Korejski učenjaki so preučevali različne znanstvene tradicije, jih preverjali z opazovanji in prilagajali potrebam države. Astronomija je bila povezana z merjenjem časa, kmetijskim letom in državnim koledarjem. Skratka, nebo je bilo tudi javna infrastruktura. Danes imamo za to aplikacije; takrat so potrebovali precej več kamna, kovine in potrpljenja.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.cambridge.org/core/journals/proceedings-of-the-international-astronomical-union/article/chapter-ii-inaugural-ceremony/54E56DD1FFF8E23011B1550716DAE716"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://web.astronomicalheritage.net/show-theme?idtheme=10"
+        }
+      ]
+    },
+    {
+      "title": "Samguk Sagi · Kronika, ki je beležila nebo",
+      "text": "Kronika Samguk Sagi iz 12. stoletja ohranja številne zapise o astronomskih in meteoroloških pojavih iz obdobja treh kraljestev. Med njimi so mrki, kometi in drugi nenavadni pojavi. Takšni dogodki so bili pogosto razumljeni tudi kot znamenja s političnim pomenom. To ne pomeni, da so opazovalci neba poznali manj astronomije. Nasprotno: natančno beleženje pojavov je bilo pomembno prav zato, ker so ljudje iskali njihov pomen za skupnost in oblast. Zgodovinski zapisi so danes dragocen vir za raziskovanje dolgoročnih nebesnih pojavov.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://web.astronomicalheritage.net/show-theme?idtheme=10"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/astro-2024-0001/html"
+        }
+      ]
+    },
+    {
+      "title": "Honcheon Jeondo · Staro in novo nebo na enem zemljevidu",
+      "text": "V 18. stoletju so korejski učenjaki nadaljevali tradicijo velikih zvezdnih kart. Honcheon Jeondo je združil tradicionalni krožni prikaz neba z obsežnimi astronomskimi podatki: položaji zvezd, Sonca, Lune in planetov, podatki o sončnih terminih ter prikazi mrkov. Poznejše korejske karte so lahko prikazovale tradicionalni vzhodnoazijski sistem in zahodno astronomijo drug ob drugem. To ni bila preprosta zamenjava starega z novim. Bolj zanimivo je, kako so različne znanstvene podobe neba nekaj časa sobivale na istem kosu svile ali papirja.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://media.unesco.org/sites/default/files/webform/mow001/18_129%252B.pdf#page=1"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://jeonju.museum.go.kr/boardDownload.es?bid=0001&list_no=8910&seq=3#page=4"
+        }
+      ]
+    }
+  ]
+}

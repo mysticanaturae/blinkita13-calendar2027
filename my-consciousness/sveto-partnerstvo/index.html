@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07182a"><title>Sveto partnerstvo · MY CONSCIOUSNESS</title>
+<style>
+:root{color-scheme:dark;--gold:#d8b66b;--ivory:#fff7e8;--muted:#b8c5ce;--emerald:#78bba5;--line:#b99b6055}
+*{box-sizing:border-box}body{margin:0;color:var(--ivory);font-family:Inter,"Avenir Next",Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#25495a 0,#0a2035 36%,#030914 80%)}a{color:inherit}nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040}nav a{text-decoration:none;color:#e8dfca;font-size:10px;letter-spacing:.1em}nav .brand{color:var(--gold);font:600 12px Georgia,serif;letter-spacing:.18em}
+header{text-align:center;padding:55px 18px 35px;border-bottom:1px solid #b99b6040;background:radial-gradient(ellipse at 50% 0,#345b5d88,transparent 70%)}.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--emerald);text-transform:uppercase}h1{font:400 clamp(35px,6vw,58px)/1.1 Georgia,serif;margin:16px 0 12px}header p{max-width:720px;margin:auto;color:#d4dfe2;font:15px/1.8 Georgia,serif}
+main{max-width:1040px;margin:auto;padding:32px 17px 60px}.panel{padding:22px;margin:0 0 18px;border:1px solid #b99b6077;border-radius:16px;background:linear-gradient(145deg,#102c40,#071827);box-shadow:0 16px 42px #0003}.panel h2{font:400 24px Georgia,serif;color:#fff1d2;margin:7px 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.profiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.person{padding:17px;border:1px solid #52647a88;border-radius:12px;background:#04172788}.person h3{font:20px Georgia,serif;color:var(--gold);margin:4px 0 12px}.person label{display:block;color:var(--emerald);font-size:10px;letter-spacing:.1em;margin:12px 0 6px}.person input{width:100%;padding:11px;border-radius:8px;border:1px solid #8b7957;background:#071a2b;color:var(--ivory);font:14px inherit;color-scheme:dark}.code{font:clamp(30px,5vw,43px) Georgia,serif;color:var(--gold);margin:12px 0}.detail{font:14px/1.7 Georgia,serif;color:#e4ddcf}.synthesis{display:grid;grid-template-columns:1fr 1fr;gap:14px}.synth{padding:17px;border:1px solid #8b795777;border-radius:12px;background:#d8bb7a0a}.synth strong{display:block;color:var(--gold);font:26px Georgia,serif;margin:8px 0}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.controls button{cursor:pointer;padding:11px 17px;border-radius:9px;border:1px solid var(--gold);background:#263c3c;color:var(--ivory)}.controls button:disabled{opacity:.5;cursor:not-allowed}.question{padding:15px;border-left:2px solid var(--gold);background:#d8bb7a0b;color:#e8e0d1;font:15px/1.8 Georgia,serif;margin-top:12px}.notice{padding:12px 14px;border-left:2px solid var(--emerald);background:#8acbd00a;color:var(--muted);font-size:11px;line-height:1.7}.status{min-height:20px;color:var(--emerald);font-size:12px}footer{text-align:center;padding:24px;color:#9eabb5;background:#030b16;border-top:1px solid #b99b6033;font-size:10px}
+@media(max-width:650px){.profiles,.synthesis{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head><body>
+<nav><a class="brand" href="../">✦ MY CONSCIOUSNESS</a><div><a href="../koda-casa/">KODA ČASA</a>　<a href="../potovanje-zivosti/">POTOVANJE ŽIVOSTI</a>　<a href="../../premium/">MY STAR ORIGIN</a></div></nav>
+<header><div class="eyebrow">04 · ODNOSI · TRADICIONALNI TZOLK’IN</div><h1>Sveto partnerstvo</h1><p>Dve življenjski poti, dve rojstni kodi in prostor, v katerem se srečata. Razišči simboliko vajinih energij kot izhodišče za iskren pogovor, ne kot razsodbo o tem, ali sta si usojena.</p></header>
+<main>
+<section class="panel"><div class="eyebrow">VAJINI ROJSTNI PODATKI</div><h2>Najprej spoznajva vsako kodo posebej</h2><p class="muted" id="profileHint">Povezujem tvoj zasebni rojstni profil …</p><div class="profiles">
+<div class="person"><h3>Ti</h3><div class="muted" id="selfName">Tvoj profil</div><div class="code" id="selfCode">—</div><div class="detail" id="selfDetails">—</div></div>
+<div class="person"><h3>Druga oseba</h3><label for="partnerDate">DATUM ROJSTVA</label><input id="partnerDate" type="date"><div class="code" id="partnerCode">—</div><div class="detail" id="partnerDetails">Vnesi datum rojstva za izračun druge kode.</div></div>
+</div><div class="controls"><label style="display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:11px;line-height:1.6"><input id="consent" type="checkbox" style="margin-top:2px"> Imam dovoljenje druge osebe za uporabo njenega rojstnega datuma v tem izračunu.</label><button id="calculate" type="button" disabled>Odkrij vajino skupno simboliko</button></div><p class="status" id="status" aria-live="polite"></p></section>
+<section class="panel" id="result" hidden><div class="eyebrow">SKUPNA SIMBOLNA SLIKA</div><h2>Prostor med dvema kodama</h2><p class="muted">Sintezna kombinacija je izpeljana iz obeh rojstnih kod po ločenem interpretativnem postopku BLINKITA. Ne gre za zgodovinski majski koledarski dan in ne meri kakovosti odnosa.</p><div class="synthesis"><div class="synth"><div class="eyebrow">SKUPNI TON</div><strong id="jointTone">—</strong><div class="detail" id="jointToneText"></div></div><div class="synth"><div class="eyebrow">SKUPNI ZNAK</div><strong id="jointSign">—</strong><div class="detail" id="jointSignText"></div></div></div><div class="question" id="jointMeaning"></div><div class="question" id="reflection"></div><div class="controls"><button id="print" type="button">Natisni vajin vpogled</button><a class="muted" href="../koda-casa/">Vrni se k Osebni Kodi Časa ↗</a></div></section>
+<section class="notice">Zasebnost: tvoj rojstni datum se pridobi iz aktivnega profila MY STAR ORIGIN. Datum druge osebe ostane v tem brskalniku in se pošlje le v lokalni izračun, ne shranjuje se v profil ali dnevnik. Vnesi ga samo z dovoljenjem te osebe. Izračun uporablja tradicionalno zaporedje Tzolk’ina z GMT korelacijo 584283; skupna sinteza je jasno ločena BLINKITA interpretacija. Brez Dreamspell sistema.</section>
+</main><footer>BLINKITA® · MY CONSCIOUSNESS · Tvoje nebo. Tvoja zgodba.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module">
+import {calculateTzolkin,calculatePersonalTzolkinEnergy,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS} from "../../assets/planetarium/js/tzolkin.js";
+const $=id=>document.getElementById(id);let ownBirthDate=null,ownProfileName="Tvoj profil";
+const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+function explain(date,codeId,detailId){const e=calculateTzolkin(date),d=TZOLKIN_DAY_INTERPRETATIONS[e.signIndex],t=TZOLKIN_TONE_INTERPRETATIONS[e.tone-1];$(codeId).textContent=e.combination;$(detailId).textContent="Ton "+e.tone+" · "+TZOLKIN_TONES[e.tone-1]+". "+e.sign.meaning+" "+d.meaning+" "+t.title;return e;}
+function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||""))return false;const [y,m,d]=value.split("-").map(Number),dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;}
+function calculate(){
+ const partnerDate=$("partnerDate").value;
+ if(!ownBirthDate){$("status").textContent="Najprej poveži svoj aktivni rojstni profil v MY STAR ORIGIN.";return;}
+ if(!validDate(partnerDate)){$("status").textContent="Vnesi veljaven datum rojstva druge osebe.";return;}
+ if(!$("consent").checked){$("status").textContent="Pred izračunom potrdi dovoljenje druge osebe za uporabo njenega rojstnega datuma.";return;}
+ const a=calculateTzolkin(ownBirthDate),b=calculateTzolkin(partnerDate);
+ const partnerInsight=TZOLKIN_DAY_INTERPRETATIONS[b.signIndex],partnerTone=TZOLKIN_TONE_INTERPRETATIONS[b.tone-1];
+ $("partnerCode").textContent=b.combination;
+ $("partnerDetails").textContent="Ton "+b.tone+" · "+TZOLKIN_TONES[b.tone-1]+". "+b.sign.meaning+" "+partnerInsight.meaning+" · "+partnerTone.title+".";
+ const combined=calculatePersonalTzolkinEnergy(ownBirthDate,partnerDate).personal;
+ const tone=TZOLKIN_TONE_INTERPRETATIONS[combined.tone-1],day=TZOLKIN_DAY_INTERPRETATIONS[combined.signIndex];
+ $("jointTone").textContent="Ton "+combined.tone+" · "+TZOLKIN_TONES[combined.tone-1];
+ $("jointToneText").textContent=tone.title+". "+tone.depth;
+ $("jointSign").textContent=combined.sign.name;
+ $("jointSignText").textContent=day.meaning+". "+day.depth;
+ $("jointMeaning").textContent="Vajina sintezna koda "+combined.combination+" odpira temo: "+day.gift+" Skupni simbolni poudarek tona je "+tone.title.toLowerCase()+".";
+ const toneGap=Math.min((a.tone-b.tone+13)%13,(b.tone-a.tone+13)%13);
+ const signGap=Math.min((a.signIndex-b.signIndex+20)%20,(b.signIndex-a.signIndex+20)%20);
+ $("reflection").textContent="Vprašanje za oba: "+day.question+" Kako se vajina različna načina izražanja srečata v vsakdanjem življenju? Vajin ton je med seboj oddaljen za "+toneGap+" korakov v 13-tonskem krogu, znaka pa za "+signGap+" mest v 20-dnevnem zaporedju. To je opis razlike v zaporedju, ne ocena ujemanja.";
+ $("result").hidden=false;$("status").textContent="Vajin simbolni vpogled je pripravljen. Podatki niso bili shranjeni.";
+}
+$("partnerDate").addEventListener("change",()=>{$("result").hidden=true;$("partnerCode").textContent="—";$("partnerDetails").textContent="Izračun bo prikazan po potrditvi dovoljenja.";});
+$("consent").addEventListener("change",()=>{$("calculate").disabled=!$("consent").checked;});
+$("calculate").addEventListener("click",calculate);
+$("print").addEventListener("click",()=>window.print());
+async function loadProfile(){
+ try{
+  const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+  if(!session){$("profileHint").textContent="Za uporabo se prijavi v BLINKITA račun.";return;}
+  const response=await fetch("../../api/profile?app_key=my-consciousness",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+  const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Rojstnega profila ni bilo mogoče naložiti.");
+  if(!data.profile){$("profileHint").textContent="V tvojem računu ni aktivnega rojstnega profila. Ustvari ga v MY STAR ORIGIN.";return;}
+  ownBirthDate=data.profile.birth_date;ownProfileName=data.profile.profile_name||"Tvoj profil";
+  $("selfName").textContent=ownProfileName;
+  const own=explain(ownBirthDate,"selfCode","selfDetails");
+  $("profileHint").textContent="Tvoj aktivni profil iz MY STAR ORIGIN je povezan. Za drugo osebo vnesi datum rojstva.";
+ }catch(error){$("profileHint").textContent=error.message;}
+}
+loadProfile();
+</script></body></html>

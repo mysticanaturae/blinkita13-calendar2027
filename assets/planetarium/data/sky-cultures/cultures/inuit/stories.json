@@ -1,0 +1,57 @@
+{
+  "title": "Inuitsko nebo",
+  "eyebrow": "NEBESKO ZNANJE · ARKTIK",
+  "intro": "Na arktičnem nebu so zvezde pomagale spremljati letne čase, vračanje sončne svetlobe, čas in orientacijo. Imena in pripovedi se razlikujejo med skupnostmi in območji Arktike. Tukaj spoznavamo izbrane zgodbe iz inuitskega nebesnega izročila.",
+  "stories": [
+    {
+      "title": "Aagjuuk · znanilca svetlobe",
+      "text": "Dve zvezdi, znani kot Aagjuuk, sta v nekaterih arktičnih skupnostih napovedovali vračanje sončne svetlobe po dolgem obdobju teme. Njuno pojavljanje na severovzhodnem jutranjem nebu je bilo povezano z začetkom novega letnega obdobja in praznovanji sredi zime.",
+      "sources": [
+        {
+          "label": "Ole Knudsen · Inuit Star Lore, po Johnu MacDonaldu",
+          "url": "https://www.starlab.com/wp-content/uploads/2017/04/D.-27.-Inuit-v616.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Tukturjuit · čreda karibujev",
+      "text": "Sedem svetlih zvezd, ki jih v zahodni astronomiji poznamo kot Veliki voz, je v nekaterih inuitskih pripovedih predstavljalo karibuja oziroma čredo karibujev. Žival je bila bistvena za življenje na Arktiki, zato se njena podoba naravno pojavi tudi na nebu.",
+      "sources": [
+        {
+          "label": "Ole Knudsen · Inuit Star Lore",
+          "url": "https://www.starlab.com/wp-content/uploads/2017/04/D.-27.-Inuit-v616.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Ullaktut · trije tekači",
+      "text": "Tri zvezde Orionovega pasu so v eni od pripovedi predstavljale tri lovce, ki tečejo za velikim polarnim medvedom Nanurjukom. Ob njih se pojavljajo tudi psi, Qimmiit, ki spremljajo lov. Nebo postane prizorišče zgodbe, ki jo je mogoče prepoznati v razporeditvi zvezd.",
+      "sources": [
+        {
+          "label": "Ole Knudsen · Inuit Star Lore",
+          "url": "https://www.starlab.com/wp-content/uploads/2017/04/D.-27.-Inuit-v616.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Sakiattiak · prsnica neba",
+      "text": "Plejade so v nekaterih inuitskih izročilih dobile ime Sakiattiak in bile primerjane s prsnico. Tudi druge zvezdne skupine so bile poimenovane po delih telesa, orodju in predmetih vsakdanjega življenja. Nebo je bilo domače in povezano s svetom ljudi.",
+      "sources": [
+        {
+          "label": "Ole Knudsen · Inuit Star Lore",
+          "url": "https://www.starlab.com/wp-content/uploads/2017/04/D.-27.-Inuit-v616.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Nuuttuittuq · tista, ki se ne premika",
+      "text": "Polaris, Severnica, je bila znana kot Nuuttuittuq, zvezda, ki se ne premika. Medtem ko se druge zvezde navidezno vrtijo po nebu, ostaja blizu severnega nebesnega pola. Takšna stalnost je bila pomembna orientacijska točka na arktičnih poteh.",
+      "sources": [
+        {
+          "label": "Ole Knudsen · Inuit Star Lore",
+          "url": "https://www.starlab.com/wp-content/uploads/2017/04/D.-27.-Inuit-v616.pdf"
+        }
+      ]
+    }
+  ]
+}

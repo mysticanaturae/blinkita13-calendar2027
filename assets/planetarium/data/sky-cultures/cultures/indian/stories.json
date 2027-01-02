@@ -1,0 +1,109 @@
+{
+  "title": "Indijsko nebo",
+  "eyebrow": "NEBESKO ZNANJE · STARODAVNA INDIJSKA ASTRONOMIJA",
+  "intro": "Indijska astronomska tradicija je skozi tisočletja povezovala opazovanje neba, matematiko, koledar in obredni čas. Posebno mesto imajo nakšatre, zvezdna območja ob poti Lune, pa tudi razprave o gibanju planetov, mrkih in dolžini leta. Znanje se je razvijalo v številnih obdobjih in šolah, od vedskih besedil do velikih matematičnih astronomov ter opazovalnic zgodnjega novega veka.",
+  "stories": [
+    {
+      "title": "Nakšatre · sedemindvajset postaj Lune",
+      "text": "V zgodnjih indijskih besedilih se pojavlja sistem 27 nakšater, v nekaterih virih pa tudi 28. Imena označujejo zvezdne skupine oziroma območja ob poti Lune, po katerih so spremljali njen mesečni premik. V poznejši matematični astronomiji je bilo 27 nakšater pogosto opredeljenih kot enaki odseki ekliptike, vsak dolg 13 stopinj in 20 kotnih minut. To je pomembna razlika: nakšatra ni vedno pomenila iste vrste nebesne enote v vseh obdobjih.",
+      "sources": [
+        {
+          "label": "A. K. Chakravarty · The Asterisms, Cambridge University Press",
+          "url": "https://www.cambridge.org/core/journals/international-astronomical-union-colloquium/article/asterisms/999C82CB30A46B5B7DA52730B7CD04ED"
+        },
+        {
+          "label": "Kripa Shankar Shukla · Astronomy in Ancient and Medieval India",
+          "url": "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol04_1And2_11_KSShukla.pdf"
+        },
+        {
+          "label": "Lunar Constellations (Nakṣatras) and Name Giving Tradition in Ancient India",
+          "url": "https://journals.pan.pl/Content/129895/PDF/1_ROrient%2076%20z.%202-23%202Beinorius.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Kṛttikā · Plejade na začetku nebeske poti",
+      "text": "Med najbolj znanimi nakšatrami je Kṛttikā, ki jo pogosto povezujejo z zvezdno kopico Plejade v ozvezdju Bika. V vedskih seznamih ima pomembno mesto in je povezana z Agnijem, božanstvom ognja. Njena zgodovinska vloga kaže, kako so se zvezdne skupine povezovale z božanstvi, obredi in koledarskim ritmom. Položaj Kṛttikā na začetku nekaterih starih seznamov je predmet raziskav o razvoju in spreminjanju indijskega koledarja.",
+      "sources": [
+        {
+          "label": "R. Kochhar · Scriptures, Science and Mythology: Astronomy in Indian Cultures",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/035FEF0E5C92AAEE7B4D1A3ED569F55E/S1743921311002146a.pdf/scriptures_science_and_mythology_astronomy_in_indian_cultures.pdf"
+        },
+        {
+          "label": "A. K. Chakravarty · The Asterisms",
+          "url": "https://www.cambridge.org/core/journals/international-astronomical-union-colloquium/article/asterisms/999C82CB30A46B5B7DA52730B7CD04ED"
+        }
+      ]
+    },
+    {
+      "title": "Vedāṅga Jyotiṣa · koledar za pravi čas",
+      "text": "Vedāṅga Jyotiṣa je eno najstarejših ohranjenih indijskih besedil, posvečenih izračunavanju časa z opazovanjem Sonca in Lune. Ukvarja se z lunis solarnim koledarjem, letnimi časi, luninimi menami in določanjem primernih trenutkov za obredna opravila. Njegov svet je bil svet natančnega štetja: kako uskladiti lunine mesece s sončnim letom, da se koledar ne bi oddaljil od letnih časov. Astronomija je bila tudi umetnost merjenja časa.",
+      "sources": [
+        {
+          "label": "Kripa Shankar Shukla · Astronomy in Ancient and Medieval India",
+          "url": "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol04_1And2_11_KSShukla.pdf"
+        },
+        {
+          "label": "R. Kochhar · Scriptures, Science and Mythology",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/035FEF0E5C92AAEE7B4D1A3ED569F55E/S1743921311002146a.pdf/scriptures_science_and_mythology_astronomy_in_indian_cultures.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Āryabhaṭa · Zemlja, ki se vrti",
+      "text": "Astronom in matematik Āryabhaṭa, rojen leta 476, je v delu Āryabhaṭīya predstavil matematične metode za računanje gibanja nebesnih teles. Med njegovimi pomembnimi razlagami je zamisel, da je navidezno dnevno gibanje zvezd posledica vrtenja Zemlje okoli svoje osi. Obravnaval je tudi mrke, položaje planetov in matematične postopke za napovedovanje nebesnih pojavov. Njegovo delo je postalo eno ključnih izhodišč poznejše indijske matematične astronomije.",
+      "sources": [
+        {
+          "label": "Kripa Shankar Shukla · Astronomy in Ancient and Medieval India",
+          "url": "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol04_1And2_11_KSShukla.pdf"
+        },
+        {
+          "label": "Encyclopaedia Britannica · Aryabhata",
+          "url": "https://www.britannica.com/biography/Aryabhata-I"
+        }
+      ]
+    },
+    {
+      "title": "Sūrya Siddhānta · matematika nebesnih gibanj",
+      "text": "Sūrya Siddhānta je vplivno astronomsko besedilo, ki se je ohranilo v več redakcijah in je bilo skozi stoletja dopolnjevano. Obravnava geometrijo nebesne krogle, časovne cikle, izračunavanje položajev planetov, Sončeve in Lunine mrke ter metode za določanje časa. Njegova zgodovina ni zgodba o enem samem avtorju ali nespremenjenem rokopisu, temveč o dolgem prenosu matematičnega znanja. Besedilo je pomembno vplivalo na poznejše indijske astronomske priročnike.",
+      "sources": [
+        {
+          "label": "Kripa Shankar Shukla · Astronomy in Ancient and Medieval India",
+          "url": "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol04_1And2_11_KSShukla.pdf"
+        },
+        {
+          "label": "Encyclopedia of Classical Indian Sciences · Lunar Mansions in Indian Astronomy",
+          "url": "https://vibha.bvmap.org/Content/StudyMaterials/English/Encyclopedia%20of%20Classical%20Indian%20Sciences%20-%20Selin_Narasimha%20%282007%29.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Varāhamihira · pet astronomskih izročil",
+      "text": "V 6. stoletju je učenjak Varāhamihira v delu Pañca-siddhāntikā povzel pet astronomskih sistemov, ki so bili tedaj v rabi. Njegovo delo je dragoceno pričevanje o raznolikosti znanja in stikih med različnimi matematičnimi tradicijami. Indijska astronomija se ni razvijala v zaprtem prostoru: prevzemala je, preverjala in preoblikovala ideje, ki so prihajale po trgovskih, kulturnih in učenih poteh. Varāhamihirovo delo nam pomaga videti to intelektualno izmenjavo.",
+      "sources": [
+        {
+          "label": "Kripa Shankar Shukla · Astronomy in Ancient and Medieval India",
+          "url": "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol04_1And2_11_KSShukla.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Jantar Mantar · nebo iz kamna",
+      "text": "V 18. stoletju je maharadža Sawai Jai Singh II dal zgraditi več velikih astronomskih opazovalnic, med njimi Jantar Mantar v Jaipurju. Njihovi kamniti in zidani instrumenti so merili čas, višino nebesnih teles, položaje Sonca in zvezd ter pomagali pri koledarskih izračunih. Najbolj mogočen je Samrat Yantra, velikanski sončni kazalnik. Te naprave so bile natančno zasnovani merilni instrumenti, ne zgolj arhitekturne zanimivosti. V njih se srečajo geometrija, gradbeništvo in dolgoletna tradicija opazovanja neba.",
+      "sources": [
+        {
+          "label": "UNESCO · Jantar Mantar, Jaipur",
+          "url": "https://whc.unesco.org/en/list/1338/"
+        },
+        {
+          "label": "Wikimedia Commons · Samrat Yantra at Jantar Mantar",
+          "url": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar,_Jaipur_-_Samrat_Yantra.jpg"
+        },
+        {
+          "label": "Indira Gandhi National Centre for the Arts · Samrat Yantra documentation",
+          "url": "https://ignca.gov.in/asi_reports/RJJPR_391.pdf"
+        }
+      ]
+    }
+  ]
+}

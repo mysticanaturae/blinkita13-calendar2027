@@ -1,0 +1,113 @@
+{
+  "title": "Japonsko nebo",
+  "eyebrow": "NEBESKO ZNANJE · JAPONSKA NEBESNA TRADICIJA",
+  "intro": "Japonsko razumevanje neba je nastajalo v srečevanju različnih svetov: kitajske astronomije, budističnih in daoističnih predstav, domačih obredov ter natančnega opazovanja letnih časov. Zvezde so bile del koledarja, dvorne astrologije, verskih praks in poezije. Skozi stoletja se je to znanje spreminjalo, od zvezdnih zemljevidov v grobnicah do velikih kart iz obdobja Edo.",
+  "stories": [
+    {
+      "title": "Takamatsuzuka · nebo na stropu grobnice",
+      "text": "V grobnici Takamatsuzuka v prefekturi Nara je na stropu ohranjen zgodnji zvezdni zemljevid, nastal konec 7. ali v začetku 8. stoletja. Razporeditev zvezd kaže močan vpliv kitajske nebesne tradicije, zlasti sistema osemindvajsetih lunarnih postaj. To je najzgodnejši znani primer japonske nebesne kartografije. Nebo je bilo del pogrebnega prostora in širše predstave o kozmičnem redu, ki spremlja človeka tudi onkraj zemeljskega življenja.",
+      "sources": [
+        {
+          "label": "Kazuhiko Miyajima · Japanese Celestial Cartography before the Meiji Period",
+          "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B2/HOC_VOLUME2_Book2_chapter14.pdf"
+        },
+        {
+          "label": "National Museum of Nature and Science · Takamatsuzuka star chart",
+          "url": "https://www.culture.city.taito.lg.jp/bunkatanbou/culture/kahaku/english/page_05.html"
+        }
+      ]
+    },
+    {
+      "title": "Kitora · zvezde, ki varujejo večnost",
+      "text": "V grobnici Kitora, prav tako v pokrajini Nara, je na stropu naslikan astronomski zemljevid iz zgodnjega 8. stoletja. Prikazuje zvezde, nebesne kroge in tradicionalne skupine, povezane s kitajskim sistemom. Poslikava je del širšega ikonografskega programa grobnice, v katerem se nebesni red povezuje z varovanjem prostora in posmrtnim svetom. Takšni zemljevidi kažejo, da je bilo opazovanje neba na Japonskem že zgodaj povezano z učenim znanjem in obrednim pomenom.",
+      "sources": [
+        {
+          "label": "Wikimedia Commons · Kitora Tumulus star chart",
+          "url": "https://commons.wikimedia.org/wiki/File:Kitora_Tumulus.jpg"
+        },
+        {
+          "label": "Kazuhiko Miyajima · Japanese Celestial Cartography",
+          "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B2/HOC_VOLUME2_Book2_chapter14.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Osemindvajset lunarnih postaj · podedovana nebesna mreža",
+      "text": "Zgodnja japonska astronomija je prevzela sistem osemindvajsetih lunarnih postaj, ki se je razvil v kitajski tradiciji. Postaje so razdeljevale pas neba ob navidezni poti Lune in omogočale opisovanje položajev nebesnih teles. V japonskih virih so se uporabljale pri koledarskih izračunih, opazovanju in astroloških razlagah. Pomembno je, da jih ne zamenjamo z današnjimi ozvezdji: gre za zgodovinski koordinatni sistem, ki je imel svojo logiko in namen.",
+      "sources": [
+        {
+          "label": "Kazuhiko Miyajima · Japanese Celestial Cartography before the Meiji Period",
+          "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B2/HOC_VOLUME2_Book2_chapter14.pdf"
+        },
+        {
+          "label": "National Astronomical Observatory of Japan · Tenmon Bun’ya no Zu",
+          "url": "https://www.nao.ac.jp/en/gallery/weekly/2014/20140313-old-illustration.html"
+        }
+      ]
+    },
+    {
+      "title": "Onmyōdō · ravnovesje neba in časa",
+      "text": "Onmyōdō, japonska tradicija, ki je združevala kozmološke predstave, koledarsko znanje, vedeževanje in obredne prakse, je pomembno vplivala na način, kako so ljudje razumeli čas in nebesna znamenja. Njeni strokovnjaki, onmyōji, so uporabljali koledarje, izračune in astrološke razlage pri določanju ugodnih dni ter razumevanju nenavadnih pojavov. Njena zgodovina je preplet kitajskih idej, japonskih institucij in lokalnih praks; ni je mogoče skrčiti na eno samo obliko astrologije.",
+      "sources": [
+        {
+          "label": "National Diet Library · Japanese calendar and astronomy resources",
+          "url": "https://www.ndl.go.jp/kaleido/e/entry/2/"
+        },
+        {
+          "label": "Encyclopedia of Shinto · Onmyōdō",
+          "url": "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9715"
+        }
+      ]
+    },
+    {
+      "title": "Tanabata · Orihime in Hikoboshi čez nebesno reko",
+      "text": "Na poletnem nebu Vego in Altair povezuje japonska zgodba o Orihime, nebeški tkalji, in Hikoboshiju, pastirju. Mlečna cesta, Amanogawa, ju ločuje, srečata pa se enkrat na leto. Zgodba izvira iz starejšega vzhodnoazijskega izročila o tkalji in pastirju, ki se je na Japonskem povezalo z domačim obredom Tanabatatsume. Zato Tanabata ni zgolj uvožena legenda: skozi stoletja je postala svojevrsten japonski praznik, v katerem se prepletajo zvezde, tkanje, želje in sezonski obredi.",
+      "sources": [
+        {
+          "label": "Japan Government · The Ichinomiya Tanabata Festival",
+          "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202307/202307_03_en.html"
+        },
+        {
+          "label": "Japan Search · Tanabata, The Star Festival",
+          "url": "https://jpsearch.go.jp/en/gallery/ndl-VxzwXVG0O2N"
+        },
+        {
+          "label": "JAXA · Orihime, Hikoboshi and the Summer Triangle",
+          "url": "https://edu.jaxa.jp/news/2023/join/assets/20230801-3EN1.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Tanzaku · želje, zapisane pod zvezdami",
+      "text": "Ob prazniku Tanabata ljudje na ozke lističe papirja, tanzaku, zapisujejo želje in jih obešajo na bambusove veje. Današnja podoba praznika vključuje pisane okraske, pesmi in prošnje za spretnost, učenje ali srečo. Običaj se je oblikoval skozi preplet kitajskega praznika Qixi in japonskih obredov, povezanih s tkanjem ter darovanjem božanstvom. Zvezdni zgodbi sta tako dali obliko prazniku, ki se ne odvija le na nebu, ampak tudi na ulicah, vrtovih in pred hišami.",
+      "sources": [
+        {
+          "label": "Japan Search · Tanabata, The Star Festival",
+          "url": "https://jpsearch.go.jp/en/gallery/ndl-VxzwXVG0O2N"
+        },
+        {
+          "label": "Japan Government · The Ichinomiya Tanabata Festival",
+          "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202307/202307_03_en.html"
+        }
+      ]
+    },
+    {
+      "title": "Shibukawa Harumi · japonski zemljevid zvezd",
+      "text": "Leta 1677 je astronom Shibukawa Harumi izdelal zvezdno karto Tenmon Bun’ya no Zu, eno najpomembnejših zgodnjih kart neba, prilagojenih japonskemu prostoru. Ohranila je številne kitajske zvezdne skupine, hkrati pa je nebesno razdelitev povezala z japonskimi pokrajinami in političnim svetom obdobja Edo. Harumi je pozneje sodeloval tudi pri oblikovanju koledarja Jōkyō, prvega japonskega koledarja, ki je temeljil na samostojnih domačih astronomskih izračunih. Nebo je bilo hkrati predmet opazovanja in zemljevid sveta, v katerem so živeli ljudje.",
+      "sources": [
+        {
+          "label": "National Astronomical Observatory of Japan · Tenmon Bun’ya no Zu",
+          "url": "https://www.nao.ac.jp/en/gallery/weekly/2014/20140313-old-illustration.html"
+        },
+        {
+          "label": "Osaka Science Museum · Star chart by Harumi Shibukawa",
+          "url": "https://dom.ocm.osaka/en/treasure/database/148"
+        },
+        {
+          "label": "Science Museum Group · Tenmon Bun’ya no zu",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8083246/tenmon-bunya-no-zu-map-showing-divisions-of-the-heavens-and-regions-they-govern-woodcut-print-astronomical-chart-astronomical-map"
+        }
+      ]
+    }
+  ]
+}

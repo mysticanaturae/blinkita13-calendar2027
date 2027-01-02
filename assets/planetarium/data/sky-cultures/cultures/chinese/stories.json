@@ -1,0 +1,109 @@
+{
+  "title": "Kitajsko nebo",
+  "eyebrow": "NEBESKO ZNANJE · STARODAVNA KITAJSKA",
+  "intro": "Starodavna kitajska astronomija je nebo razumela kot urejen svet, ki je bil tesno povezan z življenjem na Zemlji. Zvezde so sestavljale palače, uradnike, tržnice in nebesne poti. Opazovanje Sonca, Lune in planetov je pomagalo določati koledar, spremljati letne čase in beležiti nenavadne pojave. Kitajski astronomi so razvili svoj sistem zvezdnih skupin, ki se je skozi stoletja spreminjal in dopolnjeval.",
+  "stories": [
+    {
+      "title": "Tri nebesne palače · dvor okoli severnega pola",
+      "text": "V tradicionalni kitajski razdelitvi severnega neba so tri velika območja obdajala severni nebesni pol: Vijolična prepovedana palača, Najvišja palača in Nebeška tržnica. Njihova imena niso bila zgolj poetična. V njih so bile razporejene zvezdne skupine, ki so spominjale na cesarski dvor, uradnike, straže in tržnico. Nebo je bilo zamišljeno kot urejena država, v kateri ima vsaka zvezda svoje mesto. Ko so opazovali spremembe na nebu, so jih lahko razumeli tudi kot znamenja za dogajanje v cesarstvu.",
+      "sources": [
+        {
+          "label": "International Dunhuang Programme · The regions of the sky",
+          "url": "https://idp.bl.uk/discover/learning/chinese-astronomy/articles/the-regions-of-the-sky/"
+        },
+        {
+          "label": "Cambridge University Press · Ancient Chinese constellations",
+          "url": "https://www.cambridge.org/core/journals/proceedings-of-the-international-astronomical-union/article/ancient-chinese-constellations/F09F5AF28F875D7B167B48187A9C8F82"
+        }
+      ]
+    },
+    {
+      "title": "Štirje nebesni varuhi · zmaj, ptica, tiger in želva",
+      "text": "Velik del neba okoli ekliptike in nebesnega ekvatorja so razdelili na štiri območja, povezana s stranmi neba, letnimi časi in barvami. Vzhod je varoval Azurni zmaj, jug Rdeča ptica, zahod Beli tiger, sever pa Črna želva, pogosto upodobljena skupaj s kačo. Vsak varuh je imel sedem lunarnih postaj, skupaj torej osemindvajset. Ti štirje simboli niso isto kot dvanajst živali kitajskega zodiaka. Gre za starejši in drugače organiziran zemljevid neba.",
+      "sources": [
+        {
+          "label": "International Dunhuang Programme · The regions of the sky",
+          "url": "https://idp.bl.uk/discover/learning/chinese-astronomy/articles/the-regions-of-the-sky/"
+        },
+        {
+          "label": "Junjun Xu · Ancient Chinese constellations",
+          "url": "https://www.cambridge.org/core/journals/proceedings-of-the-international-astronomical-union/article/ancient-chinese-constellations/F09F5AF28F875D7B167B48187A9C8F82"
+        }
+      ]
+    },
+    {
+      "title": "Osemindvajset lunarnih postaj · pot Lune",
+      "text": "Kitajski astronomi so ob poti Lune skozi nebo določili osemindvajset območij, imenovanih xiu, pogosto prevedenih kot lunarne postaje ali prenočišča. Vsako od štirih velikih nebesnih območij je vsebovalo sedem postaj. Sistem je bil povezan z opazovanjem gibanja Lune in je omogočal natančnejše opisovanje položajev nebesnih teles. Postaje niso bile enako velike sodobne konstelacije, temveč zgodovinski koordinatni sistem, ki je imel pomembno vlogo pri astronomiji, koledarju in zapisovanju nebesnih pojavov.",
+      "sources": [
+        {
+          "label": "International Dunhuang Programme · The regions of the sky",
+          "url": "https://idp.bl.uk/discover/learning/chinese-astronomy/articles/the-regions-of-the-sky/"
+        },
+        {
+          "label": "University of Chicago Press · Chinese and Korean Star Maps and Catalogs",
+          "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B2/HOC_VOLUME2_Book2_chapter13.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Severni pol · cesar sredi neba",
+      "text": "Območje severnega nebesnega pola je bilo posebej pomembno, saj se zvezde tam navidezno vrtijo okoli skoraj stalne osrednje točke. V kitajski kozmološki predstavi je ta prostor predstavljal cesarja, okoli njega pa so bile razporejene palače, svetovalci in drugi člani nebesnega dvora. Podoba je povezovala red na nebu z redom na Zemlji. Zvezdne karte so zato lahko hkrati delovale kot astronomski zemljevidi in kot odsev političnega ter družbenega sveta svojega časa.",
+      "sources": [
+        {
+          "label": "International Dunhuang Programme · The Dunhuang Star Atlas",
+          "url": "https://idp.bl.uk/discover/learning/chinese-astronomy/articles/the-chinese-sky/the-dunhuang-star-atlas/"
+        },
+        {
+          "label": "Google Arts & Culture · Dunhuang Star Chart",
+          "url": "https://artsandculture.google.com/asset/ygEthUJvRUR44Q"
+        }
+      ]
+    },
+    {
+      "title": "Dunhuang · nebesni atlas iz časa dinastije Tang",
+      "text": "V rokopisu iz Dunhuanga, nastalem približno okoli leta 700, se je ohranil izjemen zemljevid kitajskega neba. Sestavlja ga trinajst kart, ki prikazujejo več kot 1.300 zvezd in številne zvezdne skupine. Dvanajst delov prikazuje območja okoli nebesnega ekvatorja, posebna krožna karta pa severno polarno nebo. Atlas je nastal stoletja pred izumom teleskopa in velja za najstarejši ohranjeni celoviti zvezdni atlas. Ko ga gledamo danes, ne vidimo le lepote rokopisa, temveč tudi skrbno organiziran sistem opazovanja.",
+      "sources": [
+        {
+          "label": "International Dunhuang Programme · The Dunhuang Star Atlas",
+          "url": "https://idp.bl.uk/discover/learning/chinese-astronomy/articles/the-chinese-sky/the-dunhuang-star-atlas/"
+        },
+        {
+          "label": "The Dunhuang Chinese Sky · Comprehensive study",
+          "url": "https://idp.bl.uk/wp-content/uploads/2023/09/THE-DUNHUANG-CHINESE-SKY_-A-COMPREHENSIVE-STUDY-OF-THE-OLDEST-KNOWN-STAR-ATLAS.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Suzhou · nebo vklesano v kamen",
+      "text": "Zvezdna karta iz Suzhouja, pripravljena v 12. stoletju in vklesana v kamen leta 1247, je eden najpomembnejših ohranjenih prikazov tradicionalnega kitajskega neba. Na njej so nebesni ekvator, ekliptika in zvezdne skupine razporejeni po kitajskem sistemu. Zunanje območje je razdeljeno na osemindvajset lunarnih postaj. Karta kaže, kako so astronomi združevali dolgoletna opazovanja, matematično razmišljanje in spretnost kartografije. Kamen je postal arhiv neba, ki ga ni bilo treba vsako generacijo znova prepisovati.",
+      "sources": [
+        {
+          "label": "Wikimedia Commons · Suzhou star cartography (1247)",
+          "url": "https://commons.wikimedia.org/wiki/File:Suzhou_star_cartography.jpg"
+        },
+        {
+          "label": "F. R. Stephenson · Early oriental planispheres",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C7A062EF0A7957199F588777714855C5/S0252921100028153a.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Su Song · ura, ki je sledila nebu",
+      "text": "V času dinastije Song je učenjak in inženir Su Song skupaj s sodelavci zasnoval mogočen astronomski stolp, dokončan v poznem 11. stoletju. Vodni pogon je premikal nebesni globus in armilarno kroglo, naprava pa je združevala astronomsko opazovanje, prikaz gibanja neba in merjenje časa. Stolp je bil visok približno dvanajst metrov. Njegovo delovanje poznamo predvsem iz Su Songovega tehničnega dela in poznejših raziskav, saj se izvirna naprava ni ohranila. To je bil časomer, ki je imel pogled dobesedno uprt v zvezde.",
+      "sources": [
+        {
+          "label": "Hong Kong Space Museum · Su Song and the Water-driven Astronomical Clock-tower",
+          "url": "https://hk.space.museum/en/web/spm/resources/curators-blog/2020/12/su-song-and-the-water-driven-astronomical-clock-tower.html"
+        },
+        {
+          "label": "National Museum of Natural Science · Water-powered Armillary Sphere and Celestial Globe Tower",
+          "url": "https://www.nmns.edu.tw/en/exhibitions/galleries/human-cultures-hall/water-powered/"
+        },
+        {
+          "label": "University of Chicago Press · Chinese and Korean Star Maps and Catalogs",
+          "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B2/HOC_VOLUME2_Book2_chapter13.pdf"
+        }
+      ]
+    }
+  ]
+}

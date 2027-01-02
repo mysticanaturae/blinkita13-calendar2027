@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06152b">
+<title>BLINKITA HOROSKOP · Tvoj dnevni nebesni utrip</title>
+<meta name="description" content="Tvoj osebni dnevni horoskop po sistemu BLINKITA 13.">
+<style>
+:root{color-scheme:dark;--night:#06152b;--deep:#0b2441;--gold:#d8b66b;--cream:#fff7e8;--muted:#aebed0;--line:#34516e;--aqua:#80c9d1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#163b5b 0,#091d34 42%,#030b18 100%);font-family:Arial,sans-serif}
+header{padding:24px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #34516e88}
+.brand,.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}h1{font:400 clamp(34px,6vw,62px) Georgia,serif;margin:10px 0 7px}.lead{color:var(--muted);line-height:1.7;max-width:760px;margin:0}
+nav{display:flex;gap:9px;flex-wrap:wrap}nav a{color:#fff0c8;text-decoration:none;border:1px solid #8b754a;border-radius:99px;padding:10px 14px;font-size:11px;letter-spacing:.08em}
+main{max-width:1120px;margin:auto;padding:26px 16px 70px}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#112d4bdf,#07182beF);padding:clamp(17px,3vw,28px);box-shadow:0 20px 55px #0005;margin:17px 0}
+.panel h2{font:400 26px Georgia,serif;color:#f5dfae;margin:6px 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{display:grid;gap:7px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+select,input,textarea,button{font:inherit;color:var(--cream);background:#0a2038;border:1px solid #47627c;border-radius:10px;padding:12px;min-width:0}
+textarea{width:100%;min-height:180px;resize:vertical;line-height:1.65;text-transform:none;letter-spacing:normal}
+button{cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:linear-gradient(130deg,#f4dfaa,#c79d4d);color:#102641;border-color:#f4dfaa;font-weight:700;padding:13px 20px}.primary:hover{color:#102641}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{min-height:18px;color:var(--aqua);font-size:12px;line-height:1.5;margin-top:9px}
+.reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.reading-card{padding:17px;border:1px solid #526b7e;border-radius:14px;background:#071a2d}.reading-card small{color:var(--gold);letter-spacing:.16em;font-size:10px}.reading-card h3{font:400 22px Georgia,serif;margin:8px 0;color:#fff0c8}.reading-card p{font:14px/1.7 Georgia,serif;color:#d5e0e9;margin:0}
+.personal-message{font:17px/1.8 Georgia,serif;color:#f5e8ca;max-width:850px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:15px;border:1px solid var(--line);border-radius:13px;background:#06172a}.stat strong{display:block;color:var(--gold);font:400 28px Georgia,serif}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.locked{padding:16px;border:1px solid #806b45;border-radius:12px;background:#d8b66b0b}.locked a{color:#f4dfaa}.premium-chip{display:inline-block;border:1px solid #b99b60;border-radius:99px;padding:5px 9px;color:#f4dfaa;font-size:10px;letter-spacing:.12em}
+.tzolkin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.tzolkin-energy-card{padding:14px;border:1px solid #8a744c88;border-radius:13px;background:linear-gradient(145deg,#132f49,#081a2c)}
+.tzolkin-card-label{font-size:9px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.tzolkin-card-main{display:flex;align-items:center;gap:12px;margin:10px 0}
+.tzolkin-glyph{width:58px;height:58px;object-fit:contain}
+.tzolkin-combination{font:22px Georgia,serif;color:#fff0c8}
+.tzolkin-tone-line{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.4}
+.tzolkin-tone-glyph{width:25px;height:25px;object-fit:contain}
+.tzolkin-energy-card p{font:13px/1.65 Georgia,serif;color:#d5e0e9;margin:7px 0 0}
+.tzolkin-tier-note{padding:13px 15px;border-left:2px solid var(--gold);background:#d8b66b0c;color:#d5e0e9;font-size:12px;line-height:1.7;margin-top:12px}
+.koda-bridge{margin-top:16px;padding:17px;border:1px solid #b99b6077;border-radius:14px;background:linear-gradient(135deg,#172f48,#091b2d)}
+.koda-bridge h3{font:400 21px Georgia,serif;color:#fff0c8;margin:7px 0 10px}
+.koda-bridge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:13px 0}
+.koda-bridge-item{padding:12px;border:1px solid #526b7e88;border-radius:11px;background:#06172a99}
+.koda-bridge-item small{display:block;color:var(--gold);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.koda-bridge-item strong{display:block;color:#fff0c8;font:19px Georgia,serif}
+.koda-bridge-item span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
+.koda-bridge p{color:#d5e0e9;font:13px/1.7 Georgia,serif}
+.koda-bridge a{display:inline-block;color:#f4dfaa;text-decoration:none;font-size:11px;letter-spacing:.08em;margin-top:5px}
+.journey-bridge{margin-top:16px;padding:17px;border:1px solid #80c9d177;border-radius:14px;background:linear-gradient(135deg,#102f43,#091b2d)}
+.journey-bridge h3{font:400 21px Georgia,serif;color:#fff0c8;margin:7px 0 10px}
+.journey-bridge p{color:#d5e0e9;font:13px/1.7 Georgia,serif}
+.journey-bridge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:13px 0}
+.journey-bridge-item{padding:12px;border:1px solid #526b7e88;border-radius:11px;background:#06172a99}
+.journey-bridge-item small{display:block;color:#80c9d1;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.journey-bridge-item strong{display:block;color:#fff0c8;font:19px Georgia,serif}
+.journey-bridge-item span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
+.journey-bridge a{display:inline-block;color:#f4dfaa;text-decoration:none;font-size:11px;letter-spacing:.08em;margin-top:5px}
+.journey-progress{margin:16px 0;padding:16px;border:1px solid #80c9d177;border-radius:13px;background:linear-gradient(135deg,#102f43,#091b2d)}
+.journey-progress-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.journey-progress-head strong{font:24px Georgia,serif;color:#fff0c8}
+.journey-progress-track{height:9px;margin:12px 0 8px;border-radius:99px;background:#06172a;overflow:hidden}
+.journey-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#80c9d1,#d8b66b);transition:width .25s ease}
+.journey-progress p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.journey-timeline{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin-top:14px}
+.journey-day{min-width:0;aspect-ratio:1;border:1px solid #526b7e;border-radius:7px;background:#0a2034;color:#dce8ec;font-size:11px;cursor:pointer;padding:2px}
+.journey-day.is-complete{border-color:#80c9d1;background:#164454;color:#fff}
+.journey-day.is-selected{outline:2px solid #e3c27d;outline-offset:1px}
+.journey-timeline-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--muted)}
+.journey-timeline-legend span{display:flex;align-items:center;gap:5px}
+.journey-legend-dot{width:9px;height:9px;border-radius:3px;border:1px solid #526b7e;background:#0a2034}
+.journey-legend-dot.complete{background:#164454;border-color:#80c9d1}
+.journey-chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:16px}
+.journey-chapter{border:1px solid #526b7e;border-radius:12px;background:#071a2d;overflow:hidden}
+.journey-chapter[open]{border-color:#8b754a}
+.journey-chapter summary{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;padding:13px;cursor:pointer;list-style:none}
+.journey-chapter summary::-webkit-details-marker{display:none}
+.journey-chapter-title{font:17px Georgia,serif;color:#fff0c8}
+.journey-chapter-period{font-size:10px;color:var(--muted);grid-column:1}
+.journey-chapter-count{font-size:11px;color:#80c9d1;white-space:nowrap}
+.journey-chapter-track{height:5px;background:#06172a;margin:0 13px 12px;border-radius:99px;overflow:hidden}
+.journey-chapter-fill{height:100%;background:linear-gradient(90deg,#80c9d1,#d8b66b)}
+.journey-chapter-body{padding:0 13px 14px}
+.journey-chapter-body p{font-size:11px;line-height:1.6;color:var(--muted);margin:5px 0 10px}
+.journey-entry-days{display:flex;flex-wrap:wrap;gap:6px}
+.journey-entry-day{padding:7px 9px;border-radius:8px;font-size:10px;background:#164454;border-color:#80c9d1}
+.journey-chapter-question{border-top:1px solid #34516e;margin-top:12px!important;padding-top:10px;color:#e4d3a9!important}
+@media(max-width:520px){.journey-chapters{grid-template-columns:1fr}} 
+.journey-closure{margin-top:20px;padding:18px;border:1px solid #b99b6077;border-radius:14px;background:linear-gradient(135deg,#172f48,#091b2d)}
+.journey-closure h3{font:400 22px Georgia,serif;color:#fff0c8;margin:7px 0 10px}
+.journey-closure p{font-size:12px;line-height:1.7;color:var(--muted)}
+.journey-closure-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.journey-closure-stat{padding:12px;border:1px solid #526b7e88;border-radius:10px;background:#06172a}
+.journey-closure-stat strong{display:block;font:22px Georgia,serif;color:#d8b66b}
+.journey-closure-stat span{display:block;font-size:9px;line-height:1.5;color:var(--muted);margin-top:4px}
+.journey-closure textarea{min-height:160px}
+.journey-closure-prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0}
+.journey-closure-prompt{padding:10px;border-left:2px solid #80c9d1;background:#06172a;color:#d5e0e9;font:12px/1.6 Georgia,serif}
+@media(max-width:520px){.journey-closure-stats{grid-template-columns:1fr 1fr}}
+
+
+@media(max-width:520px){.journey-timeline{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.journey-day{min-height:38px;font-size:11px;padding:4px}}
+.time-path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.time-path-card{padding:17px;border:1px solid #526b7e;border-radius:14px;background:#071a2d;transition:border-color .2s,box-shadow .2s}
+.time-path-card.is-recommended{border-color:#c7a35e;box-shadow:inset 0 0 0 1px #c7a35e33}
+.time-path-card h3{font:400 21px Georgia,serif;color:#fff0c8;margin:9px 0}
+.time-path-card p{font:13px/1.65 Georgia,serif;color:#d5e0e9;margin:0 0 12px}
+.time-path-card a{color:#f4dfaa;text-decoration:none;font-size:11px;letter-spacing:.08em}
+.time-path-tag{display:inline-block;color:#d8b66b;font-size:9px;letter-spacing:.14em;text-transform:uppercase;min-height:13px}
+.time-path-note{padding:13px 15px;border-left:2px solid var(--gold);background:#d8b66b0c;color:var(--muted);font-size:11px;line-height:1.7}
+.earth-star-lit{box-shadow:0 0 0 1px #e8c875,0 0 18px #d8b66b99,0 0 38px #d8b66b55!important;border-color:#f4dfaa!important}
+@media(max-width:760px){.grid,.reading-grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}}
+
+.mv-global-nav{position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040;font:10px Arial,sans-serif}
+.mv-global-nav a{display:inline-flex;align-items:center;min-height:30px;padding:6px 9px;border:1px solid transparent;border-radius:999px;color:#dce5e8;text-decoration:none;letter-spacing:.09em;white-space:nowrap}
+.mv-global-nav a:hover,.mv-global-nav a:focus-visible{border-color:#b99b6077;color:#f1dfb6;outline:none}
+.mv-global-nav .mv-home{font:600 11px Georgia,serif;letter-spacing:.19em;color:#d8b66b}
+.mv-global-nav nav{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+@media(max-width:760px){.mv-global-nav{justify-content:center}.mv-global-nav nav{justify-content:center}.mv-global-nav a{font-size:9px;padding:6px 7px}}
+
+</style>
+</head>
+<body>
+<div class="mv-global-nav"><a class="mv-home" href="../">✦ BLINKITA MULTIVERSE</a><nav aria-label="Prehodi med svetovi"><a href="../koledar-2027.html">KOLEDAR 2027</a><a href="../planetarium/">PLANETARIUM</a><a href="../earth-stars/">EARTH STARS</a><a href="../premium/">MY STAR ORIGIN</a><a href="../my-consciousness/">MY CONSCIOUSNESS</a><a href="../horoscope/">HOROSKOP</a></nav></div>
+<header><div><div class="brand">BLINKITA · LIVING SKY</div><h1>BLINKITA HOROSKOP</h1><p class="lead">Tvoj osebni dnevni utrip skozi Sonce, Luno in ascendent. Vsak dan novo poglavje, brez dolgega uvoda in brez kopiranja horoskopa za sosedovo teto.</p></div>
+</header>
+<main>
+<section class="panel">
+ <div class="eyebrow" id="todayLabel">DANAŠNJI DAN</div><h2>Tvoje tri nebesne točke</h2>
+ <p class="muted">Tvoje tri nebesne točke se izračunajo iz skupnega rojstnega profila. Če je profil shranjen v MY STAR ORIGIN, se rojstni datum zaklene za urejanje tukaj. Spremeniš ga v MY STAR ORIGIN, nato se posodobitev prenese tudi v ta svet. Tri nebesne točke lahko še vedno prilagodiš.</p>
+  <div id="sharedNatalProfile" class="muted" hidden style="margin:14px 0;padding:12px 14px;border:1px solid #b99b6077;border-radius:11px;background:#d8b66b0c">
+   <strong id="sharedNatalProfileName" style="color:#f4dfaa;font:16px Georgia,serif"></strong>
+   <span id="sharedNatalProfileDetails"></span>
+   <a href="../premium/" style="display:inline-block;margin-left:8px;color:#d8b66b;text-decoration:none">Uredi v MY STAR ORIGIN ↗</a>
+  </div>
+ <div class="grid" style="margin-top:16px">
+  <label>Sonce<select id="sun"></select></label><label>Luna<select id="moon"></select></label><label>Ascendent<select id="ascendant"></select></label>
+  <label>Datum rojstva<input id="birthDate" type="date" autocomplete="bday"></label>
+ </div>
+ <div class="actions"><button class="primary" id="showReading">Pokaži moj današnji horoskop ✦</button><button id="saveProfile" hidden>Shrani moje tri točke</button><a id="loginLink" href="../premium/?flow=login&amp;return=horoscope" style="align-self:center;color:#d8b66b;font-size:12px">Prijava za shranjevanje profila</a></div>
+ <div class="status" id="profileStatus" role="status"></div>
+</section>
+<section class="panel" id="readingPanel" hidden>
+ <div class="eyebrow">TVOJ OSEBNI NEBESNI UTRIP</div><h2 id="readingTitle">Današnja napoved</h2>
+ <div class="reading-grid" id="readingCards"></div>
+ <div style="margin-top:18px"><div class="eyebrow">POVEZAVA TVOJIH TREH TOČK</div><p class="personal-message" id="combinedMessage"></p></div>
+ <div id="tzolkinPanel" style="margin-top:20px" hidden></div>
+ <div id="planetaryPanel" style="margin-top:20px" hidden></div>
+ <div id="cyclePanel" style="margin-top:20px" hidden></div>
+ <label style="margin-top:18px;max-width:420px">Kraj za prikaz tvoje Earth Star · mesto in država<input id="earthLocation" maxlength="100" autocomplete="off" placeholder="npr. Hopkins, Belize" required></label><p class="muted">Uporabimo samo približen kraj, nikoli ulice ali hišnega naslova. Če želiš, da se tvoja današnja prisotnost pokaže na zemljevidu, vnesi kraj in državo.</p><div class="actions"><button class="primary" id="markRead">Prebral/a sem · Prižgi mojo Earth Star ✦</button></div>
+ <div class="status" id="readStatus" role="status"></div>
+</section>
+<section class="panel">
+ <div class="eyebrow">MOJ MESEC V ČASU</div><h2>Moja osebna statistika</h2>
+ <p class="muted">Koliko dni si v tem mesecu odprl/a svoj dnevni horoskop. Za obiskovalce brez prijave statistika ostane samo v tem brskalniku; v osebnem profilu se beležijo prijavljena branja.</p>
+ <div class="statrow"><div class="stat"><strong id="readCount">0</strong><small>PREBRANI DNEVI TA MESEC</small></div><div class="stat"><strong id="totalReadCount">0</strong><small>VSA ZABELEŽENA BRANJA</small></div><div class="stat"><strong id="journalCount">0</strong><small>ZAPISI TA MESEC</small></div><div class="stat"><strong id="totalJournalCount">0</strong><small>VSI SHRANJENI ZAPISI</small></div><div class="stat"><strong id="currentTier">OBISKOVALEC</strong><small>RAVEN DOSTOPA</small></div></div>
+ <div class="status" id="statsStatus"></div>
+</section>
+<section class="panel" id="journalPanel">
+ <div class="eyebrow">MOJ DNEVNIK ČASA <span class="premium-chip">PREMIUM</span></div><h2>Kaj se je danes dogajalo v mojem svetu?</h2>
+ <p class="muted">Zapiši misli, občutke, dogodke, vprašanja ali drobne uvide. Tvoj dnevnik je zaseben in ni prikazan na zemljevidu Earth Stars.</p>
+ <div id="journeyProgress" class="journey-progress" hidden><div class="journey-progress-head"><span class="eyebrow">POTOVANJE ŽIVOSTI · TVOJA OSEBNA KRONIKA</span><strong id="journeyProgressCount">0 / 260</strong></div><div class="journey-progress-track" role="progressbar" aria-label="Zabeleženi dnevi Potovanja živosti" aria-valuemin="0" aria-valuemax="260" aria-valuenow="0"><div id="journeyProgressFill" class="journey-progress-fill"></div></div><p id="journeyProgressText">Vsak shranjeni dnevni zapis lahko postane del tvoje 260-dnevne kronike.</p><div id="journeyTimeline" class="journey-timeline" aria-label="260 dni Potovanja živosti"></div><div class="journey-timeline-legend"><span><i class="journey-legend-dot complete"></i> Shranjen zapis</span><span><i class="journey-legend-dot"></i> Še brez zapisa</span></div><div id="journeyChapters" class="journey-chapters" aria-label="13 poglavij Potovanja živosti"></div>
+ <section id="journeyClosure" class="journey-closure" hidden>
+  <div class="eyebrow">260 DNI · ZAKLJUČNI PREGLED</div><h3>Ko se ozreš nazaj, vidiš pot.</h3>
+  <p id="journeyClosureIntro">Tukaj se zbere tvoja 260-dnevna kronika. Pregled lahko izpolniš, ko začutiš, da je čas za pogled nazaj.</p>
+  <div class="journey-closure-stats">
+   <div class="journey-closure-stat"><strong id="closureDays">0 / 260</strong><span>SHRANJENI DNEVI</span></div>
+   <div class="journey-closure-stat"><strong id="closureChapters">0 / 13</strong><span>POGLAVJA Z ZAPISI</span></div>
+   <div class="journey-closure-stat"><strong id="closurePercent">0 %</strong><span>ZABELEŽENA POT</span></div>
+  </div>
+  <div class="journey-closure-prompts">
+   <div class="journey-closure-prompt">Kaj danes vidiš drugače kot na začetku poti?</div>
+   <div class="journey-closure-prompt">Kateri vzorec si prepoznala in kaj si se odločila spremeniti?</div>
+   <div class="journey-closure-prompt">Kaj želiš odnesti v naslednje obdobje svojega življenja?</div>
+  </div>
+  <label for="journeyClosureText">MOJ ZAKLJUČNI ZAPIS</label>
+  <textarea id="journeyClosureText" maxlength="12000" placeholder="Ko pogledam nazaj na teh 260 dni, opazim …"></textarea>
+  <div class="actions"><button class="primary" id="saveJourneyClosure">Shrani zaključni zapis</button></div>
+  <div class="status" id="journeyClosureStatus" role="status"></div>
+  <p>Zaključni zapis je zaseben in shranjen skupaj s tvojim osebnim arhivom. Urejanje ne spreminja nobenega dnevnega zapisa.</p>
+ </section>
+ <p id="journeyTimelineStatus" aria-live="polite">Izberi dan, da odpreš ali ustvariš svoj zapis.</p></div>
+ <div id="journalLocked" class="locked"><p class="muted">Shranjevanje osebnega dnevnika, urejanje in zgodovina zapisov so vključeni v Premium dostop.</p><a href="../premium/?flow=login&amp;return=horoscope">Prijavi se v svoj BLINKITA račun</a> ali preveri možnosti članstva v svojem osebnem arhivu.</div>
+ <div id="journalEditor" hidden><label for="journalText">Moj zapis · <span id="journalDate"></span></label><textarea id="journalText" maxlength="12000" placeholder="Danes sem opazil/a …"></textarea><div class="actions"><button class="primary" id="saveJournal">Shrani moj dnevni zapis</button><button id="loadJournal">Naloži zapis za današnji dan</button></div><div class="status" id="journalStatus" role="status"></div><div id="journalHistory" class="muted"></div></div>
+</section>
+<section class="panel" id="timePaths">
+  <div class="eyebrow">BLINKITA MULTIVERSE · MY CONSCIOUSNESS</div><h2 id="timePathTitle">Raziskovanje energije in časa</h2>
+  <p class="muted" id="timePathIntro">Osebna in kolektivna energija tradicionalnega Tzolk'ina ter razvojna orodja imajo zdaj svoj prostor v MY CONSCIOUSNESS.</p>
+  <div class="actions"><a href="../my-consciousness/" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #d8b66b;border-radius:999px;color:#f4dfaa;text-decoration:none;font-size:11px;letter-spacing:.12em">VSTOPI V MY CONSCIOUSNESS ↗</a></div>
+ </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import {calculateTzolkin,calculatePersonalTzolkinEnergy,localGregorianDate,TZOLKIN_TONES} from "../assets/planetarium/js/tzolkin.js";
+import {calculateNatalChart,applyJplMoonLongitude} from "../assets/planetarium/js/natal-core.js";
+import {resolveBirthLocalTime,resolveSavedBirthInstant} from "../assets/planetarium/js/natal-timezone.js";
+const $=id=>document.getElementById(id);
+const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+const names=["Strelec","Kozorog","Vodnar","Ribi","Oven","Bik","Dvojčka","Rak","Lev","Devica","Tehtnica","Škorpijon","Kačenosec"];
+const readingTexts={
+"Strelec":{
+sun:"Tvoja pozornost danes išče širšo sliko. Imaš dar, da vidiš možnost tam, kjer drugi vidijo samo ograjo. Pazi le, da zaradi oddaljenega obzorja ne spregledaš človeka, ki stoji tik ob tebi.",
+moon:"Čustveno ti godi prostor, iskrenost in občutek, da lahko dihaš. Če te nekaj duši, si to priznaj, preden začneš načrtovati pobeg na drug konec sveta. Včasih je dovolj en pošten pogovor.",
+asc:"V svet stopaš neposredno, odprto in z željo po gibanju. Danes lahko s svojim optimizmom odpreš vrata, vendar pusti drugim, da povedo, kako široko jih želijo odpreti.",
+question:"Katero prepričanje bi danes lahko preveril/a z malo več radovednosti?"
+},
+"Kozorog":{
+sun:"Tvoja moč je v sposobnosti, da idejo spremeniš v nekaj oprijemljivega. Danes izberi eno stvar, ki res šteje, in ji nameni zbrano pozornost. Ni treba, da si hkrati direktor, računovodja in gasilska enota lastnega življenja.",
+moon:"Notranji mir se vrača, ko veš, na čem stojiš. Dovoli si priznati tudi utrujenost. Vrednost človeka ni letno poročilo, ki ga mora vsak večer oddati brez pripomb.",
+asc:"Navzven deluješ zbrano in premišljeno. Tvoja mirnost je lahko opora drugim, vendar ti ni treba prevzeti odgovornosti za vsako stvar, ki se znajde v tvoji bližini.",
+question:"Katero odgovornost lahko danes opraviš, katero pa lahko mirno vrneš njenemu lastniku?"
+},
+"Vodnar":{
+sun:"Tvoj pogled išče nove povezave in drugačne rešitve. Danes ne zavrzi nenavadne ideje samo zato, ker še nima ustreznega obrazca. Preveri pa, ali je uporabna tudi zunaj tvoje glave.",
+moon:"Čustva potrebujejo svobodo, a tudi človeško bližino. Ni ti treba vsega razložiti z logiko. Včasih je dovolj, da ostaneš prisoten/prisotna in ne poskušaš občutka takoj popraviti.",
+asc:"V okolje prinašaš svežino in neodvisnost. Ljudje lahko opazijo tvojo drugačnost, še preden jo znaš ubesediti. Danes jo uporabi za povezovanje, ne za gradnjo dodatnega zidu.",
+question:"Katera nova možnost se pokaže, ko si dovoliš razmišljati drugače?"
+},
+"Ribi":{
+sun:"Tvoja zavest hitro zazna razpoloženje prostora in drobne signale, ki jih drugi preslišijo. Danes intuiciji prisluhni, nato pa jo nežno preveri z dejstvi. Tudi najbolj navdihnjena misel si zasluži dober par čevljev.",
+moon:"Notranji svet je živ, občutljiv in poln podob. Privošči si trenutek tišine, vendar ne prevzemi vseh tujih občutkov kot osebne pošiljke. Sočutje ne zahteva, da postaneš skladišče za vse.",
+asc:"Svetu se približaš mehko in prilagodljivo. Tvoja prisotnost lahko pomiri, a jasna meja je prav tako oblika nežnosti. Ni treba, da rečeš da, samo zato, ker znaš razumeti razlog za prošnjo.",
+question:"Kateri občutek je res tvoj in kateri je samo šel mimo tebe?"
+},
+"Oven":{
+sun:"V tebi se prebuja potreba po začetku in jasni odločitvi. Danes izberi smer in naredi prvi korak. Pogum je odličen motor, vendar mu vseeno povej, kam naj pelje.",
+moon:"Čustva se lahko oglasijo hitro in glasno. Preden odgovoriš, si vzemi nekaj prostora. Tvoja iskrenost je dragocena, še bolj učinkovita pa postane, ko ji dodaš pravo mero poslušanja.",
+asc:"V svet stopaš z energijo pobude. Danes lahko premakneš zastalo situacijo, če ne zamenjaš hitrosti za nujnost. Ni vsaka odprta vrata treba odpreti z ramo.",
+question:"Kje je danes čas za pogumen začetek in kje za en vdih več?"
+},
+"Bik":{
+sun:"Tvoja pozornost se vrača k temu, kar ima trajno vrednost. Danes gradi počasi in premišljeno. Stabilnost ni dolgočasje; včasih je to razkošje, da ti ni treba vsakih pet minut reševati lastnih temeljev.",
+moon:"Čustveni mir se hrani z varnostjo, dotikom, naravo in preprostimi užitki. Prisluhni telesu, preden ga preglasi seznam opravil. Tudi počitek je dejavnost, čeprav zanj še niso izumili dovolj prepričljive preglednice.",
+asc:"Deluješ zanesljivo in umirjeno. Tvoja prisotnost lahko drugim pomaga najti tla pod nogami. Ostani odprt/a za spremembo, kadar ti življenje pokaže, da je stara pot postala pretesna.",
+question:"Kaj ti danes daje resničen občutek vrednosti in varnosti?"
+},
+"Dvojčka":{
+sun:"Tvoj um je živahen in lačen povezav. Danes lahko pogovor odpre pomembno možnost, če si vzameš čas tudi za poslušanje. Ni treba, da vsako misel takoj spremeniš v tri nove zavihke.",
+moon:"Čustva lažje razumeš, ko jih lahko ubesediš. Poišči osebo ali način izražanja, ob katerem ti ni treba igrati, da imaš vse že razčiščeno. Tudi vprašanje je lahko pošten odgovor.",
+asc:"V okolje prinašaš gibljivost, humor in radovednost. Danes poveži ljudi ali ideje, vendar ne razprši pozornosti na toliko strani, da na koncu ne veš več, kaj si sploh želel/a povedati.",
+question:"Kateri pogovor bi danes lahko spremenil tvoj pogled?"
+},
+"Rak":{
+sun:"Tvoja pozornost se obrača k pripadnosti, domu in tistemu, kar želiš varovati. Danes poskrbi za svoje temelje, ne da bi se zaprl/a pred svetom. Skrb je najlepša, kadar v njej ostane prostor tudi zate.",
+moon:"Spomini in občutki so lahko danes glasnejši. Ni ti treba vsakega razvozlati takoj. Dovoli si čutiti, nato pa preveri, kaj potrebuješ v sedanjosti, ne samo kaj te je nekoč bolelo.",
+asc:"Ljudje v tebi lahko začutijo toplino in pozornost. Ponudi jo, kadar jo želiš, vendar ne prevzemi vloge čustvenega servisa za vse okoli sebe. Tudi tvoja vrata imajo lahko odpiralni čas.",
+question:"Kje lahko danes ustvariš več varnosti, ne da bi se odpovedal/a svoji svobodi?"
+},
+"Lev":{
+sun:"Tvoja ustvarjalna moč želi prostor. Danes pokaži, kaj znaš, in ne zmanjšuj svojega prispevka iz navade. Hkrati pusti, da tudi drugi zasijejo. Sonce ni nič manj sonce, če osvetli še sosednji vrt.",
+moon:"Srce potrebuje toplino, iskren odziv in občutek, da je opaženo. Povej, kaj ti pomeni, namesto da čakaš, da drugi opravijo izpit iz branja misli.",
+asc:"V prostor vstopaš z izrazito prisotnostjo. Uporabi jo velikodušno in brez potrebe po dokazovanju. Prava samozavest ne potrebuje občinstva za vsako svojo odločitev.",
+question:"Kje lahko danes pokažeš svoje srce brez potrebe po aplavzu?"
+},
+"Devica":{
+sun:"Tvoj pogled hitro opazi podrobnosti in možnosti za izboljšavo. Danes izberi, kaj je res vredno tvoje natančnosti. Popolnost je včasih samo zelo elegantna oblika odlašanja.",
+moon:"Notranji mir se krepi, ko lahko občutke razvrstiš in jim daš ime. Ne zahtevaj pa od sebe, da mora biti vsako čustvo takoj smiselno. Nekatere stvari potrebujejo čas, ne dodatne analize.",
+asc:"Deluješ zanesljivo, pozorno in praktično. Tvoja pomoč je dragocena, vendar ni treba popravljati vsega, kar ni narejeno po tvojem sistemu. Včasih je dovolj, da stvar deluje.",
+question:"Kaj lahko danes poenostaviš, namesto da bi še izboljševal/a že dovolj dobro?"
+},
+"Tehtnica":{
+sun:"Tvoja pozornost išče ravnovesje, pravičnost in kakovostne odnose. Danes povej svoje mnenje, tudi če ne bo vsem všeč. Mir, ki zahteva tvoje nenehno molčanje, je precej drag mir.",
+moon:"Čustveno ti veliko pomeni skladnost, vendar ne zamenjaj harmonije z odsotnostjo nestrinjanja. Bližina prenese tudi resnico, če jo izrečeš spoštljivo.",
+asc:"V svet stopaš z občutkom za ljudi in okoliščine. Danes lahko pomagaš najti skupni jezik, a ne postani prevajalec med vsemi, ki se nočejo pogovoriti neposredno.",
+question:"Kje potrebuješ več ravnovesja med svojimi željami in pričakovanji drugih?"
+},
+"Škorpijon":{
+sun:"Tvoja pozornost prodira pod površino. Danes si pripravljen/a pogledati resnici v oči, vendar ne išči skritega pomena tam, kjer je nekdo preprosto pozabil odgovoriti na sporočilo.",
+moon:"Občutki so globoki in intenzivni. Dovoli si iskrenost brez samokaznovanja. Ranljivost ni izguba nadzora; je trenutek, ko nadzor ne vodi več celotne predstave.",
+asc:"Tvoja prisotnost je zbrana in prodorna. Ljudje lahko začutijo, da opaziš več, kot poveš. Uporabi to zaznavo modro, brez preizkušanja drugih, ali bodo uganili, kaj misliš.",
+question:"Katero resnico lahko danes sprejmeš brez potrebe, da bi jo takoj spremenil/a v boj?"
+},
+"Kačenosec":{
+sun:"Tvoja zavest išče povezavo med znanjem, izkušnjo in preobrazbo. Danes lahko prepoznaš, kaj se je v tebi že spremenilo, čeprav tega še nisi poimenoval/a. Ne prevzemi pa naloge, da moraš zdraviti ves svet.",
+moon:"Notranji svet se lahko dotakne starih plasti in pokaže, kje je čas za nežnost. Daj občutkom prostor, vendar ne sili procesa. Tudi modrost potrebuje počitek in občasno čisto navadno kosilo.",
+asc:"V okolje prinašaš sposobnost povezovanja različnih pogledov. Danes bodi most, kadar je to smiselno, ne pa most, po katerem vsi hodijo brez vprašanja.",
+question:"Kaj v tebi dozoreva in česa ni več treba nositi na stari način?"
+}
+};
+const dayThreads=[
+["Začetek","Dan odpira prostor za nov pogled in prvo jasno namero."],
+["Dih","Upočasni odziv in poslušaj, kaj se želi zares izraziti."],
+["Notranji svet","Pozornost se obrača k sanjam, tišini in temu, kar se dogaja pod površjem."],
+["Rast","Nekaj potrebuje nego, čas in dovolj prostora, da dozori."],
+["Življenjska sila","Opazuj, kaj te prebudi in kam želi iti tvoja energija."],
+["Prehod","Dan vabi, da prepoznaš zaključek in narediš prostor naslednjemu koraku."],
+["Dejanje","Majhno konkretno dejanje lahko pove več kot še en načrt."],
+["Skladnost","Lepota se pokaže v ravnovesju med različnimi deli življenja."],
+["Čustveni tok","Dovoli občutkom, da se premaknejo, ne da bi jih moral/a takoj razložiti."],
+["Zvestoba","Preveri, katerim ljudem, vrednotam in obljubam želiš ostati zvest/a."],
+["Ustvarjalnost","Igra in domišljija lahko odpreta vrata, ki jih resnost spregleda."],
+["Pot","Dan je primeren za pogled na smer, ki jo izbiraš s svojimi dejanji."],
+["Pokončnost","Postavi se za tisto, kar je pomembno, in prevzemi svoj del odgovornosti."],
+["Moč zemlje","Poišči stik s telesom, naravo in lastnimi temelji."],
+["Širina pogleda","Stopi korak nazaj in poglej celoto, preden sprejmeš sklep."],
+["Spomin","Iz preteklosti vzemi modrost, ne pa nujno tudi starega bremena."],
+["Gibanje","Uskladi svoj ritem z okoliščinami, ki se spreminjajo."],
+["Jasnost","Loči med dejstvom, domnevo in zgodbo, ki jo je dodal tvoj um."],
+["Prenova","Nekaj se lahko sprosti, da nastane prostor za svež začetek."],
+["Celovitost","Poveži namen, besede in dejanja v eno bolj iskreno celoto."]
+];
+const toneThreads=["začni z namero","prepoznaj nasprotja","poveži različne dele","postavi jasne temelje","zberi svojo moč","uredi, kar je razpršeno","prisluhni notranjemu ritmu","poveži se s celoto","usmeri se k namenu","prevzemi odgovornost za dejanje","spusti, kar je odslužilo","poišči sodelovanje","zaključi z zavedanjem"];
+const today=localGregorianDate();
+const dateObj=new Date(today+"T12:00:00");
+const dayIndex=Math.floor((dateObj-new Date(dateObj.getFullYear(),0,0))/86400000);
+const tzolkinToday=calculateTzolkin(today);
+const dayThread=dayThreads[tzolkinToday.signIndex];
+let daily={title:"Dnevni nebesni utrip",theme:dayThread[1]+" Dan podpira namero, da "+toneThreads[tzolkinToday.tone-1]+".",question:"Kaj od tega lahko danes preneseš v eno konkretno dejanje?"};
+let session=null,isPremium=false,profile=null,lastReading=null,currentTier="GUEST",natalChart=null,natalProfile=null,historyOffset=0,selectedJournalDate=today,journeyCompletedDates=[],journeyClosure=null;
+const token=()=>{let t=localStorage.getItem("blinkita13_daily_light_visitor_v1");if(!t){t=crypto.randomUUID();localStorage.setItem("blinkita13_daily_light_visitor_v1",t)}return t};
+const dailyPresenceMarker=(date=today)=>"blinkita13_daily_light_read_"+date;
+async function recordButterflyActivity(activity,date=today){
+ if(!session?.access_token)return false;
+ try{
+  const response=await fetch("/api/lights/galactic-butterfly-activity",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({activity,activity_date:date})});
+  return response.ok;
+ }catch(error){console.info("Galactic Butterfly activity marker could not be saved.");return false;}
+}
+let horoscopeReadTimer=null,horoscopeReadRecorded=false;
+function scheduleHoroscopeReadMarker(){
+ if(horoscopeReadTimer)clearTimeout(horoscopeReadTimer);
+ if(horoscopeReadRecorded||!session?.access_token||!lastReading||document.visibilityState!=="visible")return;
+ horoscopeReadTimer=setTimeout(async()=>{
+  if(document.visibilityState!=="visible")return;
+  if(await recordButterflyActivity("horoscope",today))horoscopeReadRecorded=true;
+ },10000);
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleHoroscopeReadMarker();});
+
+async function claimExistingDailyLight(activeSession){
+ const wasRead=localStorage.getItem(dailyPresenceMarker())==="1"||localStorage.getItem("blinkita_horoscope_read_"+today)==="1";
+ if(!activeSession?.access_token||!wasRead)return;
+ const location=localStorage.getItem("blinkita13_daily_light_location_v1")||localStorage.getItem("blinkita_horoscope_earth_location_v1")||"";
+ const response=await fetch("/api/lights/daily",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+activeSession.access_token},body:JSON.stringify({reading_date:today,visitor_token:token(),location_label:location})});
+ if(response.ok){localStorage.setItem(dailyPresenceMarker(),"1");await recordButterflyActivity("horoscope",today);}
+}
+function fillSelect(id){const select=$(id);select.replaceChildren();const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Izberi ozvezdje";placeholder.selected=true;placeholder.disabled=true;select.append(placeholder);for(const name of names){const option=document.createElement("option");option.value=name;option.textContent=name;select.append(option)}}
+["sun","moon","ascendant"].forEach(fillSelect);
+$("todayLabel").textContent=new Intl.DateTimeFormat("sl-SI",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(dateObj).toLocaleUpperCase("sl-SI");
+$("journalDate").textContent=today;
+function safeText(id,value){$(id).textContent=value??""}
+const savedEarthLocation=localStorage.getItem("blinkita_horoscope_earth_location_v1");if(savedEarthLocation)$("earthLocation").value=savedEarthLocation;
+function createCard(label,name,role,index){const field=label==="SONCE"?"sun":label==="LUNA"?"moon":"asc";const copy=readingTexts[name][field];const p=document.createElement("p");p.textContent=copy+" "+daily.theme;const q=document.createElement("p");q.style.marginTop="12px";q.style.color="#f4dfaa";q.textContent="Vprašanje dneva: "+readingTexts[name].question;const article=document.createElement("article");article.className="reading-card";const small=document.createElement("small");small.textContent=label;const h=document.createElement("h3");h.textContent=name;const roleLine=document.createElement("p");roleLine.style.color="#d8b66b";roleLine.style.fontSize="11px";roleLine.style.marginBottom="9px";roleLine.textContent=role;article.append(small,h,roleLine,p,q);return article}
+function getTrecenaInfo(date){
+ const day=calculateTzolkin(date);
+ const [year,month,dayOfMonth]=date.split("-").map(Number);
+ const startDateObject=new Date(Date.UTC(year,month-1,dayOfMonth-(day.tone-1)));
+ const startDate=startDateObject.getUTCFullYear()+"-"+String(startDateObject.getUTCMonth()+1).padStart(2,"0")+"-"+String(startDateObject.getUTCDate()).padStart(2,"0");
+ return {day,startDate,start:calculateTzolkin(startDate)};
+}
+function renderTzolkinPanel(){
+ const tier=currentTier||"GUEST";
+ const level={GUEST:0,FREE:0,BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4}[tier]||0;
+ const birthDate=$("birthDate").value||profile?.birth_date||null;
+ const collective=calculateTzolkin(today);
+ const personal=birthDate?calculatePersonalTzolkinEnergy(birthDate,today):null;
+ const panel=$("tzolkinPanel");panel.hidden=false;panel.replaceChildren();
+ const intro=document.createElement("div");intro.className="eyebrow";intro.textContent="TRADICIONALNI TZOLK’IN · GMT 584283";panel.append(intro);
+ const title=document.createElement("h2");title.textContent="Kolektivna energija dneva · "+collective.combination;panel.append(title);
+ const cards=document.createElement("div");cards.className="tzolkin-grid";
+ const addCard=(label,energy,description)=>{
+  const article=document.createElement("article");article.className="tzolkin-energy-card";
+  const caption=document.createElement("div");caption.className="tzolkin-card-label";caption.textContent=label;
+  const main=document.createElement("div");main.className="tzolkin-card-main";
+  const glyph=document.createElement("img");glyph.className="tzolkin-glyph";glyph.src="../tzolkin/"+energy.sign.glyph+".png";glyph.alt=energy.combination;
+  const detail=document.createElement("div");
+  const combination=document.createElement("div");combination.className="tzolkin-combination";combination.textContent=energy.combination;
+  const tone=document.createElement("div");tone.className="tzolkin-tone-line";
+  const toneImage=document.createElement("img");toneImage.className="tzolkin-tone-glyph";toneImage.src="../tzolkin/tone-"+energy.tone+".png";toneImage.alt="Ton "+energy.tone;
+  const toneText=document.createElement("span");toneText.textContent="Ton "+energy.tone+" · "+TZOLKIN_TONES[energy.tone-1];
+  tone.append(toneImage,toneText);detail.append(combination,tone);main.append(glyph,detail);
+  const paragraph=document.createElement("p");paragraph.textContent=description;
+  article.append(caption,main,paragraph);cards.append(article);
+ };
+ addCard("KOLEKTIVNA ENERGIJA",collective,collective.sign.meaning+" Ton "+collective.tone+" poudari temo: "+TZOLKIN_TONES[collective.tone-1].toLocaleLowerCase("sl")+".");
+ if(personal){
+  addCard("TVOJA ROJSTNA ENERGIJA",personal.birth,personal.birth.sign.meaning+" Rojstni ton poudari: "+TZOLKIN_TONES[personal.birth.tone-1].toLocaleLowerCase("sl")+".");
+  addCard("TVOJA OSEBNA ENERGIJA DNEVA",personal.personal,personal.personal.sign.meaning+" Ton "+personal.personal.tone+" · "+TZOLKIN_TONES[personal.personal.tone-1]+".");
+ }
+ panel.append(cards);
+ const note=document.createElement("div");note.className="tzolkin-tier-note";
+ if(!personal){
+  note.textContent=level===0?"Vnesi datum rojstva, da izračunava tudi tvojo rojstno in osebno dnevno energijo.":"Za osebno dnevno energijo dodaj datum rojstva v zgornji obrazec ali uporabi shranjeni rojstni profil.";
+ }else if(level<=1){
+  note.textContent="Osnovna razlaga: današnja kolektivna energija "+collective.combination+" se sreča s tvojo rojstno energijo "+personal.birth.combination+". Tvoja osebna BLINKITA dnevna kombinacija je "+personal.personal.combination+". To je kratka osebna orientacija; tradicionalni dnevni zapis ostaja ločen.";
+ }else if(level===2){
+  note.textContent="Razširjena osebna razlaga: kolektivni dan "+collective.combination+" odpira temo "+collective.sign.meaning.toLocaleLowerCase("sl")+" Tvoj rojstni zapis "+personal.birth.combination+" prinese v ta dan svojo osnovno noto. Osebna kombinacija "+personal.personal.combination+" poveže oba cikla v dodatno BLINKITA interpretativno plast. Ton dneva "+collective.tone+" vabi, da "+toneThreads[collective.tone-1]+", osebni ton "+personal.personal.tone+" pa pokaže, kako to temo lahko ponotranjiš.";
+ }else if(level===3){
+  note.textContent="PREMIUM · Poglobljena medicina časa. Tvoj rojstni cikel "+personal.birth.cycleDay+"/260 prinaša osebno izhodišče, kolektivni cikel "+collective.cycleDay+"/260 opisuje skupni ritem dneva, osebni cikel "+personal.personal.cycleDay+"/260 pa njuno BLINKITA povezavo. Rojstna energija "+personal.birth.combination+" se danes sreča s kolektivno energijo "+collective.combination+". Opazuj, kako se pomen rojstnega znaka ("+personal.birth.sign.meaning+") prepleta s temo dneva ("+collective.sign.meaning+"). Zapis lahko shraniš v zasebni dnevnik in skozi čas spremljaš ponavljajoče se teme.";
+ }else{
+  note.textContent="VIP · Razširjena sinteza medicine časa. Povežemo pomen tvoje rojstne energije ("+personal.birth.sign.meaning+"), kolektivnega dne ("+collective.sign.meaning+") in osebne kombinacije ("+personal.personal.sign.meaning+"). Rojstni ton "+personal.birth.tone+", kolektivni ton "+collective.tone+" in osebni ton "+personal.personal.tone+" pokažejo tri različne poudarke istega dne. Osebni cikel "+personal.personal.cycleDay+"/260 umestimo v širšo sliko dolgoročnih nebesnih ciklov, aspektov in osebne rojstne karte. To je simbolna interpretacija za raziskovanje lastnih vzorcev, ne napoved konkretnih dogodkov.";
+ }
+ panel.append(note);
+ if(personal&&level>=3){
+  const birthTrecena=getTrecenaInfo(birthDate);
+  const todayTrecena=getTrecenaInfo(today);
+  const bridge=document.createElement("section");bridge.className="koda-bridge";
+  const label=document.createElement("div");label.className="eyebrow";label.textContent="PREMIUM · VIP · OSEBNA KODA ČASA";bridge.append(label);
+  const heading=document.createElement("h3");heading.textContent="Tvoja rojstna trecena v dialogu z današnjim časom";bridge.append(heading);
+  const introText=document.createElement("p");introText.textContent="Rojstni dan in današnji dan ostajata del tradicionalnega 260-dnevnega zaporedja. Trecena pokaže trinajstdnevni okvir, v katerem se nahaja posamezni dan. Spodaj je prikazana povezava med tvojim rojstnim izhodiščem in kolektivnim ritmom danes.";bridge.append(introText);
+  const grid=document.createElement("div");grid.className="koda-bridge-grid";
+  const addBridgeItem=(caption,value,detail)=>{const item=document.createElement("div");item.className="koda-bridge-item";const small=document.createElement("small");small.textContent=caption;const strong=document.createElement("strong");strong.textContent=value;const span=document.createElement("span");span.textContent=detail;item.append(small,strong,span);grid.append(item);};
+  addBridgeItem("Tvoja rojstna trecena",birthTrecena.start.combination,birthTrecena.start.sign.meaning);
+  addBridgeItem("Tvoj položaj v rojstni treceni",birthTrecena.day.tone+" / 13","Rojstni dan · "+birthTrecena.day.combination);
+  addBridgeItem("Današnja kolektivna trecena",todayTrecena.start.combination,todayTrecena.start.sign.meaning);
+  addBridgeItem("Današnji položaj v treceni",todayTrecena.day.tone+" / 13","Kolektivni dan · "+todayTrecena.day.combination);
+  addBridgeItem("Tvoja osebna BLINKITA kombinacija",personal.personal.combination,"Interpretativna povezava rojstne in kolektivne energije · "+personal.personal.cycleDay+"/260");
+  bridge.append(grid);
+  const question=document.createElement("p");question.textContent="Vprašanje za osebni dnevnik: Kateri del pomena tvoje rojstne energije danes prepoznaš v temi kolektivnega dne in kaj želiš s tem uvidom narediti?";bridge.append(question);
+  const link=document.createElement("a");link.href="../my-consciousness/";link.textContent="NADALJUJ V MY CONSCIOUSNESS ↗";bridge.append(link);
+  panel.append(bridge);
+ }
+ let journeySnapshot=null;
+ if(level>=3){
+  const journey=document.createElement("section");journey.className="journey-bridge";
+  const label=document.createElement("div");label.className="eyebrow";label.textContent="PREMIUM · VIP · POTOVANJE ŽIVOSTI";journey.append(label);
+  const heading=document.createElement("h3");heading.textContent="Današnji korak na tvoji 260-dnevni poti";journey.append(heading);
+  const localDayUtc=Date.UTC(dateObj.getFullYear(),dateObj.getMonth(),dateObj.getDate());
+  const journeyDay=Math.floor((localDayUtc-Date.UTC(2026,9,10))/86400000)+1;
+  const inJourney=journeyDay>=1&&journeyDay<=260;
+  if(inJourney)journeySnapshot={id:"potovanje-zivosti-2026",anchor_date:"2026-10-10",day:journeyDay,total_days:260};
+  const intro=document.createElement("p");
+  intro.textContent=inJourney
+   ?"Tvoj današnji horoskop se lahko nadaljuje v osebno prakso Potovanja živosti. Spodaj ločimo uredniški dan potovanja od tradicionalnega Tzolk’inovega dneva, saj imata vsak svoje izhodišče."
+   :"Trenutni datum je zunaj objavljenega 260-dnevnega obdobja Potovanja živosti. Dnevni horoskop in tradicionalni Tzolk’in se še naprej izračunavata po svojem koledarju.";
+  journey.append(intro);
+  const grid=document.createElement("div");grid.className="journey-bridge-grid";
+  const addJourneyItem=(caption,value,detail)=>{const item=document.createElement("div");item.className="journey-bridge-item";const small=document.createElement("small");small.textContent=caption;const strong=document.createElement("strong");strong.textContent=value;const span=document.createElement("span");span.textContent=detail;item.append(small,strong,span);grid.append(item);};
+  addJourneyItem("Uredniški dan Potovanja živosti",inJourney?journeyDay+" / 260":"Zunaj obdobja","Začetek poti: 10. oktober 2026 · zaključek: 26. junij 2027");
+  addJourneyItem("Tradicionalni Tzolk’in danes",collective.combination,"Samostojni tradicionalni dnevni zapis · dan cikla "+collective.cycleDay+" / 260");
+  addJourneyItem("Tema današnjega horoskopa",daily.title||"Dnevni nebesni utrip",daily.theme||"Današnja skupna tema.");
+  journey.append(grid);
+  const dimensionsHeading=document.createElement("p");dimensionsHeading.textContent="Štiri razsežnosti za današnje raziskovanje";dimensionsHeading.style.color="#80c9d1";dimensionsHeading.style.letterSpacing=".08em";dimensionsHeading.style.fontSize="10px";dimensionsHeading.style.textTransform="uppercase";dimensionsHeading.style.marginTop="18px";journey.append(dimensionsHeading);
+  const dimensions=document.createElement("div");dimensions.className="journey-bridge-grid";
+  const dimensionPrompts=[
+   ["ŽIVOST","Kaj me danes zares oživi?","Prepoznaj, kaj ti daje občutek prisotnosti, energije in povezanosti z življenjem. Izberi eno majhno dejanje, ki to podpre."],
+   ["POMLAJEVANJE","Kaj potrebuje počitek ali obnovo?","Opazuj, kje se je nabral napor. Kaj lahko danes poenostaviš, sprostiš ali neguješ z več nežnosti do sebe?"],
+   ["EVOLUCIJA ZAVESTI","Kateri pogled lahko danes razširim?","Ujemi eno samoumevno misel in jo preveri. Kaj postane vidno, ko si dovoliš pogledati še z druge strani?"],
+   ["METAMORFOZA ČLOVEKA","Katero spoznanje lahko utelesim?","Izberi eno drobno spremembo v vedenju, odnosu ali odločitvi, s katero današnji uvid postane del tvojega življenja."]
+  ];
+  for(const [name,titleText,promptText] of dimensionPrompts){
+   const item=document.createElement("article");item.className="journey-bridge-item";
+   const small=document.createElement("small");small.textContent=name;
+   const strong=document.createElement("strong");strong.textContent=titleText;
+   const span=document.createElement("span");span.textContent=promptText;
+   item.append(small,strong,span);dimensions.append(item);
+  }
+  journey.append(dimensions);
+  const reflection=document.createElement("p");reflection.textContent="Skupno vprašanje dneva: "+(daily.question||"Kaj od današnjega uvida lahko preneseš v eno konkretno dejanje?");journey.append(reflection);
+  const note=document.createElement("p");note.className="muted";note.textContent="Štiri razsežnosti ponujajo dnevni refleksijski okvir, s katerim lahko današnje uvide povežeš s svojim vsakdanjim življenjem.";journey.append(note);
+  const journalActions=document.createElement("div");journalActions.className="actions";
+  const journalButton=document.createElement("button");journalButton.type="button";journalButton.className="primary";journalButton.textContent="PRENESI ŠTIRI VPRAŠANJA V MOJ DNEVNIK";
+  journalButton.addEventListener("click",()=>{
+   const textarea=$("journalText");
+   const entry=["POTOVANJE ŽIVOSTI · "+today,"Današnja tema: "+(daily.theme||"Dnevni nebesni utrip"),"",...dimensionPrompts.flatMap(([name,titleText,promptText])=>[name+" · "+titleText,promptText,""]),"SKUPNO VPRAŠANJE DNEVA",daily.question||"Kaj od današnjega uvida lahko prenesem v eno konkretno dejanje?"].join("\n");
+   textarea.value=textarea.value.trim()?textarea.value.trim()+"\n\n"+entry:entry;
+   $("journalDate").textContent=today;
+   $("journalStatus").textContent="Štiri razsežnosti in današnje vprašanje so dodani v tvoj zapis. Ko jih dopolniš, jih shrani v dnevnik.";
+   $("journalPanel").scrollIntoView({behavior:"smooth",block:"center"});
+   textarea.focus();
+  });
+  journalActions.append(journalButton);journey.append(journalActions);
+  const link=document.createElement("a");link.href="../my-consciousness/";link.textContent="RAZIŠČI ORODJA MY CONSCIOUSNESS ↗";journey.append(link);
+  panel.append(journey);
+ }
+ if(personal){
+  const method=document.createElement("p");method.className="muted";method.style.marginTop="10px";
+  method.textContent="Metodološka opomba: tradicionalna kolektivna energija se izračuna po korelaciji GMT 584283. Osebna BLINKITA dnevna kombinacija je ločen interpretativni izračun rojstne in dnevne energije: ton = (rojstni ton + ton dneva) mod 13, pri rezultatu 0 uporabimo 13; položaj znaka = (rojstni položaj + položaj dneva) mod 20. Ta osebna povezava ni predstavljena kot univerzalno tradicionalno majevsko pravilo."; 
+  panel.append(method);
+ }
+ lastReading={...(lastReading||{}),tzolkin_snapshot:{collective,birth:personal?.birth||null,personal:personal?.personal||null},personal_energy:personal?.personal||null,journey:journeySnapshot};
+}
+const planetaryAccess={ADVANCED:["Merkur","Venera","Mars"],PREMIUM:["Merkur","Venera","Mars","Jupiter","Saturn"],VIP:["Merkur","Venera","Mars","Jupiter","Saturn","Uran","Neptun","Pluton","Kiron"]};
+const planetaryMeaning={
+Merkur:"Tvoj način razmišljanja, učenja in sporazumevanja. Danes opazuj, katere besede odpirajo prostor in katere samo polnijo tišino.",
+Venera:"Tvoj odnos do bližine, vrednosti, užitka in izbire. Danes preveri, ali tvoje odločitve odražajo tisto, kar ti je res dragoceno.",
+Mars:"Tvoj način delovanja, poguma in postavljanja meja. Danes usmeri energijo v eno jasno dejanje, namesto da jo razpršiš v deset front.",
+Jupiter:"Tvoj odnos do rasti, smisla, zaupanja in širšega obzorja. Danes loči zdravo širitev od obljube, ki je večja od prostora, ki ga imaš.",
+Saturn:"Tvoj odnos do časa, odgovornosti, strukture in zrelosti. Danes poglej, katera obveznost gradi tvojo prihodnost in katera je samo stara navada.",
+Uran:"Tvoj odnos do svobode, sprememb in neodvisnega mišljenja. Danes si dovoli novo možnost, vendar preveri, kaj bo potrebovala v resničnem življenju.",
+Neptun:"Tvoj odnos do domišljije, navdiha, sočutja in idealov. Danes pusti intuiciji prostor, dejstvom pa sedež za isto mizo.",
+Pluton:"Tvoj odnos do globoke preobrazbe, moči in spuščanja nadzora. Danes opazuj, kje se nekaj zaključuje in kje se rojeva drugačna oblika moči.",
+Kiron:"Tvoja občutljiva točka in prostor učenja skozi izkušnjo. Danes do sebe pristopi z več razumevanja, brez potrebe, da bi vsako rano spremenil/a v življenjski projekt."
+};
+let personalCyclesCache=null;
+function renderPersonalCycles(){
+ const panel=$("cyclePanel");panel.replaceChildren();const level={GUEST:0,FREE:0,BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4}[currentTier]||0;
+ if(level<3){panel.hidden=true;return;}
+ panel.hidden=false;
+ const eyebrow=document.createElement("div");eyebrow.className="eyebrow";eyebrow.textContent="OSEBNI CIKLI · NASLEDNJIH 12 MESECEV";panel.append(eyebrow);
+ const heading=document.createElement("h2");heading.textContent="Tvoj osebni ritem rasti in strukture";panel.append(heading);
+ if(!natalProfile||!natalProfile.birth_local_time||!natalProfile.time_zone||!natalChart){
+  const note=document.createElement("p");note.className="muted";note.textContent="Za izračun mesečnih ciklov potrebujemo popoln rojstni profil z uro, krajem in časovnim pasom rojstva. Podatke lahko dopolniš v MY STAR ORIGIN.";panel.append(note);return;
+ }
+ const natalPoints=new Map(natalChart.positions.filter(p=>["Sonce","Luna","Ascendent"].includes(p.body)).map(p=>[p.body,p]));
+ const aspectDefs=[{angle:0,name:"konjunkcija"},{angle:60,name:"sekstil"},{angle:90,name:"kvadrat"},{angle:120,name:"trigon"},{angle:180,name:"opozicija"}];
+ const transitBodies=level>=4?["Jupiter","Saturn","Uran","Neptun","Pluton"]:["Jupiter","Saturn"];
+ const base=new Date(today+"T12:00:00");
+ const cacheKey=JSON.stringify([currentTier,today,natalProfile.birth_local_time,natalProfile.time_zone,natalProfile.latitude,natalProfile.longitude,natalChart.positions.filter(p=>["Sonce","Luna","Ascendent"].includes(p.body)).map(p=>[p.body,p.eclipticLongitude])]);
+ let monthly=personalCyclesCache?.key===cacheKey?personalCyclesCache.monthly.map(item=>({...item,date:new Date(item.date)})):null;
+ if(!monthly){monthly=[];
+ for(let index=0;index<12;index++){
+  const date=new Date(base.getFullYear(),base.getMonth()+index,1,12);
+  const iso=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-01";
+  try{
+   const time=String(natalProfile.birth_local_time).slice(0,5);
+   const resolved=resolveBirthLocalTime(iso,time,natalProfile.time_zone);
+   if(resolved.ambiguous)throw new Error("Lokalna rojstna ura je v tem mesečnem preseku dvoumna zaradi premika ure.");
+   const transit=calculateNatalChart({date:iso,time,latitude:Number(natalProfile.latitude),longitude:Number(natalProfile.longitude),utcOffsetHours:resolved.selected.utcOffsetHours});
+   const transits=new Map(transit.positions.filter(p=>transitBodies.includes(p.body)).map(p=>[p.body,p]));
+   const matches=[];
+   for(const body of transitBodies)for(const target of ["Sonce","Luna","Ascendent"]){
+    const moving=transits.get(body),natal=natalPoints.get(target);if(!moving||!natal)continue;
+    const raw=Math.abs(moving.eclipticLongitude-natal.eclipticLongitude),angle=Math.min(raw,360-raw);
+    const aspect=aspectDefs.map(a=>({...a,orb:Math.abs(angle-a.angle)})).sort((a,b)=>a.orb-b.orb)[0];
+    if(aspect&&aspect.orb<=4)matches.push({body,target,...aspect});
+   }
+   matches.sort((a,b)=>a.orb-b.orb);
+   monthly.push({date,matches});
+  }catch(error){monthly.push({date,matches:[],error:error.message});}
+ }
+ personalCyclesCache={key:cacheKey,monthly:monthly.map(item=>({...item,date:item.date.toISOString()}))};
+ }
+ const grid=document.createElement("div");grid.className="reading-grid";
+ const counts=Object.fromEntries(transitBodies.map(body=>[body,0]));
+ for(const month of monthly){
+  const card=document.createElement("article");card.className="reading-card";
+  const title=document.createElement("h3");title.textContent=new Intl.DateTimeFormat("sl-SI",{month:"long",year:"numeric"}).format(month.date);card.append(title);
+  for(const body of transitBodies)if(month.matches.some(match=>match.body===body))counts[body]+=1;
+  const best=month.matches[0];
+  const description=document.createElement("p");
+  if(month.error){description.textContent="Za ta mesec časovnega položaja ni bilo mogoče izračunati: "+month.error;}
+  else if(best){
+   description.textContent=({Jupiter:"Jupiter · rast in širjenje",Saturn:"Saturn · odgovornost in struktura",Uran:"Uran · svoboda in spremembe",Neptun:"Neptun · navdih in ideali",Pluton:"Pluton · globoka preobrazba"}[best.body]||best.body)+" · "+best.name+" z "+best.target+" · orb "+best.orb.toFixed(1)+"°. "+({Jupiter:"Ta mesec lahko bolj opazno odpira vprašanja smisla, zaupanja in širjenja obzorij.",Saturn:"Ta mesec lahko bolj opazno odpira vprašanja meja, odgovornosti in dolgoročne gradnje.",Uran:"Ta mesec lahko izpostavi potrebo po svobodi, posodobitvi in drugačnem odzivu.",Neptun:"Ta mesec lahko okrepi vprašanja navdiha, občutljivosti in jasnega razlikovanja med željo ter dejstvom.",Pluton:"Ta mesec lahko osvetli globlje premike, moč in pripravljenost spustiti zastarele vzorce."}[best.body]||"Opazuj, kako se ta tema izraža v tvojem življenju.");
+  }else description.textContent="V mesečnem preseku ni tesnega aspekta izbranih nebesnih teles na tvoje Sonce, Luno ali ascendent. Obdobje je primerno za mirno utrjevanje že začetega.";
+  card.append(description);grid.append(card);
+ }
+ panel.append(grid);
+ const summary=document.createElement("p");summary.className="muted";summary.style.marginTop="12px";
+ summary.textContent="V naslednjih 12 mesečnih presekih: "+Object.entries(counts).map(([body,count])=>body+" · "+count+" mesecev").join(" · ")+". Mesečni presek je izračunan za lokalno uro rojstva in rojstni kraj.";
+ panel.append(summary);
+ const method=document.createElement("p");method.className="muted";method.textContent="To je simbolična osebna orientacija na podlagi BLINKITA 13 analitičnega modela in mesečnih presekov. Ne napoveduje konkretnih dogodkov; natančnost planetarnega modela je omejena in se lahko razlikuje od profesionalnih efemerid.";panel.append(method);
+}
+function renderPlanetaryPanel(){
+ const panel=$("planetaryPanel");panel.replaceChildren();panel.hidden=false;
+ const level={GUEST:0,FREE:0,BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4}[currentTier]||0;
+ const intro=document.createElement("div");intro.className="eyebrow";intro.textContent="ROJSTNA NEBESNA SLIKA · BLINKITA 13";panel.append(intro);
+ const title=document.createElement("h2");title.textContent="Nebesna telesa in osebne točke";panel.append(title);
+ const note=document.createElement("p");note.className="muted";
+ if(level<2){note.textContent="Osnovni dostop poveže Sonce, Luno in ascendent. Razširjena rojstna razlaga Merkurja, Venere in Marsa je vključena v ADVANCED.";panel.append(note);return;}
+ if(!natalChart||!Array.isArray(natalChart.positions)){note.textContent="Za razširjeno osebno razlago potrebujemo shranjen rojstni profil z datumom, lokalno uro in krajem rojstva. Ko so ti podatki na voljo, se položaji izračunajo iz istega BLINKITA 13 rojstnega modela.";panel.append(note);return;}
+ const allowed=planetaryAccess[currentTier]||planetaryAccess.ADVANCED;
+ const positions=new Map(natalChart.positions.map(item=>[item.body,item]));
+ const houseFor=new Map((natalChart.houses||[]).flatMap(house=>(house.planets||[]).map(item=>[item.body,house.name])));
+ const grid=document.createElement("div");grid.className="reading-grid";
+ for(const body of allowed){
+  const position=positions.get(body);if(!position)continue;
+  const card=document.createElement("article");card.className="reading-card";
+  const label=document.createElement("small");label.textContent=body==="Kiron"?"CENTAVER · OSEBNA TOČKA":(["Uran","Neptun","Pluton"].includes(body)?"ZUNANJI PLANET":"OSEBNA NEBESNA POSTAVITEV");
+  const heading=document.createElement("h3");heading.textContent=body;
+  const sign=document.createElement("p");sign.style.color="#d8b66b";sign.style.marginBottom="9px";
+  const constellation=position.constellation==="Ophiuchus"?"Kačenosec":position.constellation;
+  sign.textContent="Rojstni položaj · "+constellation+" · BLINKITA hiša "+(houseFor.get(body)||"ni določena")+(position.retrograde===true?" · retrogradno":position.motionState==="stationary"?" · navidezno mirovanje":"");
+  const description=document.createElement("p");description.textContent=planetaryMeaning[body]||"";
+  card.append(label,heading,sign,description);grid.append(card);
+ }
+ panel.append(grid);
+ if(level>=4){
+  const aspectSection=document.createElement("section");aspectSection.style.marginTop="18px";
+  const aspectTitle=document.createElement("h3");aspectTitle.textContent="Glavni aspekti tvoje rojstne karte";aspectSection.append(aspectTitle);
+  const aspectIntro=document.createElement("p");aspectIntro.className="muted";aspectIntro.textContent="Aspekti prikazujejo kotne odnose med rojstnimi nebesnimi telesi. Uporabljamo pet osnovnih geometrijskih odnosov in navedemo odstopanje od natančnega kota.";aspectSection.append(aspectIntro);
+  const bodyOrder=["Sonce","Luna","Merkur","Venera","Mars","Jupiter","Saturn","Uran","Neptun","Pluton","Kiron","Ascendent","Sredina neba","Severni lunin vozel","Juzni lunin vozel"];
+  const aspectDefs=[{angle:0,name:"Konjunkcija",meaning:"Dve energiji se združujeta in delujeta kot poudarjena skupna tema."},{angle:60,name:"Sekstil",meaning:"Povezava odpira priložnost, ki jo je treba zavestno uporabiti."},{angle:90,name:"Kvadrat",meaning:"Napetost pokaže področje trenja, ki lahko postane vir razvoja."},{angle:120,name:"Trigon",meaning:"Med področjema se vzpostavlja naraven pretok, ki ga je vredno zavestno razvijati."},{angle:180,name:"Opozicija",meaning:"Dve nasprotni potrebi iščeta ravnovesje in zrelo sodelovanje."}];
+  const points=new Map(natalChart.positions.filter(item=>bodyOrder.includes(item.body)&&Number.isFinite(item.eclipticLongitude)).map(item=>[item.body,item]));
+  const aspects=[];
+  for(let i=0;i<bodyOrder.length;i++)for(let j=i+1;j<bodyOrder.length;j++){
+   const a=points.get(bodyOrder[i]),b=points.get(bodyOrder[j]);if(!a||!b)continue;
+   const raw=Math.abs(a.eclipticLongitude-b.eclipticLongitude),angle=Math.min(raw,360-raw);
+   const orbLimit=(a.body==="Sonce"||a.body==="Luna"||b.body==="Sonce"||b.body==="Luna")?8:6;
+   const match=aspectDefs.map(def=>({...def,orb:Math.abs(angle-def.angle)})).sort((x,y)=>x.orb-y.orb)[0];
+   if(match&&match.orb<=orbLimit)aspects.push({a:a.body,b:b.body,...match});
+  }
+  aspects.sort((a,b)=>a.orb-b.orb);
+  if(aspects.length){
+   const list=document.createElement("div");list.className="reading-grid";
+   for(const aspect of aspects.slice(0,12)){
+    const card=document.createElement("article");card.className="reading-card";
+    const heading=document.createElement("h3");heading.textContent=aspect.a+" · "+aspect.name+" · "+aspect.b;
+    const detail=document.createElement("p");detail.textContent="Odstopanje od natančnega kota: "+aspect.orb.toFixed(1)+"°. "+aspect.meaning;
+    card.append(heading,detail);list.append(card);
+   }
+   aspectSection.append(list);
+  }else{
+   const empty=document.createElement("p");empty.className="muted";empty.textContent="V izbranem orbisu ni bilo prepoznanih osnovnih aspektov.";aspectSection.append(empty);
+  }
+  panel.append(aspectSection);
+ }
+ const method=document.createElement("p");method.className="muted";method.style.marginTop="12px";
+ method.textContent="To so rojstne postavitve, ki opisujejo tvojo osebno osnovo. Današnji horoskop jih povezuje z dnevno temo; ne prikazujemo jih kot trenutne tranzite. Sonce in Luna sta svetili, Kiron pa centaver, zato jih skupaj imenujemo nebesna telesa in osebne točke.";
+ panel.append(method);
+ if(level<4){const next=document.createElement("div");next.className="locked";next.style.marginTop="12px";next.textContent=level===2?"PREMIUM dodatno odpre Jupiter in Saturn ter poglobljene osebne cikle.":"VIP dodatno odpre Uran, Neptun, Pluton in Kiron ter razširjeno dolgoročno razlago.";panel.append(next);}
+}
+function renderReading(){const sun=$("sun").value,moon=$("moon").value,asc=$("ascendant").value;if(!sun||!moon||!asc){$("profileStatus").textContent="Najprej izberi svoja tri ozvezdja: Sonce, Luno in ascendent.";return false;}lastReading={date:today,sun,moon,ascendant:asc,title:daily.title};
+ $("journalDate").textContent=today;
+ $("readingTitle").textContent=daily.title+" · "+today;
+ const cards=$("readingCards");cards.replaceChildren(createCard("SONCE",sun,"Tvoja zavestna usmeritev",0),createCard("LUNA",moon,"Tvoj notranji svet",1),createCard("ASCENDENT",asc,"Tvoj način srečevanja z dnevom",2));
+ const readingText="SONCE V "+sun+"\n"+readingTexts[sun].sun+"\n\nLUNA V "+moon+"\n"+readingTexts[moon].moon+"\n\nASCENDENT V "+asc+"\n"+readingTexts[asc].asc+"\n\nSKUPNA NIT DNEVA\n"+daily.theme+"\n\nVprašanje dneva: "+daily.question+"\n\nVprašanje za razmislek: "+readingTexts[asc].question;
+ $("combinedMessage").style.whiteSpace="pre-line";$("combinedMessage").textContent=readingText;
+ lastReading={...(lastReading||{}),daily_theme:daily.theme,daily_question:daily.question,reading_text:readingText};
+ renderTzolkinPanel();
+ renderPlanetaryPanel();
+ renderPersonalCycles();
+ $("readingPanel").hidden=false;
+ return true;
+}
+async function api(method="GET",body,date=today,offset=null){const headers={Accept:"application/json"};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;if(body){headers["Content-Type"]="application/json"}const query="/api/horoscope?date="+encodeURIComponent(date)+(offset==null?"":"&history_offset="+encodeURIComponent(offset));const response=await fetch(query,{method,cache:"no-store",headers,body:body?JSON.stringify(body):undefined});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Zahteva ni uspela.");return data}
+let dailyContentReady=null;
+async function loadSharedDailyContent(){
+  try{
+   const response=await fetch("/api/horoscope?date="+encodeURIComponent(today)+"&daily=1",{headers:{Accept:"application/json"}});
+   const existing=await response.json().catch(()=>({}));
+   if(response.ok&&existing.daily){daily=existing.daily;return daily;}
+   throw new Error(existing.error||"Dnevne vsebine ni bilo mogoče naložiti.");
+  }catch(error){console.warn("Shared daily horoscope content unavailable; using deterministic local content.",error);}
+  return daily;
+ }
+async function deriveNatalTriplet(natal){
+ if(!natal?.birth_date||!natal?.birth_local_time||!natal?.time_zone||!Number.isFinite(Number(natal.latitude))||!Number.isFinite(Number(natal.longitude)))return null;
+ const time=String(natal.birth_local_time).slice(0,5);
+ let offsetHours;
+ if(natal.birth_utc_datetime){offsetHours=resolveSavedBirthInstant(natal.birth_date,time,natal.birth_utc_datetime).utcOffsetHours;}
+ else{
+  const resolved=resolveBirthLocalTime(natal.birth_date,time,natal.time_zone);
+  const savedOffset=Number.isFinite(natal.birth_utc_offset_seconds)?resolved.candidates.find(x=>x.utcOffsetSeconds===natal.birth_utc_offset_seconds):Number.isFinite(natal.birth_utc_offset_minutes)?resolved.candidates.find(x=>x.utcOffsetMinutes===natal.birth_utc_offset_minutes):null;
+  if((natal.birth_utc_offset_seconds!=null||natal.birth_utc_offset_minutes!=null)&&!savedOffset)throw new Error("Shranjeni UTC odmik rojstnega profila se ne ujema.");
+  if(resolved.ambiguous&&!savedOffset)throw new Error("Rojstna ura je dvoumna zaradi premika ure. Odpri rojstni zemljevid in potrdi pravilen trenutek.");
+  offsetHours=(savedOffset||resolved.selected).utcOffsetHours;
+ }
+ const chart=calculateNatalChart({date:natal.birth_date,time,latitude:Number(natal.latitude),longitude:Number(natal.longitude),utcOffsetHours:offsetHours});
+ try{
+  const response=await fetch("/api/natal-ephemeris?datetime="+encodeURIComponent(chart.utc),{headers:{Accept:"application/json"}});
+  const payload=await response.json().catch(()=>({}));
+  if(response.ok&&Number.isFinite(payload.moon?.longitudeJ2000)&&Number.isFinite(payload.moon?.dailyMotionJ2000))applyJplMoonLongitude(chart,payload.moon.longitudeJ2000,payload.moon.dailyMotionJ2000,payload.source||"NASA/JPL Horizons",payload.moon.latitudeJ2000);
+ }catch(error){console.warn("Horoscope natal Moon enrichment unavailable:",error)}
+ const find=body=>chart.positions.find(item=>item.body===body)?.constellation||null;
+ return{sun:find("Sonce"),moon:find("Luna"),ascendant:find("Ascendent"),birth_date:natal.birth_date,chart};
+}
+async function loadAccount(){const result=await db.auth.getSession();session=result.data.session;$("birthDate").disabled=false;if(session)claimExistingDailyLight(session).catch(error=>console.warn("Daily light account claim unavailable:",error));
+ if(!session){$("loginLink").hidden=false;$("saveProfile").hidden=true;currentTier="GUEST";safeText("currentTier","OBISKOVALEC");renderTimePaths();$("journalLocked").hidden=false;$("journalEditor").hidden=true;renderGuestStats();syncReadButton();return}
+ $("loginLink").hidden=true;$("saveProfile").hidden=false;
+ try{const data=await api();profile=data.profile||null;isPremium=data.is_premium===true;currentTier=data.tier||"BASIC";safeText("currentTier",currentTier);renderTimePaths();
+ if(data.natal_profile?.birth_date){$("birthDate").value=data.natal_profile.birth_date;}
+ if(profile?.birth_date)$("birthDate").value=profile.birth_date;safeText("readCount",data.monthly_reads||0);safeText("totalReadCount",data.total_participation||0);safeText("journalCount",data.monthly_journals||0);safeText("totalJournalCount",data.total_journals||0);
+ if(profile){if(profile.sun_constellation)$("sun").value=profile.sun_constellation;if(profile.moon_constellation)$("moon").value=profile.moon_constellation;if(profile.ascendant_constellation)$("ascendant").value=profile.ascendant_constellation;if(profile.birth_date)$("birthDate").value=profile.birth_date;}
+ natalProfile=data.natal_profile||null;
+ $("birthDate").disabled=!!natalProfile;
+ try{
+  const lightsResponse=await fetch("/api/lights",{headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+  if(lightsResponse.ok){
+   const lightsData=await lightsResponse.json();
+   const savedEarthLocation=lightsData.my_profile?.location_label||"";
+   const localEarthLocation=localStorage.getItem("blinkita_horoscope_earth_location_v1")||"";
+   $("earthLocation").value=savedEarthLocation||localEarthLocation;
+  }
+ }catch(_error){}
+ if(natalProfile){
+  $("sharedNatalProfile").hidden=false;
+  $("sharedNatalProfileName").textContent=natalProfile.profile_name||"Moj rojstni profil";
+  $("sharedNatalProfileDetails").textContent=" · "+natalProfile.birth_date+" · "+String(natalProfile.birth_local_time||"").slice(0,5)+" · "+(natalProfile.birth_place||"");
+ }else{
+  $("sharedNatalProfile").hidden=true;
+ }
+ if(data.natal_profile){
+  try{const natalTriplet=await deriveNatalTriplet(data.natal_profile);if(natalTriplet){natalChart=natalTriplet.chart;if(!profile?.sun_constellation)$("sun").value=natalTriplet.sun;if(!profile?.moon_constellation)$("moon").value=natalTriplet.moon;if(!profile?.ascendant_constellation)$("ascendant").value=natalTriplet.ascendant;profile={...(profile||{}),birth_date:natalTriplet.birth_date,sun_constellation:profile?.sun_constellation||natalTriplet.sun,moon_constellation:profile?.moon_constellation||natalTriplet.moon,ascendant_constellation:profile?.ascendant_constellation||natalTriplet.ascendant};}}
+  catch(error){$("profileStatus").textContent="Rojstni profil je najden, vendar razširjene nebesne slike ni bilo mogoče izračunati: "+error.message;}
+ }
+ $("journalLocked").hidden=isPremium;$("journalEditor").hidden=!isPremium;
+ if(isPremium){$("journalDate").textContent=today;selectedJournalDate=today;$("journalText").value=data.journal?.entry_text||"";renderJourneyProgress(data.journey_progress);historyOffset=0;renderHistory(data.recent_journals||[],false,data.history_has_more===true)}else renderJourneyProgress(null);
+ if(data.has_read_today){localStorage.setItem("blinkita_horoscope_read_"+today,"1");}
+ syncReadButton();
+ }catch(error){$("statsStatus").textContent=error.message;syncReadButton()}
+}
+function renderTimePaths(){
+ const level={GUEST:0,FREE:0,BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4}[currentTier]||0;
+ const labels={BASIC:"BASIC",PREMIUM:"PREMIUM",VIP:"VIP"};
+ const names={BASIC:"V MY CONSCIOUSNESS najdeš orodja za raziskovanje tradicionalnega Tzolk'ina in 260-dnevnega ritma.",ADVANCED:"V MY CONSCIOUSNESS nadaljuj osebno raziskovanje časa, energije in zavestne prakse.",PREMIUM:"Osebna Koda Časa in 260-dnevna pot sta zbrani v MY CONSCIOUSNESS.",VIP:"V MY CONSCIOUSNESS so zbrana tudi partnerska in kolektivna orodja Tzolk'ina."};
+ safeText("timePathIntro",names[currentTier]||"Orodja tradicionalnega Tzolk'ina in raziskovanja zavesti najdeš v MY CONSCIOUSNESS.");
+ document.querySelectorAll(".time-path-card").forEach(card=>{
+  const required=card.dataset.minTier;
+  const threshold={BASIC:1,PREMIUM:3,VIP:4}[required]||0;
+  const recommended=level>=threshold;
+  card.classList.toggle("is-recommended",recommended);
+  const tag=card.querySelector(".time-path-tag");
+  tag.textContent=recommended?"PRIPOROČENO ZA TVOJO RAVEN":"DODATNO RAZISKOVANJE";
+ });
+}
+function journeyDateForDay(day){return new Date(Date.UTC(2026,9,10)+(day-1)*86400000).toISOString().slice(0,10)}
+function journeyDayForDate(date){const day=Math.floor((Date.parse(date+"T00:00:00Z")-Date.UTC(2026,9,10))/86400000)+1;return day>=1&&day<=260?day:null}
+function renderJourneyTimeline(){const root=$("journeyTimeline");root.replaceChildren();const complete=new Set(journeyCompletedDates);for(let day=1;day<=260;day++){const date=journeyDateForDay(day),button=document.createElement("button");button.type="button";button.className="journey-day"+(complete.has(date)?" is-complete":"")+(selectedJournalDate===date?" is-selected":"");button.textContent=String(day);button.title="Dan "+day+" · "+date+(complete.has(date)?" · zapis shranjen":" · brez zapisa");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",selectedJournalDate===date?"true":"false");button.addEventListener("click",()=>openJourneyDay(date,day));root.append(button)}renderJourneyChapters()}
+function renderJourneyChapters(){
+ const root=$("journeyChapters");if(!root)return;root.replaceChildren();
+ const complete=new Set(journeyCompletedDates);
+ const currentDay=journeyDayForDate(today);
+ const formatDate=value=>new Intl.DateTimeFormat("sl-SI",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(value+"T12:00:00Z"));
+ for(let index=0;index<13;index++){
+  const first=index*20+1,last=(index+1)*20;
+  const startDate=journeyDateForDay(first),endDate=journeyDateForDay(last);
+  const savedDays=[];
+  for(let day=first;day<=last;day++){const date=journeyDateForDay(day);if(complete.has(date))savedDays.push({day,date});}
+  const count=savedDays.length;
+  const details=document.createElement("details");details.className="journey-chapter";
+  if(currentDay!==null&&currentDay>=first&&currentDay<=last)details.open=true;
+  const summary=document.createElement("summary");
+  const title=document.createElement("span");title.className="journey-chapter-title";title.textContent="Poglavje "+(index+1)+" · dnevi "+first+"–"+last;
+  const period=document.createElement("span");period.className="journey-chapter-period";period.textContent=formatDate(startDate)+" – "+formatDate(endDate);
+  const amount=document.createElement("span");amount.className="journey-chapter-count";amount.textContent=count+" / 20 dni";
+  summary.append(title,period,amount);details.append(summary);
+  const track=document.createElement("div");track.className="journey-chapter-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","Napredek poglavja "+(index+1));track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","20");track.setAttribute("aria-valuenow",String(count));
+  const fill=document.createElement("div");fill.className="journey-chapter-fill";fill.style.width=(count/20*100)+"%";track.append(fill);details.append(track);
+  const body=document.createElement("div");body.className="journey-chapter-body";
+  const description=document.createElement("p");
+  description.textContent=count===0?"V tem poglavju še ni shranjenih zapisov. Ko shraniš dnevni vnos za katerega od teh dni, se bo pojavil tukaj.":count+" od 20 dni ima shranjen zapis. Izberi datum in odpri svojo takratno zgodbo.";
+  body.append(description);
+  if(count){
+   const days=document.createElement("div");days.className="journey-entry-days";
+   for(const item of savedDays){
+    const button=document.createElement("button");button.type="button";button.className="journey-entry-day";button.textContent="Dan "+item.day;button.title="Odpri zapis · "+item.date;button.addEventListener("click",()=>openJourneyDay(item.date,item.day));days.append(button);
+   }
+   body.append(days);
+  }
+  const question=document.createElement("p");question.className="journey-chapter-question";question.textContent="Vprašanje za pregled: Kaj se je v teh 20 dneh ponavljalo, kaj se je spremenilo in kateri zapis bi danes prebrala drugače?";body.append(question);
+  details.append(body);root.append(details);
+ }
+}
+async function openJourneyDay(date,day){if(date!==selectedJournalDate&&$("journalText").value.trim()&&!confirm("Trenutni zapis še ni shranjen. Odpreš drug dan in zavržeš neshranjene spremembe?"))return;try{const data=await api("GET",null,date);selectedJournalDate=date;$("journalDate").textContent=date;$("journalText").value=data.journal?.entry_text||"";const existing=data.journal?.horoscope_snapshot||{};lastReading={...existing,date,journey:{id:"potovanje-zivosti-2026",anchor_date:"2026-10-10",day,total_days:260}};$("journalStatus").textContent=data.journal?"Naložen zapis za "+date+".":"Dan "+day+" je odprt. Zapiši svoj razmislek in ga shrani, da bo postal del kronike.";safeText("journeyTimelineStatus",data.journal?"Dan "+day+" · tvoj zapis je shranjen.":"Dan "+day+" · še brez zapisa. Ko ga shraniš, bo označen kot opravljen.");renderJourneyTimeline();$("journalPanel").scrollIntoView({behavior:"smooth",block:"start"})}catch(error){$("journalStatus").textContent=error.message}}
+function renderJourneyProgress(progress){
+ const root=$("journeyProgress");if(!progress){root.hidden=true;return;}root.hidden=false;
+ const completed=Math.max(0,Math.min(260,Number(progress.completed_days)||0)),remaining=260-completed;journeyCompletedDates=progress.completed_dates||[];journeyClosure=progress.journey_closure||null;renderJourneyTimeline();
+ safeText("journeyProgressCount",completed+" / 260");$("journeyProgressFill").style.width=(completed/260*100)+"%";
+ root.querySelector("[role=progressbar]").setAttribute("aria-valuenow",String(completed));
+ safeText("journeyProgressText",completed===0?"Tvoje potovanje čaka na prvi shranjeni zapis. Ko shraniš dnevni vnos z vprašanji Potovanja živosti, se bo prvi dan pojavil tukaj.":completed+" od 260 dni ima svoj zapis. "+(remaining?"Do zaključka poti je še "+remaining+" "+(remaining===1?"dan":"dni")+".":"Vseh 260 dni ima svoj zapis. Tvoja kronika je zabeležena."));
+ renderJourneyClosure(progress,journeyClosure);
+}
+function renderJourneyClosure(progress,closure){
+ const root=$("journeyClosure");if(!root)return;root.hidden=false;
+ const completed=Math.max(0,Math.min(260,Number(progress?.completed_days)||0));
+ const chapters=new Set((progress?.completed_dates||[]).map(date=>{const day=journeyDayForDate(date);return day?Math.ceil(day/20):null}).filter(Boolean)).size;
+ safeText("closureDays",completed+" / 260");safeText("closureChapters",chapters+" / 13");safeText("closurePercent",Math.round(completed/260*100)+" %");
+ safeText("journeyClosureIntro",completed===260?"Vseh 260 dni je zabeleženih. Zdaj lahko pogledaš celotno pot in napišeš, kaj se je v tebi premaknilo.":completed+" dni ima shranjen zapis. Zaključni pregled lahko izpolniš že zdaj in ga pozneje dopolniš, ko se pot nadaljuje.");
+ if(closure&&typeof closure.text==="string")$("journeyClosureText").value=closure.text;
+ safeText("journeyClosureStatus",closure?.updated_at?"Zadnjič shranjeno: "+new Date(closure.updated_at).toLocaleString("sl-SI"):"Zaključni zapis še ni shranjen.");
+}
+function renderGuestStats(){const month=today.slice(0,7);const dates=JSON.parse(localStorage.getItem("blinkita_horoscope_read_dates_v1")||"[]");safeText("readCount",dates.filter(d=>String(d).startsWith(month)).length);safeText("totalReadCount",dates.length);safeText("journalCount","0");safeText("totalJournalCount","0")}
+function syncReadButton(){const lit=localStorage.getItem("blinkita_horoscope_read_"+today)==="1";const button=$("markRead");button.classList.toggle("earth-star-lit",lit);button.disabled=lit;button.setAttribute("aria-pressed",lit?"true":"false");button.textContent=lit?"✦ Tvoja EARTH STAR danes že sveti":"Prebral/a sem · Prižgi mojo Earth Star ✦"}
+function saveLocalRead(){localStorage.setItem("blinkita_horoscope_read_"+today,"1");localStorage.setItem(dailyPresenceMarker(),"1");const dates=JSON.parse(localStorage.getItem("blinkita_horoscope_read_dates_v1")||"[]");if(!dates.includes(today))dates.push(today);localStorage.setItem("blinkita_horoscope_read_dates_v1",JSON.stringify(dates.slice(-120)));renderGuestStats();syncReadButton()}
+function renderHistory(rows,append=false,hasMore=false){
+ const root=$("journalHistory");if(!append)root.replaceChildren();
+ if(!append&&!rows.length){root.textContent="Tvoj osebni arhiv zapisov se začenja danes.";return;}
+ if(!append){const heading=document.createElement("h3");heading.textContent="OSEBNI ARHIV ZAPISOV";root.append(heading);}
+ const oldMore=$("loadMoreJournal");if(oldMore)oldMore.remove();
+ for(const row of rows){const button=document.createElement("button");button.type="button";button.style.margin="4px";button.textContent=row.reading_date;button.addEventListener("click",async()=>{try{const detail=await api("GET",null,row.reading_date);selectedJournalDate=row.reading_date;$("journalText").value=detail.journal?.entry_text||"";$("journalDate").textContent=row.reading_date;const day=journeyDayForDate(row.reading_date);lastReading={...(detail.journal?.horoscope_snapshot||{date:row.reading_date}),...(day?{journey:{id:"potovanje-zivosti-2026",anchor_date:"2026-10-10",day,total_days:260}}:{})};renderJourneyTimeline();$("journalStatus").textContent="Naložen zapis za "+row.reading_date+".";}catch(error){$("journalStatus").textContent=error.message}});root.append(button);}
+ if(hasMore){const more=document.createElement("button");more.type="button";more.id="loadMoreJournal";more.textContent="Naloži starejše zapise";more.style.margin="8px 4px";more.addEventListener("click",async()=>{try{const nextOffset=historyOffset+12;const data=await api("GET",null,today,nextOffset);historyOffset=nextOffset;renderHistory(data.recent_journals||[],true,data.history_has_more===true);}catch(error){$("journalStatus").textContent=error.message}});root.append(more);}
+}
+$("showReading").addEventListener("click",async()=>{if(dailyContentReady)await dailyContentReady;if(!renderReading())return;scheduleHoroscopeReadMarker();$("readStatus").textContent="";if(session){try{const data=await api("POST",{action:"profile",sun_constellation:$("sun").value,moon_constellation:$("moon").value,ascendant_constellation:$("ascendant").value,birth_date:$("birthDate").value||profile?.birth_date||null,natal_profile_id:profile?.natal_profile_id||null});profile=data.profile||profile}catch(e){$("profileStatus").textContent=e.message}}});
+$("saveProfile").addEventListener("click",async()=>{try{const data=await api("POST",{action:"profile",sun_constellation:$("sun").value,moon_constellation:$("moon").value,ascendant_constellation:$("ascendant").value,birth_date:$("birthDate").value||profile?.birth_date||null,natal_profile_id:profile?.natal_profile_id||null});profile=data.profile;$("profileStatus").textContent="Tvoje tri nebesne točke so shranjene v osebnem profilu. ✦"}catch(e){$("profileStatus").textContent=e.message}});
+$("markRead").addEventListener("click",async()=>{const status=$("readStatus");if(localStorage.getItem("blinkita_horoscope_read_"+today)==="1"){syncReadButton();status.textContent="Tvoja današnja Earth Star je že prižgana. ✦";return;}status.textContent="Zapisujem tvojo današnjo prisotnost …";try{const headers={"Content-Type":"application/json"};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;const location=$("earthLocation").value.trim();if(!location){status.textContent="Za prikaz na zemljevidu vnesi kraj in državo (brez ulice ali hišne številke).";return;}const response=await fetch("/api/lights/daily",{method:"POST",headers,body:JSON.stringify({reading_date:today,visitor_token:token(),location_label:location})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Prisotnosti ni bilo mogoče zabeležiti.");localStorage.setItem("blinkita_horoscope_earth_location_v1",location);localStorage.setItem("blinkita13_daily_light_location_v1",location);saveLocalRead();await recordButterflyActivity("horoscope",today);const tzolkin=lastReading?.tzolkin_snapshot;const energyNote=tzolkin?.collective?.combination?( " Današnji Tzolk’in: "+tzolkin.collective.combination+(tzolkin.personal?.combination?" · tvoja osebna energija: "+tzolkin.personal.combination:"")+"."):"";status.textContent="Prebrano. Tvoja današnja prisotnost je zabeležena za "+location+". ✦"+energyNote;if(session){const stats=await api();safeText("readCount",stats.monthly_reads||0);safeText("totalReadCount",stats.total_participation||0)}}catch(e){status.textContent=e.message}});
+$("saveJournal").addEventListener("click",async()=>{try{const journalDate=$("journalDate").textContent||today;const journeyDay=journeyDayForDate(journalDate);const snapshot={...(lastReading||{}),...(journeyDay?{journey:{id:"potovanje-zivosti-2026",anchor_date:"2026-10-10",day:journeyDay,total_days:260}}:{})};const data=await api("POST",{action:"journal",reading_date:journalDate,entry_text:$("journalText").value,horoscope_snapshot:snapshot,tzolkin_snapshot:lastReading?.tzolkin_snapshot||calculateTzolkin(journalDate),personal_energy:lastReading?.personal_energy||null});$("journalDate").textContent=$("journalDate").textContent||today;$("journalStatus").textContent="Tvoj zasebni dnevni zapis je shranjen. ✦";selectedJournalDate=journalDate;lastReading=snapshot;safeText("journalCount",data.monthly_journals||0);const refreshed=await api();safeText("totalJournalCount",refreshed.total_journals||0);renderJourneyProgress(refreshed.journey_progress);safeText("journeyTimelineStatus","Dan "+(journeyDay||"")+" · zapis je shranjen in vključen v tvojo kroniko.");historyOffset=0;renderHistory(refreshed.recent_journals||[],false,refreshed.history_has_more===true)}catch(e){$("journalStatus").textContent=e.message}});
+$("loadJournal").addEventListener("click",async()=>{try{const date=$("journalDate").textContent||selectedJournalDate||today;const data=await api("GET",null,date);selectedJournalDate=date;$("journalText").value=data.journal?.entry_text||"";const day=journeyDayForDate(date);lastReading={...(data.journal?.horoscope_snapshot||{date}),...(day?{journey:{id:"potovanje-zivosti-2026",anchor_date:"2026-10-10",day,total_days:260}}:{})};renderJourneyTimeline();$("journalStatus").textContent=data.journal?"Naložen zapis za "+date+".":"Za ta dan še nimaš shranjenega zapisa."}catch(e){$("journalStatus").textContent=e.message}});
+$("saveJourneyClosure").addEventListener("click",async()=>{
+ const textValue=$("journeyClosureText").value.trim();if(!textValue){$("journeyClosureStatus").textContent="Najprej napiši svoj zaključni razmislek.";return;}
+ const button=$("saveJourneyClosure");button.disabled=true;$("journeyClosureStatus").textContent="Shranjujem tvoj zaključni zapis …";
+ try{const result=await api("POST",{action:"journey_closure",text:textValue});journeyClosure=result.journey_closure||{text:textValue,updated_at:new Date().toISOString()};renderJourneyClosure({completed_days:journeyCompletedDates.length,completed_dates:journeyCompletedDates},journeyClosure);$("journeyClosureStatus").textContent="Tvoj zaključni zapis je varno shranjen v zasebnem arhivu. ✦";}
+ catch(error){$("journeyClosureStatus").textContent=error.message;}
+ finally{button.disabled=false;}
+});
+dailyContentReady=loadSharedDailyContent();loadAccount().then(async()=>{if(dailyContentReady)await dailyContentReady;if(profile){renderReading();scheduleHoroscopeReadMarker()}else syncReadButton()});
+</script>
+</body></html>

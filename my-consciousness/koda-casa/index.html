@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182a">
+<meta name="description" content="Osebna Koda Časa · rojstni podpis tradicionalnega Tzolk'ina v MY CONSCIOUSNESS.">
+<title>Osebna Koda Časa · MY CONSCIOUSNESS</title>
+<style>
+:root{color-scheme:dark;--night:#061326;--deep:#0a2035;--gold:#d8b66b;--ivory:#fff7e8;--muted:#b8c5ce;--emerald:#78bba5;--line:#b99b6055}
+*{box-sizing:border-box}body{margin:0;color:var(--ivory);font-family:Inter,"Avenir Next",Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#25495a 0,#0a2035 36%,#030914 80%)}
+a{color:inherit}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040}.nav a{text-decoration:none;color:#e8dfca;font-size:10px;letter-spacing:.1em}.nav .brand{color:var(--gold);font:600 12px Georgia,serif;letter-spacing:.18em}
+header{text-align:center;padding:58px 18px 38px;border-bottom:1px solid #b99b6040;background:radial-gradient(ellipse at 50% 0,#345b5d88,transparent 70%)}
+.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--emerald);text-transform:uppercase}
+h1{font:400 clamp(35px,6vw,60px)/1.1 Georgia,serif;letter-spacing:.03em;margin:17px 0 12px}
+header p{max-width:700px;margin:auto;color:#d4dfe2;font:15px/1.8 Georgia,serif}
+main{max-width:980px;margin:auto;padding:35px 18px 65px}
+.status{padding:15px 17px;border:1px solid #b99b6077;border-radius:12px;background:#102a3a;color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:20px}
+.status strong{color:var(--gold)}.panel{padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827);box-shadow:0 16px 42px #0003}
+.panel h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.lead{font:13px/1.8 Georgia,serif;color:#cbd8df}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}
+.result{padding:18px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a);min-width:0}
+.label{color:var(--emerald);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.kin{font:400 clamp(28px,4vw,40px) Georgia,serif;color:var(--gold);margin:13px 0 7px}.subtitle{font:16px Georgia,serif;color:#fff2d6}.meaning{font:12px/1.75 Georgia,serif;color:#c8d6e2;margin:12px 0 0}
+.insight{margin-top:15px;padding:13px;border-left:2px solid var(--gold);background:#d8bb7a0b}.insight strong{font:16px Georgia,serif;color:var(--gold)}.insight p{font:12px/1.75 Georgia,serif;color:#d8e2ea;margin:8px 0}.insight small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:7px}
+.explorer{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.explorer h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.date-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0}.date-controls button,.date-controls input{font:11px Arial,sans-serif;color:#f0dcae;background:#091b2c;border:1px solid #b99b6077;border-radius:8px;padding:11px 13px}.date-controls button{cursor:pointer}.date-controls button:hover{border-color:var(--gold);background:#b99b6012}.date-controls input{color-scheme:dark;min-width:155px}.cycle-calendar{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.cycle-calendar h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.cycle-meta{font-size:11px;color:var(--gold);margin:15px 0}.cycle-scroll{overflow-x:auto;padding-bottom:8px}.cycle-grid{display:grid;grid-template-columns:repeat(13,minmax(54px,1fr));gap:5px;min-width:760px}.cycle-day{min-height:58px;padding:6px 3px;border:1px solid #52647a88;border-radius:7px;background:#08192a;color:#dce6e9;cursor:pointer;text-align:center}.cycle-day:hover{border-color:var(--gold);background:#b99b6018}.cycle-day[aria-pressed="true"]{border-color:var(--gold);background:#b99b6030;box-shadow:inset 0 0 0 1px #d8b66b55}.cycle-day .cycle-number{display:block;color:#8fa4b3;font:9px Arial,sans-serif;margin-bottom:5px}.cycle-day .cycle-code{display:block;color:#f0dcae;font:12px Georgia,serif}.cycle-day.has-entry{border-color:#78bba588;background:linear-gradient(145deg,#12382f,#08192a)}.cycle-day .entry-mark{display:block;width:6px;height:6px;margin:5px auto 0;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px #78bba588}.cycle-day.has-entry[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(145deg,#23483f,#b99b6030)}.cycle-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:10px}.legend-dot{display:inline-block;width:8px;height:8px;border:1px solid #b99b60;border-radius:50%;margin-right:5px}.legend-dot.selected{background:var(--gold)}.journal-panel{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.journal-panel h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.journal-date{margin:17px 0 9px;color:var(--gold);font:15px Georgia,serif}.journal-label{display:block;color:var(--emerald);font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}.journal-panel textarea{display:block;width:100%;min-height:190px;padding:14px;border:1px solid #52647a;border-radius:11px;background:#061526;color:var(--ivory);font:13px/1.75 Georgia,serif;resize:vertical}.journal-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.journal-tools span{color:var(--muted);font-size:10px}.journal-tools div{display:flex;gap:8px;flex-wrap:wrap}.journal-tools button{padding:10px 13px;border:1px solid #b99b6077;border-radius:8px;background:#091b2c;color:#f0dcae;font-size:10px;cursor:pointer}.journal-tools .journal-save{background:linear-gradient(130deg,#f4dfaa,#c79d4d);color:#102641;border-color:#f4dfaa;font-weight:700}.journal-tools button:disabled{opacity:.45;cursor:not-allowed}.journal-status{min-height:20px;margin-top:12px;color:var(--emerald);font-size:11px;line-height:1.6}.journal-archive{margin-top:22px;padding-top:17px;border-top:1px solid #52647a66}.journal-archive-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:11px}.journal-archive-list button{padding:8px 10px;border:1px solid #52647a;border-radius:8px;background:#08192a;color:#e7d7b5;font-size:10px;cursor:pointer}.journal-archive-list button:hover{border-color:var(--gold)}.note{margin-top:17px;padding:13px 15px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.75}.note strong{color:var(--gold)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions a{display:inline-flex;padding:10px 15px;border:1px solid #b99b6077;border-radius:99px;color:#f0dcae;text-decoration:none;font-size:10px;letter-spacing:.1em}.actions a:hover{border-color:var(--gold);background:#b99b6012}
+footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;padding:25px 18px;color:#9eabb5;font-size:10px}
+@media(max-width:650px){.result-grid{grid-template-columns:1fr}.panel{padding:17px}header{padding:45px 16px 32px}}
+</style>
+</head>
+<body>
+<div class="nav"><a class="brand" href="../">✦ MY CONSCIOUSNESS</a><a href="../">NAZAJ V ORODJA MY CONSCIOUSNESS ↗</a></div>
+<header><div class="eyebrow">BLINKITA · TRADICIONALNI TZOLK'IN</div><h1>Osebna Koda Časa</h1><p>Tvoj rojstni podpis v 260-dnevnem ciklu. Izračun je povezan s shranjenim rojstnim profilom, zato ti podatkov ni treba vnašati znova.</p></header>
+<main>
+<div class="status" id="status" role="status" aria-live="polite">Preverjam povezavo s tvojim BLINKITA računom …</div>
+<section class="panel" id="reading" hidden>
+<div class="eyebrow">TVOJ ROJSTNI PODPIS</div><h2 id="profileName">Osebna Koda Časa</h2>
+<p class="lead" id="birthDate"></p>
+<div class="result-grid">
+<article class="result"><div class="label">Rojstna koda · tradicionalni Tzolk'in</div><div class="kin" id="birthCode"></div><div class="subtitle" id="birthTone"></div><p class="meaning" id="birthMeaning"></p><div class="insight"><strong id="birthInterpretation"></strong><p id="birthDepth"></p><small id="birthGift"></small><small id="birthQuestion"></small></div></article>
+<article class="result"><div class="label">Tvoja osebna dnevna energija</div><div class="kin" id="personalCode"></div><div class="subtitle" id="personalTone"></div><p class="meaning" id="todayLine"></p><div class="insight"><strong id="personalInterpretation"></strong><p id="personalDepth"></p><small id="personalQuestion"></small></div></article>
+</div>
+<section class="explorer" aria-label="Raziskovanje dnevne energije">
+<div class="eyebrow">ŽIVI 260-DNEVNI CIKEL</div>
+<h2>Razišči svoj dan</h2>
+<p class="lead">Izberi kateri koli gregorijanski datum in opazuj tradicionalno dnevno energijo ter svojo osebno kombinacijo. Lahko se sprehodiš po dnevih ali skočiš neposredno na datum.</p>
+<div class="date-controls"><button type="button" id="previousDay" aria-label="Prejšnji dan">← Prejšnji dan</button><input type="date" id="exploreDate" aria-label="Izberi datum"><button type="button" id="nextDay" aria-label="Naslednji dan">Naslednji dan →</button><button type="button" id="todayButton">Danes</button></div>
+<div class="result-grid">
+<article class="result"><div class="label">Tradicionalni Tzolk’in izbranega dne</div><div class="kin" id="exploreTraditionalCode"></div><div class="subtitle" id="exploreTraditionalTone"></div><p class="meaning" id="exploreTraditionalMeaning"></p><div class="insight"><strong id="exploreTraditionalInterpretation"></strong><p id="exploreTraditionalDepth"></p><small id="exploreTraditionalQuestion"></small></div></article>
+<article class="result"><div class="label">Tvoja osebna energija izbranega dne</div><div class="kin" id="explorePersonalCode"></div><div class="subtitle" id="explorePersonalTone"></div><p class="meaning" id="explorePersonalMeaning"></p><div class="insight"><strong id="explorePersonalInterpretation"></strong><p id="explorePersonalDepth"></p><small id="explorePersonalQuestion"></small></div></article>
+</div>
+<div class="note" id="exploreCyclePosition"></div>
+</section>
+<section class="cycle-calendar" aria-label="Živi koledar 260 dni">
+<div class="eyebrow">CELOTEN CIKEL</div>
+<h2>260 dni v enem pogledu</h2>
+<p class="lead">Vsaka celica predstavlja en zaporedni dan tradicionalnega Tzolk’ina. Izberi dan in raziskovalnik zgoraj se bo premaknil nanj. Ko izbereš datum zunaj trenutnega cikla, se koledar sam postavi na njegov 260-dnevni cikel.</p>
+<div class="cycle-meta" id="cycleMeta"></div>
+<div class="cycle-scroll"><div class="cycle-grid" id="cycleGrid" role="group" aria-label="Dnevi 260-dnevnega cikla"></div></div>
+<div class="cycle-legend"><span><i class="legend-dot selected"></i> izbrani dan</span><span><i class="legend-dot"></i> drugi dnevi cikla</span><span><i class="legend-dot" style="background:var(--emerald);border-color:var(--emerald)"></i> dan z zapisom v dnevniku</span></div>
+</section>
+<section class="journal-panel" aria-label="Osebni dnevnik časa">
+<div class="eyebrow">TVOJ ZASEBNI PROSTOR</div><h2>Moj dnevnik Časa</h2>
+<p class="lead">Ob izbranem dnevu lahko zapišeš, kaj si doživela, opazila ali razumela. Zapis se shrani v tvoj zasebni BLINKITA arhiv in je povezan z datumom ter energijo Tzolk’ina.</p>
+<div class="journal-date" id="journalDateLabel">Zapis za: danes</div>
+<label class="journal-label" for="journalText">Tvoj zapis</label>
+<textarea id="journalText" maxlength="12000" rows="8" placeholder="Kaj se je danes dogajalo? Kaj si opazila v sebi, v odnosih ali v svetu okoli sebe?"></textarea>
+<div class="journal-tools"><span id="journalCharCount">0 / 12.000 znakov</span><div><button type="button" id="loadJournalButton" disabled>Naloži zapis za ta dan</button><button type="button" id="saveJournalButton" class="journal-save" disabled>Shrani v moj arhiv</button></div></div>
+<div class="journal-status" id="journalStatus" role="status" aria-live="polite">Preverjam dostop do zasebnega dnevnika …</div>
+<div class="journal-archive"><div class="eyebrow">ZADNJI SHRANJENI ZAPISI</div><div id="journalArchive" class="journal-archive-list">Arhiv se bo prikazal po prijavi.</div></div>
+<div class="note"><strong>Zasebnost</strong><br>Tvoji zapisi se shranjujejo v obstoječi zasebni dnevnik BLINKITA HOROSKOPA, vezan na tvoj uporabniški račun. Shranjevanje je trenutno vključeno v Premium in VIP dostop.</div>
+</section>
+<div class="note"><strong>Metodologija BLINKITA</strong><br>Tradicionalni Tzolk'in je izračunan s korelacijo GMT 584283. Osebna dnevna kombinacija je ločena interpretativna plast BLINKITA, sestavljena iz rojstnega in današnjega tona ter položaja dnevnega imena. Ne predstavlja zgodovinskega majevskega koledarskega datuma.</div>
+<div class="actions"><a href="../">NAZAJ V MY CONSCIOUSNESS ↗</a><a href="../../premium/">UREDI ROJSTNI PROFIL ↗</a></div>
+</section>
+</main>
+<footer>BLINKITA® · MY CONSCIOUSNESS · Tvoje nebo. Tvoja zgodba.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import {calculateTzolkin,calculatePersonalTzolkinEnergy,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS,localGregorianDate} from "../../assets/planetarium/js/tzolkin.js";
+const status=document.getElementById("status");
+let birthDate=null;
+let selectedDate=localGregorianDate();
+const requestedDate=new URLSearchParams(window.location.search).get("date");
+if(requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)){
+ const [year,month,day]=requestedDate.split("-").map(Number);
+ const parsed=new Date(Date.UTC(year,month-1,day));
+ if(parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day)selectedDate=requestedDate;
+}
+const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+function showError(message){status.textContent=message;}
+function fill(id,value){document.getElementById(id).textContent=value||"";}
+let journalEnabled=false;
+let journalRequestVersion=0;
+let journalDates=new Set();
+let journalCycleStart=null;
+function journalHeaders(token,withBody=false){const headers={Accept:"application/json",Authorization:"Bearer "+token};if(withBody)headers["Content-Type"]="application/json";return headers;}
+async function journalRequest(method,token,date,body=null,cycleRange=null){
+ const params=new URLSearchParams({date});if(cycleRange){params.set("cycle_start",cycleRange.start);params.set("cycle_end",cycleRange.end);}
+ const response=await fetch("../../api/horoscope?"+params.toString(),{method,cache:"no-store",headers:journalHeaders(token,method==="POST"),...(body?{body:JSON.stringify(body)}:{})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"Dnevnika trenutno ni mogoče odpreti.");
+ return data;
+}
+function renderJournalArchive(rows){
+ const root=document.getElementById("journalArchive");root.replaceChildren();
+ if(!rows||!rows.length){root.textContent="Tukaj se bodo zbirali tvoji shranjeni dnevi.";return;}
+ rows.forEach(row=>{const button=document.createElement("button");button.type="button";button.textContent=row.reading_date;button.addEventListener("click",async()=>{selectedDate=row.reading_date;renderExplorer();await loadJournalForDate();});root.append(button);});
+}
+async function loadJournalForDate(){
+ if(!journalEnabled||!window.__blinkitaSessionToken)return;
+ const version=++journalRequestVersion;const date=selectedDate;
+ document.getElementById("journalDateLabel").textContent="Zapis za: "+date;
+ document.getElementById("journalStatus").textContent="Nalagam zapis …";
+ try{
+  const range=getCycleRange(date);const data=await journalRequest("GET",window.__blinkitaSessionToken,date,null,range);
+  if(version!==journalRequestVersion||date!==selectedDate)return;
+  document.getElementById("journalText").value=data.journal?.entry_text||"";
+  updateJournalCount();
+  journalDates=new Set(data.journal_dates||[]);journalCycleStart=range.start;renderCycleCalendar(calculateTzolkin(selectedDate));
+  document.getElementById("journalStatus").textContent=data.journal?"Naložen je tvoj shranjeni zapis za "+date+".":"Za ta dan še nimaš shranjenega zapisa.";
+  renderJournalArchive(data.recent_journals||[]);
+ }catch(error){if(version===journalRequestVersion)document.getElementById("journalStatus").textContent=error.message;}
+}
+function updateJournalCount(){const length=document.getElementById("journalText").value.length;document.getElementById("journalCharCount").textContent=length.toLocaleString("sl-SI")+" / 12.000 znakov";}
+async function saveJournalEntry(){
+ const button=document.getElementById("saveJournalButton");const status=document.getElementById("journalStatus");
+ if(!journalEnabled||!window.__blinkitaSessionToken){status.textContent="Shranjevanje zahteva Premium ali VIP dostop in prijavo.";return;}
+ const date=selectedDate;const traditional=calculateTzolkin(date);const personal=calculatePersonalTzolkinEnergy(birthDate,date).personal;
+ button.disabled=true;status.textContent="Shranjujem tvoj zapis …";
+ try{
+  await journalRequest("POST",window.__blinkitaSessionToken,date,{action:"journal",reading_date:date,entry_text:document.getElementById("journalText").value,horoscope_snapshot:{source:"MY_CONSCIOUSNESS",date},tzolkin_snapshot:{date,combination:traditional.combination,tone:traditional.tone,sign_name:traditional.sign.name,cycle_day:traditional.cycleDay,gmt_correlation:584283},personal_energy:{combination:personal.combination,tone:personal.tone,sign_name:personal.sign.name,cycle_day:personal.cycleDay}});
+  status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";
+  await loadJournalForDate();
+  status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";
+ }catch(error){status.textContent=error.message;}
+ finally{button.disabled=false;}
+}
+
+function shiftDate(amount){const [y,m,d]=selectedDate.split("-").map(Number);const date=new Date(Date.UTC(y,m-1,d+amount));selectedDate=date.toISOString().slice(0,10);renderExplorer();loadJournalForDate();}
+function renderExplorer(){
+ if(!birthDate||!selectedDate)return;
+ const traditional=calculateTzolkin(selectedDate);
+ const personal=calculatePersonalTzolkinEnergy(birthDate,selectedDate).personal;
+ const dayInsight=TZOLKIN_DAY_INTERPRETATIONS[traditional.signIndex];
+ const toneInsight=TZOLKIN_TONE_INTERPRETATIONS[traditional.tone-1];
+ const personalInsight=TZOLKIN_DAY_INTERPRETATIONS[personal.signIndex];
+ document.getElementById("exploreDate").value=selectedDate;
+ const journalDateLabel=document.getElementById("journalDateLabel");if(journalDateLabel)journalDateLabel.textContent="Zapis za: "+selectedDate;
+ fill("exploreTraditionalCode",traditional.combination);
+ fill("exploreTraditionalTone","Ton "+traditional.tone+" · "+TZOLKIN_TONES[traditional.tone-1]);
+ fill("exploreTraditionalMeaning",traditional.sign.meaning);
+ fill("exploreTraditionalInterpretation",dayInsight.meaning+" · "+toneInsight.title);
+ fill("exploreTraditionalDepth",dayInsight.depth);
+ fill("exploreTraditionalQuestion","Vprašanje: "+dayInsight.question);
+ fill("explorePersonalCode",personal.combination);
+ fill("explorePersonalTone","Ton "+personal.tone+" · "+TZOLKIN_TONES[personal.tone-1]);
+ fill("explorePersonalMeaning","Osebna kombinacija za "+selectedDate+".");
+ fill("explorePersonalInterpretation",personalInsight.meaning);
+ fill("explorePersonalDepth",personalInsight.depth);
+ fill("explorePersonalQuestion","Vprašanje: "+personalInsight.question);
+ fill("exploreCyclePosition","Izbrani tradicionalni dan je "+traditional.cycleDay+". dan 260-dnevnega cikla. Osebna kombinacija je "+personal.cycleDay+". položaj v ciklu. Datum in obe ravni izračuna se posodobijo skupaj.");
+ renderCycleCalendar(traditional);
+}
+function addDays(dateString,amount){const [y,m,d]=dateString.split("-").map(Number);return new Date(Date.UTC(y,m-1,d+amount)).toISOString().slice(0,10);}
+function getCycleRange(date){const energy=calculateTzolkin(date);const start=addDays(date,1-energy.cycleDay);return{start,end:addDays(start,259)};}
+function renderCycleCalendar(selected){
+ const startDate=addDays(selectedDate,1-selected.cycleDay);
+ const grid=document.getElementById("cycleGrid");
+ const meta=document.getElementById("cycleMeta");
+ if(!grid||!meta)return;
+ const endDate=addDays(startDate,259);
+ meta.textContent="Cikel: "+startDate+" – "+endDate+" · 20 dnevnih imen × 13 tonov · korelacija GMT 584283";
+ grid.replaceChildren();
+ for(let offset=0;offset<260;offset++){
+  const date=addDays(startDate,offset);
+  const energy=calculateTzolkin(date);
+  const button=document.createElement("button");
+  button.type="button";
+  const hasEntry=journalDates.has(date);button.className="cycle-day"+(hasEntry?" has-entry":"");
+  button.setAttribute("aria-pressed",date===selectedDate?"true":"false");
+  button.setAttribute("aria-label","Dan "+(offset+1)+": "+energy.combination+", "+date+(hasEntry?", imaš shranjen zapis v dnevniku":""));
+  const number=document.createElement("span");
+  number.className="cycle-number";
+  number.textContent=String(offset+1).padStart(3,"0");
+  const code=document.createElement("span");
+  code.className="cycle-code";
+  code.textContent=energy.combination;
+  button.append(number,code);if(hasEntry){const mark=document.createElement("span");mark.className="entry-mark";mark.setAttribute("aria-hidden","true");button.append(mark);}
+  button.addEventListener("click",()=>{selectedDate=date;renderExplorer();loadJournalForDate();});
+  grid.append(button);
+ }
+}
+async function load(){
+ try{
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  if(!session){showError("Za ogled svoje Osebne Kode Časa se prijavi v BLINKITA račun. Nato se vrni na to stran.");return;}
+  window.__blinkitaSessionToken=session.access_token;
+  document.getElementById("journalStatus").textContent="Povezujem zasebni dnevnik …";
+  const response=await fetch("../../api/profile?app_key=my-consciousness",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Rojstnega profila ni bilo mogoče naložiti.");
+  const profile=data.profile;
+  if(!profile){showError("Tvoj račun je povezan, vendar še nima aktivnega rojstnega profila. Ustvari ga v MY STAR ORIGIN.");return;}
+  const birth=calculateTzolkin(profile.birth_date);
+  birthDate=profile.birth_date;
+  document.getElementById("exploreDate").value=selectedDate;
+  const personal=calculatePersonalTzolkinEnergy(profile.birth_date,selectedDate).personal;
+  const dayInsight=TZOLKIN_DAY_INTERPRETATIONS[birth.signIndex];
+  const toneInsight=TZOLKIN_TONE_INTERPRETATIONS[birth.tone-1];
+  const personalInsight=TZOLKIN_DAY_INTERPRETATIONS[personal.signIndex];
+  fill("profileName",profile.profile_name||"Tvoja Osebna Koda Časa");
+  fill("birthDate","Rojstni datum: "+profile.birth_date+" · KIN "+birth.cycleDay+"/260");
+  fill("birthCode",birth.combination);
+  fill("birthTone","Ton "+birth.tone+" · "+TZOLKIN_TONES[birth.tone-1]);
+  fill("birthMeaning",birth.sign.meaning);
+  fill("birthInterpretation",dayInsight.meaning+" · "+toneInsight.title);
+  fill("birthDepth",dayInsight.depth);
+  fill("birthGift","Dar: "+dayInsight.gift);
+  fill("birthQuestion","Vprašanje: "+dayInsight.question);
+  fill("personalCode",personal.combination);
+  fill("personalTone","Ton "+personal.tone+" · "+TZOLKIN_TONES[personal.tone-1]);
+  fill("todayLine","Današnji tradicionalni dan: "+calculateTzolkin(localGregorianDate()).combination+".");
+  fill("personalInterpretation",personalInsight.meaning);
+  fill("personalDepth",personalInsight.depth);
+  fill("personalQuestion","Vprašanje: "+personalInsight.question);
+  renderExplorer();
+  document.getElementById("exploreDate").addEventListener("change",event=>{if(event.target.value){selectedDate=event.target.value;renderExplorer();loadJournalForDate();}});
+  document.getElementById("previousDay").addEventListener("click",()=>shiftDate(-1));
+  document.getElementById("nextDay").addEventListener("click",()=>shiftDate(1));
+  document.getElementById("todayButton").addEventListener("click",()=>{selectedDate=localGregorianDate();renderExplorer();loadJournalForDate();});
+  try{
+   const initialRange=getCycleRange(selectedDate);const journalState=await journalRequest("GET",session.access_token,selectedDate,null,initialRange);
+   journalEnabled=["PREMIUM","VIP"].includes(String(journalState.tier||"").toUpperCase());
+   document.getElementById("saveJournalButton").disabled=!journalEnabled;
+   document.getElementById("loadJournalButton").disabled=!journalEnabled;
+   document.getElementById("journalStatus").textContent=journalEnabled?"Zasebni dnevnik je pripravljen. Tvoji zapisi so povezani z istim BLINKITA računom.":"Shranjevanje osebnega dnevnika je vključeno v Premium in VIP dostop.";
+   if(journalEnabled){journalDates=new Set(journalState.journal_dates||[]);journalCycleStart=initialRange.start;document.getElementById("journalText").value=journalState.journal?.entry_text||"";updateJournalCount();renderJournalArchive(journalState.recent_journals||[]);renderCycleCalendar(calculateTzolkin(selectedDate));}
+  }catch(journalError){journalEnabled=false;document.getElementById("journalStatus").textContent="Dnevnik trenutno ni dosegljiv: "+journalError.message;}
+  document.getElementById("journalDateLabel").textContent="Zapis za: "+selectedDate;
+  status.innerHTML="<strong>Profil je povezan.</strong> Uporabljam rojstne podatke iz MY STAR ORIGIN. Za spremembo podatkov odpri svoj profil tam.";
+  document.getElementById("reading").hidden=false;
+ }catch(error){showError(error.message||"Povezava trenutno ni na voljo.");}
+}
+document.getElementById("journalText").addEventListener("input",updateJournalCount);
+document.getElementById("loadJournalButton").addEventListener("click",loadJournalForDate);
+document.getElementById("saveJournalButton").addEventListener("click",saveJournalEntry);
+db.auth.onAuthStateChange(()=>{Promise.resolve().then(load);});
+load();
+</script>
+</body>
+</html>

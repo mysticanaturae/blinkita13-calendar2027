@@ -1,0 +1,107 @@
+{
+  "title": "Diné · nebo, dom in letni čas",
+  "eyebrow": "DINÉ · ZVEZDE, ODNOSI IN ČAS PRIPOVEDOVANJA",
+  "intro": "Diné, pogosto imenovani Navajo, imajo bogato znanje o nočnem nebu. V tem poglavju se držimo javno dostopnih razlag, ki so jih pripravili Diné raziskovalci, pedagogi, muzeji in raziskovalci astronomske dediščine. Nekatere zgodbe imajo predpisan čas pripovedovanja, nekatere nebesne podrobnosti pa so namenoma varovane. Zato ne objavljamo obrednih navodil, natančnih lokacij občutljivih krajev ali rekonstrukcij svetih podob. Nebo je mogoče spoznavati tudi brez tega, da bi si prisvojili vse, kar nam je zanimivo.",
+  "stories": [
+    {
+      "title": "Diné · Ljudstvo, ki živi v odnosu",
+      "text": "Diné je ime, s katerim se ljudstvo Navajo poimenuje samo. Njihovo razumevanje neba je del širšega pogleda na svet, v katerem so prostor, čas, človek, živali, rastline in nebesna telesa povezani. Nancy C. Maryboy in David Begay, Diné raziskovalca in pedagoga, poudarjata, da se tradicionalno znanje o zvezdah ne da ločiti od jezika, kraja in filozofije življenja. Zato tukaj ne bomo izdelali umetnega kataloga eksotičnih zvezdic. Najprej moramo razumeti odnose, v katerih dobijo pomen.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.exploratorium.edu/eclipse/navajo-understanding-eclipses"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://baas.aas.org/pub/2021n1i225p01"
+        }
+      ]
+    },
+    {
+      "title": "Náhookǫs · Tri povezane nebesne podobe",
+      "text": "V javno dostopnih razlagah Diné nebesnega znanja se pojavlja skupina Náhookǫs, ki povezuje tri dele severnega neba: Náhookǫs Bikǫʼ, osrednji ogenj oziroma Severnico; Náhookǫs Biʼkąʼ, Moškega, ki se obrača, povezanega z Velikim vozom; in Náhookǫs Biʼáád, Žensko, ki se obrača, povezano s Kasiopejo. V zahodni astronomiji jih razdelimo med različna ozvezdja. V Diné razlagi tvorijo povezano celoto. To je dober opomnik, da meje ozvezdij niso naravni zidovi, ki bi jih vesolje narisalo z ravnilom.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.heardguild.org/wp-content/uploads/2022/11/Dine-texts-lables.pdf"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://www2.lowell.edu/users/outreach/mercury_99.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "title": "Dilyéhé · Plejade in red neba",
+      "text": "Plejade, majhna kopica zvezd v ozvezdju Bika, so v Diné jeziku znane kot Dilyéhé. V javnih muzejskih razlagah se pojavljajo kot pomembna in urejena nebesna skupina. Zgodba, ki jo pripoveduje Utah Museum of Natural History, opisuje skrbno razporejanje zvezd in Coyotejevo neučakanost, ki v nebo raztrese preostale svetle drobce ter ustvari Mlečno cesto. To je ena javno objavljenih različic pripovedi. Diné tradicija spoštuje tudi primeren čas za pripovedovanje zgodb o nebu, zato tukaj ohranjamo kratek opis in ne poskušamo nadomestiti živega pripovedovalca.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://baskets.nhmu.utah.edu/collections/stories/placing-stars-story"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://nhmu.utah.edu/sites/default/files/attachments/D.10.NavajoSkies.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "title": "Maʼiibizǫʼ · Coyotejeva rdeča zvezda",
+      "text": "V isti javno objavljeni muzejski pripovedi je Maʼiibizǫʼ ime, povezano s Kanopusom, eno najsvetlejših zvezd na nebu. Coyotejeva vloga v zgodbi ni zgolj komična motnja. Njegova neučakanost vnese nepredvidljivost v skrbno urejeni nebesni red. Viri se razlikujejo v zapisovanju imen in podrobnostih posameznih pripovedi, zato ohranjamo obliko, ki jo navaja muzej, in je ne razglašamo za edino pravilno različico.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://baskets.nhmu.utah.edu/collections/stories/placing-stars-story"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://ehillerman.unm.edu/3541"
+        }
+      ]
+    },
+    {
+      "title": "Hogan · Dom, prostor in severno nebo",
+      "text": "Hogan je tradicionalno bivališče Diné, vendar ga ne smemo skrčiti na arhitekturno zanimivost. V javnih razlagah se severna nebesna skupina Náhookǫs povezuje z elementi doma: osrednjim ognjem in družinskimi vlogami. Severnica je primerjana s središčem ognja, okoli katerega se odvija življenje. Tudi orientacija doma in opazovanje neba sta del širšega razumevanja prostora. Podrobnosti obredne rabe in svetih podob pa niso gradivo za poljubno rekonstrukcijo na spletni strani.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.heardguild.org/wp-content/uploads/2022/11/Dine-texts-lables.pdf"
+        },
+        {
+          "label": "Vir 2",
+          "url": "https://www2.lowell.edu/users/outreach/mercury_99.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "title": "Zimsko nebo · Čas, ko se zgodbe pripovedujejo",
+      "text": "V Diné tradiciji je pripovedovanje zgodb o nebu povezano z letnim časom. Navajo Skies, izobraževalni vodnik, pripravljen za planetarij in muzejske učilnice, navaja zimsko obdobje od jesenske prve zmrzali do prve spomladanske nevihte kot običajen čas za pripovedovanje številnih zgodb o Soncu, Luni in zvezdah. Vodnik omenja tudi omejeno obdobje po poletnem solsticiju. To ni nepomembna opomba pod črto. Čas pripovedovanja je del samega znanja. Zato naj to poglavje ostane kratek uvod, ne zbirka pripovedi, ki bi jih brez premisleka razkazovali vse leto.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://nhmu.utah.edu/sites/default/files/attachments/D.10.NavajoSkies.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "title": "Zvezdni stropi · Nebo na kamnitem svodu",
+      "text": "Na območju Dinétah in širše v regiji Four Corners so dokumentirani naravni skalni previsi, katerih stropi nosijo skupine naslikanih ali odtisnjenih zvezd. UNESCO-v portal za astronomsko dediščino navaja približno osemdeset znanih lokacij. Pomembna podrobnost: raziskave niso potrdile, da bi ti vzorci predstavljali natančne, prepoznavne ozvezdne figure. Pogosto gre za podobo zvezdnatega neba kot celote. Lokacij ne bomo označevali na interaktivnem zemljevidu ali objavljali navodil za obisk. Mnoge so na ozemlju Navajo Nation in niso običajne turistične točke; njihovo varovanje je pomembnejše od naše radovednosti.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://web.astronomicalheritage.net/show-entity?identity=13&idsubentity=1"
+        }
+      ]
+    },
+    {
+      "title": "Sončev mrk · Čas tišine in spoštovanja",
+      "text": "V javnih izobraževalnih gradivih, ki jih je Exploratorium pripravil skupaj z Diné astronomi in pedagogi Indigenous Education Institute, je Sončev mrk predstavljen kot poseben čas. Nancy C. Maryboy in David Begay opisujeta prakso, pri kateri se ljudje med mrkom zadržijo v hoganu, ne opazujejo Sonca in čas namenijo tišini ter razmisleku. To je kulturna razlaga, ne astronomsko navodilo za varno opazovanje mrka. Pri neposrednem opazovanju Sonca so vedno potrebni ustrezni certificirani zaščitni filtri. Spoštovanje tradicije in fizika očesa se tu zelo lepo strinjata.",
+      "sources": [
+        {
+          "label": "Vir 1",
+          "url": "https://www.exploratorium.edu/eclipse/navajo-understanding-eclipses"
+        }
+      ]
+    }
+  ]
+}

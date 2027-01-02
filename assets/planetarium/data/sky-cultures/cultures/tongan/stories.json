@@ -1,0 +1,119 @@
+{
+  "title": "Tongansko nebo",
+  "eyebrow": "TONGA · ZVEZDE, OCEAN IN POT",
+  "intro": "Tongansko nebesno znanje se je razvijalo v svetu, kjer so bili otoki ločeni z velikimi razdaljami odprtega morja. Zvezde so pomagale določati smer, vendar so navigatorji brali tudi Sonce, Luno, vetrove, tokove in valovanje. Ohranjenih zapisov ni veliko in niso enakomerno razporejeni: nekateri izvirajo iz ustnega znanja posameznih navigatorjev, drugi iz poznejših zapisov in raziskovalnih rekonstrukcij. Zato tonganskega neba ne predstavljamo kot ene same nespremenljive karte.",
+  "stories": [
+    {
+      "title": "Kaveinga · zvezda, proti kateri držiš smer",
+      "text": "V tonganskem pomorskem besednjaku je kaveinga zvezda ali drug nebesni oziroma naravni znak, proti kateremu usmeriš plovbo. Meredith Osmond opozarja, da je izraz povezan z idejo cilja, ki ga krmar zasleduje. V zapisu navigatorja, ki ga je David Lewis srečal v šestdesetih letih 20. stoletja, se kaveinga pojavi tudi v opisu zvezdne poti: ko se ena zvezda dvigne previsoko, smer prevzame naslednja. Nebo je tako delovalo kot zaporedje uporabnih smerokazov, ne kot statična slika nad glavo.",
+      "sources": [
+        {
+          "label": "Meredith Osmond · Star, wind, and wave",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        },
+        {
+          "label": "The Lexicon of Proto Oceanic · Star path",
+          "url": "https://tlopo.clld.org/contributions/2-6"
+        }
+      ]
+    },
+    {
+      "title": "Toloa · ptica med zvezdami",
+      "text": "V tonganskih zapisih se pojavlja Toloa, divja raca, kot nebesna podoba. Njena natančna postavitev ni povsem enotna v vseh objavljenih rekonstrukcijah: posamezni viri jo povezujejo z različnimi zvezdnimi skupinami, med njimi tudi z Južnim križem oziroma Orionovim pasom. To ni razlog, da bi izbrali eno različico in jo razglasili za edino pravo. Prav nasprotno: razlike kažejo, kako pomembno je navesti, kdo je pripoved zapisal, iz katerega okolja izvira in kako je bila pozneje prenesena na zvezdno karto.",
+      "sources": [
+        {
+          "label": "Doina Bucur · The network signature of constellation line figures, PLOS ONE (2022)",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272270"
+        },
+        {
+          "label": "RASC · World Asterisms Project, Tongan section",
+          "url": "https://www.rasc.ca/sites/default/files/World%20Asterisms%20Project%20Sky%20Cultures%20Resource%20List%20V%202025.6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mataliki · drobna kopica na nebu",
+      "text": "Mataliki je tongansko ime, povezano s Plejadami. Ime je del širše polinezijske jezikovne družine, vendar se njegove sezonske in koledarske vloge med otoki razlikujejo. Podobno zveneče ime zato še ne pomeni, da so vse skupnosti z njim označevale isti praznik, isti začetek leta ali povsem enak način opazovanja. V tonganskem poglavju ga obravnavamo kot zvezdno ime, ki je ohranjeno v jezikovnih virih, ne kot dokaz enotnega pacifiškega koledarja.",
+      "sources": [
+        {
+          "label": "The Lexicon of Proto Oceanic · Mataliki",
+          "url": "https://tlopo.clld.org/contributions/2-6"
+        },
+        {
+          "label": "E. E. V. Collocott · Tongan Astronomy and Calendar (1922)",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Tongan_astronomy_and_calendar_%28IA_tonganastronomyc00collrich%29.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Imena, ki pripadajo otokom",
+      "text": "V nekaterih zapisih se isto nebesno telo pojavlja pod več imeni, drugo ime pa se lahko nanaša na zvezdno pot ali na smer proti določenemu otoku. Takulua-alofi in Takulua-tua-fanua sta primera imen, ki sta bila v virih povezana z dvema svetlima zvezdama in krajevno orientacijo. Pri takih poimenovanjih je pomembno ohraniti krajevni kontekst. Navigator ni nujno potreboval univerzalnega imena zvezde; potreboval je zanesljivo znamenje za pot, ki jo je poznal.",
+      "sources": [
+        {
+          "label": "Pollex-Online · Na Inoa Hoku / Pacific star names",
+          "url": "https://pollex.eva.mpg.de/source/254/"
+        },
+        {
+          "label": "RASC · World Asterisms Project, Tongan section",
+          "url": "https://www.rasc.ca/sites/default/files/World%20Asterisms%20Project%20Sky%20Cultures%20Resource%20List%20V%202025.6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Langi · nebo v plasteh",
+      "text": "Zgodnji zapis E. E. V. Collocotta iz leta 1922 omenja tongansko predstavo o več nebesih, razporejenih eno nad drugim, ter besedo langi, ki se pojavlja v povezavi z nebom in velikimi grobnimi oziroma obrednimi prostori. Collocott sam opozarja, da so bila pričevanja fragmentarna in da je del podatkov izviral od posameznih sogovornikov. Zato te podobe ne predstavljamo kot popoln opis tonganske kozmologije, temveč kot sled v zgodovinskem zapisu, ki odpira vrata nadaljnjemu raziskovanju.",
+      "sources": [
+        {
+          "label": "E. E. V. Collocott · Tongan Astronomy and Calendar (1922)",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Tongan_astronomy_and_calendar_%28IA_tonganastronomyc00collrich%29.pdf"
+        },
+        {
+          "label": "Yale eHRAF · Tongan astronomy and calendar",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/ou09/documents/009"
+        }
+      ]
+    },
+    {
+      "title": "Luna, meseci in delo na zemlji",
+      "text": "Collocottov zgodovinski opis vsebuje seznam trinajstih tonganskih mesecev ter opombe o luninih menah in sezonskih opravilih, zlasti kmetijskih. To je dragocen zapis o povezavi med opazovanjem neba in vsakdanjim ritmom skupnosti. Vendar trinajstih mesecev ne smemo preprosto prepisati v sodoben koledar, kot da bi šlo za nespremenljiv sistem z enakimi datumi v vseh obdobjih in na vseh otokih. Lunin čas je zahteval opazovanje in prilagajanje.",
+      "sources": [
+        {
+          "label": "Yale eHRAF · Tongan astronomy and calendar",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/ou09/documents/009"
+        },
+        {
+          "label": "E. E. V. Collocott · Tongan Astronomy and Calendar (1922)",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Tongan_astronomy_and_calendar_%28IA_tonganastronomyc00collrich%29.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Zvezde, veter in valovi",
+      "text": "Plovba po odprtem oceanu ni bila naloga, ki bi jo lahko opravil samo pogled v nebo. Navigator je moral razumeti smer in moč vetra, ponavljajoče se valovne vzorce, morske tokove, vzhajanje in zahajanje zvezd ter položaj Sonca in Lune. Meredith Osmond poudarja, da so pomorski izrazi v tonganščini in drugih oceanskih jezikih opisovali pojave, za katere evropska navigacijska terminologija ni imela vedno neposrednega ustreznika. To je bilo znanje o odnosih med morjem, nebom in gibanjem čolna.",
+      "sources": [
+        {
+          "label": "Meredith Osmond · Star, wind, and wave",
+          "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b68b0789-e1e5-44c5-9c5d-08181078f5d9/content"
+        }
+      ]
+    },
+    {
+      "title": "Spomin, ki ga je zapisala plovba",
+      "text": "Velik del danes dostopnega tonganskega zvezdnega izročila je ohranjen v zapisih o plovbi, med drugim v smernicah, ki jih je konec 19. stoletja zapisal visoki poglavar Tukuaho. Collocott jih je pozneje vključil v svojo razpravo. Sodobne raziskave opozarjajo, da gre za omejen arhiv, ne za popoln zemljevid vsega znanja, ki so ga poznale tonganske družine navigatorjev. Tisto, kar je bilo zapisano, je dragoceno. Tisto, česar zapis ni zajel, pa ni zato nikoli obstajalo.",
+      "sources": [
+        {
+          "label": "Doina Bucur · The network signature of constellation line figures, PLOS ONE (2022)",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272270"
+        },
+        {
+          "label": "E. E. V. Collocott · Tongan Astronomy and Calendar (1922)",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Tongan_astronomy_and_calendar_%28IA_tonganastronomyc00collrich%29.pdf"
+        },
+        {
+          "label": "RASC · World Asterisms Project",
+          "url": "https://www.rasc.ca/sites/default/files/World%20Asterisms%20Project%20Sky%20Cultures%20Resource%20List%20V%202025.6.pdf"
+        }
+      ]
+    }
+  ]
+}

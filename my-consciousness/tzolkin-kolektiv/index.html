@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182a">
+<meta name="description" content="Tzolk'in Kolektiv · skupni tradicionalni dan in prostovoljno deljene osebne kode.">
+<title>Tzolk'in Kolektiv · MY CONSCIOUSNESS</title>
+<style>
+:root{color-scheme:dark;--gold:#d8b66b;--ivory:#fff7e8;--muted:#b8c5ce;--emerald:#78bba5;--line:#b99b6055}
+*{box-sizing:border-box}body{margin:0;color:var(--ivory);font-family:Inter,"Avenir Next",Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#25495a 0,#0a2035 36%,#030914 80%)}
+a{color:inherit}.nav{padding:12px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040}.nav a{text-decoration:none;color:var(--gold);font:600 11px Georgia,serif;letter-spacing:.16em}
+header{text-align:center;padding:58px 18px 40px;border-bottom:1px solid #b99b6040;background:radial-gradient(ellipse at 50% 0,#345b5d88,transparent 70%)}
+.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--emerald);text-transform:uppercase}h1{font:400 clamp(35px,6vw,60px)/1.1 Georgia,serif;letter-spacing:.03em;margin:17px 0 12px}header p{max-width:740px;margin:auto;color:#d4dfe2;font:15px/1.8 Georgia,serif}
+main{max-width:1040px;margin:auto;padding:34px 18px 65px}.panel{padding:22px;margin:0 0 17px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827);box-shadow:0 16px 42px #0003;min-width:0}
+h2{font:400 25px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.lead{font:12px/1.8 Georgia,serif;color:var(--muted);margin:0 0 15px}
+.day-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.day-card{padding:20px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a)}
+.day-code{font:clamp(34px,6vw,54px) Georgia,serif;color:var(--gold);margin:10px 0}.tone{color:var(--emerald);font-size:11px;letter-spacing:.1em}.meaning{font:13px/1.8 Georgia,serif;color:#d8e2ea}
+.controls,.entry{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}button,input,select{font:12px Arial,sans-serif;color:#f0dcae;background:#091b2c;border:1px solid #b99b6077;border-radius:8px;padding:10px 12px}button{cursor:pointer}button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=date]{min-width:150px}.muted{color:var(--muted);font-size:11px;line-height:1.7}
+.entry select{flex:1;min-width:130px}.people{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.person{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #52647a;border-radius:99px;background:#08192a;font-size:11px;color:#e9dfc8}.person button{padding:3px 7px;border-radius:50%;font-size:10px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.summary{padding:15px;border:1px solid #52647a;border-radius:12px;background:#08192a}.summary strong{display:block;color:var(--gold);font:18px Georgia,serif;margin-bottom:5px}.summary span{color:var(--muted);font-size:11px}
+.note{margin-top:15px;padding:13px 15px;border-left:2px solid var(--emerald);background:#8acbd00a;color:var(--muted);font-size:11px;line-height:1.75}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions a,.actions button{display:inline-flex;padding:10px 14px;border:1px solid #b99b6077;border-radius:99px;color:#f0dcae;text-decoration:none;font-size:10px;letter-spacing:.1em;background:transparent}
+footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;padding:26px 18px 32px;color:#9eabb5}footer strong{font:11px Georgia,serif;letter-spacing:.2em;color:var(--gold)}
+@media(max-width:680px){.day-layout,.summary-grid{grid-template-columns:1fr}.panel{padding:17px}header{padding:45px 16px 32px}}
+</style>
+</head>
+<body>
+<div class="nav"><a href="../">✦ MY CONSCIOUSNESS</a></div>
+<header><div class="eyebrow">05 · SKUPNO POLJE · TRADICIONALNI TZOLK'IN</div><h1>Tzolk'in Kolektiv</h1><p>Vsak dan v 260-dnevnem ciklu pripada vsem, ki ga živimo. Tukaj lahko opazujemo skupno dnevno energijo in vanjo prostovoljno vključimo kode ljudi, ki jih želimo povabiti v skupno refleksijo.</p></header>
+<main>
+<section class="panel">
+<div class="eyebrow">SKUPNI DNEVNI RITEM</div><h2 id="dayTitle">Današnji Tzolk'in</h2><p class="lead">Tradicionalni dnevni zapis je skupna koledarska referenca. Ne potrebuje prijave in ne razkriva nobenega osebnega rojstnega profila.</p>
+<div class="day-layout">
+<div class="day-card"><div class="tone" id="dayTone"></div><div class="day-code" id="dayCode"></div><div class="meaning" id="dayMeaning"></div></div>
+<div class="day-card"><div class="tone">TON · NAČIN IZRAŽANJA</div><h2 id="toneTitle"></h2><div class="meaning" id="toneMeaning"></div><p class="muted" id="toneQuestion"></p></div>
+</div>
+<div class="controls"><button id="prevDay" type="button">← Prejšnji dan</button><input id="datePicker" type="date" aria-label="Izberi datum"><button id="today" type="button">Danes</button><button id="nextDay" type="button">Naslednji dan →</button></div>
+<p class="muted" id="cyclePosition"></p>
+</section>
+<section class="panel">
+<div class="eyebrow">PROSTOVOLJNO DELJENE KODE</div><h2>Vključi glasove svojega kroga</h2><p class="lead">Dodaj kode, ki so ti jih ljudje sami zaupali za to skupno raziskovanje. Vpisane kode ostanejo samo v tem odprtem zavihku: ne pošiljajo se na strežnik in se ne shranjujejo. Ne vpisuj rojstnih podatkov ali imen.</p>
+<div class="entry"><label for="personTone" class="muted">Ton</label><select id="personTone"></select><label for="personSign" class="muted">Znamenje</label><select id="personSign"></select><button id="addPerson" type="button">Dodaj kodo</button></div>
+<div class="people" id="people" aria-live="polite"></div>
+<div class="summary-grid"><div class="summary"><strong id="count">0 kod</strong><span>Prostovoljno dodane kode v tem krogu</span></div><div class="summary"><strong id="dominantTone">Še ni podatkov</strong><span>Najpogostejši ton med dodanimi kodami</span></div><div class="summary"><strong id="dominantSign">Še ni podatkov</strong><span>Najpogostejše dnevno ime med dodanimi kodami</span></div><div class="summary"><strong id="variety">0 / 13</strong><span>Različni toni, zastopani v krogu</span></div></div>
+<div class="note">Skupni pregled je opisna razporeditev vnesenih kod. Ne izračunava novega »kolektivnega znamenja«, odstotka ujemanja ali zgodovinske majevske kombinacije. Vsak človek ostane svoja celota. Če kode niso bile izrecno zaupane za ta namen, jih ne dodajaj.</div>
+<div class="actions" style="margin-top:16px"><button id="clearPeople" type="button">Počisti ta krog</button><button id="share" type="button">Kopiraj dnevni zapis</button><a href="../koda-casa/">Moja Koda Časa ↗</a></div>
+<p class="muted" id="shareStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="panel"><div class="eyebrow">METODOLOGIJA</div><h2>Tradicionalni koledar, jasna meja interpretacije</h2><p class="lead">Dnevni zapis uporablja 260-dnevni Tzolk'in in korelacijo GMT 584283. Razlage tonov in dnevnih imen so uredniška interpretativna plast BLINKITA, ne trditev, da obstaja ena sama univerzalna razlaga vseh majevskih skupnosti. Ta stran ne uporablja Dreamspell izračuna.</p></section>
+</main>
+<footer><strong>BLINKITA® · MY CONSCIOUSNESS</strong><p>Tvoje nebo. Tvoja zgodba.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import {calculateTzolkin,localGregorianDate,GMT_CORRELATION,TZOLKIN_DAY_NAMES,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS} from "../../assets/planetarium/js/tzolkin.js";
+const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+let tzolkinReadTimer=null,tzolkinReadRecorded=false;
+function scheduleTzolkinReadMarker(){
+ if(tzolkinReadTimer)clearTimeout(tzolkinReadTimer);
+ if(selectedDate!==localGregorianDate()||tzolkinReadRecorded)return;
+ tzolkinReadTimer=setTimeout(async()=>{
+  if(document.visibilityState!=="visible")return;
+  try{
+   const {data:{session}}=await db.auth.getSession();
+   if(!session?.access_token)return;
+   const response=await fetch("../../api/lights/galactic-butterfly-activity",{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({activity:"tzolkin",activity_date:localGregorianDate()})});
+   if(response.ok)tzolkinReadRecorded=true;
+  }catch(error){console.info("Tzolk’in activity marker could not be saved.");}
+ },10000);
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleTzolkinReadMarker();});
+
+const $=id=>document.getElementById(id);
+let selectedDate=localGregorianDate();
+const people=[];
+const dateFrom=(value,offset)=>{const d=new Date(value+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
+const dayNames=TZOLKIN_DAY_NAMES;
+function renderDay(){
+ const day=calculateTzolkin(selectedDate),di=TZOLKIN_DAY_INTERPRETATIONS[day.signIndex],ti=TZOLKIN_TONE_INTERPRETATIONS[day.tone-1];
+ $("dayTitle").textContent=selectedDate===localGregorianDate()?"Današnji Tzolk'in":"Tzolk'in · "+selectedDate;
+ $("dayTone").textContent="TRADICIONALNI DNEVNI ZAPIS · TON "+day.tone;
+ $("dayCode").textContent=day.combination;
+ $("dayMeaning").textContent=day.sign.meaning+" "+di.depth;
+ $("toneTitle").textContent=day.tone+" · "+TZOLKIN_TONES[day.tone-1];
+ $("toneMeaning").textContent=ti.depth;
+ $("toneQuestion").textContent="Vprašanje za skupnost: "+ti.question;
+ $("cyclePosition").textContent="Dan "+day.cycleDay+" od 260 · korelacija GMT "+GMT_CORRELATION+".";
+ $("datePicker").value=selectedDate;
+ scheduleTzolkinReadMarker();
+}
+function renderPeople(){
+ $("people").replaceChildren();
+ people.forEach((p,i)=>{const chip=document.createElement("span");chip.className="person";chip.append(document.createTextNode(p.tone+" "+p.sign.name));const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Odstrani kodo "+(i+1));remove.addEventListener("click",()=>{people.splice(i,1);renderPeople()});chip.append(remove);$("people").append(chip);});
+ const tones=Array(13).fill(0),signs=Array(20).fill(0);people.forEach(p=>{tones[p.tone-1]++;signs[p.signIndex]++;});
+ const top=(counts,labels)=>{const max=Math.max(0,...counts);if(!max)return "Še ni podatkov";return counts.map((n,i)=>({n,i})).filter(x=>x.n===max).map(x=>labels[x.i]).join(" · ")+" ("+max+")";};
+ $("count").textContent=people.length+" "+(people.length===1?"koda":people.length>=2&&people.length<=4?"kode":"kod");
+ $("dominantTone").textContent=top(tones,TZOLKIN_TONES.map((x,i)=>(i+1)+". "+x));
+ $("dominantSign").textContent=top(signs,dayNames.map(x=>x.name));
+ $("variety").textContent=tones.filter(Boolean).length+" / 13";
+}
+TZOLKIN_TONES.forEach((t,i)=>{const o=document.createElement("option");o.value=String(i+1);o.textContent=(i+1)+" · "+t;$("personTone").append(o)});
+dayNames.forEach((s,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=s.name;$("personSign").append(o)});
+$("prevDay").addEventListener("click",()=>{selectedDate=dateFrom(selectedDate,-1);renderDay()});
+$("nextDay").addEventListener("click",()=>{selectedDate=dateFrom(selectedDate,1);renderDay()});
+$("today").addEventListener("click",()=>{selectedDate=localGregorianDate();renderDay()});
+$("datePicker").addEventListener("change",e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){selectedDate=e.target.value;renderDay()}});
+$("addPerson").addEventListener("click",()=>{if(people.length>=100){$("shareStatus").textContent="V enem krogu je lahko največ 100 kod.";return}const tone=Number($("personTone").value),signIndex=Number($("personSign").value);people.push({tone,signIndex,sign:dayNames[signIndex]});renderPeople();$("shareStatus").textContent="Koda je dodana samo v ta lokalni prikaz."});
+$("clearPeople").addEventListener("click",()=>{people.splice(0,people.length);renderPeople();$("shareStatus").textContent="Lokalni seznam je počiščen."});
+$("share").addEventListener("click",async()=>{const d=calculateTzolkin(selectedDate);const di=TZOLKIN_DAY_INTERPRETATIONS[d.signIndex];const text="Tzolk'in Kolektiv · "+selectedDate+"\n"+d.combination+" · Ton "+d.tone+" · "+d.sign.meaning+"\n"+di.question+"\nKorelacija GMT "+GMT_CORRELATION+" · tradicionalni 260-dnevni koledar.";try{await navigator.clipboard.writeText(text);$("shareStatus").textContent="Dnevni zapis je kopiran."}catch{$("shareStatus").textContent=text}});
+renderDay();renderPeople();
+</script>
+</body>
+</html>

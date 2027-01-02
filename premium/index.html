@@ -145,6 +145,16 @@ td strong{color:var(--cream)}
 .membership-card .primary{margin-top:18px}
 .membership-ribbon{position:absolute;top:16px;right:17px;color:#e6d09c;font-size:9px;letter-spacing:.16em}
 .membership-footnote{font-size:11px;color:#9eafbe;margin-top:18px}
+.tier-status{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:12px 15px;border:1px solid #b99b6255;border-radius:12px;background:#d8bb7a0c;color:#d8e2ec;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tier-status strong{color:#e4c98f;font-size:12px}
+.tier-locked{position:relative;isolation:isolate}
+.tier-locked>*:not(.tier-lock-overlay){filter:blur(2.5px);opacity:.2;pointer-events:none;user-select:none}
+.tier-lock-overlay{position:absolute;z-index:5;inset:12px 0;display:grid;place-items:center;padding:22px;border:1px solid #c5a76c66;border-radius:17px;background:rgba(5,15,28,.94);backdrop-filter:blur(12px);text-align:center}
+.tier-lock-copy{max-width:460px}
+.tier-lock-copy .eyebrow{margin-bottom:9px}
+.tier-lock-copy h3{margin:0 0 9px;color:#f6eddd;font:400 clamp(22px,3vw,30px) Georgia,serif}
+.tier-lock-copy p{margin:0;color:#bdcbd7;font:13px/1.7 Georgia,serif}
+.tier-lock-level{display:inline-block;margin-top:14px;padding:7px 11px;border:1px solid #b99b6288;border-radius:30px;color:#e4c98f;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .selected-plan-summary{padding:18px 20px;margin:14px 0;border:1px solid #b89b6577;border-radius:14px;background:linear-gradient(135deg,#17364b,#0b1d2e);font:20px Georgia,serif;color:#f1dfb6}
 .selected-plan-summary small{display:block;margin-top:6px;font:11px/1.5 Arial,sans-serif;color:#b9c8d4}
 #paypal-selected-button{max-width:440px;margin:18px 0}
@@ -439,9 +449,59 @@ th,td{border-bottom-color:#52677b55;padding:14px}
   #natalWheel .wheel-aspect-native>summary strong{color:#e4c47b!important}
 }
 
+
+/* Traditional Maya Tzolk'in layer */
+.tzolkin-intro{margin:0 0 14px;padding:12px 14px;border-left:2px solid var(--gold);background:#d8bb7a0b;color:var(--muted);font-size:11px;line-height:1.65}
+.tzolkin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tzolkin-energy-card{min-width:0;padding:16px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a)}
+.tzolkin-card-label{color:var(--aqua);font-size:9px;letter-spacing:.15em;text-transform:uppercase;line-height:1.5}
+.tzolkin-card-main{display:flex;align-items:center;gap:13px;margin:12px 0}
+.tzolkin-glyph{width:76px;height:76px;object-fit:contain;flex:0 0 auto}
+.tzolkin-combination{font:26px Georgia,serif;color:var(--gold);line-height:1.2}
+.tzolkin-tone-line{display:flex;align-items:center;gap:7px;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.4}
+.tzolkin-tone-glyph{width:28px;height:28px;object-fit:contain}
+.tzolkin-energy-card p{margin:10px 0 0;color:#c8d6e2;font:12px/1.65 Georgia,serif}
+.tzolkin-cycle-note{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.tzolkin-method{margin:14px 0 0;padding:13px 15px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.65}
+.tzolkin-method strong{color:var(--gold)}
+.tzolkin-method p{margin:6px 0 0}
+@media(max-width:650px){.tzolkin-grid{grid-template-columns:1fr}.tzolkin-glyph{width:66px;height:66px}}
+
+/* Expanded BLINKITA Tzolk'in interpretation library */
+.tzolkin-insight{margin-top:12px;padding:11px 12px;border-left:2px solid var(--gold);background:#d8bb7a0b}
+.tzolkin-insight strong{display:block;color:var(--gold);font:15px Georgia,serif}
+.tzolkin-insight p{margin:7px 0;color:#d8e2ea;font:12px/1.7 Georgia,serif}
+.tzolkin-insight small,.tzolkin-reference-card small{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.6}
+.tzolkin-tone-insight{border-left-color:var(--aqua)}
+.tzolkin-tone-insight strong{color:var(--aqua)}
+.tzolkin-library{margin-top:18px;border:1px solid #8c744c88;border-radius:13px;background:#081a2b;overflow:hidden}
+.tzolkin-library-intro{padding:15px 16px;border-bottom:1px solid #52647a88}
+.tzolkin-library-intro strong{color:var(--gold);font:19px Georgia,serif}
+.tzolkin-library-intro p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+.tzolkin-library>details{border-bottom:1px solid #52647a66}
+.tzolkin-library>details:last-child{border-bottom:0}
+.tzolkin-library>details>summary{padding:14px 16px;color:#f4e6c9;font:16px Georgia,serif;cursor:pointer}
+.tzolkin-reference-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding:0 12px 14px}
+.tzolkin-reference-card{padding:13px;border:1px solid #52647a88;border-radius:11px;background:linear-gradient(145deg,#102a43,#08192a)}
+.tzolkin-reference-title{display:flex;align-items:center;gap:10px}
+.tzolkin-reference-title img{width:43px;height:43px;object-fit:contain;flex:0 0 auto}
+.tzolkin-reference-title strong{display:block;color:var(--gold);font:17px Georgia,serif}
+.tzolkin-reference-title span{display:block;margin-top:3px;color:var(--aqua);font-size:10px;line-height:1.5}
+.tzolkin-reference-card p{margin:10px 0;color:#d8e2ea;font:12px/1.7 Georgia,serif}
+@media(max-width:650px){.tzolkin-reference-grid{grid-template-columns:1fr}}
+
+
+.mv-global-nav{position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040;font:10px Arial,sans-serif}
+.mv-global-nav a{display:inline-flex;align-items:center;min-height:30px;padding:6px 9px;border:1px solid transparent;border-radius:999px;color:#dce5e8;text-decoration:none;letter-spacing:.09em;white-space:nowrap}
+.mv-global-nav a:hover,.mv-global-nav a:focus-visible{border-color:#b99b6077;color:#f1dfb6;outline:none}
+.mv-global-nav .mv-home{font:600 11px Georgia,serif;letter-spacing:.19em;color:#d8b66b}
+.mv-global-nav nav{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+@media(max-width:760px){.mv-global-nav{justify-content:center}.mv-global-nav nav{justify-content:center}.mv-global-nav a{font-size:9px;padding:6px 7px}}
+
 </style>
 </head>
 <body>
+<div class="mv-global-nav"><a class="mv-home" href="../">✦ BLINKITA MULTIVERSE</a><nav aria-label="Prehodi med svetovi"><a href="../koledar-2027.html">KOLEDAR 2027</a><a href="../planetarium/">PLANETARIUM</a><a href="../earth-stars/">EARTH STARS</a><a href="../premium/">MY STAR ORIGIN</a><a href="../my-consciousness/">MY CONSCIOUSNESS</a><a href="../horoscope/">HOROSKOP</a></nav></div>
 <header><div><div class="brand">BLINKITA · LIVING SKY</div><div style="font:400 13px Georgia,serif;color:#dce6ef;margin-top:5px">OSEBNI NEBESNI ZEMLJEVID</div></div><div class="header-note">13 OZVEZDIJ · 13 NATALNIH HIŠ</div></header>
 <main>
 <div class="eyebrow">BLINKITA 13 · PREMIUM</div>
@@ -460,17 +520,17 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <section class="membership-chooser" id="membershipChooser" aria-labelledby="membershipTitle" hidden>
 <div class="eyebrow">ZASEBNI PROSTOR · BLINKITA 13 PREMIUM</div>
 <h2 id="membershipTitle">Tvoj osebni nebesni arhiv</h2>
-<p class="lead">Odkleni prostor za svoje rojstne zemljevide, osebne profile in nadaljnje kozmične analize. Najprej izberi članstvo. Račun in plačilo uredimo v naslednjem koraku.</p>
+<p class="lead">Mesečno in letno članstvo odklepata raven BASIC. Če imaš višjo aktivno raven v povezanem BLINKITA/YOUNIQUE članstvu, jo sistem upošteva samodejno. Račun in plačilo uredimo v naslednjem koraku.</p>
 <div class="membership-cards">
 <article class="membership-card">
-<div class="eyebrow">SVOBODA PO MESECIH</div><h3>Mesečno članstvo</h3>
+<div class="eyebrow">BASIC · SVOBODA PO MESECIH</div><h3>Mesečno članstvo</h3>
 <div class="membership-price">13 € <span>/ mesec</span></div>
 <p>Prilagodljiv dostop do osebnega nebesnega arhiva. Naročnina se obnavlja mesečno.</p>
 <button class="primary choose-plan" type="button" data-plan="monthly">Izberi mesečno članstvo</button>
 </article>
 <article class="membership-card membership-card-featured">
 <div class="membership-ribbon">LETNI DOSTOP</div>
-<div class="eyebrow">CELO LETO RAZISKOVANJA</div><h3>Letno članstvo</h3>
+<div class="eyebrow">BASIC · CELO LETO RAZISKOVANJA</div><h3>Letno članstvo</h3>
 <div class="membership-price">130 € <span>/ leto</span></div>
 <p>Eno plačilo za celo leto dostopa. Naročnina se nato obnavlja letno.</p>
 <button class="primary choose-plan" type="button" data-plan="yearly">Izberi letno članstvo</button>
@@ -509,7 +569,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <section class="panel" id="natalWorkspace" aria-labelledby="formTitle" hidden>
 <div class="eyebrow">01 · VSTOPNI PODATKI</div>
 <h2 id="formTitle">Kje in kdaj si se rodil/a?</h2>
-<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
+<section class="archive-panel" id="privateArchive" aria-labelledby="archiveTitle"><div class="archive-heading"><div class="eyebrow">TVOJ OSEBNI PROSTOR</div></div><h3 id="archiveTitle">Moj zasebni arhiv</h3><p class="archive-intro">Tukaj so shranjeni tvoji rojstni profili. Odpri obstoječega, ga preimenuj ali uredi, oziroma ustvari novega v obrazcu spodaj.</p><div class="profile-list" id="profileList"><p class="empty">Tvoji rojstni profili se bodo prikazali tukaj.</p></div><h3 class="archive-subtitle" id="archivedProfileHeading" hidden>Arhivirani profili</h3><div class="profile-list" id="archivedProfileList" hidden><p class="empty">Arhivirani profili se bodo prikazali tukaj.</p></div><p class="confirm" id="profileStatus" role="status" aria-live="polite"></p></section>
 <form id="natalForm" novalidate>
 <div class="form-grid">
 <label>Ime profila<input id="profileName" name="profileName" maxlength="70" placeholder="Npr. Moj rojstni zemljevid" autocomplete="off"></label>
@@ -532,6 +592,7 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 </section>
 
 <section class="result" id="result" aria-live="polite" hidden>
+<div class="tier-status" id="tierStatus" aria-live="polite">Tvoj dostop <strong>BASIC</strong></div>
 <div class="panel">
 <div class="eyebrow">02 · TVOJ NEBESNI PODPIS</div>
 <div class="chart-hero">
@@ -543,10 +604,11 @@ th,td{border-bottom-color:#52677b55;padding:14px}
 <div class="actions"><button class="primary" id="saveProfile" type="button">Shrani rojstni profil</button><button class="secondary" id="newProfile" type="button">Nov profil</button></div><p class="confirm" id="saveStatus" role="status" aria-live="polite"></p>
 </div>
 <div class="panel"><div class="eyebrow">03 · TVOJE ASTROLOŠKO KOLO</div><h2>13 ozvezdij · 13 hiš</h2><p class="hint">Kolo poteka v nasprotni smeri urinega kazalca. Prikazuje položaje planetov, aspekte, retrogradno gibanje in meje 13 ozvezdij.</p><div id="natalWheel"></div></div>
-<div class="panel"><div class="eyebrow">04 · ASPEKTNA MATRICA</div><h2>11 nebesnih teles · njihove povezave</h2><p class="hint">Pregled konjunkcij, sekstilov, kvadratov, trigonov in opozicij. Vsaka povezava se izračuna iz dejanskega kotnega razmika med telesoma.</p><div id="natalAspectMatrix"></div></div>
- <div class="panel"><div class="eyebrow">05 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><p class="hint">Astronomsko ozvezdje uporablja uradne meje 88 ozvezdij IAU v koordinatnem sistemu B1875 in dejanske J2000 koordinate telesa. Znamenje BLINKITA 13 se izračuna ločeno po lastnih neenakih mejah sistema.</p><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Astronomsko ozvezdje</th><th>Znamenje BLINKITA 13</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
-<div class="panel" id="transitPanelSection"><div class="eyebrow">06 · TVOJE NEBO ZDAJ</div><h2>Tranziti na tvoj rojstni zemljevid</h2><p class="hint">Kje so planeti danes in katera področja tvojega osebnega zemljevida trenutno aktivirajo.</p><div id="transitPanel"></div></div>
-<div class="panel"><div class="eyebrow">07 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
+<div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">04 · TRADICIONALNI TZOLK’IN</div><h2>Tvoj rojstni dan in živi 260-dnevni cikel</h2><p class="hint">Tradicionalna kombinacija tona in dnevnega imena, rojstna simbolika ter osebna dnevna kombinacija. Ta koledarska plast ostaja ločena od astronomskega zemljevida BLINKITA 13.</p><div id="tzolkinPanel" aria-live="polite"></div></div>
+<div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">05 · ASPEKTNA MATRICA</div><h2>11 nebesnih teles · njihove povezave</h2><p class="hint">Pregled konjunkcij, sekstilov, kvadratov, trigonov in opozicij. Vsaka povezava se izračuna iz dejanskega kotnega razmika med telesoma.</p><div id="natalAspectMatrix"></div></div>
+ <div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">06 · PLANETI V 13 OZVEZDJIH</div><h2>Planetarni položaji</h2><p class="hint">Astronomsko ozvezdje uporablja uradne meje 88 ozvezdij IAU v koordinatnem sistemu B1875 in dejanske J2000 koordinate telesa. Znamenje BLINKITA 13 se izračuna ločeno po lastnih neenakih mejah sistema.</p><div class="table-wrap"><table><thead><tr><th>Nebesno telo</th><th>Astronomsko ozvezdje</th><th>Znamenje BLINKITA 13</th><th>Natalna hiša</th><th>Tematika</th></tr></thead><tbody id="planetRows"></tbody></table></div></div>
+<div class="panel" id="transitPanelSection" data-min-tier="ADVANCED"><div class="eyebrow">07 · TVOJE NEBO ZDAJ</div><h2>Tranziti na tvoj rojstni zemljevid</h2><p class="hint">Kje so planeti danes in katera področja tvojega osebnega zemljevida trenutno aktivirajo.</p><div id="transitPanel"></div></div>
+<div class="panel" data-min-tier="ADVANCED"><div class="eyebrow">08 · TVOJIH 13 HIŠ</div><h2>Osebno zaporedje hiš</h2><p class="hint">Prva hiša se začne v ozvezdju Ascendenta. Zaporedje BLINKITA izvora, ki se začne v Strelcu, ostaja ločena referenčna plast.</p><div class="house-list" id="houseList"></div></div>
 </section>
 
 </main>
@@ -579,12 +641,36 @@ import { renderNatalAspectMatrix } from "../assets/planetarium/js/natal-aspects.
 import { renderCurrentTransits } from "../assets/planetarium/js/natal-transits.js";
 import { resolveBirthLocalTime, resolveSavedBirthInstant } from "../assets/planetarium/js/natal-timezone.js";
 import { houseMeanings, planetThemes, zodiacMeanings } from "../assets/planetarium/js/natal-interpretations.js";
+import { renderTzolkin } from "../assets/planetarium/js/tzolkin.js";
 const $=id=>document.getElementById(id);
 const supabaseUrl="https://cwwunvwrtyxaemsywava.supabase.co";
 const supabasePublicKey="sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt";
 const db=window.supabase.createClient(supabaseUrl,supabasePublicKey);
 const gateStatus=$("authStatus");
 let currentSessionUserId=null,currentProfileId=null,lastChart=null,profileLoadSequence=0,profileOpenSequence=0,openingProfileId=null,profileSaveInProgress=false,premiumAccessSequence=0;let premiumFormStateReady=false;
+const accessTierRank={BASIC:1,ADVANCED:2,PREMIUM:3,VIP:4};
+let currentAccessTier="BASIC";
+function applyMembershipTier(tier){
+ const normalized=String(tier||"BASIC").trim().toUpperCase();
+ currentAccessTier=accessTierRank[normalized]?normalized:"BASIC";
+ const status=$("tierStatus");
+ if(status)status.innerHTML='Tvoj dostop <strong>'+currentAccessTier+'</strong>';
+ document.querySelectorAll("#result [data-min-tier]").forEach(panel=>{
+  const required=String(panel.dataset.minTier||"ADVANCED").toUpperCase();
+  const locked=(accessTierRank[currentAccessTier]||1)<(accessTierRank[required]||2);
+  panel.classList.toggle("tier-locked",locked);
+  let overlay=panel.querySelector(":scope > .tier-lock-overlay");
+  if(locked&&!overlay){
+   overlay=document.createElement("div");
+   overlay.className="tier-lock-overlay";
+   overlay.setAttribute("role","note");
+   overlay.innerHTML='<div class="tier-lock-copy"><div class="eyebrow">ZASEBNI NEBESNI ARHIV</div><h3>Ta del pripada ravni '+required+'</h3><p>Vsebina je del razširjene osebne analize. Tvoja trenutna raven dostopa je '+currentAccessTier+'.</p><span class="tier-lock-level">Vključeno v '+required+' in višjih ravneh</span></div>';
+   panel.appendChild(overlay);
+  }else if(!locked&&overlay){
+   overlay.remove();
+  }
+ });
+}
 function authMessage(message){gateStatus.textContent=message}
 function emailRedirectUrl(){
  const target=new URL("/premium/",window.location.origin);
@@ -732,6 +818,7 @@ async function refreshPremiumAccess(){
   }
   $("authSignOut").hidden=!session;$("openPrivateArchive").hidden=true;
   if(!session){
+   applyMembershipTier("BASIC");
    currentSessionUserId=null;currentProfileId=null;lastChart=null;
    clearPrivateChartView();
    $("accountFields").hidden=false;
@@ -748,6 +835,7 @@ async function refreshPremiumAccess(){
   }
   const isOwner=String(session.user.email||"").trim().toLowerCase()==="blanka.thomas11@gmail.com";
   if(isOwner){
+   applyMembershipTier("VIP");
    $("membershipOffer").hidden=true;$("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
    $("authSignOut").hidden=false;$("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
    authMessage("Lastniški dostop BLINKITA 13 je aktiven. Dobrodošla v svojem osebnem nebesnem arhivu.");
@@ -757,6 +845,7 @@ async function refreshPremiumAccess(){
   if(requestId!==premiumAccessSequence)return;
   if(membershipError)throw membershipError;
   if(!membership?.length){
+   applyMembershipTier("BASIC");
    currentProfileId=null;lastChart=null;
    clearPrivateChartView();
    $("entryChoice").hidden=true;$("accountFields").hidden=true;$("natalWorkspace").hidden=true;
@@ -771,12 +860,26 @@ async function refreshPremiumAccess(){
    renderSelectedPayPalButton(session);
    return;
   }
+  let resolvedTier="BASIC";
+  const {data:youniqueRows,error:youniqueError}=await db.from("younique_memberships").select("plan,status,current_period_end").eq("user_id",session.user.id).eq("status","active");
+  if(youniqueError){
+   console.warn("Povezane ravni članstva trenutno niso dosegljive; uporabljen je dostop BASIC.",youniqueError);
+  }else{
+   const now=Date.now();
+   for(const row of (youniqueRows||[])){
+    const stillActive=!row.current_period_end||new Date(row.current_period_end).getTime()>now;
+    const candidate=String(row.plan||"").trim().toUpperCase();
+    if(stillActive&&accessTierRank[candidate]&&accessTierRank[candidate]>accessTierRank[resolvedTier])resolvedTier=candidate;
+   }
+  }
+  applyMembershipTier(resolvedTier);
   $("entryChoice").hidden=true;$("authGate").hidden=false;$("accountFields").hidden=true;
-  authMessage("Članstvo BLINKITA 13 je aktivno. Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
+  authMessage("Članstvo BLINKITA 13 je aktivno. Tvoja raven dostopa: "+resolvedTier+". Dobrodošel/dobrodošla v svojem osebnem nebesnem arhivu.");
   $("openPrivateArchive").hidden=false;$("natalWorkspace").hidden=false;$("result").hidden=true;
   await loadProfiles();
  }catch(error){
   if(requestId!==premiumAccessSequence)return;
+  applyMembershipTier("BASIC");
   currentSessionUserId=null;currentProfileId=null;lastChart=null;openingProfileId=null;
   profileOpenSequence++;profileLoadSequence++;
   clearPrivateChartView();
@@ -989,90 +1092,103 @@ $("clearForm").addEventListener("click",()=>{
  clearPrivateChartView();
  $("profileName").focus();
 });
+function formatProfileError(error){
+ if(error instanceof Error&&typeof error.message==="string"&&error.message.trim()&&error.message!=="[object Object]")return error.message;
+ if(typeof error==="string"&&error.trim())return error;
+ if(error&&typeof error==="object"){
+  const detail=error.message??error.error??error.details??error.hint;
+  if(typeof detail==="string"&&detail.trim())return detail;
+  try{return JSON.stringify(error)}catch{return "Neznana strukturirana napaka."}
+ }
+ return String(error??"Neznana napaka.");
+}
+async function profileApiRequest(path,method="GET",body){
+ const {data:{session},error}=await db.auth.getSession();if(error)throw new Error(formatProfileError(error));
+ if(!session?.access_token)throw new Error("Prijava je potekla. Ponovno se prijavi v BLINKITA račun.");
+ const response=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,Accept:"application/json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(formatProfileError(result.error??result.message??("Zahteva za profil ni uspela (HTTP "+response.status+").")));
+ return result;
+}
 async function loadProfiles(){
- const requestId=++profileLoadSequence;
- const userId=currentSessionUserId;
- const list=$("profileList");
- $("profileStatus").textContent="Nalagam shranjene profile …";
- const {data,error}=await db.from("natal_profiles").select("id,profile_name,birth_date,birth_local_time,birth_place,latitude,longitude,time_zone,birth_utc_offset_minutes,birth_utc_offset_seconds,birth_utc_datetime,natal_model_version,boundary_data_version,time_scale_metadata,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false});
+ const requestId=++profileLoadSequence,userId=currentSessionUserId,list=$("profileList");
+ $("profileStatus").textContent="Nalagam shranjene profile …";let data=[],activeProfileId=null,archived=[];
+ try{
+  const response=await profileApiRequest("/api/profiles?app_key=my-star-origin");data=response.profiles||[];
+  const active=await profileApiRequest("/api/profile?app_key=my-star-origin");activeProfileId=active.profile?.id||null;
+  const archivedResponse=await profileApiRequest("/api/profiles?app_key=my-star-origin&include_archived=true");archived=archivedResponse.profiles||[];
+ }catch(error){if(requestId===profileLoadSequence&&userId===currentSessionUserId){list.replaceChildren();$("profileStatus").textContent="Arhiva trenutno ni mogoče naložiti: "+formatProfileError(error);}return;}
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
- if(error){list.replaceChildren();$("profileStatus").textContent="Profilov še ni mogoče naložiti. Preveri, ali je bila migracija natal_profiles že uporabljena v Supabase. Podrobnost: "+error.message;return}
- if(!data?.length){list.innerHTML='<p class="empty">Še nimaš shranjenih rojstnih profilov. Izračunaj zemljevid in izberi »Shrani rojstni profil«.</p>';$("profileStatus").textContent="Profile vidiš samo ti, ko si prijavljen/a v svoj račun.";return}
  const fragment=document.createDocumentFragment();
+ if(!data.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Trenutno nimaš aktivnih rojstnih profilov.";fragment.append(empty);}
  data.forEach(profile=>{
   const item=document.createElement("div");item.className="profile-item";
-  const info=document.createElement("div");const title=document.createElement("strong");title.textContent=profile.profile_name;
-  const detail=document.createElement("small");detail.textContent=profile.birth_date+" · "+profile.birth_place;
+  const info=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
+  title.textContent=profile.profile_name;detail.textContent=profile.birth_date+" · "+profile.birth_place+(profile.id===activeProfileId?" · trenutno uporabljen v tem svetu":"");
   info.append(title,detail);
   const actions=document.createElement("div");actions.className="profile-actions";
-  const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));
-  const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));
-  const del=document.createElement("button");del.type="button";del.textContent="Izbriši";del.addEventListener("click",()=>deleteSavedProfile(profile));
-  actions.append(open,rename,del);item.append(info,actions);fragment.append(item);
+  const open=document.createElement("button");open.type="button";open.textContent="Odpri";open.addEventListener("click",()=>openSavedProfile(profile));actions.append(open);
+  if(profile.is_owner||profile.permission_level==="edit"){const rename=document.createElement("button");rename.type="button";rename.textContent="Preimenuj";rename.addEventListener("click",()=>renameSavedProfile(profile));actions.append(rename);}
+  if(profile.is_owner){const archive=document.createElement("button");archive.type="button";archive.textContent="Arhiviraj";archive.addEventListener("click",()=>deleteSavedProfile(profile));actions.append(archive);}
+  item.append(info,actions);fragment.append(item);
  });
  if(requestId!==profileLoadSequence||userId!==currentSessionUserId)return;
  list.replaceChildren(fragment);
- $("profileStatus").textContent=data.length+" shranjenih profilov · zasebni arhiv";
+ const archivedList=$("archivedProfileList"),archivedHeading=$("archivedProfileHeading");
+ if(archivedList){
+  const archivedFragment=document.createDocumentFragment();
+  archived.forEach(profile=>{
+   const item=document.createElement("div");item.className="profile-item";
+   const info=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
+   title.textContent=profile.profile_name;detail.textContent=profile.birth_date+" · "+profile.birth_place+" · arhiviran "+(profile.archived_at?new Date(profile.archived_at).toLocaleDateString():"");
+   info.append(title,detail);
+   const actions=document.createElement("div");actions.className="profile-actions";
+   const restore=document.createElement("button");restore.type="button";restore.textContent="Obnovi";restore.addEventListener("click",()=>restoreSavedProfile(profile));actions.append(restore);
+   item.append(info,actions);archivedFragment.append(item);
+  });
+  archivedList.replaceChildren(archivedFragment);
+  const hasArchivedProfiles=archived.length>0;
+  archivedList.hidden=!hasArchivedProfiles;
+  if(archivedHeading)archivedHeading.hidden=!hasArchivedProfiles;
+ }
+ $("profileStatus").textContent=data.length+" aktivnih · "+archived.length+" arhiviranih profilov";
+ const activeProfile=data.find(profile=>profile.id===activeProfileId);
+ if(activeProfile&&currentProfileId!==activeProfile.id&&openingProfileId!==activeProfile.id){
+  await openSavedProfile(activeProfile);
+ }
+}
+async function restoreSavedProfile(profile){
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
+ if(!confirm("Obnovim profil »"+profile.profile_name+"« v aktivni zasebni arhiv?"))return;
+ if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+ try{
+  await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"/restore","POST");
+  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+  $("profileStatus").textContent="Profil je obnovljen.";await loadProfiles();
+ }catch(error){if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Profila ni bilo mogoče obnoviti: "+error.message;}
 }
 async function renameSavedProfile(profile){
- const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
- if(!userId)return;
- const next=prompt("Novo ime rojstnega profila:",profile.profile_name);
- if(next===null)return;
- const name=next.trim();
- if(!name||name.length>70){
-  if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 70 znakov.";
-  return;
- }
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
+ const next=prompt("Novo ime rojstnega profila:",profile.profile_name);if(next===null)return;
+ const name=next.trim();if(!name||name.length>70){$("profileStatus").textContent="Ime profila mora vsebovati od 1 do 70 znakov.";return;}
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- const {data,error}=await db.from("natal_profiles").update({profile_name:name,updated_at:new Date().toISOString()}).eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
- if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- if(error){
-  $("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;
-  return;
- }
- if(!data){
-  $("profileStatus").textContent="Profila ni bilo mogoče najti v trenutnem zasebnem arhivu. Osvežujem seznam …";
-  await loadProfiles();
-  return;
- }
- if(currentProfileId===profile.id)$("profileName").value=name;
- await loadProfiles();
+ try{await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"?app_key=my-star-origin","PATCH",{...profile,profile_name:name});
+  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+  if(currentProfileId===profile.id)$("profileName").value=name;await loadProfiles();
+ }catch(error){if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Profila ni bilo mogoče preimenovati: "+error.message;}
 }
 async function deleteSavedProfile(profile){
- const userId=currentSessionUserId,accessSequence=premiumAccessSequence;
- if(!userId)return;
- if(!confirm("Izbrišem rojstni profil »"+profile.profile_name+"«? Tega dejanja ni mogoče razveljaviti."))return;
+ const userId=currentSessionUserId,accessSequence=premiumAccessSequence;if(!userId)return;
+ if(!confirm("Arhiviram rojstni profil »"+profile.profile_name+"«? Zgodovina ostane ohranjena."))return;
  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- const {data,error}=await db.from("natal_profiles").delete().eq("id",profile.id).eq("user_id",userId).select("id").maybeSingle();
- if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
- if(error){$("profileStatus").textContent="Profila ni bilo mogoče izbrisati: "+error.message;return}
- if(!data){
-  $("profileStatus").textContent="Profila ni bilo mogoče najti v trenutnem zasebnem arhivu. Osvežujem seznam …";
-  await loadProfiles();
-  return;
- }
- const wasOpen=currentProfileId===profile.id;
- const wasOpening=openingProfileId===profile.id;
- if(wasOpen||wasOpening){
-  profileOpenSequence++;
-  openingProfileId=null;
-  currentProfileId=null;
-  $("saveProfile").textContent="Shrani rojstni profil";
-  if(!profileSaveInProgress)$("saveProfile").disabled=false;
-  if(wasOpen){
-   $("saveStatus").textContent="Profil je izbrisan iz arhiva. Trenutni zemljevid ostaja prikazan kot neshranjena kopija; če ga želiš obdržati, ga lahko shraniš znova.";
-  }else{
-   lastChart=null;
-   selectedPlace=null;
-   selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;
-   form.reset();
-   results.hidden=true;
-   $("result").classList.remove("visible");
-   $("saveStatus").textContent="Profil je bil izbrisan, preden se je odprl. Izberi drug profil ali ustvari novega.";
-  }
- }
- await loadProfiles();
+ try{await profileApiRequest("/api/profiles/"+encodeURIComponent(profile.id)+"?app_key=my-star-origin","DELETE");
+  if(userId!==currentSessionUserId||accessSequence!==premiumAccessSequence)return;
+  const wasOpen=currentProfileId===profile.id,wasOpening=openingProfileId===profile.id;
+  if(wasOpen||wasOpening){profileOpenSequence++;openingProfileId=null;currentProfileId=null;$("saveProfile").textContent="Shrani rojstni profil";if(!profileSaveInProgress)$("saveProfile").disabled=false;
+   if(wasOpen)$("saveStatus").textContent="Profil je arhiviran. Trenutni zemljevid ostaja prikazan kot neshranjena kopija.";
+   else{lastChart=null;selectedPlace=null;selectedBirthUtcOffsetMinutes=null;selectedBirthUtcOffsetSeconds=null;form.reset();results.hidden=true;$("result").classList.remove("visible");$("saveStatus").textContent="Profil je arhiviran. Izberi drug profil ali ustvari novega.";}
+  }await loadProfiles();
+ }catch(error){if(userId===currentSessionUserId&&accessSequence===premiumAccessSequence)$("profileStatus").textContent="Profila ni bilo mogoče arhivirati: "+error.message;}
 }
 async function openSavedProfile(profile){
  const requestId=++profileOpenSequence;
@@ -1089,6 +1205,7 @@ async function openSavedProfile(profile){
  $("placeSearch").value=profile.birth_place;$("latitude").value=profile.latitude;$("longitude").value=profile.longitude;
  $("timeZone").value=profile.time_zone;selectedPlace={label:profile.birth_place,lat:Number(profile.latitude),lon:Number(profile.longitude),timeZone:profile.time_zone};
  const formSnapshot={profileName:$("profileName").value,birthDate:$("birthDate").value,birthTime:$("birthTime").value,placeSearch:$("placeSearch").value,latitude:$("latitude").value,longitude:$("longitude").value,timeZone:$("timeZone").value,place:{...selectedPlace}};
+ let openStage="rekonstrukcija lokalnega rojstnega časa";
  try{
   const hasSavedUtcInstant=typeof profile.birth_utc_datetime==="string"&&profile.birth_utc_datetime.length>0;
   const resolved=hasSavedUtcInstant?{timeZone:profile.time_zone}:resolveBirthLocalTime(profile.birth_date,String(profile.birth_local_time).slice(0,5),profile.time_zone);
@@ -1107,10 +1224,12 @@ async function openSavedProfile(profile){
   const selectedCandidate=savedCandidate||resolved.selected;
   selectedBirthUtcOffsetMinutes=selectedCandidate.utcOffsetMinutes;selectedBirthUtcOffsetSeconds=selectedCandidate.utcOffsetSeconds;
   formSnapshot.utcOffset=selectedBirthUtcOffsetMinutes;formSnapshot.utcOffsetSeconds=selectedBirthUtcOffsetSeconds;
+  openStage="izračun astronomskega rojstnega zemljevida";
   const chart=calculateNatalChart({date:profile.birth_date,time:String(profile.birth_local_time).slice(0,5),latitude:Number(profile.latitude),longitude:Number(profile.longitude),utcOffsetHours:selectedCandidate.utcOffsetHours});
   chart.savedTimeScaleMetadata=profile.time_scale_metadata&&typeof profile.time_scale_metadata==="object"?profile.time_scale_metadata:null;
   if(hasSavedUtcInstant&&chart.utc!==savedInstant.utc)throw new Error("Izračunani UTC-trenutek se ne ujema s shranjenim rojstnim trenutkom. Profil sem ustavila zaradi varnosti.");
-  try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=ephemerisError.message}
+  openStage="dopolnitev položajev z NASA/JPL Horizons";
+  try{await enrichChartWithJplEphemerides(chart)}catch(ephemerisError){chart.ephemerisWarning=formatProfileError(ephemerisError)}
   const requestIsCurrent=()=>requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence;
   if(!requestIsCurrent())return;
   const formIsUnchanged=$("profileName").value===formSnapshot.profileName&&$("birthDate").value===formSnapshot.birthDate&&$("birthTime").value===formSnapshot.birthTime&&$("placeSearch").value===formSnapshot.placeSearch&&$("latitude").value===formSnapshot.latitude&&$("longitude").value===formSnapshot.longitude&&$("timeZone").value===formSnapshot.timeZone&&selectedPlace?.label===formSnapshot.place.label&&selectedPlace?.lat===formSnapshot.place.lat&&selectedPlace?.lon===formSnapshot.place.lon&&selectedBirthUtcOffsetMinutes===formSnapshot.utcOffset&&selectedBirthUtcOffsetSeconds===formSnapshot.utcOffsetSeconds;
@@ -1120,16 +1239,21 @@ async function openSavedProfile(profile){
    $("saveStatus").textContent="Podatki obrazca so se med odpiranjem spremenili. Izračun starega profila ni bil prikazan. Ko končaš urejanje, izračunaj nov zemljevid.";
    return;
   }
+  openStage="shranjevanje aktivnega profila";
+  await profileApiRequest("/api/profile/active","POST",{app_key:"my-star-origin",profile_id:profile.id});
   currentProfileId=profile.id;lastChart=chart;
+  openStage="izris osebnega zemljevida";
   renderChart(chart,profile.profile_name,resolved.timeZone,selectedCandidate.utcOffsetHours);
   $("saveProfile").textContent="Posodobi shranjeni profil";
   $("saveStatus").textContent="Odprt profil: "+profile.profile_name+"."+(profile.birth_date<"1970-01-01"?" Zgodovinski čas pred 1970 je bil rekonstruiran po pravilih IANA, ki so za to obdobje lahko nepopolna ali krajevno neustrezna; shranjeni UTC-trenutek je ohranjen.":"");
+  await loadProfiles();
  }catch(error){
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
    openingProfileId=null;currentProfileId=null;lastChart=null;
    $("saveProfile").textContent="Shrani rojstni profil";
    $("result").hidden=true;$("result").classList.remove("visible");
-   $("profileStatus").textContent="Profila ni bilo mogoče ponovno izračunati: "+error.message;
+   console.error("[MY STAR ORIGIN] Profile open failed at stage: "+openStage,error);
+   $("profileStatus").textContent="Profila ni bilo mogoče odpreti ("+openStage+"): "+formatProfileError(error);
   }
  }finally{
   if(requestId===profileOpenSequence&&userId===currentSessionUserId&&accessSequence===premiumAccessSequence){
@@ -1155,16 +1279,13 @@ async function saveCurrentProfile(){
  $("saveProfile").disabled=true;
  $("saveStatus").textContent="Shranjujem rojstni profil …";
  try{
-  let result;
-  if(targetProfileId)result=await db.from("natal_profiles").update(payload).eq("id",targetProfileId).eq("user_id",userId).select("id").single();
-  else result=await db.from("natal_profiles").insert(payload).select("id").single();
-  if(result.error){
-   if(viewIsUnchanged())$("saveStatus").textContent="Shranjevanje ni uspelo. Preveri, ali je migracija natal_profiles nameščena in ali ima račun aktivno Premium članstvo. Podrobnost: "+result.error.message;
-   return;
-  }
+  let saved;
+  if(targetProfileId){const response=await profileApiRequest("/api/profiles/"+encodeURIComponent(targetProfileId)+"?app_key=my-star-origin","PATCH",payload);saved=response.profile;}
+  else{const response=await profileApiRequest("/api/profiles","POST",{...payload,profile_type:"self",app_key:"my-star-origin"});saved=response.profile;}
   if(userId!==currentSessionUserId)return;
   if(viewIsUnchanged()){
-   currentProfileId=result.data.id;
+   currentProfileId=saved.id;
+   await profileApiRequest("/api/profile/active","POST",{app_key:"my-star-origin",profile_id:saved.id});
    $("saveProfile").textContent="Posodobi shranjeni profil";
    $("saveStatus").textContent="Rojstni profil je varno shranjen v tvojem zasebnem arhivu.";
   }else{
@@ -1310,6 +1431,7 @@ function renderChart(chart,profileName,timeZone,offset){
  $("ephemerisInfo").hidden=true;
  $("ephemerisInfo").textContent="";
  renderTimeScaleInfo(chart);
+ renderTzolkin($( "tzolkinPanel" ),chart.date);
 
  const houseByBody={};chart.houses.forEach((house,index)=>house.planets.forEach(p=>houseByBody[p.body]=index+1));
  renderNatalWheel(chart,$("natalWheel"),$("wheelDetail"));

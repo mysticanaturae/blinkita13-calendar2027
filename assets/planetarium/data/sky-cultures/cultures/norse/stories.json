@@ -1,0 +1,105 @@
+{
+  "title": "Nordijsko nebo",
+  "eyebrow": "NEBESKO ZNANJE · STAROSKANDINAVSKO IZROČILO",
+  "intro": "Nebo severa je bilo hkrati koledar, orientacija in prostor pripovedi. Stare nordijske pesmi govorijo o nastanku Sonca, Lune in zvezd, islandski zapisi pa o ljudeh, ki so opazovali gibanje nebesnih teles in po njem merili čas. Vendar se je ohranilo presenetljivo malo neposrednih opisov staroskandinavskih ozvezdij. Zato to poglavje ločuje med tem, kar pripovedujejo srednjeveški viri, kar kaže zgodovina opazovanja in kar je sodobna raziskovalna rekonstrukcija.",
+  "stories": [
+    {
+      "title": "Iskre iz Muspellheima · nastanek zvezd",
+      "text": "V Snorrijevi Eddi je opisano, kako so bogovi iz lobanje velikana Ymirja ustvarili nebesni svod. Iskre iz ognjenega sveta Muspellheim so nato postavili na nebo kot zvezde in jim določili mesta ter poti. To ni astronomski zemljevid, temveč mitološka razlaga reda na nebu: svetloba ima izvor, prostor in gibanje. Zvezde so del urejenega kozmosa, ki so ga bogovi oblikovali iz prvobitnega sveta.",
+      "sources": [
+        {
+          "label": "Snorri Sturluson · Prose Edda, Gylfaginning",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "label": "Christian Etheridge · A Systematic Re-evaluation of the Sources of Old Norse Astronomy",
+          "url": "http://www.cultureandcosmos.org/pdfs/16/Etheridge_INSAPVII_Old_Norse_Astronomy.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Sól in Máni · Sonce in Luna na svojih poteh",
+      "text": "V nordijski mitologiji sta Sonce, Sól, in Luna, Máni, poosebljeni nebesni bitji. V pripovedih potujeta po nebu, njuno gibanje pa je povezano z menjavanjem dneva, noči in časa. V pesmih in prozi se pojavljajo tudi volkovi, ki ju zasledujejo, ter pripoved o njunem končnem požrtju ob Ragnaröku. Takšne zgodbe so mitološki jezik za redne in hkrati mogočne pojave, ki jih je človek vsak dan opazoval nad obzorjem.",
+      "sources": [
+        {
+          "label": "Snorri Sturluson · Prose Edda, Gylfaginning",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "label": "The Poetic Edda · Völuspá",
+          "url": "https://www.sacred-texts.com/neu/poe/poe03.htm"
+        }
+      ]
+    },
+    {
+      "title": "Yggdrasil · drevo, ki povezuje svetove",
+      "text": "Yggdrasil je mogočno drevo, ki v nordijski kozmologiji povezuje različne svetove. Njegove korenine segajo v globine, veje pa se razprostirajo nad svetom bogov in ljudi. Drevo je podoba kozmične povezanosti in osi sveta, ne pa zgodovinsko potrjeno ozvezdje ali zvezdni zemljevid. V pripovedih o severnem svetu je prav ta razlika dragocena: simbol neba ni nujno opis dejanske razporeditve zvezd.",
+      "sources": [
+        {
+          "label": "Snorri Sturluson · Prose Edda, Gylfaginning",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "label": "Oxford Academic · Dictionary of Nature Myths: Yggdrasil",
+          "url": "https://academic.oup.com/book/50082/chapter-abstract/422524388"
+        }
+      ]
+    },
+    {
+      "title": "Star-Oddi · človek, ki je meril Sonce",
+      "text": "Islandski opazovalec Stjörnu-Oddi Helgason, znan kot Star-Oddi, je živel približno na prehodu iz 11. v 12. stoletje. Z njim je povezano besedilo Oddatala, ki opisuje spreminjanje višine opoldanskega Sonca ter smeri njegovega vzhoda in zahoda skozi leto. Takšna opažanja so bila praktična: pomagala so razumeti letni čas in dolžino dneva na visokih severnih širinah. Star-Oddi je lep opomnik, da je bila astronomija pogosto zelo konkretna dejavnost. Človek je pogledal v nebo, ker je hotel vedeti, kdaj se bo dan spet podaljšal.",
+      "sources": [
+        {
+          "label": "Christian Etheridge · A Systematic Re-evaluation of the Sources of Old Norse Astronomy",
+          "url": "http://www.cultureandcosmos.org/pdfs/16/Etheridge_INSAPVII_Old_Norse_Astronomy.pdf"
+        },
+        {
+          "label": "Fysikk for Fakirer · Norse sky culture",
+          "url": "https://www.ntnu.no/blogger/fysikkforfakirer/2026/01/17/norse-sky-culture/"
+        }
+      ]
+    },
+    {
+      "title": "Fiskikarlar · ribiči v Orionovem pasu?",
+      "text": "V srednjeveškem islandskem rokopisu GKS 1812 4to se pojavlja izraz fiskikarlar, ribiči, ki ga novejša raziskava povezuje s tremi zvezdami Orionovega pasu. Avtor predlaga, da bi se podoba lahko navezovala na Thorovo legendarno ribolovno odpravo. To je zanimiva in obetavna razlaga, vendar ostaja raziskovalna interpretacija, ne nesporno potrjeno starodavno ime ozvezdja. Prav zato jo predstavljamo kot odprto vprašanje: kako so ljudje severa v znanih zvezdnih vzorcih prepoznavali svoje zgodbe in vsakdanje življenje?",
+      "sources": [
+        {
+          "label": "Ryan Eckerson · Orion: a celestial actor on the stage of Norse Mythology (2025)",
+          "url": "https://periodicos.ufpb.br/index.php/scandia/en/article/view/76291"
+        },
+        {
+          "label": "Christian Etheridge · A Systematic Re-evaluation of the Sources of Old Norse Astronomy",
+          "url": "http://www.cultureandcosmos.org/pdfs/16/Etheridge_INSAPVII_Old_Norse_Astronomy.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Plovba po nebu in Soncu · severnjaška orientacija",
+      "text": "Severni pomorščaki so morali razumeti veter, tokove, obalo, vreme in spreminjanje dnevne svetlobe. Sonce in zvezde so bili del širšega navigacijskega znanja, vendar arheološki dokazi o posebnih navigacijskih instrumentih iz vikinške dobe ostajajo skopi. Viking Ship Museum opozarja, da uporabe sončnega kamna za določanje položaja Sonca ni mogoče potrditi z najdbami. Zgodbe o njem so zanimive, a ne dokazujejo, da je bil tak pripomoček običajna navigacijska naprava. Zgodovinska plovba je bila verjetno predvsem mojstrstvo opazovanja in izkušenj.",
+      "sources": [
+        {
+          "label": "Viking Ship Museum · Instrument navigation in the Viking Age?",
+          "url": "https://www.vikingeskibsmuseet.dk/en/professions/education/knowledge-of-sailing/instrument-navigation-in-the-viking-age"
+        },
+        {
+          "label": "Christian Etheridge · A Systematic Re-evaluation of the Sources of Old Norse Astronomy",
+          "url": "http://www.cultureandcosmos.org/pdfs/16/Etheridge_INSAPVII_Old_Norse_Astronomy.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Islandski koledar · čas po naravnih znamenjih",
+      "text": "V Íslendingabók je opisana koledarska reforma, ki jo tradicionalno povezujemo z letom 955. Islandski koledar je moral uskladiti štetje tednov in letnih časov z razmerami na severu, kjer se dolžina dneva dramatično spreminja. Opazovanje Sonca, sezonskih znamenj in neba je bilo del širšega sistema merjenja časa. Ohranjenih zapisov ni dovolj, da bi lahko rekonstruirali vsak detajl starega koledarja, vendar viri kažejo, da so bile astronomske spremembe pomembne za njegovo delovanje.",
+      "sources": [
+        {
+          "label": "Christian Etheridge · A Systematic Re-evaluation of the Sources of Old Norse Astronomy",
+          "url": "http://www.cultureandcosmos.org/pdfs/16/Etheridge_INSAPVII_Old_Norse_Astronomy.pdf"
+        },
+        {
+          "label": "Fysikk for Fakirer · Norse sky culture",
+          "url": "https://www.ntnu.no/blogger/fysikkforfakirer/2026/01/17/norse-sky-culture/"
+        }
+      ]
+    }
+  ]
+}

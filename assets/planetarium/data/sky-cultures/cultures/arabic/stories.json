@@ -1,0 +1,123 @@
+{
+  "title": "Arabsko nebo",
+  "eyebrow": "ARABSKA NEBESNA IZROČILA · PUŠČAVSKA POT IN ZVEZDNI KATALOGI",
+  "intro": "Arabska nebesna tradicija ni ena sama zgodba. Vključuje lokalna beduinska znanja o zvezdah, letnih časih in vremenu, pa tudi učenost astronomov, ki so prevajali, opazovali, računali in ustvarjali zvezdne atlase. Med njima je potekal živ dialog. Imena in podobe so se spreminjali po pokrajinah, jezikih in obdobjih; zato bomo razlikovali med ljudskim izročilom Arabskega polotoka in znanstveno astronomijo širšega islamskega sveta.",
+  "stories": [
+    {
+      "title": "Anwāʾ · Ko zvezde napovedujejo vreme",
+      "text": "V tradicionalnem arabskem znanju je bil sistem anwāʾ povezan z zahajanjem določenih zvezd ali skupin ob mraku in heliakalnim vzhajanjem njihovih nasprotnih zvezd. Ti prehodi so označevali dele leta, pomagali spremljati sezonske spremembe in napovedovati obdobja dežja. Poznavanje anwāʾ je bilo dragoceno za skupnosti, katerih življenje je bilo odvisno od pašnikov, vodnih virov in vremena. Zvezde niso bile vremenska napoved v današnjem meteorološkem smislu, temveč koledar iz opazovanja narave.",
+      "sources": [
+        {
+          "label": "Cambridge · Islamic Science and Engineering, Astronomy",
+          "url": "https://www.cambridge.org/core/books/abs/islamic-science-and-engineering/astronomy/A89FD3E25FBF8AF6CE298C45032231EF"
+        },
+        {
+          "label": "Clinton Bailey · Bedouin star-lore in Sinai and the Negev",
+          "url": "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/bedouin-starlore-in-sinai-and-the-negev/BF500F5E39B36BE80C150725F205D147"
+        }
+      ]
+    },
+    {
+      "title": "Manāzil al-Qamar · Osemindvajset Luninih postaj",
+      "text": "V arabskem astronomskem izročilu je Luna potovala skozi osemindvajset postaj, manāzil al-qamar. Vsaka postaja je bila povezana z določenim zvezdnim območjem, ki ga je bilo mogoče prepoznati na nočnem nebu. Sistem je pomagal spremljati lunin mesec in se je uporabljal v koledarskem, vremenskem ter astrološkem znanju. Podoben sistem lunarnih postaj je poznalo več azijskih kultur, zato ne gre za izključno arabsko iznajdbo, temveč za tradicijo, ki se je razvijala v širši mreži izmenjave znanja.",
+      "sources": [
+        {
+          "label": "James D. H. Hill · Astronomy, Islamic Science and Engineering",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/9781474469135-006/html"
+        },
+        {
+          "label": "Fred Espenak · Arabic Lunar Mansions (NASA/GSFC archive)",
+          "url": "https://eclipse.gsfc.nasa.gov/SEhelp/moonmansion.html"
+        }
+      ]
+    },
+    {
+      "title": "Al-Thurayyā · Plejade, drobna skupina svetlobe",
+      "text": "Plejade so v arabščini znane kot al-Thurayyā. Njihova gosta skupina je bila zlahka prepoznavna s prostim očesom in je imela pomembno mesto v ljudskem znanju o letnih časih. V različnih arabskih skupnostih so se z njihovim vzhajanjem in zahajanjem povezovali vremenski pregovori, pašniški cikli in pesniške podobe. Posamezni pregovori niso veljali povsod enako; njihova vrednost je bila v lokalnem opazovanju, ne v univerzalnem koledarju.",
+      "sources": [
+        {
+          "label": "Clinton Bailey · Bedouin star-lore in Sinai and the Negev",
+          "url": "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/bedouin-starlore-in-sinai-and-the-negev/BF500F5E39B36BE80C150725F205D147"
+        },
+        {
+          "label": "Smithsonian · A History of Star Names",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo20712/pdf/GOVPUB-SI-PURL-gpo20712.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Suhayl · Zvezda, ki jo išče jug",
+      "text": "Suhayl je arabsko ime za Canopus, drugo najsvetlejšo zvezdo nočnega neba. Zaradi njene lege na južnem nebu je bila pomembna orientacijska točka za opazovalce na Arabskem polotoku in za pomorščake v širšem območju Indijskega oceana. Njena vidnost je bila odvisna od geografske širine in obzorja. Zvezda je tako povezovala nebo nad puščavo z odprtim morjem, kjer je bilo poznavanje smeri pogosto razlika med varno potjo in precej neprijetnim presenečenjem.",
+      "sources": [
+        {
+          "label": "Smithsonian · A History of Star Names",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo20712/pdf/GOVPUB-SI-PURL-gpo20712.pdf"
+        },
+        {
+          "label": "Encyclopaedia Iranica · Arabic star names and al-Sufi",
+          "url": "https://www.iranicaonline.org/articles/abd-al-rahman-b-omar-sufi/"
+        }
+      ]
+    },
+    {
+      "title": "Puščava kot zemljevid · Zvezde za pot",
+      "text": "Za beduinske popotnike so bile zvezde bistvene za orientacijo na območjih, kjer so bile zemeljske oznake redke ali spremenljive. Poznavanje vzhajanja, zahajanja in lege zvezd je pomagalo določiti smer, spremljati čas noči ter prepoznati sezonske spremembe. Raziskave iz Sinaja in Negeva kažejo, kako podrobno je bilo to znanje povezano z vsakdanjim življenjem. Ne gre za eno univerzalno navigacijsko metodo, temveč za lokalne sisteme, ki so se prenašali skozi izkušnje, govor in poezijo.",
+      "sources": [
+        {
+          "label": "Clinton Bailey · Bedouin star-lore in Sinai and the Negev",
+          "url": "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/bedouin-starlore-in-sinai-and-the-negev/BF500F5E39B36BE80C150725F205D147"
+        },
+        {
+          "label": "Cambridge · Islamic Science and Engineering, Astronomy",
+          "url": "https://www.cambridge.org/core/books/abs/islamic-science-and-engineering/astronomy/A89FD3E25FBF8AF6CE298C45032231EF"
+        }
+      ]
+    },
+    {
+      "title": "Al-Ṣūfī · Ko se srečata dve nebesni tradiciji",
+      "text": "Astronom Abd al-Rahman al-Ṣūfī je v 10. stoletju pripravil eno najvplivnejših del o zvezdah, Kitāb Ṣuwar al-kawākib al-thābita, Knjigo podob nepremičnih zvezd. Kritično je obravnaval Ptolemajev katalog, dodal lastna opazovanja in primerjal grške zvezdne like z arabskimi ljudskimi poimenovanji. Njegovo delo ni preprosto prepis starejšega kataloga. Je pričevanje o srečanju različnih načinov gledanja na isto nebo, ki so se v učenem svetu dopolnjevali in včasih tudi razhajali.",
+      "sources": [
+        {
+          "label": "Qatar Digital Library · al-Ṣūfī and the revision of Ptolemy",
+          "url": "https://www.qdl.qa/en/%CA%BDabd-al-ra%E1%B8%A5m%C4%81n-al-%E1%B9%A3%C5%ABf%C4%AB-and-revision-ptolemy%E2%80%99s-star-catalogue"
+        },
+        {
+          "label": "University of Michigan · al-Sufi",
+          "url": "https://www.early-astronomy-um.org/islamic_al-sufi.php"
+        },
+        {
+          "label": "American Astronomical Society · This Month in Astronomical History",
+          "url": "https://aas.org/posts/news/2022/02/month-astronomical-history-february-2022"
+        }
+      ]
+    },
+    {
+      "title": "Imena, ki so prepotovala svet",
+      "text": "Aldebaran, Betelgeuse, Rigel, Vega in Algol so imena, ki jih danes srečujemo na sodobnih zvezdnih kartah. Njihove zgodovine so zapletene: nekatera izvirajo iz arabskih izrazov, druga so se oblikovala s prevodi, prepisovanjem in latinizacijo srednjeveških besedil. Pomembno vlogo pri ohranjanju in prenosu številnih imen je imel al-Ṣūfī, vendar niso vsa današnja arabska zvezdna imena nastala pri njem. Včasih je ime prepotovalo več jezikov, preden je pristalo v astronomskem katalogu.",
+      "sources": [
+        {
+          "label": "Science Museum · Updating stars and observing Andromeda",
+          "url": "https://blog.sciencemuseum.org.uk/updating-stars-and-observing-the-andromeda-galaxy/"
+        },
+        {
+          "label": "Smithsonian · A History of Star Names",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo20712/pdf/GOVPUB-SI-PURL-gpo20712.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Astrolab · Prenosno nebo v dlani",
+      "text": "Astrolab je omogočal merjenje višine nebesnih teles, določanje časa in pomoč pri orientaciji. V islamskem svetu so ga astronomi in izdelovalci instrumentov izpopolnjevali ter prilagajali različnim uporabam, od opazovanja do določanja smeri in zemljepisne širine. Njegova zgodovina je širša od ene kulture: izhaja iz helenistične znanstvene dediščine, v arabskem jeziku in islamskih učenih središčih pa je dobil nove oblike, razlage in izjemno razširjenost. Majhna kovinska naprava, velik kos neba.",
+      "sources": [
+        {
+          "label": "Qatar Digital Library · al-Ṣūfī and the revision of Ptolemy",
+          "url": "https://www.qdl.qa/en/%CA%BDabd-al-ra%E1%B8%A5m%C4%81n-al-%E1%B9%A3ūf%C4%AB-and-revision-ptolemy%E2%80%99s-star-catalogue"
+        },
+        {
+          "label": "Cambridge · Islamic Science and Engineering, Astronomy",
+          "url": "https://www.cambridge.org/core/books/abs/islamic-science-and-engineering/astronomy/A89FD3E25FBF8AF6CE298C45032231EF"
+        }
+      ]
+    }
+  ]
+}
