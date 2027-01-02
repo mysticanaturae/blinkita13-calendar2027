@@ -558,7 +558,7 @@ function exportPersonalNotes(){
  const url=URL.createObjectURL(blob),link=document.createElement("a");
  link.href=url;
  link.download="blinkita-living-time-notes-"+new Date().toISOString().slice(0,10)+".json";
- document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  alert("Izvoz pripravljen: "+dayNotes.length+" dnevnih in "+moonNotes.length+" Luninih zapisov. Izvirni zapiski v tem brskalniku ostanejo nespremenjeni.");
 }
 

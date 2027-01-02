@@ -87,3 +87,15 @@ Ne ustvarjati generičnih mesečnih napovedi. Razlaga mora biti izpeljana iz izr
 - Planetarij: `planetarij.html` je nadgrajen z zvezdnim katalogom, ozvezdnimi črtami in mejami, imeni, prikazom planetov, izborom lokacije/datuma/ure, približevanjem, 13 bližnjicami do ekliptičnih ozvezdij in klikljivimi zvezdnimi kartotekami.
 - Planetarij uporablja d3-celestial (BSD-3-Clause) in lokalne podatkovne datoteke. Evidenca virov je v `assets/planetarium/THIRD-PARTY-NOTICES.md`. Pred komercialno izdajo je treba potrditi licenčne pogoje vsakega izvornega kataloga; BSD licenca programske knjižnice sama po sebi ne potrjuje pravic do vseh podatkovnih zbirk.
 - Zvezdni katalog je J2000; trenutni prikaz ni namenjen astrometriji ali navigaciji. DSO katalog še ni vključen, ker je treba pred vključitvijo posebej potrditi pogoje njegove uporabe.
+
+
+## Izvoz osebnih zapiskov · BLINKITA Living Time
+
+Gumb »Izvozi moje zapiske« pripravi prenosno datoteko JSON z različico sheme 1:
+- `blinkita13_note_YYYY-MM-DD` → `notes.day[]`
+- `blinkita13_moon_note_YYYY-MM-DD` → `notes.moon[]`
+- Vsak zapis vsebuje datum `YYYY-MM-DD` in izvirno besedilo zapiska.
+- Izvoz ne vključuje rojstnih podatkov iz ločenega ključa `blinkita.personalNatal.v1).
+- Izvoz ne spreminja ali briše izvornih vrednosti v brskalniku.
+
+Datoteka uporablja format `BLINKITA_LIVING_TIME_NOTES`, `schemaVersion: 1`, izvor `BLINKITA 13 standalone calendar` in časovni pas `America/Belize`. Uvozni sistem BLINKITA OS preveri to pogodbo pred prikazom predogleda.
