@@ -77,7 +77,7 @@ async function loadJournalMarkers(){
   if(!token){$("journeyStatus").textContent="Za osebnega metulja se prijavi v svoj BLINKITA račun.";return;}
   journeyStorageKey="blinkita13:personal-journey-start:"+session.user.id;
   const savedStart=localStorage.getItem(journeyStorageKey);
-  if(savedStart&&/^\d{4}-\d{2}-\d{2}$/.test(savedStart)){const parsed=dateObj(savedStart);if(dateStr(parsed)===savedStart)startDate=savedStart;}
+  if(savedStart&&/^\d{4}-\d{2}-\d{2}$/.test(savedStart)){const parsed=dateObj(savedStart);if(dateStr(parsed)===savedStart){startDate=savedStart;if(today<startDate)selectedDate=startDate;}}
   const profileResponse=await fetch("../../api/profile?app_key=my-consciousness",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+token}});
   const profileData=await profileResponse.json().catch(()=>({}));
   if(!profileResponse.ok)throw new Error(profileData.error||"Rojstnega profila ni mogoče naložiti.");
