@@ -1,7 +1,7 @@
 const { getGalacticParticipation, getGalacticParticipationSummary, saveGalacticParticipation, revokeGalacticParticipation } = require("../../lib/galactic-butterfly");
 
 module.exports = async function handler(req, res) {
-  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   res.setHeader("Cache-Control", "private, no-store");
   try {
     if (req.method === "GET") {
