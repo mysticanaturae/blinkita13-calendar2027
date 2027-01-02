@@ -17,6 +17,11 @@ header{text-align:center;padding:6px 10px 12px;border:0;background:none}
 h1{font-family:'Great Vibes',cursive;font-size:clamp(42px,6vw,58px);font-weight:400;margin:0 0 4px;text-align:center;color:#254b31}
 header p{font-size:18px;margin:0;color:#444}
 main{width:100%;max-width:1600px;margin:0 auto;padding:0 0 40px}
+.collective-progress{width:100%;margin:0 0 14px;padding:12px 16px;background:rgba(255,255,255,.78);border:1px solid rgba(185,155,96,.65);border-radius:13px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center}
+.progress-copy{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;color:#294b32;font-size:15px}
+.progress-copy span{font-size:13px;color:#52624f}
+.progress-track{height:7px;max-width:680px;margin:9px auto 0;background:rgba(38,51,43,.12);border-radius:99px;overflow:hidden}
+#progressFill{display:block;width:0;height:100%;background:linear-gradient(90deg,#8eaf65,#d8ad45);border-radius:99px;transition:width .35s ease}
 .matrix-layout{display:grid;grid-template-columns:160px minmax(650px,1fr) 320px;gap:10px;align-items:start;background:rgba(255,255,255,.3);padding:10px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.22);overflow-x:auto}
 #signs{display:grid;grid-template-rows:repeat(20,50px);row-gap:3px;position:sticky;left:0;background:#fff;z-index:2;box-shadow:2px 0 5px rgba(0,0,0,.1)}
 .sign{display:flex;align-items:center;gap:8px;font-size:13px;height:50px;white-space:nowrap;padding-left:5px;overflow:hidden}
@@ -60,6 +65,17 @@ p{line-height:1.65}
 .target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b;border-radius:10px;background:#fff9e7;color:#354434;font-size:12px;line-height:1.6}
 .grid-note{font-size:11px;color:#52624f}
 .empty{color:#52624f;font-size:12px}
+.energy-modal-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,28,18,.62)}
+.energy-modal-backdrop[hidden]{display:none}
+.energy-modal{position:relative;width:min(100%,430px);padding:28px 24px 24px;border:2px solid #d8ad45;border-radius:18px;background:#fffdf4;box-shadow:0 18px 55px rgba(0,0,0,.3);text-align:center;color:#26332b}
+.energy-modal h2{margin:8px 0 4px;font-size:30px}
+.modal-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;color:#52624f}
+.modal-kin{margin:0;color:#8b6a19;font-size:13px}
+.modal-count{display:flex;flex-direction:column;gap:2px;margin:20px 0 12px}
+.modal-count strong{font-size:42px;line-height:1;color:#385b36}
+.modal-count span{font-size:13px;color:#52624f}
+.modal-description{font-size:13px;line-height:1.6}
+.energy-cell:focus-visible{outline:3px solid #765515;outline-offset:2px}
 footer{text-align:center;padding:20px;color:#52624f;font-size:10px}
 @media(max-width:1050px){.matrix-layout{grid-template-columns:150px minmax(650px,1fr) 300px}#right-column{width:300px}}
 @media(max-width:767px){body{padding:10px}.matrix-layout{grid-template-columns:150px minmax(650px,1fr) 300px}.sign{font-size:12px;gap:5px}#about{position:relative;top:auto;max-width:280px}}
@@ -69,6 +85,10 @@ footer{text-align:center;padding:20px;color:#52624f;font-size:10px}
 <div class="mv-global-nav"><a class="mv-home" href="../../">✦ BLINKITA MULTIVERSE</a><nav aria-label="Prehodi med svetovi"><a href="../../earth-stars/">EARTH STARS</a><a href="../../my-consciousness/">MY CONSCIOUSNESS</a><a href="../../horoscope/">HOROSKOP</a><a href="../../planetarium/">PLANETARIUM</a></nav></div>
 <header><h1>Galaktičen Metulj 🦋</h1><p>Tzolkin Matrika 20 × 13</p></header>
 <main>
+<section class="collective-progress" aria-live="polite" aria-label="Napredek Galaktičnega metulja">
+ <div class="progress-copy"><strong>🌟 Prebujenih je <span id="representedCount">…</span> / 260 galaktičnih src</strong><span id="participantCount">… sodelujočih</span></div>
+ <div class="progress-track"><span id="progressFill"></span></div>
+</section>
 <section class="matrix-layout" aria-label="Galaktični metulj, matrika 260 energij">
  <div id="signs" aria-label="Dvajset dnevnih znamenj"></div>
  <div class="matrix-center">
@@ -86,6 +106,17 @@ footer{text-align:center;padding:20px;color:#52624f;font-size:10px}
   <div class="right-box image-box"><img src="https://static.wixstatic.com/media/7535eb_818f5015b54843aeaaae1d619a578a14~mv2.png" alt="Quetzalcoatl – Kukulkan – Pernata Kača – Varuh Časa"></div>
  </aside>
 </section>
+<div class="energy-modal-backdrop" id="energyModal" hidden>
+ <section class="energy-modal" role="dialog" aria-modal="true" aria-labelledby="energyModalTitle">
+  <button class="modal-close" id="energyModalClose" type="button" aria-label="Zapri">×</button>
+  <div class="eyebrow">GALAKTIČNI METULJ · ENERGIJSKI PORTAL</div>
+  <h2 id="energyModalTitle">Energija</h2>
+  <p id="energyModalKin" class="modal-kin"></p>
+  <div class="modal-count"><strong id="energyModalCount">0</strong><span id="energyModalPeople">sodelujočih s to energijo</span></div>
+  <p class="modal-description">Vsak človek, ki se pridruži pod to energijo, prispeva svoj edinstveni izraz. Več sodelujočih lahko deli isto energijo. Vsak šteje.</p>
+  <a class="button" href="#galacticJoin" id="energyModalJoin">Pridruži se Galaktičnemu metulju ✦</a>
+ </section>
+</div>
 <section class="panel join-panel" id="galacticJoin">
  <div class="eyebrow">PROSTOVOLJNA PRIJAVA · TVOJA ENERGIJA</div>
  <h2>Prižgi svoje mesto v Galaktičnem metulju</h2>
@@ -168,6 +199,27 @@ const signsContainer=document.getElementById("signs");
 const requestedEnergy=new URLSearchParams(location.search).get("energy");
 const mod=(n,m)=>((n%m)+m)%m;
 const cells=[];
+const energyModal=document.getElementById("energyModal");
+const energyModalTitle=document.getElementById("energyModalTitle");
+const energyModalKin=document.getElementById("energyModalKin");
+const energyModalCount=document.getElementById("energyModalCount");
+const energyModalPeople=document.getElementById("energyModalPeople");
+let participantsByEnergy={};
+function openEnergyModal(cell){
+ const energy=cell.dataset.energy;
+ const total=Number(participantsByEnergy[energy])||0;
+ energyModalTitle.textContent=energy;
+ energyModalKin.textContent="Kin "+cell.dataset.portal+" · "+cell.dataset.signColor;
+ energyModalCount.textContent=String(total);
+ energyModalPeople.textContent=total===1?"oseba je prijavljena pod to energijo":total===2?"osebi sta prijavljeni pod to energijo":total>=3?"oseb je prijavljenih pod to energijo":"še ni prijavljenih pod to energijo";
+ energyModal.hidden=false;
+ document.getElementById("energyModalClose").focus();
+}
+function closeEnergyModal(){energyModal.hidden=true;}
+document.getElementById("energyModalClose").addEventListener("click",closeEnergyModal);
+energyModal.addEventListener("click",event=>{if(event.target===energyModal)closeEnergyModal();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!energyModal.hidden)closeEnergyModal();});
+document.getElementById("energyModalJoin").addEventListener("click",closeEnergyModal);
 const rowColors=["red","white","blue","yellow"];
 const originalSignLabels=[
  "Imix / Krokodil","Ik / Veter","Akbal / Noč","Kan / Seme",
@@ -219,13 +271,14 @@ for(let portal=0;portal<260;portal++){
  cell.style.gridColumn=String(tone);
  cell.innerHTML='<span class="number">'+(portal+1)+'</span>';
  cell.setAttribute("aria-label","Kin "+(portal+1)+" · "+tone+" "+sign.name);
- cell.title="Kin "+(portal+1)+" · "+tone+" "+sign.name;
+ cell.title="Kin "+(portal+1)+" · "+tone+" "+sign.name+" · odpri podrobnosti";
+ cell.setAttribute("role","button");cell.setAttribute("tabindex","0");
+ cell.addEventListener("click",()=>openEnergyModal(cell));
+ cell.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openEnergyModal(cell);}});
  grid.append(cell);cells.push(cell);
 }
 
 async function loadRepresentation(){
- const count=document.getElementById("representedCount");
- const participantCount=document.getElementById("participantCount");
  const note=document.getElementById("representationNote");
  const recentHost=document.getElementById("recentCreators");
  try{
@@ -235,6 +288,12 @@ async function loadRepresentation(){
   const summary=result.summary||{};
   const represented=new Set(Array.isArray(summary.represented_energies)?summary.represented_energies:[]);
   const counts=summary.participants_by_energy&&typeof summary.participants_by_energy==="object"?summary.participants_by_energy:{};
+  participantsByEnergy=counts;
+  const representedTotal=Number(summary.total_represented)||0;
+  const participantTotal=Number(summary.total_participants)||0;
+  document.getElementById("representedCount").textContent=String(representedTotal);
+  document.getElementById("participantCount").textContent=participantTotal+" sodelujočih";
+  document.getElementById("progressFill").style.width=Math.min(100,(representedTotal/260)*100)+"%";
   const recent=Array.isArray(summary.recent_creators)?summary.recent_creators:[];
   recentHost.replaceChildren();
   if(recent.length){
@@ -257,6 +316,9 @@ async function loadRepresentation(){
   }
   note.textContent="Vsaka osvetljena celica predstavlja zastopano energijo. Številka v njenem spodnjem desnem kotu kaže število sodelujočih. Identiteta in rojstni podatki ostajajo zasebni.";
  }catch(error){
+  document.getElementById("representedCount").textContent="–";
+  document.getElementById("participantCount").textContent="podatki trenutno niso na voljo";
+  document.getElementById("progressFill").style.width="0";
   note.textContent="Trenutne zastopanosti ni bilo mogoče naložiti. Struktura 260 energij je še vedno prikazana.";
  }
 }
