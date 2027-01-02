@@ -29,6 +29,9 @@ function calculate(){
  if(!validDate(partnerDate)){$("status").textContent="Vnesi veljaven datum rojstva druge osebe.";return;}
  if(!$("consent").checked){$("status").textContent="Pred izračunom potrdi dovoljenje druge osebe za uporabo njenega rojstnega datuma.";return;}
  const a=calculateTzolkin(ownBirthDate),b=calculateTzolkin(partnerDate);
+ const partnerInsight=TZOLKIN_DAY_INTERPRETATIONS[b.signIndex],partnerTone=TZOLKIN_TONE_INTERPRETATIONS[b.tone-1];
+ $("partnerCode").textContent=b.combination;
+ $("partnerDetails").textContent="Ton "+b.tone+" · "+TZOLKIN_TONES[b.tone-1]+". "+b.sign.meaning+" "+partnerInsight.meaning+" · "+partnerTone.title+".";
  const combined=calculatePersonalTzolkinEnergy(ownBirthDate,partnerDate).personal;
  const tone=TZOLKIN_TONE_INTERPRETATIONS[combined.tone-1],day=TZOLKIN_DAY_INTERPRETATIONS[combined.signIndex];
  $("jointTone").textContent="Ton "+combined.tone+" · "+TZOLKIN_TONES[combined.tone-1];
