@@ -118,18 +118,27 @@ function updateJoinControls(){
  consent.disabled=active;
  if(active)joinStatus.textContent="Tvoja energija "+ownParticipation.energy_code+" je vključena v Galaktičnega metulja. Hvala, ker prispevaš svoj edinstveni del.";
 }
-async function refreshOwnParticipation(){
+async function refreshOwnParticipation(sessionOverride){
  try{
-  const {data:{session}}=await db.auth.getSession();
+  const session=sessionOverride||((await db.auth.getSession()).data.session);
   authToken=session?.access_token||null;
-  if(!authToken){joinStatus.textContent="Za prijavo se najprej prijavi v svoj BLINKITA račun. Tvoja energija in rojstni podatki ostanejo zasebni.";joinButton.disabled=true;return;}
+  if(!authToken){
+   ownParticipation=null;
+   joinStatus.textContent="Za prijavo se najprej prijavi v svoj BLINKITA račun. Tvoja energija in rojstni podatki ostanejo zasebni.";
+   updateJoinControls();
+   return;
+  }
   const response=await fetch("../../api/lights/galactic-butterfly",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+authToken}});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"Stanja prijave ni mogoče preveriti.");
   ownParticipation=data.participation||null;
   if(!ownParticipation)joinStatus.textContent="Še nisi prijavljen/a. Za prijavo potrebuješ svoj osebni rojstni profil v MY STAR ORIGIN.";
   updateJoinControls();
- }catch(error){joinStatus.textContent=error.message;joinButton.disabled=true;}
+ }catch(error){
+  ownParticipation=null;
+  joinStatus.textContent=error.message;
+  updateJoinControls();
+ }
 }
 consent.addEventListener("change",updateJoinControls);
 joinButton.addEventListener("click",async()=>{
@@ -230,6 +239,13 @@ async function loadRepresentation(){
  }
 }
 loadRepresentation();
+refreshOwnParticipation();
+db.auth.onAuthStateChange((_event,session)=>{
+ authToken=session?.access_token||null;
+ ownParticipation=null;
+ updateJoinControls();
+ void refreshOwnParticipation(session||null);
+});
 if(requestedEnergy){const match=cells.find(cell=>cell.dataset.energy.toLocaleLowerCase("sl-SI")===requestedEnergy.trim().toLocaleLowerCase("sl-SI"));const note=document.getElementById("targetEnergyNote");note.hidden=false;if(match){match.classList.add("is-target");match.setAttribute("aria-current","true");note.textContent="Tvoja izbrana osebna energija je "+match.dataset.energy+". V Galaktičnem metulju je označeno njeno mesto med 260 različnimi kombinacijami.";requestAnimationFrame(()=>match.scrollIntoView({behavior:"smooth",block:"center",inline:"center"}));}else{note.textContent="Energije "+requestedEnergy+" v prikazu ni bilo mogoče najti. Preveri zapis kombinacije.";}}
 </script>
 </body>
