@@ -29,7 +29,7 @@ p{color:#c6d3de;font-size:13px;line-height:1.75}
 .energy-cell{position:relative;min-height:58px;padding:7px 4px;border:1px solid #49617a;border-radius:8px;background:linear-gradient(145deg,#12344b,#081a2c);text-align:center}
 .energy-cell .number{display:block;color:#80c9d1;font-size:9px;letter-spacing:.08em}
 .energy-cell strong{display:block;margin-top:5px;color:#fff0c8;font:15px Georgia,serif}
-.energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}
+.energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}.energy-cell.is-target{border:2px solid #ffe5a2;background:radial-gradient(circle at 50% 0,#f8e6ad,#a66d2f 85%);box-shadow:0 0 22px #f3d16caa;transform:scale(1.04);z-index:2}.energy-cell.is-target strong,.energy-cell.is-target small,.energy-cell.is-target .number{color:#172b3b}.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b88;border-radius:10px;background:#d8b66b12;color:#f6e6bf;font-size:12px;line-height:1.6}.energy-cell{scroll-margin:24px}
 .grid-note{font-size:11px;color:#91a7bb}
 .notice{padding:14px 16px;border-left:2px solid var(--gold);background:#d8b66b0c;color:#d4dfE6;font-size:12px;line-height:1.7;margin-top:16px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -58,7 +58,7 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
  <h2>Celotna struktura Galaktičnega metulja</h2>
  <p>Vsako polje predstavlja eno od 260 kombinacij. Zaporedje je izračunano po istem tradicionalnem Tzolk'inu in korelaciji GMT 584283, ki ju uporablja BLINKITA. Polja so za zdaj prikaz strukture, ne evidenca prijavljenih ljudi.</p>
  <div class="stats"><div class="stat"><strong>260</strong><small>različnih kombinacij</small></div><div class="stat"><strong>13 × 20</strong><small>tonov in dnevnih znamenj</small></div><div class="stat"><strong>V pripravi</strong><small>varen sistem prostovoljne prijave in preverjanja zastopanosti</small></div></div>
- <div class="grid-wrap"><div class="energy-grid" id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div></div>
+ <p class="target-note" id="targetEnergyNote" hidden></p><div class="grid-wrap"><div class="energy-grid" id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div></div>
  <p class="grid-note">Vsako polje je edinstvena kombinacija. Prikaz ne razkriva imen ali rojstnih podatkov.</p>
  <div class="notice"><strong>Pomembno:</strong> zapolnitev 260 polj sama po sebi ni cilj ali dokaz spremembe zavesti. Osrednji del vizije je to, kar ljudje skupaj naredijo: pogovor, sodelovanje, skrb, ustvarjanje in skupno delovanje.</div>
 </section>
@@ -73,6 +73,7 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
 <script type="module">
 import { TZOLKIN_DAY_NAMES } from "../../assets/planetarium/js/tzolkin.js";
 const grid=document.getElementById("energyGrid");
+const requestedEnergy=new URLSearchParams(location.search).get("energy");
 const mod=(n,m)=>((n%m)+m)%m;
 const cells=[];
 for(let offset=0;offset<260;offset++){
@@ -80,11 +81,13 @@ for(let offset=0;offset<260;offset++){
  const sign=TZOLKIN_DAY_NAMES[mod(offset+19,20)];
  const cell=document.createElement("div");
  cell.className="energy-cell";
+ cell.dataset.energy=tone+" "+sign.name;
  cell.innerHTML='<span class="number">ENERGIJA '+String(offset+1).padStart(3,"0")+'</span><strong>'+tone+' '+sign.name+'</strong><small>'+sign.meaning.split(",")[0].replace(/\.$/,"")+'</small>';
  cell.setAttribute("aria-label",tone+" "+sign.name);
  cells.push(cell);
 }
 grid.replaceChildren(...cells);
+if(requestedEnergy){const match=cells.find(cell=>cell.dataset.energy.toLocaleLowerCase("sl-SI")===requestedEnergy.trim().toLocaleLowerCase("sl-SI"));const note=document.getElementById("targetEnergyNote");note.hidden=false;if(match){match.classList.add("is-target");match.setAttribute("aria-current","true");note.textContent="Tvoja izbrana osebna energija je "+match.dataset.energy+". V Galaktičnem metulju je označeno njeno mesto med 260 različnimi kombinacijami.";requestAnimationFrame(()=>match.scrollIntoView({behavior:"smooth",block:"center",inline:"center"}));}else{note.textContent="Energije "+requestedEnergy+" v prikazu ni bilo mogoče najti. Preveri zapis kombinacije.";}}
 </script>
 </body>
 </html>
