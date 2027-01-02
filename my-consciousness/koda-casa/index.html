@@ -219,12 +219,14 @@ async function load(){
   document.getElementById("previousDay").addEventListener("click",()=>shiftDate(-1));
   document.getElementById("nextDay").addEventListener("click",()=>shiftDate(1));
   document.getElementById("todayButton").addEventListener("click",()=>{selectedDate=localGregorianDate();renderExplorer();loadJournalForDate();});
-  const journalState=await journalRequest("GET",session.access_token,selectedDate);
-  journalEnabled=["PREMIUM","VIP"].includes(String(journalState.tier||"").toUpperCase());
-  document.getElementById("saveJournalButton").disabled=!journalEnabled;
-  document.getElementById("loadJournalButton").disabled=!journalEnabled;
-  document.getElementById("journalStatus").textContent=journalEnabled?"Zasebni dnevnik je pripravljen. Tvoji zapisi so povezani z istim BLINKITA računom.":"Shranjevanje osebnega dnevnika je vključeno v Premium in VIP dostop.";
-  if(journalEnabled){document.getElementById("journalText").value=journalState.journal?.entry_text||"";updateJournalCount();renderJournalArchive(journalState.recent_journals||[]);}
+  try{
+   const journalState=await journalRequest("GET",session.access_token,selectedDate);
+   journalEnabled=["PREMIUM","VIP"].includes(String(journalState.tier||"").toUpperCase());
+   document.getElementById("saveJournalButton").disabled=!journalEnabled;
+   document.getElementById("loadJournalButton").disabled=!journalEnabled;
+   document.getElementById("journalStatus").textContent=journalEnabled?"Zasebni dnevnik je pripravljen. Tvoji zapisi so povezani z istim BLINKITA računom.":"Shranjevanje osebnega dnevnika je vključeno v Premium in VIP dostop.";
+   if(journalEnabled){document.getElementById("journalText").value=journalState.journal?.entry_text||"";updateJournalCount();renderJournalArchive(journalState.recent_journals||[]);}
+  }catch(journalError){journalEnabled=false;document.getElementById("journalStatus").textContent="Dnevnik trenutno ni dosegljiv: "+journalError.message;}
   document.getElementById("journalDateLabel").textContent="Zapis za: "+selectedDate;
   status.innerHTML="<strong>Profil je povezan.</strong> Uporabljam rojstne podatke iz MY STAR ORIGIN. Za spremembo podatkov odpri svoj profil tam.";
   document.getElementById("reading").hidden=false;
