@@ -177,7 +177,19 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outl
  });
  const {data:{session:existing}}=await supabase.auth.getSession();
  if(existing)await showDashboard(existing);else $("authPanel").hidden=false;
- supabase.auth.onAuthStateChange((_event,s)=>{if(s&&!session)showDashboard(s);});
+ supabase.auth.onAuthStateChange((_event,s)=>{
+  session=s||null;
+  if(s){
+   $("accountEmail").textContent=s.user.email||"";
+   $("signOut").hidden=false;
+   if($("dashboard").hidden)void showDashboard(s);
+  }else{
+   $("dashboard").hidden=true;
+   $("authPanel").hidden=false;
+   $("signOut").hidden=true;
+   $("accountEmail").textContent="";
+  }
+ });
 })();
 </script>
 </body>
