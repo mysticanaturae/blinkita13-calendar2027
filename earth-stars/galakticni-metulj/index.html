@@ -33,7 +33,7 @@ main{width:100%;max-width:1600px;margin:0 auto;padding:0 0 40px}
 .energy-cell.color-red{background:#f28c82}.energy-cell.color-white{background:#fff}.energy-cell.color-blue{background:#aecbfa}.energy-cell.color-yellow{background:#fff475}
 .energy-cell .number{font-size:13px;letter-spacing:0;color:inherit}
 .energy-cell.is-awakened{filter:brightness(.88) saturate(1.15);border:2px solid #b88917;box-shadow:0 0 7px 2px #d7ad36;z-index:2}
-.energy-cell .portal-status{position:absolute;right:3px;bottom:2px;background:rgba(0,0,0,.65);color:#fff;font-size:9px;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.energy-cell .portal-status{position:absolute;right:3px;bottom:2px;background:rgba(0,0,0,.72);color:#fff;font-size:9px;border-radius:99px;min-width:18px;height:16px;padding:0 4px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .energy-cell:hover{transform:scale(1.05) translateY(-2px);z-index:4}
 .energy-cell.is-target{outline:3px solid rgba(255,215,0,.45);outline-offset:2px;filter:brightness(1.12);transform:scale(1.06);z-index:5}
 @keyframes glow{0%,100%{box-shadow:0 0 5px 2px gold;transform:scale(1.05)}50%{box-shadow:0 0 15px 5px gold;transform:scale(1.1)}}
@@ -209,7 +209,7 @@ function openEnergyModal(cell){
  const energy=cell.dataset.energy;
  const total=Number(participantsByEnergy[energy])||0;
  energyModalTitle.textContent=energy;
- energyModalKin.textContent="Kin "+cell.dataset.portal+" · "+cell.dataset.signColor;
+ energyModalKin.textContent="Kin "+cell.dataset.portal+" · tradicionalna kombinacija Tzolk’ina";
  energyModalCount.textContent=String(total);
  energyModalPeople.textContent=total===1?"oseba je prijavljena pod to energijo":total===2?"osebi sta prijavljeni pod to energijo":total>=3?"oseb je prijavljenih pod to energijo":"še ni prijavljenih pod to energijo";
  energyModal.hidden=false;
