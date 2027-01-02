@@ -64,7 +64,7 @@ footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;paddi
 <div class="journal-date" id="journalDateLabel">Zapis za: danes</div>
 <label class="journal-label" for="journalText">Tvoj zapis</label>
 <textarea id="journalText" maxlength="12000" rows="8" placeholder="Kaj se je danes dogajalo? Kaj si opazila v sebi, v odnosih ali v svetu okoli sebe?"></textarea>
-<div class="journal-tools"><span id="journalCharCount">0 / 12.000 znakov</span><div><button type="button" id="loadJournalButton">Naloži zapis za ta dan</button><button type="button" id="saveJournalButton" class="journal-save">Shrani v moj arhiv</button></div></div>
+<div class="journal-tools"><span id="journalCharCount">0 / 12.000 znakov</span><div><button type="button" id="loadJournalButton" disabled>Naloži zapis za ta dan</button><button type="button" id="saveJournalButton" class="journal-save" disabled>Shrani v moj arhiv</button></div></div>
 <div class="journal-status" id="journalStatus" role="status" aria-live="polite">Preverjam dostop do zasebnega dnevnika …</div>
 <div class="journal-archive"><div class="eyebrow">ZADNJI SHRANJENI ZAPISI</div><div id="journalArchive" class="journal-archive-list">Arhiv se bo prikazal po prijavi.</div></div>
 <div class="note"><strong>Zasebnost</strong><br>Tvoji zapisi se shranjujejo v obstoječi zasebni dnevnik BLINKITA HOROSKOPA, vezan na tvoj uporabniški račun. Shranjevanje je trenutno vključeno v Premium in VIP dostop.</div>
@@ -121,11 +121,12 @@ async function saveJournalEntry(){
   await journalRequest("POST",window.__blinkitaSessionToken,date,{action:"journal",reading_date:date,entry_text:document.getElementById("journalText").value,horoscope_snapshot:{source:"MY_CONSCIOUSNESS",date},tzolkin_snapshot:{date,combination:traditional.combination,tone:traditional.tone,sign_name:traditional.sign.name,cycle_day:traditional.cycleDay,gmt_correlation:584283},personal_energy:{combination:personal.combination,tone:personal.tone,sign_name:personal.sign.name,cycle_day:personal.cycleDay}});
   status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";
   await loadJournalForDate();
+  status.textContent="Tvoj zasebni zapis za "+date+" je shranjen. ✦";
  }catch(error){status.textContent=error.message;}
  finally{button.disabled=false;}
 }
 
-function shiftDate(amount){const [y,m,d]=selectedDate.split("-").map(Number);const date=new Date(Date.UTC(y,m-1,d+amount));selectedDate=date.toISOString().slice(0,10);renderExplorer();}
+function shiftDate(amount){const [y,m,d]=selectedDate.split("-").map(Number);const date=new Date(Date.UTC(y,m-1,d+amount));selectedDate=date.toISOString().slice(0,10);renderExplorer();loadJournalForDate();}
 function renderExplorer(){
  if(!birthDate||!selectedDate)return;
  const traditional=calculateTzolkin(selectedDate);
@@ -134,6 +135,7 @@ function renderExplorer(){
  const toneInsight=TZOLKIN_TONE_INTERPRETATIONS[traditional.tone-1];
  const personalInsight=TZOLKIN_DAY_INTERPRETATIONS[personal.signIndex];
  document.getElementById("exploreDate").value=selectedDate;
+ const journalDateLabel=document.getElementById("journalDateLabel");if(journalDateLabel)journalDateLabel.textContent="Zapis za: "+selectedDate;
  fill("exploreTraditionalCode",traditional.combination);
  fill("exploreTraditionalTone","Ton "+traditional.tone+" · "+TZOLKIN_TONES[traditional.tone-1]);
  fill("exploreTraditionalMeaning",traditional.sign.meaning);
@@ -173,7 +175,7 @@ function renderCycleCalendar(selected){
   code.className="cycle-code";
   code.textContent=energy.combination;
   button.append(number,code);
-  button.addEventListener("click",()=>{selectedDate=date;renderExplorer();});
+  button.addEventListener("click",()=>{selectedDate=date;renderExplorer();loadJournalForDate();});
   grid.append(button);
  }
 }
@@ -213,10 +215,10 @@ async function load(){
   fill("personalDepth",personalInsight.depth);
   fill("personalQuestion","Vprašanje: "+personalInsight.question);
   renderExplorer();
-  document.getElementById("exploreDate").addEventListener("change",event=>{if(event.target.value){selectedDate=event.target.value;renderExplorer();}});
+  document.getElementById("exploreDate").addEventListener("change",event=>{if(event.target.value){selectedDate=event.target.value;renderExplorer();loadJournalForDate();}});
   document.getElementById("previousDay").addEventListener("click",()=>shiftDate(-1));
   document.getElementById("nextDay").addEventListener("click",()=>shiftDate(1));
-  document.getElementById("todayButton").addEventListener("click",()=>{selectedDate=localGregorianDate();renderExplorer();});
+  document.getElementById("todayButton").addEventListener("click",()=>{selectedDate=localGregorianDate();renderExplorer();loadJournalForDate();});
   const journalState=await journalRequest("GET",session.access_token,selectedDate);
   journalEnabled=["PREMIUM","VIP"].includes(String(journalState.tier||"").toUpperCase());
   document.getElementById("saveJournalButton").disabled=!journalEnabled;
