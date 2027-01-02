@@ -318,6 +318,7 @@ function scheduleHoroscopeReadMarker(){
   horoscopeReadRecorded=true;
  },10000);
 }
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleHoroscopeReadMarker();});
 
 async function claimExistingDailyLight(activeSession){
  const wasRead=localStorage.getItem(dailyPresenceMarker())==="1"||localStorage.getItem("blinkita_horoscope_read_"+today)==="1";
