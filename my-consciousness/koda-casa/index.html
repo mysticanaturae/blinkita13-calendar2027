@@ -21,7 +21,7 @@ main{max-width:980px;margin:auto;padding:35px 18px 65px}
 .result{padding:18px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a);min-width:0}
 .label{color:var(--emerald);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.kin{font:400 clamp(28px,4vw,40px) Georgia,serif;color:var(--gold);margin:13px 0 7px}.subtitle{font:16px Georgia,serif;color:#fff2d6}.meaning{font:12px/1.75 Georgia,serif;color:#c8d6e2;margin:12px 0 0}
 .insight{margin-top:15px;padding:13px;border-left:2px solid var(--gold);background:#d8bb7a0b}.insight strong{font:16px Georgia,serif;color:var(--gold)}.insight p{font:12px/1.75 Georgia,serif;color:#d8e2ea;margin:8px 0}.insight small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:7px}
-.explorer{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.explorer h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.date-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0}.date-controls button,.date-controls input{font:11px Arial,sans-serif;color:#f0dcae;background:#091b2c;border:1px solid #b99b6077;border-radius:8px;padding:11px 13px}.date-controls button{cursor:pointer}.date-controls button:hover{border-color:var(--gold);background:#b99b6012}.date-controls input{color-scheme:dark;min-width:155px}.note{margin-top:17px;padding:13px 15px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.75}.note strong{color:var(--gold)}
+.explorer{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.explorer h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.date-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0}.date-controls button,.date-controls input{font:11px Arial,sans-serif;color:#f0dcae;background:#091b2c;border:1px solid #b99b6077;border-radius:8px;padding:11px 13px}.date-controls button{cursor:pointer}.date-controls button:hover{border-color:var(--gold);background:#b99b6012}.date-controls input{color-scheme:dark;min-width:155px}.cycle-calendar{margin-top:22px;padding:23px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827)}.cycle-calendar h2{font:400 26px Georgia,serif;color:#fff1d2;margin:8px 0 10px}.cycle-meta{font-size:11px;color:var(--gold);margin:15px 0}.cycle-scroll{overflow-x:auto;padding-bottom:8px}.cycle-grid{display:grid;grid-template-columns:repeat(13,minmax(54px,1fr));gap:5px;min-width:760px}.cycle-day{min-height:58px;padding:6px 3px;border:1px solid #52647a88;border-radius:7px;background:#08192a;color:#dce6e9;cursor:pointer;text-align:center}.cycle-day:hover{border-color:var(--gold);background:#b99b6018}.cycle-day[aria-pressed="true"]{border-color:var(--gold);background:#b99b6030;box-shadow:inset 0 0 0 1px #d8b66b55}.cycle-day .cycle-number{display:block;color:#8fa4b3;font:9px Arial,sans-serif;margin-bottom:5px}.cycle-day .cycle-code{display:block;color:#f0dcae;font:12px Georgia,serif}.cycle-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:10px}.legend-dot{display:inline-block;width:8px;height:8px;border:1px solid #b99b60;border-radius:50%;margin-right:5px}.legend-dot.selected{background:var(--gold)}.note{margin-top:17px;padding:13px 15px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.75}.note strong{color:var(--gold)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions a{display:inline-flex;padding:10px 15px;border:1px solid #b99b6077;border-radius:99px;color:#f0dcae;text-decoration:none;font-size:10px;letter-spacing:.1em}.actions a:hover{border-color:var(--gold);background:#b99b6012}
 footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;padding:25px 18px;color:#9eabb5;font-size:10px}
 @media(max-width:650px){.result-grid{grid-template-columns:1fr}.panel{padding:17px}header{padding:45px 16px 32px}}
@@ -49,6 +49,14 @@ footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;paddi
 <article class="result"><div class="label">Tvoja osebna energija izbranega dne</div><div class="kin" id="explorePersonalCode"></div><div class="subtitle" id="explorePersonalTone"></div><p class="meaning" id="explorePersonalMeaning"></p><div class="insight"><strong id="explorePersonalInterpretation"></strong><p id="explorePersonalDepth"></p><small id="explorePersonalQuestion"></small></div></article>
 </div>
 <div class="note" id="exploreCyclePosition"></div>
+</section>
+<section class="cycle-calendar" aria-label="Živi koledar 260 dni">
+<div class="eyebrow">CELOTEN CIKEL</div>
+<h2>260 dni v enem pogledu</h2>
+<p class="lead">Vsaka celica predstavlja en zaporedni dan tradicionalnega Tzolk’ina. Izberi dan in raziskovalnik zgoraj se bo premaknil nanj. Ko izbereš datum zunaj trenutnega cikla, se koledar sam postavi na njegov 260-dnevni cikel.</p>
+<div class="cycle-meta" id="cycleMeta"></div>
+<div class="cycle-scroll"><div class="cycle-grid" id="cycleGrid" role="group" aria-label="Dnevi 260-dnevnega cikla"></div></div>
+<div class="cycle-legend"><span><i class="legend-dot selected"></i> izbrani dan</span><span><i class="legend-dot"></i> drugi dnevi cikla</span></div>
 </section>
 <div class="note"><strong>Metodologija BLINKITA</strong><br>Tradicionalni Tzolk'in je izračunan s korelacijo GMT 584283. Osebna dnevna kombinacija je ločena interpretativna plast BLINKITA, sestavljena iz rojstnega in današnjega tona ter položaja dnevnega imena. Ne predstavlja zgodovinskega majevskega koledarskega datuma.</div>
 <div class="actions"><a href="../">NAZAJ V MY CONSCIOUSNESS ↗</a><a href="../../premium/">UREDI ROJSTNI PROFIL ↗</a></div>
@@ -84,6 +92,35 @@ function renderExplorer(){
  fill("explorePersonalDepth",personalInsight.depth);
  fill("explorePersonalQuestion","Vprašanje: "+personalInsight.question);
  fill("exploreCyclePosition","Izbrani tradicionalni dan je "+traditional.cycleDay+". dan 260-dnevnega cikla. Osebna kombinacija je "+personal.cycleDay+". položaj v ciklu. Datum in obe ravni izračuna se posodobijo skupaj.");
+ renderCycleCalendar(traditional);
+}
+function addDays(dateString,amount){const [y,m,d]=dateString.split("-").map(Number);return new Date(Date.UTC(y,m-1,d+amount)).toISOString().slice(0,10);}
+function renderCycleCalendar(selected){
+ const startDate=addDays(selectedDate,1-selected.cycleDay);
+ const grid=document.getElementById("cycleGrid");
+ const meta=document.getElementById("cycleMeta");
+ if(!grid||!meta)return;
+ const endDate=addDays(startDate,259);
+ meta.textContent="Cikel: "+startDate+" – "+endDate+" · 20 dnevnih imen × 13 tonov · korelacija GMT 584283";
+ grid.replaceChildren();
+ for(let offset=0;offset<260;offset++){
+  const date=addDays(startDate,offset);
+  const energy=calculateTzolkin(date);
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="cycle-day";
+  button.setAttribute("aria-pressed",date===selectedDate?"true":"false");
+  button.setAttribute("aria-label","Dan "+(offset+1)+": "+energy.combination+", "+date);
+  const number=document.createElement("span");
+  number.className="cycle-number";
+  number.textContent=String(offset+1).padStart(3,"0");
+  const code=document.createElement("span");
+  code.className="cycle-code";
+  code.textContent=energy.combination;
+  button.append(number,code);
+  button.addEventListener("click",()=>{selectedDate=date;renderExplorer();});
+  grid.append(button);
+ }
 }
 async function load(){
  try{
