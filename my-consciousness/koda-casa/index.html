@@ -80,6 +80,12 @@ import {calculateTzolkin,calculatePersonalTzolkinEnergy,TZOLKIN_TONES,TZOLKIN_DA
 const status=document.getElementById("status");
 let birthDate=null;
 let selectedDate=localGregorianDate();
+const requestedDate=new URLSearchParams(window.location.search).get("date");
+if(requestedDate&&/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate)){
+ const [year,month,day]=requestedDate.split("-").map(Number);
+ const parsed=new Date(Date.UTC(year,month-1,day));
+ if(parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day)selectedDate=requestedDate;
+}
 const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
 function showError(message){status.textContent=message;}
 function fill(id,value){document.getElementById(id).textContent=value||"";}
