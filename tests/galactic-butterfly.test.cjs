@@ -57,3 +57,35 @@ test("Collective butterfly portal order matches the personal butterfly wing spli
   assert.equal(counts.reduce((sum, count) => sum + count, 0), 130);
   assert.match(page, /Portal "\+\(offset\+1\)/);
 });
+
+
+test("All 260 collective portals are unique and every personal cycle maps to them by energy", () => {
+  const tzolkinSource = fs.readFileSync(path.join(__dirname, "../assets/planetarium/js/tzolkin.js"), "utf8");
+  const dayNames = [...tzolkinSource.matchAll(/name: "([^"]+)"/g)].slice(0, 20).map(match => match[1]);
+  assert.equal(dayNames.length, 20, "the shared Tzolk'in module must define 20 day names");
+
+  const mod = (n, m) => ((n % m) + m) % m;
+  const collective = Array.from({ length: 260 }, (_, offset) => ({
+    tone: mod(offset + 3, 13) + 1,
+    signIndex: mod(offset + 19, 20)
+  }));
+  const key = energy => energy.tone + " " + dayNames[energy.signIndex];
+  const collectiveKeys = collective.map(key);
+  const collectiveIndex = new Map(collectiveKeys.map((value, index) => [value, index + 1]));
+
+  assert.equal(new Set(collectiveKeys).size, 260, "every collective portal must be a unique combination");
+  assert.equal(collectiveIndex.size, 260, "every Tzolk'in combination must have one collective portal");
+
+  for (const birth of [{ tone: 13, signIndex: 14 }, { tone: 1, signIndex: 0 }, { tone: 7, signIndex: 19 }]) {
+    const personal = Array.from({ length: 260 }, (_, offset) => ({
+      tone: mod(birth.tone - 1 + offset, 13) + 1,
+      signIndex: mod(birth.signIndex + offset, 20)
+    }));
+    const personalKeys = personal.map(key);
+    assert.equal(new Set(personalKeys).size, 260, "a personal journey must also visit every combination once");
+    for (let i = 0; i < 260; i++) {
+      assert.ok(collectiveIndex.has(personalKeys[i]), "personal day " + (i + 1) + " must resolve to a collective portal");
+      assert.equal(collectiveKeys[collectiveIndex.get(personalKeys[i]) - 1], personalKeys[i]);
+    }
+  }
+});
