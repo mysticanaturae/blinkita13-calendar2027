@@ -28,8 +28,16 @@ p{color:#c6d3de;font-size:13px;line-height:1.75}
 .energy-grid{position:relative;display:grid;grid-template-columns:repeat(31,minmax(0,1fr));grid-template-rows:repeat(10,minmax(58px,auto));gap:5px;min-width:1080px;padding:14px 8px 18px;isolation:isolate}
 .energy-grid:before{content:"";position:absolute;z-index:-1;left:50%;top:5%;bottom:5%;width:3px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(180deg,transparent,#d8b66b,#f9e8b5,#d8b66b,transparent);box-shadow:0 0 16px #e3c47799}
 .energy-grid:after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:20px;height:76%;transform:translate(-50%,-50%);border:1px solid #d8b66b99;border-radius:50%;background:linear-gradient(90deg,#7b5b34,#f5dfae 48%,#7b5b34);box-shadow:0 0 22px #d8b66b88;pointer-events:none}
-.energy-cell{position:relative;min-width:0;min-height:58px;padding:7px 2px;border:1px solid #49617a;border-radius:10px;background:linear-gradient(145deg,#12344b,#081a2c);text-align:center;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);}
-.energy-cell.is-represented{border-color:#79c8a1;background:linear-gradient(145deg,#174b45,#0a2b32);box-shadow:inset 0 0 16px #65c99a22}.energy-cell.is-represented .number{color:#9be0b6}.energy-cell .number{display:block;color:#80c9d1;font-size:9px;letter-spacing:.08em}
+.energy-cell{position:relative;min-width:0;min-height:58px;padding:7px 2px;border:1px solid var(--portal-edge);border-radius:10px;background:linear-gradient(145deg,var(--portal-hi),var(--portal-low));text-align:center;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);transition:filter .25s,box-shadow .25s}
+.energy-cell.color-red{--portal-hi:#a94349;--portal-low:#4b1d2a;--portal-edge:#e07a7d;--portal-ink:#ffe1d9}
+.energy-cell.color-white{--portal-hi:#d9d7c9;--portal-low:#777f89;--portal-edge:#fff4dc;--portal-ink:#182b3d}
+.energy-cell.color-blue{--portal-hi:#3679a6;--portal-low:#15344f;--portal-edge:#75bce2;--portal-ink:#e2f4ff}
+.energy-cell.color-yellow{--portal-hi:#b98a32;--portal-low:#55401e;--portal-edge:#f0cf76;--portal-ink:#fff1c5}
+.energy-cell .number{display:block;color:var(--portal-ink);font-size:9px;letter-spacing:.08em}
+.energy-cell strong{color:var(--portal-ink)}
+.energy-cell small{color:var(--portal-ink);opacity:.82}
+.energy-cell.is-awakened{border-color:var(--portal-edge);filter:brightness(1.24) saturate(1.2);box-shadow:0 0 12px var(--portal-edge),inset 0 0 16px var(--portal-edge)}
+.energy-cell.is-awakened .number{color:var(--portal-ink);font-weight:700}
 .energy-cell strong{display:block;margin-top:5px;color:#fff0c8;font:15px Georgia,serif}
 .energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}.energy-cell.is-target{outline:2px solid #ffe5a2;background:radial-gradient(circle at 50% 0,#f8e6ad,#a66d2f 85%);box-shadow:0 0 22px #f3d16caa;transform:scale(1.06);z-index:3}.energy-cell.is-target strong,.energy-cell.is-target small,.energy-cell.is-target .number{color:#172b3b}.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b88;border-radius:10px;background:#d8b66b12;color:#f6e6bf;font-size:12px;line-height:1.6}.energy-cell{scroll-margin:24px}
 .grid-note{font-size:11px;color:#91a7bb}
@@ -71,7 +79,7 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
  <p>Vsako polje predstavlja eno od 260 kombinacij. Zaporedje je izračunano po tradicionalnem Tzolk'inu in korelaciji GMT 584283. Zastopanost se šteje po edinstvenih BLINKITA računih. To preprečuje podvajanje istega računa, ne potrjuje pa še neodvisno, da za vsakim računom stoji druga fizična oseba.</p>
  <div class="stats"><div class="stat"><strong>260</strong><small>različnih kombinacij</small></div><div class="stat"><strong>13 × 20</strong><small>tonov in dnevnih znamenj</small></div><div class="stat"><strong id="representedCount">…</strong><small>dejansko zastopanih energij od 260 · prostovoljne prijave</small></div></div>
  <p class="target-note" id="targetEnergyNote" hidden></p><div class="grid-wrap"><div class="energy-grid" id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div></div>
- <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje je edinstvena kombinacija. Zelena polja označujejo prijavljene energije. Imena in rojstni podatki niso javni.</p>
+ <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje je edinstvena kombinacija in nosi eno od štirih barv Tzolk’ina. Ob prijavi zasije v svoji izvorni barvi. Imena in rojstni podatki niso javni.</p>
  <div class="notice"><strong>Pomembno:</strong> zapolnitev 260 polj sama po sebi ni cilj ali dokaz spremembe zavesti. Osrednji del vizije je to, kar ljudje skupaj naredijo: pogovor, sodelovanje, skrb, ustvarjanje in skupno delovanje.</div>
 </section>
 <section class="panel join-panel" id="galacticJoin">
@@ -161,8 +169,11 @@ for(let row=0;row<rowCounts.length;row++){
    const tone=mod(offset+3,13)+1;
    const sign=TZOLKIN_DAY_NAMES[mod(offset+19,20)];
    const cell=document.createElement("div");
-   cell.className="energy-cell";
+   const signIndex=mod(offset+19,20);
+   const signColor=["red","white","blue","yellow"][signIndex%4];
+   cell.className="energy-cell color-"+signColor;
    cell.dataset.energy=tone+" "+sign.name;
+   cell.dataset.signColor=signColor;
    cell.style.gridRow=String(row+1);
    const wingColumn=side===0?start+index+1:17+(14-(start+index));
    cell.style.gridColumn=String(wingColumn);
@@ -185,13 +196,13 @@ async function loadRepresentation(){
   const represented=new Set(Array.isArray(summary.represented_energies)?summary.represented_energies:[]);
   for(const cell of cells){
    if(represented.has(cell.dataset.energy)){
-    cell.classList.add("is-represented");
-    cell.setAttribute("aria-label",cell.dataset.energy+" · zastopano");
-    const status=document.createElement("small");status.textContent="ZASTOPANO";cell.append(status);
+    cell.classList.add("is-awakened");
+    cell.setAttribute("aria-label",cell.dataset.energy+" · zastopano · "+cell.dataset.signColor);
+    if(!cell.querySelector(".portal-status")){const status=document.createElement("small");status.className="portal-status";status.textContent="✦";status.setAttribute("aria-hidden","true");cell.append(status);}
    }
   }
   count.textContent=String(Number(summary.total_represented)||0)+" / 260";
-  note.textContent=(Number(summary.total_represented)||0)+" od 260 energij je trenutno zastopanih. Zelena polja označujejo aktivne prostovoljne prijave; identiteta in rojstni podatki ostajajo zasebni.";
+  note.textContent=(Number(summary.total_represented)||0)+" od 260 energij je trenutno zastopanih. Osvetljena polja ohranijo svojo izvorno barvo Tzolk’ina; identiteta in rojstni podatki ostajajo zasebni.";
  }catch(error){
   count.textContent="Ni podatka";
   note.textContent="Trenutne zastopanosti ni bilo mogoče naložiti. Struktura 260 energij je še vedno prikazana.";
