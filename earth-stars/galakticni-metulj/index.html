@@ -34,6 +34,16 @@ p{color:#c6d3de;font-size:13px;line-height:1.75}
 .energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}.energy-cell.is-target{outline:2px solid #ffe5a2;background:radial-gradient(circle at 50% 0,#f8e6ad,#a66d2f 85%);box-shadow:0 0 22px #f3d16caa;transform:scale(1.06);z-index:3}.energy-cell.is-target strong,.energy-cell.is-target small,.energy-cell.is-target .number{color:#172b3b}.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b88;border-radius:10px;background:#d8b66b12;color:#f6e6bf;font-size:12px;line-height:1.6}.energy-cell{scroll-margin:24px}
 .grid-note{font-size:11px;color:#91a7bb}
 .notice{padding:14px 16px;border-left:2px solid var(--gold);background:#d8b66b0c;color:#d4dfE6;font-size:12px;line-height:1.7;margin-top:16px}
+.join-panel{border:1px solid #6b9c8799;background:linear-gradient(145deg,#103a3c,#071d2b)}
+.join-panel .lead{font-size:14px}
+.consent-row{display:flex;align-items:flex-start;gap:10px;margin:16px 0;color:#d8e3e5;font-size:12px;line-height:1.7}
+.consent-row input{accent-color:#d8b66b;width:17px;height:17px;flex:0 0 auto;margin-top:2px}
+.join-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.join-actions button{font:inherit;cursor:pointer}
+.join-actions button:disabled{opacity:.45;cursor:not-allowed}
+.join-status{min-height:24px;margin:12px 0 0;color:#c6d3de;font-size:12px;line-height:1.7}
+.button.secondary{background:#0b2436;border-color:#6e8d99}
+
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #b99b60;border-radius:999px;color:#fff0c8;text-decoration:none;font-size:11px;letter-spacing:.08em}
 .button.primary{background:linear-gradient(135deg,#e7cb8e,#b98d45);color:#10243a;border-color:#e7cb8e;font-weight:700}
@@ -64,6 +74,14 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
  <p class="grid-note" id="representationNote" aria-live="polite">Vsako polje je edinstvena kombinacija. Zelena polja označujejo prijavljene energije. Imena in rojstni podatki niso javni.</p>
  <div class="notice"><strong>Pomembno:</strong> zapolnitev 260 polj sama po sebi ni cilj ali dokaz spremembe zavesti. Osrednji del vizije je to, kar ljudje skupaj naredijo: pogovor, sodelovanje, skrb, ustvarjanje in skupno delovanje.</div>
 </section>
+<section class="panel join-panel" id="galacticJoin">
+ <div class="eyebrow">PROSTOVOLJNA PRIJAVA · TVOJA ENERGIJA</div>
+ <h2>Prižgi svoje mesto v Galaktičnem metulju</h2>
+ <p class="lead">Če želiš, lahko svojo rojstno kombinacijo povežeš s skupnim metuljem. Sistem jo preveri iz tvojega lastnega profila v MY STAR ORIGIN. Javno bo prikazana samo kombinacija Tzolk’ina, brez imena, rojstnega datuma ali drugih osebnih podatkov.</p>
+ <label class="consent-row"><input id="galacticConsent" type="checkbox"><span>Izrecno soglašam, da se moja rojstna kombinacija Tzolk’ina iz mojega osebnega profila prikaže kot zastopana energija v Galaktičnem metulju. Razumem, da se moj rojstni datum in identiteta javno ne objavita ter da lahko sodelovanje kadar koli prekličem.</span></label>
+ <div class="join-actions"><button class="button primary" id="joinGalactic" type="button" disabled>Prijavi mojo energijo ✦</button><button class="button secondary" id="leaveGalactic" type="button" hidden>Prekliči sodelovanje</button></div>
+ <p class="join-status" id="galacticJoinStatus" role="status" aria-live="polite">Preverjam stanje tvoje prijave …</p>
+</section>
 <section class="panel">
  <div class="eyebrow">NASLEDNJA FAZA</div>
  <h2>Najprej prižgi svojo Earth Star</h2>
@@ -72,8 +90,63 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
 </section>
 </main>
 <footer>BLINKITA · EARTH STARS · GALAKTIČNI METULJ</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import { TZOLKIN_DAY_NAMES } from "../../assets/planetarium/js/tzolkin.js";
+const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+let authToken=null,ownParticipation=null;
+const joinStatus=document.getElementById("galacticJoinStatus");
+const joinButton=document.getElementById("joinGalactic");
+const leaveButton=document.getElementById("leaveGalactic");
+const consent=document.getElementById("galacticConsent");
+function updateJoinControls(){
+ const active=Boolean(ownParticipation?.is_active);
+ joinButton.hidden=active;
+ joinButton.disabled=!authToken||!consent.checked||active;
+ leaveButton.hidden=!active;
+ consent.disabled=active;
+ if(active)joinStatus.textContent="Tvoja energija "+ownParticipation.energy_code+" je vključena v Galaktičnega metulja. Hvala, ker prispevaš svoj edinstveni del.";
+}
+async function refreshOwnParticipation(){
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  authToken=session?.access_token||null;
+  if(!authToken){joinStatus.textContent="Za prijavo se najprej prijavi v svoj BLINKITA račun. Tvoja energija in rojstni podatki ostanejo zasebni.";joinButton.disabled=true;return;}
+  const response=await fetch("../../api/lights/galactic-butterfly",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+authToken}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Stanja prijave ni mogoče preveriti.");
+  ownParticipation=data.participation||null;
+  if(!ownParticipation)joinStatus.textContent="Še nisi prijavljen/a. Za prijavo potrebuješ svoj osebni rojstni profil v MY STAR ORIGIN.";
+  updateJoinControls();
+ }catch(error){joinStatus.textContent=error.message;joinButton.disabled=true;}
+}
+consent.addEventListener("change",updateJoinControls);
+joinButton.addEventListener("click",async()=>{
+ if(!authToken){joinStatus.textContent="Najprej se prijavi v svoj BLINKITA račun.";return;}
+ if(!consent.checked){joinStatus.textContent="Za prijavo moraš najprej potrditi izrecno soglasje.";return;}
+ joinButton.disabled=true;joinStatus.textContent="Preverjam tvoj osebni profil in prijavljam energijo …";
+ try{
+  const response=await fetch("../../api/lights/galactic-butterfly",{method:"POST",cache:"no-store",headers:{Accept:"application/json","Content-Type":"application/json",Authorization:"Bearer "+authToken},body:JSON.stringify({consent:true})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Prijava trenutno ni uspela.");
+  ownParticipation=data.participation||null;
+  joinStatus.textContent="Tvoja energija je uspešno vključena v Galaktičnega metulja.";
+  updateJoinControls();await loadRepresentation();
+ }catch(error){joinStatus.textContent=error.message;joinButton.disabled=false;}
+});
+leaveButton.addEventListener("click",async()=>{
+ if(!authToken)return;
+ leaveButton.disabled=true;joinStatus.textContent="Preklicujem tvoje sodelovanje …";
+ try{
+  const response=await fetch("../../api/lights/galactic-butterfly",{method:"DELETE",cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+authToken}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Sodelovanja trenutno ni mogoče preklicati.");
+  ownParticipation=null;consent.checked=false;consent.disabled=false;
+  joinStatus.textContent="Tvoja prijava je preklicana. Energija ni več označena kot zastopana.";
+  updateJoinControls();await loadRepresentation();
+ }catch(error){joinStatus.textContent=error.message;}finally{leaveButton.disabled=false;}
+});
+
 const grid=document.getElementById("energyGrid");
 const requestedEnergy=new URLSearchParams(location.search).get("energy");
 const mod=(n,m)=>((n%m)+m)%m;
