@@ -50,8 +50,26 @@ footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;paddi
 <section class="panel"><div class="eyebrow">METODOLOGIJA</div><h2>Tradicionalni koledar, jasna meja interpretacije</h2><p class="lead">Dnevni zapis uporablja 260-dnevni Tzolk'in in korelacijo GMT 584283. Razlage tonov in dnevnih imen so uredniška interpretativna plast BLINKITA, ne trditev, da obstaja ena sama univerzalna razlaga vseh majevskih skupnosti. Ta stran ne uporablja Dreamspell izračuna.</p></section>
 </main>
 <footer><strong>BLINKITA® · MY CONSCIOUSNESS</strong><p>Tvoje nebo. Tvoja zgodba.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import {calculateTzolkin,localGregorianDate,GMT_CORRELATION,TZOLKIN_DAY_NAMES,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS} from "../../assets/planetarium/js/tzolkin.js";
+const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
+let tzolkinReadTimer=null,tzolkinReadRecorded=false;
+function scheduleTzolkinReadMarker(){
+ if(tzolkinReadTimer)clearTimeout(tzolkinReadTimer);
+ if(selectedDate!==localGregorianDate()||tzolkinReadRecorded)return;
+ tzolkinReadTimer=setTimeout(async()=>{
+  if(document.visibilityState!=="visible")return;
+  try{
+   const {data:{session}}=await db.auth.getSession();
+   if(!session?.access_token)return;
+   const response=await fetch("../../api/lights/galactic-butterfly-activity",{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({activity:"tzolkin",activity_date:localGregorianDate()})});
+   if(response.ok)tzolkinReadRecorded=true;
+  }catch(error){console.info("Tzolk’in activity marker could not be saved.");}
+ },10000);
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleTzolkinReadMarker();});
+
 const $=id=>document.getElementById(id);
 let selectedDate=localGregorianDate();
 const people=[];
@@ -68,6 +86,7 @@ function renderDay(){
  $("toneQuestion").textContent="Vprašanje za skupnost: "+ti.question;
  $("cyclePosition").textContent="Dan "+day.cycleDay+" od 260 · korelacija GMT "+GMT_CORRELATION+".";
  $("datePicker").value=selectedDate;
+ scheduleTzolkinReadMarker();
 }
 function renderPeople(){
  $("people").replaceChildren();
