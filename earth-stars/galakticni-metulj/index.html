@@ -25,11 +25,13 @@ p{color:#c6d3de;font-size:13px;line-height:1.75}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 .stat{padding:14px;border:1px solid #34516e;border-radius:12px;background:#06172a}.stat strong{display:block;color:var(--gold);font:400 27px Georgia,serif}.stat small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}
 .grid-wrap{overflow-x:auto;padding-bottom:8px}
-.energy-grid{display:grid;grid-template-columns:repeat(13,minmax(58px,1fr));gap:5px;min-width:820px}
-.energy-cell{position:relative;min-height:58px;padding:7px 4px;border:1px solid #49617a;border-radius:8px;background:linear-gradient(145deg,#12344b,#081a2c);text-align:center}
+.energy-grid{position:relative;display:grid;grid-template-columns:repeat(31,minmax(0,1fr));grid-template-rows:repeat(10,minmax(58px,auto));gap:5px;min-width:1080px;padding:14px 8px 18px;isolation:isolate}
+.energy-grid:before{content:"";position:absolute;z-index:-1;left:50%;top:5%;bottom:5%;width:3px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(180deg,transparent,#d8b66b,#f9e8b5,#d8b66b,transparent);box-shadow:0 0 16px #e3c47799}
+.energy-grid:after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:20px;height:76%;transform:translate(-50%,-50%);border:1px solid #d8b66b99;border-radius:50%;background:linear-gradient(90deg,#7b5b34,#f5dfae 48%,#7b5b34);box-shadow:0 0 22px #d8b66b88;pointer-events:none}
+.energy-cell{position:relative;min-width:0;min-height:58px;padding:7px 2px;border:1px solid #49617a;border-radius:10px;background:linear-gradient(145deg,#12344b,#081a2c);text-align:center;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);}
 .energy-cell.is-represented{border-color:#79c8a1;background:linear-gradient(145deg,#174b45,#0a2b32);box-shadow:inset 0 0 16px #65c99a22}.energy-cell.is-represented .number{color:#9be0b6}.energy-cell .number{display:block;color:#80c9d1;font-size:9px;letter-spacing:.08em}
 .energy-cell strong{display:block;margin-top:5px;color:#fff0c8;font:15px Georgia,serif}
-.energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}.energy-cell.is-target{border:2px solid #ffe5a2;background:radial-gradient(circle at 50% 0,#f8e6ad,#a66d2f 85%);box-shadow:0 0 22px #f3d16caa;transform:scale(1.04);z-index:2}.energy-cell.is-target strong,.energy-cell.is-target small,.energy-cell.is-target .number{color:#172b3b}.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b88;border-radius:10px;background:#d8b66b12;color:#f6e6bf;font-size:12px;line-height:1.6}.energy-cell{scroll-margin:24px}
+.energy-cell small{display:block;margin-top:3px;color:#9fb2c2;font-size:8px}.energy-cell.is-target{outline:2px solid #ffe5a2;background:radial-gradient(circle at 50% 0,#f8e6ad,#a66d2f 85%);box-shadow:0 0 22px #f3d16caa;transform:scale(1.06);z-index:3}.energy-cell.is-target strong,.energy-cell.is-target small,.energy-cell.is-target .number{color:#172b3b}.target-note{margin:0 0 12px;padding:11px 13px;border:1px solid #d8b66b88;border-radius:10px;background:#d8b66b12;color:#f6e6bf;font-size:12px;line-height:1.6}.energy-cell{scroll-margin:24px}
 .grid-note{font-size:11px;color:#91a7bb}
 .notice{padding:14px 16px;border-left:2px solid var(--gold);background:#d8b66b0c;color:#d4dfE6;font-size:12px;line-height:1.7;margin-top:16px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -55,7 +57,7 @@ footer{text-align:center;padding:25px 18px 34px;color:#91a3b3;font-size:10px;bor
 </section>
 <section class="panel">
  <div class="eyebrow">260 MEST · TRADICIONALNI TZOLK'IN</div>
- <h2>Celotna struktura Galaktičnega metulja</h2>
+ <h2>Celotna struktura Galaktičnega metulja</h2><p>Levo in desno krilo nosita vseh 260 energij. Sredinska svetlobna os povezuje obe polovici v eno celoto.</p>
  <p>Vsako polje predstavlja eno od 260 kombinacij. Zaporedje je izračunano po tradicionalnem Tzolk'inu in korelaciji GMT 584283. Zastopanost se šteje po edinstvenih BLINKITA računih. To preprečuje podvajanje istega računa, ne potrjuje pa še neodvisno, da za vsakim računom stoji druga fizična oseba.</p>
  <div class="stats"><div class="stat"><strong>260</strong><small>različnih kombinacij</small></div><div class="stat"><strong>13 × 20</strong><small>tonov in dnevnih znamenj</small></div><div class="stat"><strong id="representedCount">…</strong><small>dejansko zastopanih energij od 260 · prostovoljne prijave</small></div></div>
  <p class="target-note" id="targetEnergyNote" hidden></p><div class="grid-wrap"><div class="energy-grid" id="energyGrid" aria-label="Vseh 260 kombinacij tradicionalnega Tzolk'ina"></div></div>
@@ -76,15 +78,27 @@ const grid=document.getElementById("energyGrid");
 const requestedEnergy=new URLSearchParams(location.search).get("energy");
 const mod=(n,m)=>((n%m)+m)%m;
 const cells=[];
-for(let offset=0;offset<260;offset++){
- const tone=mod(offset+3,13)+1;
- const sign=TZOLKIN_DAY_NAMES[mod(offset+19,20)];
- const cell=document.createElement("div");
- cell.className="energy-cell";
- cell.dataset.energy=tone+" "+sign.name;
- cell.innerHTML='<span class="number">ENERGIJA '+String(offset+1).padStart(3,"0")+'</span><strong>'+tone+' '+sign.name+'</strong><small>'+sign.meaning.split(",")[0].replace(/\.$/,"")+'</small>';
- cell.setAttribute("aria-label",tone+" "+sign.name);
- cells.push(cell);
+const rowCounts=[7,10,12,14,15,15,15,15,14,13];
+let offset=0;
+for(let row=0;row<rowCounts.length;row++){
+ const count=rowCounts[row];
+ const start=Math.floor((15-count)/2);
+ for(let side=0;side<2;side++){
+  for(let index=0;index<count;index++){
+   const tone=mod(offset+3,13)+1;
+   const sign=TZOLKIN_DAY_NAMES[mod(offset+19,20)];
+   const cell=document.createElement("div");
+   cell.className="energy-cell";
+   cell.dataset.energy=tone+" "+sign.name;
+   cell.style.gridRow=String(row+1);
+   const wingColumn=side===0?start+index+1:17+(14-(start+index));
+   cell.style.gridColumn=String(wingColumn);
+   cell.innerHTML='<span class="number">ENERGIJA '+String(offset+1).padStart(3,"0")+'</span><strong>'+tone+' '+sign.name+'</strong><small>'+sign.meaning.split(",")[0].replace(/\.$/,"")+'</small>';
+   cell.setAttribute("aria-label",tone+" "+sign.name);
+   cells.push(cell);
+   offset++;
+  }
+ }
 }
 grid.replaceChildren(...cells);
 async function loadRepresentation(){
