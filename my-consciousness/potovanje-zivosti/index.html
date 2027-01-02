@@ -18,7 +18,7 @@ main{max-width:1100px;margin:auto;padding:34px 18px 65px}.panel{padding:22px;mar
 <nav><a class="brand" href="../">✦ MY CONSCIOUSNESS</a><div><a href="../koda-casa/">KODA ČASA</a>　<a href="../zivi-koledar/">ŽIVI KOLEDAR</a>　<a href="../../premium/">MY STAR ORIGIN</a></div></nav>
 <header><div class="eyebrow">03 · 260-DNEVNA POT · TRADICIONALNI TZOLK’IN</div><h1>Potovanje živosti</h1><p>Tvoj osebni metulj se začne pri tvoji rojstni energiji. Vsak dan se prižge naslednji portal v 260-dnevnem krogu. Spoznavaj dnevno simboliko, zapisuj izkušnje in opazuj, kako se tvoja pot postopoma razpira.</p></header>
 <main>
-<section class="panel"><div class="eyebrow">TVOJE OSEBNO IZHODIŠČE</div><h2>Rojstna energija odpre prvi portal</h2><p class="muted" id="journeyStatus" role="status" aria-live="polite">Povezujem tvojo pot s shranjenim rojstnim profilom …</p><p class="muted">Izberi datum, ko želiš začeti osebno 260-dnevno pot. Prvi portal bo tvoja rojstna kombinacija Tzolk’ina, nato se vsak dan odpre naslednja od 260 energij.</p><div class="controls"><label for="startDate" class="muted">Začetni datum</label><input id="startDate" type="date"><button id="resetCycle" type="button">Začni s trenutnim ciklom</button></div><div class="stats"><div class="stat"><small>Dan potovanja</small><strong id="dayCount">—</strong></div><div class="stat"><small>Prehojeni dnevi</small><strong id="elapsed">—</strong></div><div class="stat"><small>Do zaključka</small><strong id="remaining">—</strong></div></div><div class="progress" role="progressbar" aria-label="Napredek 260-dnevne poti" aria-valuemin="0" aria-valuemax="260" aria-valuenow="0" id="progress"><span id="progressBar"></span></div><p class="muted" id="progressText" aria-live="polite"></p></section>
+<section class="panel"><div class="eyebrow">TVOJE OSEBNO IZHODIŠČE</div><h2>Tvoje potovanje se začne, ko se odločiš</h2><p class="muted" id="journeyStatus" role="status" aria-live="polite">Povezujem tvojo pot s shranjenim rojstnim profilom …</p><p class="muted">Izberi dan, ko želiš začeti. Ta datum postane prvi dan tvojega 260-dnevnega potovanja, ne glede na rojstni dan ali začetek novega Tzolk’in cikla. Prvi portal odpre tradicionalna energija izbranega dne, nato se vsak dan odpre naslednja energija.</p><div class="controls"><label for="startDate" class="muted">Začetni datum</label><input id="startDate" type="date"><button id="resetCycle" type="button">Začni s trenutnim ciklom</button></div><div class="stats"><div class="stat"><small>Dan potovanja</small><strong id="dayCount">—</strong></div><div class="stat"><small>Prehojeni dnevi</small><strong id="elapsed">—</strong></div><div class="stat"><small>Do zaključka</small><strong id="remaining">—</strong></div></div><div class="progress" role="progressbar" aria-label="Napredek 260-dnevne poti" aria-valuemin="0" aria-valuemax="260" aria-valuenow="0" id="progress"><span id="progressBar"></span></div><p class="muted" id="progressText" aria-live="polite"></p></section>
 <section class="panel current"><div><div class="eyebrow">IZBRANI DAN POTOVANJA</div><div class="code" id="selectedCode">—</div><div class="muted" id="selectedDateLabel"></div><p class="muted" id="selectedTone"></p></div><div><h2 id="selectedMeaning">Nalagam pomen dneva …</h2><p class="muted" id="selectedDepth"></p><div class="question" id="selectedQuestion"></div><div class="controls"><button id="previousDay" type="button">← Prejšnji dan</button><button id="todayButton" type="button">Danes</button><button id="nextDay" type="button">Naslednji dan →</button><a id="openKoda" href="../koda-casa/" class="muted">Odpri osebno Kodo Časa ↗</a><a id="openCollectiveButterfly" href="../../earth-stars/galakticni-metulj/" class="muted">Poišči to energijo v Galaktičnem metulju ↗</a></div></div></section>
 <section class="panel"><div class="eyebrow">MOJ OSEBNI METULJ</div><h2>260 portalov tvoje osebne poti</h2><p class="muted">Vsako polje je ena energija v tvojem osebnem zaporedju. Današnji portal je osvetljen z zlato svetlobo. Izberi katerikoli portal in razišči njegovo simboliko. Zeleni znak označuje dan z zasebnim zapisom.</p><div class="butterfly-scroll"><div class="butterfly-wrap" aria-label="Osebni metulj z 260 portali"><div class="butterfly-wing" id="leftWing" aria-label="Levo krilo, portali 1 do 130"></div><div class="butterfly-body" aria-hidden="true"><span>🦋</span><i></i></div><div class="butterfly-wing" id="rightWing" aria-label="Desno krilo, portali 131 do 260"></div></div></div><div class="legend"><span>Dan z zapisom v zasebnem dnevniku</span><span>Izbrani portal</span></div><p class="muted">Današnji portal se nežno osvetli. Barva vsakega portala sledi njegovemu dnevnemu znamenju v štirih barvnih skupinah Tzolk’ina. Izbrani portal dobi svetlobni rob, njegova izvorna barva pa ostane vidna.</p></section>
 
@@ -34,12 +34,12 @@ const $=id=>document.getElementById(id);
 const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
 const today=localGregorianDate();
 const dayMs=86400000;
-let birthDate=null,birthEnergy=null;
+let startEnergy=null;
 function personalEnergyAt(dayNumber){
- if(!birthEnergy)return null;
+ if(!startEnergy)return null;
  const offset=((dayNumber-1)%260+260)%260;
- const tone=((birthEnergy.tone-1+offset)%13)+1;
- const signIndex=(birthEnergy.signIndex+offset)%20;
+ const tone=((startEnergy.tone-1+offset)%13)+1;
+ const signIndex=(startEnergy.signIndex+offset)%20;
  const sign=TZOLKIN_DAY_NAMES[signIndex];
  return {tone,signIndex,sign,combination:tone+" "+sign.name,cycleDay:offset+1};
 }
@@ -86,13 +86,8 @@ async function loadJournalMarkers(){
   journeyStorageKey="blinkita13:personal-journey-start:"+session.user.id;
   const savedStart=localStorage.getItem(journeyStorageKey);
   if(savedStart&&/^\d{4}-\d{2}-\d{2}$/.test(savedStart)){const parsed=dateObj(savedStart);if(dateStr(parsed)===savedStart){startDate=savedStart;if(today<startDate)selectedDate=startDate;}}
-  const profileResponse=await fetch("../../api/profile?app_key=my-consciousness",{cache:"no-store",headers:{Accept:"application/json",Authorization:"Bearer "+token}});
-  const profileData=await profileResponse.json().catch(()=>({}));
-  if(!profileResponse.ok)throw new Error(profileData.error||"Rojstnega profila ni mogoče naložiti.");
-  birthDate=profileData.profile?.birth_date||null;
-  if(!birthDate){$("journeyStatus").textContent="V MY STAR ORIGIN najprej shrani svoj rojstni profil. Nato se bo tvoj osebni metulj odprl pri tvoji rojstni energiji.";$("journeyJournalStatus").textContent="Za osebni dnevnik najprej potrebuješ shranjen rojstni profil v MY STAR ORIGIN.";return;}
-  birthEnergy=calculateTzolkin(birthDate);
-  $("journeyStatus").textContent="Tvoja prva energija je "+birthEnergy.combination+" · rojstni portal. Od tu se odpre tvoje osebno zaporedje 260 energij.";
+  startEnergy=calculateTzolkin(startDate);
+  $("journeyStatus").textContent="Tvoje potovanje se je začelo "+startDate+" z energijo "+startEnergy.combination+". Ta dan je tvoj 1. portal. Od tu se odpre tvoje osebno zaporedje 260 energij.";
   render();
   await loadJournalForDate();
   const end=shift(startDate,259),params=new URLSearchParams({date:today,cycle_start:startDate,cycle_end:end});
@@ -105,7 +100,7 @@ async function loadJournalMarkers(){
 function journeyJournalHeaders(withBody=false){const headers={Accept:"application/json",Authorization:"Bearer "+token};if(withBody)headers["Content-Type"]="application/json";return headers;}
 function updateJourneyJournalCount(){$("journeyJournalCount").textContent=$("journeyJournalText").value.length.toLocaleString("sl-SI")+" / 12.000 znakov";}
 async function loadJournalForDate(){
- if(!token||!birthEnergy)return;
+ if(!token||!startEnergy)return;
  const version=++journalRequestVersion,date=selectedDate,position=dayDiff(startDate,date)+1;
  $("journalDateLabel").textContent="Zapis za: "+date;
  $("journeyJournalStatus").textContent="Preverjam tvoj zasebni zapis …";
@@ -136,12 +131,12 @@ async function saveJourneyJournal(){
 $("journeyJournalText").addEventListener("input",updateJourneyJournalCount);
 $("journeyJournalSave").addEventListener("click",saveJourneyJournal);
 
-$("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();render();loadJournalMarkers();});
-$("resetCycle").addEventListener("click",()=>{startDate=today;selectedDate=today;if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();render();loadJournalMarkers();});
+$("startDate").addEventListener("change",event=>{if(!event.target.value)return;startDate=event.target.value;selectedDate=startDate;startEnergy=calculateTzolkin(startDate);if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();$("journeyStatus").textContent="Tvoje potovanje se začne "+startDate+" z energijo "+startEnergy.combination+". Ta dan je tvoj 1. portal.";render();loadJournalMarkers();});
+$("resetCycle").addEventListener("click",()=>{startDate=today;selectedDate=today;startEnergy=calculateTzolkin(startDate);if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();$("journeyStatus").textContent="Tvoje potovanje se začne danes z energijo "+startEnergy.combination+". Danes je tvoj 1. portal.";render();loadJournalMarkers();});
 $("previousDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,-1);render();loadJournalForDate();});
 $("nextDay").addEventListener("click",()=>{selectedDate=shift(selectedDate,1);render();loadJournalForDate();});
 $("todayButton").addEventListener("click",()=>{selectedDate=today;render();loadJournalForDate();});
-$("startNextCycle").addEventListener("click",()=>{startDate=shift(startDate,260);selectedDate=startDate;if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();render();loadJournalMarkers();});
+$("startNextCycle").addEventListener("click",()=>{startDate=shift(startDate,260);selectedDate=startDate;startEnergy=calculateTzolkin(startDate);if(journeyStorageKey)localStorage.setItem(journeyStorageKey,startDate);journalDates.clear();$("journeyStatus").textContent="Začenjaš nov 260-dnevni krog "+startDate+" z energijo "+startEnergy.combination+".";render();loadJournalMarkers();});
 loadJournalMarkers();
 </script>
 </body></html>
