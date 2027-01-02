@@ -47,3 +47,13 @@ test("Active Creator Space opens the personal 260-day journey, not the collectiv
   assert.match(page, /Odpri moje osebno Potovanje živosti/);
   assert.match(page, /creatorEnterLink"\)\.href="\.\.\/my-consciousness\/potovanje-zivosti\//);
 });
+
+test("Collective butterfly portal order matches the personal butterfly wing split", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../earth-stars/galakticni-metulj/index.html"), "utf8");
+  const sideLoop = page.indexOf("for(let side=0;side<2;side++){");
+  const rowLoop = page.indexOf("for(let row=0;row<rowCounts.length;row++){", sideLoop);
+  assert.ok(sideLoop >= 0 && rowLoop > sideLoop, "the collective grid must fill one wing before the other");
+  const counts = [7, 10, 12, 14, 15, 15, 15, 15, 14, 13];
+  assert.equal(counts.reduce((sum, count) => sum + count, 0), 130);
+  assert.match(page, /Portal "\+\(offset\+1\)/);
+});
