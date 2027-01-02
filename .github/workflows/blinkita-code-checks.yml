@@ -10,6 +10,7 @@ on:
       - "assets/planetarium/js/tzolkin.js"
       - "earth-stars/**"
       - "my-consciousness/**"
+      - "my-blinkita/**"
       - "tests/**"
       - ".github/workflows/blinkita-code-checks.yml"
   pull_request:
