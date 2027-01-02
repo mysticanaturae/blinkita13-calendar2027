@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182a">
+<meta name="description" content="Živi koledar Časa · tradicionalni 260-dnevni Tzolk’in, izračunan s korelacijo GMT 584283.">
+<title>Živi koledar Časa · MY CONSCIOUSNESS</title>
+<style>
+:root{color-scheme:dark;--night:#061326;--deep:#0a2035;--gold:#d8b66b;--ivory:#fff7e8;--muted:#b8c5ce;--emerald:#78bba5;--line:#b99b6055}
+*{box-sizing:border-box}body{margin:0;color:var(--ivory);font-family:Inter,"Avenir Next",Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#25495a 0,#0a2035 36%,#030914 80%)}
+a{color:inherit}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(14px,3vw,34px);background:#030b16;border-bottom:1px solid #b99b6040}.nav a{text-decoration:none;color:#e8dfca;font-size:10px;letter-spacing:.1em}.nav .brand{color:var(--gold);font:600 12px Georgia,serif;letter-spacing:.18em}
+header{text-align:center;padding:58px 18px 38px;border-bottom:1px solid #b99b6040;background:radial-gradient(ellipse at 50% 0,#345b5d88,transparent 70%)}
+.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--emerald);text-transform:uppercase}h1{font:400 clamp(35px,6vw,60px)/1.1 Georgia,serif;letter-spacing:.03em;margin:17px 0 12px}header p{max-width:720px;margin:auto;color:#d4dfe2;font:15px/1.8 Georgia,serif}
+main{max-width:1120px;margin:auto;padding:35px 18px 65px}.lead{font:13px/1.8 Georgia,serif;color:#cbd8df}
+.status{padding:13px 16px;border:1px solid #b99b6077;border-radius:12px;background:#102a3a;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.panel{padding:22px;border:1px solid #b99b6077;border-radius:17px;background:linear-gradient(145deg,#102c40,#071827);box-shadow:0 16px 42px #0003;min-width:0}
+.panel h2{font:400 25px Georgia,serif;color:#fff1d2;margin:8px 0 10px}
+.month-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.month-controls strong{font:20px Georgia,serif;color:var(--gold)}
+button,input{font:11px Arial,sans-serif;color:#f0dcae;background:#091b2c;border:1px solid #b99b6077;border-radius:8px;padding:10px 12px}
+button{cursor:pointer}button:hover{border-color:var(--gold);background:#b99b6012}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.month-actions{display:flex;gap:7px;flex-wrap:wrap}.weekdays,.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekdays span{text-align:center;color:var(--emerald);font-size:9px;letter-spacing:.08em;padding:8px 0}
+.calendar-day{min-height:76px;padding:7px 5px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;border:1px solid #52647a88;border-radius:8px;background:#08192a;color:#dce6e9}
+.calendar-day .greg{font:11px Arial,sans-serif;color:#91a6b4}.calendar-day .tz{font:12px Georgia,serif;color:#f0dcae}.calendar-day .tone{font:9px Arial,sans-serif;color:#9fb4bd}
+.calendar-day.outside{opacity:.32}.calendar-day.today .greg{color:var(--emerald);font-weight:700}.calendar-day.selected{border-color:var(--gold);background:#b99b6030;box-shadow:inset 0 0 0 1px #d8b66b55}
+.day-detail{padding:18px;border:1px solid #52647a;border-radius:13px;background:linear-gradient(145deg,#102a43,#08192a)}
+.day-date{font:13px Georgia,serif;color:var(--muted)}.kin{font:400 clamp(34px,5vw,46px) Georgia,serif;color:var(--gold);margin:13px 0 7px}.tone-line{font:13px Georgia,serif;color:#fff2d6}.meaning{font:12px/1.75 Georgia,serif;color:#c8d6e2;margin:13px 0}
+.insight{margin-top:14px;padding:13px;border-left:2px solid var(--gold);background:#d8bb7a0b}.insight strong{font:16px Georgia,serif;color:var(--gold)}.insight p{font:12px/1.75 Georgia,serif;color:#d8e2ea;margin:8px 0}.insight small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:7px}
+.date-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.date-picker input{flex:1;min-width:150px;color-scheme:dark}
+.cycle-note,.method{margin-top:15px;padding:13px 14px;border:1px solid #52647a66;border-radius:10px;color:#c5d3df;font-size:11px;line-height:1.75}.cycle-note strong,.method strong{color:var(--gold)}
+.references{margin-top:20px}.reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.reference-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:13px}.reference-item{padding:9px 10px;border:1px solid #52647a77;border-radius:8px;background:#08192a;color:#dce6e9;font:11px/1.5 Georgia,serif}.reference-item span{display:block;color:var(--emerald);font:9px Arial,sans-serif;margin-top:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions a{display:inline-flex;padding:10px 15px;border:1px solid #b99b6077;border-radius:99px;color:#f0dcae;text-decoration:none;font-size:10px;letter-spacing:.1em}
+footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;padding:25px 18px;color:#9eabb5;font-size:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.panel{padding:15px}.calendar-day{min-height:64px;padding:6px 2px}.calendar-day .tz{font-size:10px}.calendar-day .tone{font-size:8px}.weekdays span{font-size:8px}.reference-grid{grid-template-columns:1fr}.reference-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="nav"><a class="brand" href="../">✦ MY CONSCIOUSNESS</a><a href="../">NAZAJ V ORODJA MY CONSCIOUSNESS ↗</a></div>
+<header><div class="eyebrow">BLINKITA · TRADICIONALNI TZOLK’IN</div><h1>Živi koledar Časa</h1><p>Vsak gregorijanski dan nosi svoje mesto v tradicionalnem 260-dnevnem ciklu. Izberi datum, opazuj njegovo kombinacijo tona in dnevnega imena ter raziskuj ritem, ki se ponavlja skozi čas.</p></header>
+<main>
+<div class="status" id="status" role="status" aria-live="polite">Nalagam tradicionalni koledar …</div>
+<div class="layout">
+<section class="panel" aria-label="Mesečni koledar">
+<div class="eyebrow">GREGORIJANSKI MESEC · TZOLK’INOV DNEVNI PODPIS</div><h2>Koledar dni</h2>
+<p class="lead">Izberi kateri koli dan v mesecu. Vsak kvadratek prikazuje gregorijanski datum in njegovo tradicionalno kombinacijo Tzolk’ina.</p>
+<div class="month-controls"><strong id="monthTitle"></strong><div class="month-actions"><button type="button" id="prevMonth" aria-label="Prejšnji mesec">←</button><button type="button" id="todayButton">Danes</button><button type="button" id="nextMonth" aria-label="Naslednji mesec">→</button></div></div>
+<div class="weekdays" aria-hidden="true"><span>PON</span><span>TOR</span><span>SRE</span><span>ČET</span><span>PET</span><span>SOB</span><span>NED</span></div>
+<div class="month-grid" id="monthGrid" role="group" aria-label="Dnevi izbranega meseca"></div>
+<div class="date-picker"><input type="date" id="datePicker" aria-label="Izberi datum"><button type="button" id="goDate">Odpri datum</button></div>
+</section>
+<aside class="panel" aria-label="Izbrana dnevna energija">
+<div class="eyebrow">IZBRANI DAN</div><h2>Podpis časa</h2>
+<div class="day-detail" aria-live="polite"><div class="day-date" id="selectedDate"></div><div class="kin" id="selectedCode"></div><div class="tone-line" id="selectedTone"></div><p class="meaning" id="selectedMeaning"></p><div class="insight"><strong id="selectedInterpretation"></strong><p id="selectedDepth"></p><small id="selectedGift"></small><small id="selectedQuestion"></small></div></div>
+<div class="cycle-note" id="cyclePosition"></div>
+</aside>
+</div>
+<section class="references">
+<div class="reference-grid">
+<article class="panel"><div class="eyebrow">20 DNEVNIH IMEN</div><h2>Obrazi cikla</h2><p class="lead">Dvajset dnevnih imen sestavlja en del tradicionalnega 260-dnevnega kroga.</p><div class="reference-list" id="dayNames"></div></article>
+<article class="panel"><div class="eyebrow">13 TONOV</div><h2>Ritem cikla</h2><p class="lead">Trinajst številčnih tonov se prepleta z dvajsetimi dnevnimi imeni.</p><div class="reference-list" id="tones"></div></article>
+</div>
+</section>
+<div class="method"><strong>Metodologija BLINKITA</strong><br>Tradicionalni Tzolk’in je izračunan s korelacijo GMT 584283. Koledar uporablja 13 tonov in 20 tradicionalnih dnevnih imen. Interpretacije so uredniška razlaga BLINKITA in niso predstavljene kot enotna doktrina vseh majevskih skupnosti. Osebna dnevna kombinacija ni del tega kolektivnega koledarskega prikaza.</div>
+<div class="actions"><a href="../">NAZAJ V MY CONSCIOUSNESS ↗</a><a href="../koda-casa/">RAZIŠČI SVOJO OSEBNO KODO ↗</a></div>
+</main>
+<footer>BLINKITA® · MY CONSCIOUSNESS · Tvoje nebo. Tvoja zgodba.</footer>
+<script type="module">
+import {calculateTzolkin,TZOLKIN_DAY_NAMES,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS,localGregorianDate,GMT_CORRELATION} from "../../assets/planetarium/js/tzolkin.js";
+const $=id=>document.getElementById(id);
+let selectedDate=localGregorianDate();
+let visibleMonth=selectedDate.slice(0,7);
+const monthNames=["januar","februar","marec","april","maj","junij","julij","avgust","september","oktober","november","december"];
+function dateParts(value){const [y,m,d]=value.split("-").map(Number);return{y,m,d};}
+function makeDate(y,m,d){return new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);}
+function shiftMonth(value,amount){const {y,m}=dateParts(value);const next=new Date(Date.UTC(y,m-1+amount,1));return next.toISOString().slice(0,7);}
+function formatDate(value){const {y,m,d}=dateParts(value);return d+". "+monthNames[m-1]+" "+y;}
+function setText(id,value){$(id).textContent=value||"";}
+function renderDetail(){
+ const energy=calculateTzolkin(selectedDate);
+ const day=TZOLKIN_DAY_INTERPRETATIONS[energy.signIndex];
+ const tone=TZOLKIN_TONE_INTERPRETATIONS[energy.tone-1];
+ setText("selectedDate",formatDate(selectedDate));
+ setText("selectedCode",energy.combination);
+ setText("selectedTone","Ton "+energy.tone+" · "+TZOLKIN_TONES[energy.tone-1]);
+ setText("selectedMeaning",energy.sign.meaning);
+ setText("selectedInterpretation",day.meaning+" · "+tone.title);
+ setText("selectedDepth",day.depth);
+ setText("selectedGift","Dar: "+day.gift);
+ setText("selectedQuestion","Vprašanje: "+day.question);
+ setText("cyclePosition","Ta dan je "+energy.cycleDay+". dan 260-dnevnega cikla. Dvajset dnevnih imen × trinajst tonov. Korelacija GMT "+GMT_CORRELATION+".");
+ $("datePicker").value=selectedDate;
+}
+function renderMonth(){
+ const [year,month]=visibleMonth.split("-").map(Number);
+ setText("monthTitle",monthNames[month-1]+" "+year);
+ const firstWeekday=(new Date(Date.UTC(year,month-1,1)).getUTCDay()+6)%7;
+ const daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate();
+ const grid=$("monthGrid");grid.replaceChildren();
+ for(let i=0;i<firstWeekday;i++){const empty=document.createElement("div");empty.setAttribute("aria-hidden","true");grid.append(empty);}
+ for(let day=1;day<=daysInMonth;day++){
+  const date=makeDate(year,month,day),energy=calculateTzolkin(date);
+  const button=document.createElement("button");button.type="button";button.className="calendar-day";
+  if(date===localGregorianDate())button.classList.add("today");
+  if(date===selectedDate)button.classList.add("selected");
+  button.setAttribute("aria-pressed",date===selectedDate?"true":"false");
+  button.setAttribute("aria-label",formatDate(date)+": "+energy.combination+", ton "+energy.tone);
+  const greg=document.createElement("span");greg.className="greg";greg.textContent=String(day);
+  const tz=document.createElement("span");tz.className="tz";tz.textContent=energy.combination;
+  const tone=document.createElement("span");tone.className="tone";tone.textContent="Ton "+energy.tone;
+  button.append(greg,tz,tone);button.addEventListener("click",()=>selectDate(date));grid.append(button);
+ }
+}
+function selectDate(date){selectedDate=date;visibleMonth=date.slice(0,7);renderMonth();renderDetail();}
+function renderReferences(){
+ const names=$("dayNames"),tones=$("tones");
+ TZOLKIN_DAY_NAMES.forEach((item,index)=>{const node=document.createElement("div");node.className="reference-item";node.textContent=(index+1)+". "+item.name;const small=document.createElement("span");small.textContent=item.meaning;node.append(small);names.append(node);});
+ TZOLKIN_TONES.forEach((item,index)=>{const node=document.createElement("div");node.className="reference-item";node.textContent=(index+1)+". "+item;const small=document.createElement("span");small.textContent=TZOLKIN_TONE_INTERPRETATIONS[index].challenge;node.append(small);tones.append(node);});
+}
+$("prevMonth").addEventListener("click",()=>{visibleMonth=shiftMonth(visibleMonth,-1);renderMonth();});
+$("nextMonth").addEventListener("click",()=>{visibleMonth=shiftMonth(visibleMonth,1);renderMonth();});
+$("todayButton").addEventListener("click",()=>selectDate(localGregorianDate()));
+$("goDate").addEventListener("click",()=>{const value=$("datePicker").value;if(/^\d{4}-\d{2}-\d{2}$/.test(value))selectDate(value);});
+$("datePicker").addEventListener("change",()=>{const value=$("datePicker").value;if(/^\d{4}-\d{2}-\d{2}$/.test(value))selectDate(value);});
+renderReferences();renderMonth();renderDetail();
+$("status").textContent="Koledar je pripravljen. Prikaz uporablja tradicionalni Tzolk’in in korelacijo GMT "+GMT_CORRELATION+".";
+</script>
+</body>
+</html>
