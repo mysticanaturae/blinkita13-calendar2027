@@ -2,7 +2,7 @@
 -- One active energy per account; one account per energy. No birth dates or public identities stored.
 create table if not exists public.galactic_butterfly_participants (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  energy_code text not null unique,
+  energy_code text not null,
   consented_at timestamptz not null,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
