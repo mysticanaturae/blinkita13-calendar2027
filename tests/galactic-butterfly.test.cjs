@@ -4,7 +4,7 @@ const { birthEnergyFromDate } = require("../lib/galactic-butterfly");
 
 test("Galactic Butterfly derives the traditional energy from a birth date using GMT 584283", () => {
   assert.equal(birthEnergyFromDate("1978-03-10"), "13 Men");
-  assert.equal(birthEnergyFromDate("2000-01-01"), birthEnergyFromDate("2000-01-01"));
+  assert.equal(birthEnergyFromDate("2000-01-01"), "11 Ik’");
 });
 
 test("Galactic Butterfly rejects malformed or impossible Gregorian dates", () => {
