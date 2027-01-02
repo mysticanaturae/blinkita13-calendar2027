@@ -66,7 +66,9 @@ footer{text-align:center;background:#030b16;border-top:1px solid #b99b6033;paddi
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 import {calculateTzolkin,calculatePersonalTzolkinEnergy,TZOLKIN_TONES,TZOLKIN_DAY_INTERPRETATIONS,TZOLKIN_TONE_INTERPRETATIONS,localGregorianDate} from "../../assets/planetarium/js/tzolkin.js";
-const status=document.getElementById("status");\nlet birthDate=null;\nlet selectedDate=localGregorianDate();
+const status=document.getElementById("status");
+let birthDate=null;
+let selectedDate=localGregorianDate();
 const db=window.supabase.createClient("https://cwwunvwrtyxaemsywava.supabase.co","sb_publishable_vPUo9Foy0Rnp564ybTTBJA_E9cJgRmt");
 function showError(message){status.textContent=message;}
 function fill(id,value){document.getElementById(id).textContent=value||"";}
@@ -133,7 +135,10 @@ async function load(){
   const profile=data.profile;
   if(!profile){showError("Tvoj račun je povezan, vendar še nima aktivnega rojstnega profila. Ustvari ga v MY STAR ORIGIN.");return;}
   const birth=calculateTzolkin(profile.birth_date);
-  birthDate=profile.birth_date;\n  selectedDate=localGregorianDate();\n  document.getElementById("exploreDate").value=selectedDate;\n  const personal=calculatePersonalTzolkinEnergy(profile.birth_date,selectedDate).personal;
+  birthDate=profile.birth_date;
+  selectedDate=localGregorianDate();
+  document.getElementById("exploreDate").value=selectedDate;
+  const personal=calculatePersonalTzolkinEnergy(profile.birth_date,selectedDate).personal;
   const dayInsight=TZOLKIN_DAY_INTERPRETATIONS[birth.signIndex];
   const toneInsight=TZOLKIN_TONE_INTERPRETATIONS[birth.tone-1];
   const personalInsight=TZOLKIN_DAY_INTERPRETATIONS[personal.signIndex];
